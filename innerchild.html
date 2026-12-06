@@ -204,9 +204,7 @@
 
   /* RESULT */
   .letter {
-    background:
-      repeating-linear-gradient(180deg, transparent 0 33px, #EFE3D9 33px 34px),
-      #FFFCF8;
+    background: #FFFCF8;
     border-radius: var(--radius); padding: 26px 22px 22px; margin-bottom: 16px;
     box-shadow: 0 1px 3px rgba(0,0,0,0.06);
     position: relative;
@@ -217,8 +215,9 @@
   }
   .letter-head { font-family: 'Noto Serif JP', serif; font-size: 15px; margin-bottom: 4px; }
   .letter-sub { font-size: 11px; color: var(--dim); margin-bottom: 16px; font-family: 'DM Sans', sans-serif; letter-spacing: 0.05em; }
-  .l-q { font-size: 13px; color: var(--ink-soft); line-height: 34px; }
-  .l-a { font-family: var(--hand); font-size: 16px; color: #5A3E30; line-height: 34px; margin-bottom: 0; padding-left: 1em; white-space: pre-wrap; word-break: break-word; }
+  .l-q { font-size: 12px; color: var(--ink-soft); line-height: 1.8; padding-top: 12px; border-top: 1px dashed #EADBD0; }
+  .l-q:first-child { border-top: none; padding-top: 0; }
+  .l-a { font-family: var(--hand); font-size: 16px; color: #5A3E30; line-height: 1.9; margin: 4px 0 12px; padding-left: 1em; white-space: pre-wrap; word-break: break-word; }
   .l-a.blank { color: var(--dim); }
 
   .promise-card {
