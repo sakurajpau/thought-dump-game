@@ -268,6 +268,15 @@
   .lib-item small { display: block; font-size: 10px; color: var(--dim); font-family: 'DM Sans', sans-serif; }
   .lib-item.seen { border-color: currentColor; }
 
+  .more-games { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .more-games a {
+    display: block; text-decoration: none; color: var(--ink); font-size: 13px;
+    background: #F6F8F6; border-radius: 10px; padding: 10px 12px; line-height: 1.5;
+  }
+  .more-games a small { display: block; font-size: 11px; color: var(--ink-soft); }
+  .more-mini { margin-top: 14px; font-size: 12px; text-align: center; color: var(--ink-soft); line-height: 2; }
+  .more-mini a { color: var(--accent); margin: 0 4px; }
+
   .note { font-size: 11px; color: var(--ink-soft); line-height: 1.8; margin: 4px 4px 18px; }
 
   .fade-in { animation: fadeIn 0.4s ease; }
@@ -302,6 +311,7 @@
       <button class="btn btn-ghost" onclick="showLibrary()">36枚の一覧</button>
     </div>
     <p class="last" id="last"></p>
+    <p class="more-mini">ほかのゲーム：<a href="association.html">連想ことばゲーム</a><a href="color.html">こころの色えらび</a><a href="forest.html">こころの森の散歩</a><a href="sentence.html">「ほんとうは」文章完成</a><a href="twoway.html">直感ふたつの道</a></p>
   </div>
 </div>
 
@@ -389,6 +399,17 @@
         <button class="share-btn share-copy" onclick="copyShare()">コピー</button>
       </div>
       <p class="share-toast" id="share-toast"></p>
+    </div>
+
+    <div class="card">
+      <p class="share-title">ほかの潜在意識ゲーム</p>
+      <div class="more-games">
+        <a href="association.html">連想ことばゲーム<small>ことばの連想から</small></a>
+        <a href="color.html">こころの色えらび<small>直感で選ぶ5つの色</small></a>
+        <a href="forest.html">こころの森の散歩<small>イメージの旅</small></a>
+        <a href="sentence.html">「ほんとうは」文章完成<small>書き出しの続きを書く</small></a>
+        <a href="twoway.html">直感ふたつの道<small>3秒で選ぶ二択</small></a>
+      </div>
     </div>
 
     <p class="note">※このカードは、自分の気持ちをふり返るためのセルフワークです。占いや心理検査・診断ではありません。出てきたことばは「答え」ではなく、自分に問いかけるきっかけとして使ってください。つらさが続くときは、専門家にも相談してください。</p>
