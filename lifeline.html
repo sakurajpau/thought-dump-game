@@ -152,6 +152,7 @@
     border-radius: 10px;
   }
   .chart.static { touch-action: auto; }
+  .entry-chart path { vector-effect: non-scaling-stroke; }
   .count-line { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--ink-soft); margin: 10px 4px 12px; }
   .count-line b { font-family: 'DM Sans', sans-serif; color: var(--accent); font-weight: 500; font-size: 14px; }
   .mini-btns { display: flex; gap: 6px; }
@@ -248,7 +249,7 @@
   .entry-date { font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--dim); flex-shrink: 0; }
   .entry-name { font-weight: 500; font-size: 15px; color: var(--accent); text-decoration: none; }
   .entry-sub { font-size: 12px; color: var(--ink-soft); }
-  .entry-chart { display: block; width: 100%; background: var(--soft); border-radius: 10px; margin-bottom: 4px; }
+  .entry-chart { display: block; width: 100%; height: 110px; background: var(--soft); border-radius: 10px; margin-bottom: 4px; }
   .entry-note { font-size: 13px; color: var(--ink); margin-top: 4px; white-space: pre-wrap; overflow-wrap: anywhere; }
   .empty { font-size: 13px; color: var(--ink-soft); text-align: center; padding: 20px 0; }
 
@@ -592,7 +593,7 @@ function chartMarkup(pts, age, opt) {
   }
   if (A) {
     const vx = c.xs[A.vi], vy = c.ys[A.vi];
-    s += `<circle cx="${vx}" cy="${vy}" r="${opt.mini ? 7 : 11}" fill="none" stroke="#B8665C" stroke-width="1.6" stroke-dasharray="3 2"/>`;
+    if (!opt.mini) s += `<circle cx="${vx}" cy="${vy}" r="11" fill="none" stroke="#B8665C" stroke-width="1.6" stroke-dasharray="3 2"/>`;
     if (!opt.mini) {
       const below = vy < G.T + 30;
       const anchor = vx < G.L + 50 ? 'start' : vx > G.W - 60 ? 'end' : 'middle';
@@ -942,7 +943,7 @@ function showJournal() {
           <div class="entry-head"><span class="entry-date">${fmtDate(e.t)}</span>
           <a href="#" class="entry-name" onclick="openEntry(${i});return false;">${e.age}歳までの線</a></div>
           <a href="#" onclick="openEntry(${i});return false;" aria-label="${fmtDate(e.t)}の線をひらく">
-            <svg class="entry-chart" viewBox="${G.L} ${G.T - 4} ${G.PW} ${G.PH + 8}" aria-hidden="true">${chartMarkup(withIds(e.pts), e.age, { mini: true, highlight: true })}</svg></a>
+            <svg class="entry-chart" viewBox="${G.L - 6} ${G.T - 6} ${G.PW + 12} ${G.PH + 12}" preserveAspectRatio="none" aria-hidden="true">${chartMarkup(withIds(e.pts), e.age, { mini: true, highlight: true })}</svg></a>
           <div class="entry-sub">点${e.pts.length}こ　／　いちばん深い谷 ${A.sp[A.vi].a}歳ごろ　／　谷から上がった回数 ${A.recoveries}</div>
           ${e.note ? `<div class="entry-note">${esc(e.note)}</div>` : ''}
         </div>`;
