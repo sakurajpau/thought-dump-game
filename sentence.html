@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KoKoRo「ほんとうは」文章完成</title>
+<meta name="description" content="書き出しのことばに、考えすぎずに続きを書くだけ。8つの文をつなげると、心の奥でずっと言えなかった“ほんとうは”が見えてきます。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KoKoRo「ほんとうは」文章完成｜書き出しの続きに、心の奥の声がでる">
+<meta property="og:description" content="書き出しのことばに、考えすぎずに続きを書くだけ。8つの文をつなげると、心の奥でずっと言えなかった“ほんとうは”が見えてきます。">
+<meta property="og:url" content="https://sakurajpau.github.io/thought-dump-game/sentence.html">
+<meta property="og:image" content="https://sakurajpau.github.io/thought-dump-game/ogp-kokoro.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sakurajpau.github.io/thought-dump-game/sentence.html">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --bg: #F6F0E8;
+    --surface: #FFFFFF;
+    --ink: #2B2724;
+    --ink-soft: #6B6660;
+    --dim: #8E8983;
+    --line: #E6DED4;
+    --accent: #9A6B3F;
+    --accent-bg: #F3E8DA;
+    --deep: #5A3F28;
+    --radius: 16px;
+  }
+
+  body {
+    font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+    background: linear-gradient(180deg, #F7EFE4 0%, #F4F0EA 100%) fixed;
+    background-color: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 32px 16px 60px;
+    line-height: 1.7;
+  }
+
+  button { font-family: inherit; color: inherit; cursor: pointer; }
+
+  header { text-align: center; margin-bottom: 28px; }
+  .eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; letter-spacing: 0.15em; color: var(--ink-soft);
+    text-transform: uppercase; margin-bottom: 10px;
+  }
+  h1 { font-size: 28px; font-weight: 300; letter-spacing: -0.01em; line-height: 1.3; }
+  h1 span { font-weight: 500; }
+  .subtitle { margin-top: 8px; font-size: 13px; color: var(--ink-soft); font-weight: 300; }
+
+  .screen { display: none; width: 100%; max-width: 480px; }
+  .screen.active { display: block; }
+
+  .card {
+    background: var(--surface); border-radius: var(--radius);
+    padding: 28px 24px; margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+
+  .rule-list { display: flex; flex-direction: column; gap: 12px; margin: 4px 0 26px; }
+  .rule-item { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.7; }
+  .rule-num {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--accent-bg); color: var(--accent);
+    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+  }
+
+  .btn {
+    display: block; width: 100%; padding: 15px;
+    background: var(--accent); color: white; border: none; border-radius: 12px;
+    font-size: 15px; font-weight: 500; letter-spacing: 0.05em; text-align: center; text-decoration: none;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .btn:active { transform: scale(0.98); opacity: 0.9; }
+  .btn:disabled { opacity: 0.4; cursor: default; }
+  .btn-ghost {
+    background: transparent; color: var(--ink-soft);
+    font-size: 13px; padding: 11px; margin-top: 8px; border: 1px solid #DDD5CB;
+  }
+  .btn-row { display: flex; gap: 8px; }
+  .btn-row .btn { margin-top: 8px; }
+
+  .theme-legend { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 22px; }
+  .theme-chip {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; color: var(--ink-soft);
+    background: #FAF6F1; border-radius: 10px; padding: 8px 10px;
+  }
+  .theme-chip i { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .theme-chip b { font-weight: 500; color: var(--ink); }
+
+  .last { margin-top: 14px; font-size: 12px; color: var(--ink-soft); text-align: center; }
+  .last a { color: var(--accent); }
+
+  /* BREATH */
+  .breath-wrap { text-align: center; padding: 36px 24px 30px; }
+  .breath-circle {
+    width: 150px; height: 150px; margin: 6px auto 26px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, var(--accent-bg) 70%);
+    border: 2px solid var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent); font-size: 15px;
+    transform: scale(0.7);
+    transition: transform 4s ease-in-out;
+  }
+  .breath-circle.in { transform: scale(1.05); }
+  .breath-count { font-family: 'DM Sans', sans-serif; font-size: 12px; letter-spacing: 0.15em; color: var(--dim); margin-bottom: 8px; }
+  .breath-text { font-size: 14px; color: var(--ink-soft); min-height: 48px; }
+
+  /* PLAY */
+  .play-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+  .play-num { font-family: 'DM Sans', sans-serif; font-size: 12px; letter-spacing: 0.12em; color: var(--dim); }
+  .play-theme { font-size: 11px; padding: 2px 10px; border-radius: 999px; color: white; }
+  .dots { display: flex; gap: 5px; margin-bottom: 22px; }
+  .dots i { flex: 1; height: 3px; border-radius: 2px; background: var(--line); }
+  .dots i.done { background: var(--accent); }
+  .dots i.now { background: #D9BE9C; }
+  .stem {
+    font-family: 'Noto Serif JP', serif; font-size: 21px; line-height: 1.9;
+    margin-bottom: 16px; min-height: 80px;
+  }
+  .stem .blank {
+    display: inline-block; min-width: 4em; border-bottom: 1px solid var(--accent);
+    color: var(--accent); padding: 0 2px; word-break: break-all;
+  }
+  .stem .blank.empty { color: #CDBFAE; }
+  textarea, input[type=text] {
+    width: 100%; border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 14px; font-size: 16px; font-family: inherit; background: #FCFAF7;
+    resize: vertical; outline: none; line-height: 1.7;
+  }
+  textarea:focus, input[type=text]:focus { border-color: var(--accent); background: white; }
+  .timer { height: 3px; background: var(--accent-bg); border-radius: 2px; overflow: hidden; margin: 14px 0 6px; }
+  .timer-fill { height: 100%; width: 100%; background: var(--accent); opacity: 0.6; transform-origin: left; }
+  .timer-msg { font-size: 12px; color: var(--ink-soft); min-height: 20px; margin-bottom: 14px; }
+  .play-hint { font-size: 12px; color: var(--dim); text-align: center; margin-top: 4px; }
+
+  /* RESULT */
+  .result-intro { text-align: center; margin-bottom: 20px; }
+  .result-intro h2 { font-size: 20px; font-weight: 400; margin-bottom: 4px; }
+  .result-intro p { font-size: 13px; color: var(--ink-soft); }
+  .sec-label {
+    font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .sec-title { font-size: 13px; color: var(--ink-soft); margin-bottom: 14px; }
+  .letter {
+    background:
+      repeating-linear-gradient(180deg, transparent 0 39px, #EFE6DA 39px 40px),
+      #FFFDF9;
+    border-top: 3px solid var(--accent);
+    padding: 26px 24px 22px;
+  }
+  .letter-to { font-family: 'Noto Serif JP', serif; font-size: 14px; color: var(--ink-soft); margin-bottom: 8px; line-height: 40px; }
+  .letter-line { font-family: 'Noto Serif JP', serif; font-size: 15px; line-height: 40px; }
+  .letter-line .pre { color: var(--ink-soft); }
+  .letter-line .ans { color: var(--ink); border-bottom: none; }
+  .letter-line.skipped { color: var(--dim); font-size: 13px; }
+  .letter-sign { font-family: 'Noto Serif JP', serif; font-size: 14px; color: var(--ink-soft); text-align: right; line-height: 40px; margin-top: 4px; }
+
+  .pick-list { display: flex; flex-direction: column; gap: 8px; }
+  .pick-item {
+    text-align: left; background: #FCFAF7; border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 14px; font-size: 14px; line-height: 1.7; display: flex; gap: 10px; align-items: flex-start;
+  }
+  .pick-item i {
+    width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid #CDBFAE; flex-shrink: 0; margin-top: 4px;
+  }
+  .pick-item.on { border-color: var(--accent); background: var(--accent-bg); }
+  .pick-item.on i { border-color: var(--accent); background: radial-gradient(circle, var(--accent) 0 40%, transparent 45%); }
+
+  .rewrite { margin-top: 18px; }
+  .rewrite[hidden] { display: none; }
+  .chosen-line {
+    font-family: 'Noto Serif JP', serif; font-size: 15px; line-height: 1.9;
+    padding: 10px 14px; border-left: 2px solid var(--line); color: var(--ink-soft); margin-bottom: 14px;
+  }
+  .examples { background: #FAF6F1; border-radius: 10px; padding: 12px 14px; font-size: 13px; line-height: 1.9; margin-bottom: 14px; }
+  .examples b { font-weight: 500; color: var(--accent); }
+  .ex-row { display: block; }
+  .ex-row span { color: var(--dim); }
+  .affirm {
+    margin-top: 16px; text-align: center; font-family: 'Noto Serif JP', serif; font-size: 18px; line-height: 1.9;
+    color: var(--deep); padding: 18px 10px; border-top: 1px solid var(--line);
+  }
+  .affirm[hidden] { display: none; }
+  .saved { font-size: 12px; color: var(--accent); margin-top: 8px; min-height: 18px; }
+
+  /* SESSION / SHARE */
+  .session-card {
+    background: var(--deep); color: white; border-radius: var(--radius);
+    padding: 26px 24px; margin-bottom: 16px;
+  }
+  .session-eyebrow { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; opacity: 0.7; margin-bottom: 6px; }
+  .session-title { font-size: 18px; font-weight: 500; margin-bottom: 10px; }
+  .session-lead { font-size: 13px; line-height: 1.9; opacity: 0.9; margin-bottom: 16px; }
+  .session-btn { background: #06C755; color: white; }
+  .session-contact { font-size: 12px; text-align: center; opacity: 0.85; margin-top: 10px; }
+
+  .share-title { font-size: 13px; color: var(--ink-soft); text-align: center; margin-bottom: 12px; }
+  .share-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .share-btn { border: none; border-radius: 10px; padding: 10px 4px; font-size: 12px; color: white; }
+  .share-x { background: #1C1C1C; }
+  .share-line { background: #06C755; }
+  .share-threads { background: #555; }
+  .share-copy { background: #F2EEE9; color: var(--ink); }
+  .share-toast { text-align: center; font-size: 12px; color: var(--accent); margin-top: 8px; min-height: 18px; }
+
+  /* OTHER GAMES */
+  .games-title { font-size: 13px; color: var(--ink-soft); margin-bottom: 12px; }
+  .games { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .games a {
+    display: block; text-decoration: none; color: var(--ink); font-size: 13px;
+    border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: #FCFAF7;
+  }
+  .games a small { display: block; font-size: 11px; color: var(--dim); }
+  .games-mini { margin-top: 18px; font-size: 12px; color: var(--ink-soft); text-align: center; line-height: 2; }
+  .games-mini a { color: var(--accent); margin: 0 4px; white-space: nowrap; }
+
+  /* JOURNAL */
+  .list-title { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .list-sub { font-size: 12px; color: var(--ink-soft); margin-bottom: 16px; }
+  .entry { border-top: 1px solid var(--line); padding: 14px 0; }
+  .entry:first-of-type { border-top: none; padding-top: 0; }
+  .entry-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; }
+  .entry-date { font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--dim); }
+  .entry-name { font-weight: 500; font-size: 14px; color: var(--accent); text-decoration: none; }
+  .entry-text { font-size: 13px; color: var(--ink-soft); white-space: pre-wrap; }
+  .entry-affirm { font-size: 13px; color: var(--ink); margin-top: 4px; white-space: pre-wrap; }
+  .empty { font-size: 13px; color: var(--ink-soft); text-align: center; padding: 20px 0; }
+  .stats { display: flex; gap: 8px; margin-bottom: 18px; }
+  .stat { flex: 1; background: #FAF6F1; border-radius: 10px; padding: 10px; text-align: center; }
+  .stat b { display: block; font-family: 'DM Sans', sans-serif; font-size: 20px; font-weight: 500; }
+  .stat span { font-size: 11px; color: var(--ink-soft); }
+
+  .note { font-size: 11px; color: var(--ink-soft); line-height: 1.8; margin: 4px 4px 18px; }
+
+  .fade-in { animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Sentence completion</div>
+  <h1>KoKoRo <span>「ほんとうは」文章完成</span></h1>
+  <p class="subtitle">書き出しのことばに、思いついた続きを書くだけ。<br>心の奥でずっと言えなかった“ほんとうは”に出会うワーク</p>
+</header>
+
+<!-- INTRO -->
+<div class="screen active" id="screen-intro">
+  <div class="card fade-in">
+    <div class="rule-list">
+      <div class="rule-item"><div class="rule-num">1</div><div>2回だけ、ゆっくり呼吸をして、肩の力をぬきます。</div></div>
+      <div class="rule-item"><div class="rule-num">2</div><div>「わたしは本当は、…」のような書き出しが、1つずつ出てきます。</div></div>
+      <div class="rule-item"><div class="rule-num">3</div><div><b style="font-weight:500">考えるより先に</b>、浮かんだ続きをそのまま書きます。一言でも、へんな答えでも大丈夫。思いつかなければ「とばす」でOKです。</div></div>
+      <div class="rule-item"><div class="rule-num">4</div><div>8つの文がそろったら、手紙のように読み返して、いちばん心が動いた1文を、やさしいことばに書きかえます。</div></div>
+    </div>
+    <div class="theme-legend" id="theme-legend"></div>
+    <button class="btn" onclick="startBreath()">はじめる</button>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="showJournal()">これまでの記録</button>
+    </div>
+    <p class="last" id="last"></p>
+    <p class="games-mini" id="games-mini"></p>
+  </div>
+</div>
+
+<!-- BREATH -->
+<div class="screen" id="screen-breath">
+  <div class="card breath-wrap fade-in">
+    <div class="breath-count" id="breath-count">1 / 2</div>
+    <div class="breath-circle" id="breath-circle">吸って</div>
+    <p class="breath-text" id="breath-text">鼻からゆっくり吸って、<br>口から細く長く吐きます。</p>
+    <button class="btn btn-ghost" onclick="skipBreath()">呼吸をとばす</button>
+  </div>
+</div>
+
+<!-- PLAY -->
+<div class="screen" id="screen-play">
+  <div class="card fade-in" id="play-card">
+    <div class="play-head">
+      <span class="play-num" id="play-num">1 / 8</span>
+      <span class="play-theme" id="play-theme"></span>
+    </div>
+    <div class="dots" id="dots"></div>
+    <p class="stem" id="stem"></p>
+    <textarea id="answer" rows="2" maxlength="120" placeholder="思いついたことを、そのまま"></textarea>
+    <div class="timer"><div class="timer-fill" id="timer-fill"></div></div>
+    <p class="timer-msg" id="timer-msg"></p>
+    <button class="btn" id="next-btn" onclick="nextPrompt(false)">つぎへ</button>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="nextPrompt(true)">とばす</button>
+      <button class="btn btn-ghost" onclick="quitPlay()">やめる</button>
+    </div>
+  </div>
+  <p class="play-hint">Enterキーでも、つぎへ進めます</p>
+</div>
+
+<!-- RESULT -->
+<div class="screen" id="screen-result">
+  <div class="result-intro fade-in">
+    <h2>8つの“ほんとうは”がそろいました</h2>
+    <p>声に出さずに、ゆっくり読み返してみてください</p>
+  </div>
+
+  <div class="card letter fade-in">
+    <p class="letter-to">わたしへ</p>
+    <div id="letter"></div>
+    <p class="letter-sign" id="letter-sign"></p>
+  </div>
+
+  <div class="card fade-in">
+    <div class="sec-label">Pick one</div>
+    <div class="sec-title">いま、いちばん心が動いた文はどれですか？</div>
+    <div class="pick-list" id="pick-list"></div>
+
+    <div class="rewrite" id="rewrite" hidden>
+      <div class="sec-label" style="margin-top:6px">Rewrite</div>
+      <div class="sec-title">この文を「〜したい」「〜でいい」に書きかえてみましょう</div>
+      <p class="chosen-line" id="chosen-line"></p>
+      <div class="examples">
+        <span class="ex-row"><span>あの人に嫌われるのがこわい</span><br>→ <b>わたしは、わたしを大切にしたい</b></span>
+        <span class="ex-row" style="margin-top:6px"><span>わたしが我慢しているのは、休むこと</span><br>→ <b>わたしは、休んでいい</b></span>
+        <span class="ex-row" style="margin-top:6px"><span>小さいころのわたしは、いい子でいようとしていた</span><br>→ <b>いい子じゃなくても、わたしはここにいていい</b></span>
+      </div>
+      <textarea id="affirm-input" rows="2" maxlength="120" placeholder="わたしは、〜でいい／〜したい"></textarea>
+      <button class="btn" style="margin-top:12px" onclick="saveAffirm()">このことばを受けとる</button>
+      <p class="saved" id="saved"></p>
+      <p class="affirm" id="affirm" hidden></p>
+    </div>
+  </div>
+
+  <div class="session-card">
+    <div class="session-eyebrow">KoKoRoBeing</div>
+    <div class="session-title">“ほんとうは”の続きを、ことばにしてみませんか</div>
+    <p class="session-lead">書き出した文は、心の奥にある気持ちへの“入口”です。なぜその文で手が止まったのか、その奥にどんな願いがあるのか。セッションでは、あなたの声をじっくり聴きながら一緒にほどいていきます。</p>
+    <a class="btn session-btn" id="line-btn" target="_blank" rel="noopener">LINEで友だち追加する</a>
+    <p class="session-contact">セッションのご案内は <b>@KoKoRoBeing</b> まで</p>
+  </div>
+
+  <div class="card">
+    <p class="share-title">このワークをシェアする<br><span style="font-size:11px;color:var(--dim)">あなたが書いた文は、シェアには入りません</span></p>
+    <div class="share-grid">
+      <button class="share-btn share-x" onclick="shareTo('x')">X</button>
+      <button class="share-btn share-line" onclick="shareTo('line')">LINE</button>
+      <button class="share-btn share-threads" onclick="shareTo('threads')">Threads</button>
+      <button class="share-btn share-copy" onclick="copyShare()">コピー</button>
+    </div>
+    <p class="share-toast" id="share-toast"></p>
+  </div>
+
+  <div class="card">
+    <p class="games-title">ほかの潜在意識ゲーム</p>
+    <div class="games" id="games"></div>
+  </div>
+
+  <p class="note">※このワークは、自分の気持ちをふり返るためのセルフワークです。占いや心理検査・診断ではありません。書いた文は「答え」ではなく、自分に問いかけるきっかけとして使ってください。つらさが続くときは、専門家にも相談してください。</p>
+
+  <button class="btn" onclick="startBreath()">もう一度やる</button>
+  <div class="btn-row">
+    <button class="btn btn-ghost" onclick="showJournal()">これまでの記録</button>
+    <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+  </div>
+</div>
+
+<!-- JOURNAL -->
+<div class="screen" id="screen-journal">
+  <div class="card fade-in">
+    <p class="list-title">これまでの記録</p>
+    <p class="list-sub">この端末の中だけに保存されています</p>
+    <div class="stats" id="stats"></div>
+    <div id="journal"></div>
+  </div>
+  <button class="btn" onclick="startBreath()">ワークをはじめる</button>
+  <div class="btn-row">
+    <button class="btn btn-ghost" onclick="clearJournal()">記録を消す</button>
+    <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+  </div>
+</div>
+
+<script>
+const LINE_URL = 'https://lin.ee/v6xlqGl';
+const SHARE_URL = 'https://sakurajpau.github.io/thought-dump-game/sentence.html';
+const STORE = 'kokoro-sentence-v1';
+const SECONDS = 20;
+const TOTAL = 8;
+
+const GAMES = [
+  { href: 'subconscious.html', name: '潜在意識カード', sub: '直感で1枚ひく' },
+  { href: 'association.html', name: '連想ことばゲーム', sub: 'ことばのつながり' },
+  { href: 'color.html', name: 'こころの色えらび', sub: '気になる色から' },
+  { href: 'forest.html', name: 'こころの森の散歩', sub: 'イメージの旅' },
+  { href: 'sentence.html', name: '「ほんとうは」文章完成', sub: '書き出しの続き' },
+  { href: 'twoway.html', name: '直感ふたつの道', sub: 'えらんで見える' }
+].filter(g => g.href !== 'sentence.html');
+
+const THEMES = {
+  honne: { ja: 'ほんね',   color: '#9A6B3F', desc: '言えなかった本当の気持ち' },
+  bond:  { ja: 'つながり', color: '#6F8AA0', desc: '人との距離・関係' },
+  fear:  { ja: 'こわさ',   color: '#A07A86', desc: '心の奥のおそれ' },
+  wish:  { ja: 'ねがい',   color: '#6E8A62', desc: 'これからの望み' }
+};
+const THEME_ORDER = ['honne', 'bond', 'fear', 'wish'];
+
+// pre ___ post
+const PROMPTS = [
+  { t: 'honne', pre: 'わたしは本当は、', post: '' },
+  { t: 'honne', pre: 'わたしが我慢しているのは、', post: '' },
+  { t: 'honne', pre: '最近、本当はいやだったのは、', post: '' },
+  { t: 'honne', pre: '', post: 'のふりをするのに、少し疲れた' },
+  { t: 'honne', pre: '小さいころのわたしは、', post: '' },
+  { t: 'honne', pre: 'だれにも言っていないけれど、', post: '' },
+
+  { t: 'bond', pre: 'あの人に', post: 'と言いたかった' },
+  { t: 'bond', pre: 'もし誰にも気をつかわなくていいなら、', post: '' },
+  { t: 'bond', pre: 'いっしょにいて、ほっとするのは', post: '' },
+  { t: 'bond', pre: 'わたしが人に合わせてしまうのは、', post: '' },
+  { t: 'bond', pre: '本当はわかってほしいのは、', post: '' },
+  { t: 'bond', pre: '少し距離をおきたいのは、', post: '' },
+
+  { t: 'fear', pre: '', post: 'と思われるのがこわい' },
+  { t: 'fear', pre: 'もし断ったら、', post: '' },
+  { t: 'fear', pre: 'わたしがいちばん失いたくないのは、', post: '' },
+  { t: 'fear', pre: '失敗したら、', post: '' },
+  { t: 'fear', pre: 'ひとりになると、', post: '' },
+  { t: 'fear', pre: '「ちゃんとしなきゃ」と思うのは、', post: 'から' },
+
+  { t: 'wish', pre: 'わたしを元気にするのは、', post: '' },
+  { t: 'wish', pre: 'これからのわたしは、', post: '' },
+  { t: 'wish', pre: 'もし何でもできるなら、', post: '' },
+  { t: 'wish', pre: '自分にゆるしてあげたいのは、', post: '' },
+  { t: 'wish', pre: '一年後のわたしは、', post: '' },
+  { t: 'wish', pre: 'いまのわたしに必要なのは、', post: '' }
+];
+
+let state = { prompts: [], answers: [], i: 0, entryIndex: -1, pick: -1 };
+let timerStart = 0, timerRaf = 0, timerOut = false;
+
+function load() {
+  try { return JSON.parse(localStorage.getItem(STORE)) || { entries: [] }; }
+  catch (e) { return { entries: [] }; }
+}
+function save(data) {
+  try { localStorage.setItem(STORE, JSON.stringify(data)); } catch (e) {}
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+function fmtDate(t) {
+  const d = new Date(t);
+  return `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`;
+}
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function randInt(n) {
+  if (window.crypto && crypto.getRandomValues) {
+    const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n;
+  }
+  return Math.floor(Math.random() * n);
+}
+function shuffled(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = randInt(i + 1); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function sentenceHTML(p, ans) {
+  return `<span class="pre">${esc(p.pre)}</span><span class="ans">${esc(ans)}</span><span class="pre">${esc(p.post)}</span>`;
+}
+function sentenceText(p, ans) { return p.pre + ans + p.post; }
+
+/* INTRO */
+function renderIntro() {
+  document.getElementById('theme-legend').innerHTML = THEME_ORDER.map(k => {
+    const t = THEMES[k];
+    return `<div class="theme-chip"><i style="background:${t.color}"></i><div><b>${t.ja}</b><br>${t.desc}</div></div>`;
+  }).join('');
+  const data = load();
+  const last = data.entries[0];
+  document.getElementById('last').innerHTML = last
+    ? `前回：${fmtDate(last.t)}　<a href="#" onclick="openEntry(0);return false;">そのときの文を読む</a>`
+    : '';
+  document.getElementById('games-mini').innerHTML = 'ほかの潜在意識ゲーム<br>' +
+    GAMES.map(g => `<a href="${g.href}">${esc(g.name)}</a>`).join('');
+}
+function goHome() { stopTimer(); renderIntro(); showScreen('screen-intro'); }
+
+/* BREATH */
+let breathTimers = [];
+function clearBreath() { breathTimers.forEach(clearTimeout); breathTimers = []; }
+function startBreath() {
+  clearBreath(); stopTimer();
+  showScreen('screen-breath');
+  const circle = document.getElementById('breath-circle');
+  const count = document.getElementById('breath-count');
+  const text = document.getElementById('breath-text');
+  circle.classList.remove('in');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const IN = reduced ? 1500 : 4000, OUT = reduced ? 1500 : 5000;
+  let t = 300;
+  for (let i = 0; i < 2; i++) {
+    breathTimers.push(setTimeout(() => {
+      count.textContent = `${i + 1} / 2`;
+      circle.textContent = '吸って';
+      circle.style.transitionDuration = IN + 'ms';
+      circle.classList.add('in');
+      text.innerHTML = i === 0 ? '鼻からゆっくり吸って、<br>口から細く長く吐きます。' : '「ちゃんと書かなきゃ」を、<br>息といっしょに吐きだします。';
+    }, t));
+    t += IN;
+    breathTimers.push(setTimeout(() => {
+      circle.textContent = '吐いて';
+      circle.style.transitionDuration = OUT + 'ms';
+      circle.classList.remove('in');
+    }, t));
+    t += OUT;
+  }
+  breathTimers.push(setTimeout(startPlay, t + 200));
+}
+function skipBreath() { clearBreath(); startPlay(); }
+
+/* PLAY */
+function pickPrompts() {
+  // 各テーマから2つずつ、テーマが交互にくるように並べる
+  const byTheme = {};
+  THEME_ORDER.forEach(k => { byTheme[k] = shuffled(PROMPTS.filter(p => p.t === k)).slice(0, 2); });
+  const out = [];
+  for (let r = 0; r < 2; r++) THEME_ORDER.forEach(k => out.push(byTheme[k][r]));
+  return out;
+}
+function startPlay() {
+  clearBreath();
+  state = { prompts: pickPrompts(), answers: [], i: 0, entryIndex: -1, pick: -1 };
+  showScreen('screen-play');
+  renderPrompt();
+}
+function renderPrompt() {
+  const p = state.prompts[state.i];
+  const th = THEMES[p.t];
+  document.getElementById('play-num').textContent = `${state.i + 1} / ${TOTAL}`;
+  const tag = document.getElementById('play-theme');
+  tag.textContent = th.ja; tag.style.background = th.color;
+  document.getElementById('dots').innerHTML = state.prompts.map((_, k) =>
+    `<i class="${k < state.i ? 'done' : k === state.i ? 'now' : ''}"></i>`).join('');
+  const input = document.getElementById('answer');
+  input.value = '';
+  updateStem();
+  document.getElementById('next-btn').textContent = state.i === TOTAL - 1 ? '書きおえる' : 'つぎへ';
+  const card = document.getElementById('play-card');
+  card.classList.remove('fade-in'); void card.offsetWidth; card.classList.add('fade-in');
+  startTimer();
+  setTimeout(() => input.focus(), 50);
+}
+function updateStem() {
+  const p = state.prompts[state.i];
+  const v = document.getElementById('answer').value.trim();
+  document.getElementById('stem').innerHTML =
+    `${esc(p.pre)}<span class="blank${v ? '' : ' empty'}">${v ? esc(v) : '　…　'}</span>${esc(p.post)}`;
+}
+function startTimer() {
+  stopTimer();
+  timerOut = false;
+  timerStart = performance.now();
+  const fill = document.getElementById('timer-fill');
+  const msg = document.getElementById('timer-msg');
+  msg.textContent = '';
+  fill.style.transform = 'scaleX(1)';
+  const tick = now => {
+    const left = Math.max(0, 1 - (now - timerStart) / (SECONDS * 1000));
+    fill.style.transform = `scaleX(${left})`;
+    if (left <= 0) {
+      timerOut = true;
+      msg.textContent = '時間になりました。続けて書いても、とばしても、どちらでも大丈夫。';
+      return;
+    }
+    timerRaf = requestAnimationFrame(tick);
+  };
+  timerRaf = requestAnimationFrame(tick);
+}
+function stopTimer() { cancelAnimationFrame(timerRaf); timerRaf = 0; }
+
+function nextPrompt(skip) {
+  const v = skip ? '' : document.getElementById('answer').value.trim();
+  state.answers[state.i] = v;
+  state.i++;
+  if (state.i >= TOTAL) return finishPlay();
+  renderPrompt();
+}
+function quitPlay() {
+  stopTimer();
+  if (state.answers.some(a => a) && !confirm('ここまで書いた文は保存されません。やめてもいいですか？')) { startTimer(); return; }
+  goHome();
+}
+document.getElementById('answer').addEventListener('input', updateStem);
+document.getElementById('answer').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229) {
+    e.preventDefault(); nextPrompt(false);
+  }
+});
+
+function finishPlay() {
+  stopTimer();
+  const data = load();
+  data.entries.unshift({
+    t: Date.now(),
+    items: state.prompts.map((p, k) => ({ t: p.t, pre: p.pre, post: p.post, a: state.answers[k] || '' })),
+    pick: -1, affirm: ''
+  });
+  data.entries = data.entries.slice(0, 100);
+  save(data);
+  openEntry(0);
+}
+
+/* RESULT */
+function openEntry(idx) {
+  const data = load();
+  const e = data.entries[idx];
+  if (!e) return goHome();
+  state.entryIndex = idx;
+  state.pick = e.pick;
+  const filled = e.items.map((it, k) => ({ it, k })).filter(x => x.it.a);
+
+  document.getElementById('letter').innerHTML = e.items.map(it => it.a
+    ? `<p class="letter-line">${sentenceHTML(it, it.a)}</p>`
+    : `<p class="letter-line skipped">${esc(it.pre)}……${esc(it.post)}（いまは、まだことばにならない）</p>`
+  ).join('');
+  document.getElementById('letter-sign').textContent = `${fmtDate(e.t)}　わたしより`;
+
+  const list = document.getElementById('pick-list');
+  list.innerHTML = filled.length
+    ? filled.map(x => `<button type="button" class="pick-item${x.k === e.pick ? ' on' : ''}" data-k="${x.k}" onclick="choosePick(${x.k})"><i></i><span>${esc(sentenceText(x.it, x.it.a))}</span></button>`).join('')
+    : '<p class="empty">今日は、ことばにならない日だったようです。<br>それも大切な“いま”のサイン。また気が向いたときに。</p>';
+
+  const aff = document.getElementById('affirm');
+  document.getElementById('affirm-input').value = e.affirm || '';
+  aff.hidden = !e.affirm;
+  aff.textContent = e.affirm ? `「${e.affirm}」` : '';
+  document.getElementById('saved').textContent = '';
+  document.getElementById('share-toast').textContent = '';
+  if (e.pick >= 0 && e.items[e.pick]) showRewrite(e.items[e.pick]);
+  else document.getElementById('rewrite').hidden = true;
+  showScreen('screen-result');
+}
+function choosePick(k) {
+  const data = load();
+  const e = data.entries[state.entryIndex];
+  if (!e) return;
+  e.pick = k; state.pick = k;
+  save(data);
+  document.querySelectorAll('.pick-item').forEach(b => b.classList.toggle('on', Number(b.dataset.k) === k));
+  showRewrite(e.items[k]);
+  setTimeout(() => document.getElementById('rewrite').scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+}
+function showRewrite(it) {
+  document.getElementById('chosen-line').textContent = sentenceText(it, it.a);
+  document.getElementById('rewrite').hidden = false;
+}
+function saveAffirm() {
+  const v = document.getElementById('affirm-input').value.trim();
+  const data = load();
+  const e = data.entries[state.entryIndex];
+  if (!e) return;
+  e.affirm = v;
+  save(data);
+  const aff = document.getElementById('affirm');
+  aff.hidden = !v;
+  aff.textContent = v ? `「${v}」` : '';
+  document.getElementById('saved').textContent = v ? '記録に保存しました。今日はこのことばを、ときどき思い出してみてください。' : '';
+}
+
+/* JOURNAL */
+function showJournal() {
+  stopTimer();
+  const data = load();
+  const affirms = data.entries.filter(e => e.affirm).length;
+  document.getElementById('stats').innerHTML =
+    `<div class="stat"><b>${data.entries.length}</b><span>ワークの回数</span></div>` +
+    `<div class="stat"><b>${affirms}</b><span>受けとったことば</span></div>`;
+  document.getElementById('journal').innerHTML = data.entries.length
+    ? data.entries.map((e, i) => {
+        const p = e.pick >= 0 ? e.items[e.pick] : null;
+        const n = e.items.filter(it => it.a).length;
+        return `<div class="entry">
+          <div class="entry-head"><span class="entry-date">${fmtDate(e.t)}</span>
+          <a href="#" class="entry-name" onclick="openEntry(${i});return false;">${n}つの文を読む</a></div>
+          ${p ? `<div class="entry-text">${esc(sentenceText(p, p.a))}</div>` : ''}
+          ${e.affirm ? `<div class="entry-affirm">→ ${esc(e.affirm)}</div>` : ''}
+        </div>`;
+      }).join('')
+    : '<p class="empty">まだ記録はありません。<br>最初のワークをはじめてみましょう。</p>';
+  showScreen('screen-journal');
+}
+function clearJournal() {
+  if (!load().entries.length) return;
+  if (!confirm('これまでの記録と書いた文を、すべて消しますか？')) return;
+  save({ entries: [] });
+  showJournal();
+}
+
+/* SHARE（本人が書いた内容は入れない） */
+function shareText() {
+  return '書き出しのことばに続きを書くだけで、心の奥の“ほんとうは”に気づける「KoKoRo「ほんとうは」文章完成」✍️\n#KoKoRoほんとうは #KoKoRoBeing';
+}
+function shareTo(service) {
+  const text = encodeURIComponent(shareText());
+  const url = encodeURIComponent(SHARE_URL);
+  const links = {
+    x: `https://twitter.com/intent/tweet?text=${text}&url=${url}`,
+    line: `https://social-plugins.line.me/lineit/share?url=${url}&text=${text}`,
+    threads: `https://www.threads.net/intent/post?text=${text}%0A${url}`
+  };
+  window.open(links[service], '_blank', 'noopener');
+}
+function copyShare() {
+  const s = shareText() + '\n' + SHARE_URL;
+  const done = () => { document.getElementById('share-toast').textContent = 'コピーしました'; };
+  if (navigator.clipboard) navigator.clipboard.writeText(s).then(done, () => {});
+  else {
+    const t = document.createElement('textarea'); t.value = s; document.body.appendChild(t);
+    t.select(); document.execCommand('copy'); t.remove(); done();
+  }
+}
+
+(function init() {
+  const lb = document.getElementById('line-btn');
+  if (LINE_URL) lb.href = LINE_URL; else lb.style.display = 'none';
+  document.getElementById('games').innerHTML = GAMES.map(g =>
+    `<a href="${g.href}">${esc(g.name)}<small>${esc(g.sub)}</small></a>`).join('');
+  renderIntro();
+})();
+</script>
+</body>
+</html>
