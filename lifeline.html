@@ -341,7 +341,7 @@
       <p class="label">心の高さを、点でたどります</p>
       <p class="hint">「あのころは、このくらい」と思うところをタップ。点はドラッグで動かせます。0歳ごろと、いまの点も置いてみてください。</p>
     </div>
-    <div class="chart-legend"><span>↑ 心が上向きだった</span><span>↓ 沈んでいた</span></div>
+    <div class="chart-legend"><span>たて：心の高さ（上ほど元気、下ほど沈んでいた）</span><span>よこ：年齢</span></div>
     <svg class="chart" id="chart" viewBox="0 0 320 236" role="img" aria-label="人生の線を描くグラフ"></svg>
     <div class="pad">
       <div class="count-line">
@@ -766,7 +766,7 @@ function renderEditor() {
   }
   el.innerHTML = `<div class="editor-head"><span class="editor-pos" id="editor-pos"></span>
       <button type="button" class="del-btn" onclick="deletePoint()">この点を消す</button></div>
-    <input type="text" id="pt-note" maxlength="40" placeholder="その時期のできごと（書かなくても大丈夫）" value="${esc(q.n || '')}">
+    <input type="text" id="pt-note" maxlength="40" placeholder="できごとを一言（書かなくてOK）" value="${esc(q.n || '')}">
     <div class="nudge">
       <button type="button" onclick="nudge(-1,0)" aria-label="1歳まえへ">◀ 1歳</button>
       <button type="button" onclick="nudge(1,0)" aria-label="1歳あとへ">1歳 ▶</button>
@@ -844,7 +844,7 @@ function openEntry(index, animate) {
   document.getElementById('lc-stats').innerHTML =
     `<div><b>${A.peaks.length}</b><span>山</span></div>` +
     `<div><b>${A.valleys.length}</b><span>谷</span></div>` +
-    `<div><b>${A.recoveries}</b><span>谷から上がった回数</span></div>`;
+    `<div><b>${A.recoveries}</b><span>上がった回数</span></div>`;
 
   // 回復力のメッセージ
   const msgs = [];

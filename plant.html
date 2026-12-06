@@ -520,14 +520,14 @@ function plantSVG(n, ci) {
     const fx = tx, fy = ty - 3;
     if (n <= 26) {
       const b = [0.5, 0.65, 0.8, 0.95][n - 23];
-      s += `<g transform="translate(${fx.toFixed(1)} ${fy.toFixed(1)}) scale(${b})">`;
+      s += `<g transform="translate(${fx.toFixed(1)} ${fy.toFixed(1)}) scale(${(b * 1.4).toFixed(2)})">`;
       s += '<ellipse cx="0" cy="-9" rx="6.5" ry="10" fill="#7FAF62"/>';
       if (n >= 25) s += `<path d="M-3.5 -15 Q0 -${n === 26 ? 23 : 20} 3.5 -15 Q0 -12 -3.5 -15Z" fill="${petal}"/>`;
       s += '<path d="M-6.5 -6 Q-8 -14 0 -19 M6.5 -6 Q8 -14 0 -19" stroke="#5E8B4E" stroke-width="1.2" fill="none"/></g>';
     } else {
       const p = n === 30 ? 1 : [0.45, 0.62, 0.8][n - 27];
       const cnt = 6;
-      s += `<g transform="translate(${fx.toFixed(1)} ${(fy - 12 * p).toFixed(1)})">`;
+      s += `<g transform="translate(${fx.toFixed(1)} ${(fy - 16 * p).toFixed(1)}) scale(1.35)">`;
       for (let i = 0; i < cnt; i++) {
         const a = i * 360 / cnt - 90;
         s += `<ellipse cx="0" cy="${(-13 * p).toFixed(1)}" rx="${(8.5 * p).toFixed(1)}" ry="${(14 * p).toFixed(1)}" fill="${petal}" opacity="${n === 30 ? 0.95 : 0.88}" transform="rotate(${a + 90})"/>`;
