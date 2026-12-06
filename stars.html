@@ -886,7 +886,7 @@ function drawCard(entry) {
   m.font = `34px ${SANS}`;
   const words = entry.stars.map(s => wrapText(m, s.text, S - 70));
   m.font = `34px ${SERIF}`;
-  const msgLines = wrapText(m, 'この星座が、あなたが自分を見失いそうな夜の目印になりますように。', S);
+  const msgLines = ['この星座が、あなたが自分を見失いそうな', '夜の目印になりますように。'].flatMap(t => wrapText(m, t, S));
 
   let y = 120;
   const nameY = y + 30; y = nameY + nameLines.length * 78;
