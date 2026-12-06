@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KoKoRo 仮面と素顔</title>
+<meta name="description" content="人前でかぶる「仮面」と、ひとりのときの「素顔」。ふたつの顔をつくって並べてみると、がんばってきた自分と、ほんとうの気持ちが見えてきます。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KoKoRo 仮面と素顔｜外の顔と、ほんとうの気持ちを並べてみる">
+<meta property="og:description" content="人前でかぶる「仮面」と、ひとりのときの「素顔」。ふたつの顔をつくって並べてみると、がんばってきた自分と、ほんとうの気持ちが見えてきます。">
+<meta property="og:url" content="https://sakurajpau.github.io/thought-dump-game/mask.html">
+<meta property="og:image" content="https://sakurajpau.github.io/thought-dump-game/ogp-kokoro.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sakurajpau.github.io/thought-dump-game/mask.html">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --bg: #F4EFEA;
+    --surface: #FFFFFF;
+    --ink: #2A2724;
+    --ink-soft: #6B635C;
+    --dim: #918880;
+    --line: #E5DDD5;
+    --accent: #7E6450;
+    --accent-bg: #F1E9E1;
+    --deep: #4E3E31;
+    --soft: #F8F4F0;
+    --radius: 16px;
+  }
+
+  body {
+    font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+    background: linear-gradient(180deg, #F3ECE5 0%, #EFEEF0 100%) fixed;
+    background-color: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 16px 60px;
+    line-height: 1.7;
+  }
+
+  button { font-family: inherit; color: inherit; cursor: pointer; }
+
+  header { text-align: center; margin-bottom: 28px; }
+  .eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; letter-spacing: 0.15em; color: var(--ink-soft);
+    text-transform: uppercase; margin-bottom: 10px;
+  }
+  h1 { font-size: 28px; font-weight: 300; letter-spacing: -0.01em; line-height: 1.3; }
+  h1 span { font-weight: 500; }
+  .subtitle { margin-top: 8px; font-size: 13px; color: var(--ink-soft); font-weight: 300; }
+
+  .screen { display: none; width: 100%; max-width: 480px; }
+  .screen.active { display: block; }
+
+  .card {
+    background: var(--surface); border-radius: var(--radius);
+    padding: 28px 24px; margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+
+  .rule-list { display: flex; flex-direction: column; gap: 12px; margin: 4px 0 22px; }
+  .rule-item { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.7; }
+  .rule-num {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--accent-bg); color: var(--accent);
+    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+  }
+
+  .btn {
+    display: block; width: 100%; padding: 15px;
+    background: var(--accent); color: white; border: none; border-radius: 12px;
+    font-size: 15px; font-weight: 500; letter-spacing: 0.05em; text-align: center; text-decoration: none;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .btn:active { transform: scale(0.98); opacity: 0.9; }
+  .btn:disabled { opacity: 0.4; cursor: default; }
+  .btn-ghost {
+    background: transparent; color: var(--ink-soft);
+    font-size: 13px; padding: 11px; margin-top: 8px; border: 1px solid #DCD5CE;
+  }
+  .btn-row { display: flex; gap: 8px; }
+  .btn-row .btn { margin-top: 8px; }
+
+  .intro-faces { display: flex; justify-content: center; align-items: center; gap: 14px; margin: 0 0 20px; }
+  .intro-faces svg { width: 84px; height: 84px; }
+  .intro-faces span { font-size: 18px; color: var(--dim); }
+
+  .last { margin-top: 14px; font-size: 12px; color: var(--ink-soft); text-align: center; }
+  .last a { color: var(--accent); }
+
+  /* BREATH */
+  .breath-wrap { text-align: center; padding: 36px 24px 30px; }
+  .breath-circle {
+    width: 150px; height: 150px; margin: 6px auto 26px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, var(--accent-bg) 70%);
+    border: 2px solid var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent); font-size: 15px;
+    transform: scale(0.7);
+    transition: transform 4s ease-in-out;
+  }
+  .breath-circle.in { transform: scale(1.05); }
+  .breath-count { font-family: 'DM Sans', sans-serif; font-size: 12px; letter-spacing: 0.15em; color: var(--dim); margin-bottom: 8px; }
+  .breath-text { font-size: 14px; color: var(--ink-soft); min-height: 48px; }
+
+  /* BUILDER */
+  .progress { display: flex; gap: 6px; margin-bottom: 16px; }
+  .progress i { flex: 1; height: 4px; border-radius: 4px; background: var(--line); }
+  .progress i.on { background: var(--accent); }
+  .step-eyebrow { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; color: var(--accent); text-transform: uppercase; margin-bottom: 4px; }
+  .step-title { font-size: 18px; font-weight: 500; margin-bottom: 6px; }
+  .step-lead { font-size: 13px; color: var(--ink-soft); margin-bottom: 18px; }
+  .preview { display: flex; justify-content: center; margin: 0 0 18px; }
+  .preview svg { width: 140px; height: 140px; }
+  .label { font-size: 13px; font-weight: 500; margin: 18px 0 4px; }
+  .label:first-child { margin-top: 0; }
+  .hint { font-size: 12px; color: var(--ink-soft); margin-bottom: 10px; }
+  input[type=text], textarea {
+    width: 100%; border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 14px; font-size: 15px; font-family: inherit; background: #FCFBFA;
+    resize: vertical; outline: none; line-height: 1.7;
+  }
+  input[type=text]:focus, textarea:focus { border-color: var(--accent); background: white; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips button {
+    font-size: 13px; padding: 9px 14px; border-radius: 999px; min-height: 40px;
+    border: 1px solid var(--line); background: white; color: var(--ink-soft);
+  }
+  .chips button.on { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); font-weight: 500; }
+  .chips + input[type=text] { margin-top: 10px; }
+  .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .swatch {
+    border: 2px solid transparent; border-radius: 12px; background: var(--soft);
+    padding: 8px 4px 6px; font-size: 11px; color: var(--ink-soft);
+    display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 56px;
+  }
+  .swatch i { width: 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.08); }
+  .swatch.on { border-color: var(--accent); background: white; color: var(--accent); }
+  .parts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .part {
+    border: 2px solid transparent; border-radius: 12px; background: var(--soft);
+    padding: 6px 4px; font-size: 11px; color: var(--ink-soft);
+    display: flex; flex-direction: column; align-items: center; min-height: 64px;
+  }
+  .part svg { width: 56px; height: 30px; }
+  .part.on { border-color: var(--accent); background: white; color: var(--accent); }
+  .err { font-size: 12px; color: #B0614A; min-height: 18px; margin: 10px 0 2px; text-align: center; }
+
+  /* RESULT */
+  .pair-card { text-align: center; padding: 26px 16px 22px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
+  .pair-col svg { width: 100%; max-width: 130px; height: auto; }
+  .pair-tag { font-family: 'DM Sans', sans-serif; font-size: 10px; letter-spacing: 0.18em; color: var(--dim); text-transform: uppercase; }
+  .pair-name { font-family: 'Noto Serif JP', serif; font-size: 17px; margin-bottom: 6px; }
+  .pair-words { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+  .pair-words span { font-size: 11px; background: var(--soft); border-radius: 999px; padding: 3px 9px; color: var(--ink-soft); }
+  .gap-meter { margin: 20px auto 0; max-width: 260px; }
+  .gap-label { font-size: 12px; color: var(--ink-soft); margin-bottom: 6px; }
+  .gap-label b { color: var(--accent); font-weight: 500; }
+  .gap-bar { display: flex; gap: 4px; }
+  .gap-bar i { flex: 1; height: 8px; border-radius: 4px; background: var(--line); }
+  .gap-bar i.on { background: var(--accent); }
+
+  .msg-card { border-top: 3px solid var(--accent); }
+  .sec-label {
+    font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .sec-title { font-size: 13px; color: var(--ink-soft); margin-bottom: 10px; }
+  .message { font-family: 'Noto Serif JP', serif; font-size: 15px; line-height: 2; }
+  .message + .message { margin-top: 10px; }
+  .question { font-size: 16px; font-weight: 500; line-height: 1.9; margin-bottom: 14px; }
+  .step { font-size: 14px; line-height: 1.9; background: var(--soft); border-radius: 10px; padding: 12px 14px; }
+  .step + .step { margin-top: 8px; }
+  .place-row { margin-bottom: 10px; }
+  .place-row:last-child { margin-bottom: 0; }
+  .place-row p { font-size: 12px; color: var(--ink-soft); margin-bottom: 4px; }
+  .saved { font-size: 12px; color: var(--accent); margin-top: 8px; min-height: 18px; }
+
+  /* SESSION / SHARE */
+  .session-card {
+    background: var(--deep); color: white; border-radius: var(--radius);
+    padding: 26px 24px; margin-bottom: 16px;
+  }
+  .session-eyebrow { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; opacity: 0.7; margin-bottom: 6px; }
+  .session-title { font-size: 18px; font-weight: 500; margin-bottom: 10px; }
+  .session-lead { font-size: 13px; line-height: 1.9; opacity: 0.9; margin-bottom: 16px; }
+  .session-btn { background: #06C755; color: white; }
+  .session-contact { font-size: 12px; text-align: center; opacity: 0.85; margin-top: 10px; }
+
+  .share-title { font-size: 13px; color: var(--ink-soft); text-align: center; margin-bottom: 12px; }
+  .share-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .share-btn { border: none; border-radius: 10px; padding: 12px 4px; font-size: 12px; color: white; }
+  .share-x { background: #1C1C1C; }
+  .share-line { background: #06C755; }
+  .share-threads { background: #555; }
+  .share-copy { background: #F1EEEB; color: var(--ink); }
+  .share-toast { text-align: center; font-size: 12px; color: var(--accent); margin-top: 8px; min-height: 18px; }
+
+  /* JOURNAL */
+  .list-title { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .list-sub { font-size: 12px; color: var(--ink-soft); margin-bottom: 16px; }
+  .entry {
+    display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+    border: none; background: none; border-top: 1px solid var(--line); padding: 12px 0;
+  }
+  .entry:first-child { border-top: none; padding-top: 0; }
+  .entry-faces { display: flex; gap: 2px; flex-shrink: 0; }
+  .entry-faces svg { width: 44px; height: 44px; }
+  .entry-body { flex: 1; min-width: 0; }
+  .entry-date { font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--dim); }
+  .entry-gap { font-size: 11px; color: var(--accent); margin-left: 6px; }
+  .entry-words { font-size: 13px; color: var(--ink); overflow-wrap: anywhere; }
+  .entry-note { font-size: 12px; color: var(--ink-soft); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .empty { font-size: 13px; color: var(--ink-soft); text-align: center; padding: 20px 0; }
+
+  .more-games { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .more-games a {
+    display: block; text-decoration: none; color: var(--ink); font-size: 13px;
+    background: var(--soft); border-radius: 10px; padding: 10px 12px; line-height: 1.5;
+  }
+  .more-games a small { display: block; font-size: 11px; color: var(--ink-soft); }
+  .more-mini { margin-top: 14px; font-size: 12px; text-align: center; color: var(--ink-soft); line-height: 2; }
+  .more-mini a { color: var(--accent); margin: 0 4px; }
+
+  .note { font-size: 11px; color: var(--ink-soft); line-height: 1.8; margin: 4px 4px 18px; }
+
+  .fade-in { animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Mask and face</div>
+  <h1>KoKoRo <span>仮面と素顔</span></h1>
+  <p class="subtitle">人前でかぶる顔と、ひとりのときの顔。<br>ふたつを並べて、そっと見くらべてみる</p>
+</header>
+
+<!-- INTRO -->
+<div class="screen active" id="screen-intro">
+  <div class="card fade-in">
+    <div class="intro-faces" id="intro-faces"></div>
+    <div class="rule-list">
+      <div class="rule-item"><div class="rule-num">1</div><div>人前で見せている「仮面」を、ことば・色・表情でつくります。</div></div>
+      <div class="rule-item"><div class="rule-num">2</div><div>ひとりになったときの「素顔」も、同じようにつくります。</div></div>
+      <div class="rule-item"><div class="rule-num">3</div><div>仮面をかぶっている場所と、仮面を外せる場所・人をえらびます。</div></div>
+      <div class="rule-item"><div class="rule-num">4</div><div>ふたつの顔を並べて、これまでの自分と、素顔の時間をふやすヒントを受けとります。</div></div>
+    </div>
+    <button class="btn" onclick="startBreath()">はじめる</button>
+    <button class="btn btn-ghost" onclick="showJournal()">これまでの記録</button>
+    <p class="last" id="last"></p>
+    <p class="more-mini"></p>
+  </div>
+</div>
+
+<!-- BREATH -->
+<div class="screen" id="screen-breath">
+  <div class="card breath-wrap fade-in">
+    <div class="breath-count" id="breath-count">1 / 3</div>
+    <div class="breath-circle" id="breath-circle">吸って</div>
+    <p class="breath-text" id="breath-text">鼻からゆっくり吸って、<br>口から細く長く吐きます。</p>
+    <button class="btn btn-ghost" onclick="skipBreath()">呼吸をとばす</button>
+  </div>
+</div>
+
+<!-- BUILDER (mask / face) -->
+<div class="screen" id="screen-build">
+  <div class="card fade-in" id="build-card">
+    <div class="progress" id="progress"></div>
+    <div class="step-eyebrow" id="b-eyebrow"></div>
+    <p class="step-title" id="b-title"></p>
+    <p class="step-lead" id="b-lead"></p>
+    <div class="preview" id="b-preview"></div>
+
+    <p class="label">ことば（3つまで）</p>
+    <p class="hint" id="b-hint"></p>
+    <div class="chips" id="b-words"></div>
+    <input type="text" id="b-free" maxlength="20" placeholder="自分のことばで（なくても大丈夫）">
+
+    <p class="label">色</p>
+    <div class="swatches" id="b-colors"></div>
+
+    <p class="label">目</p>
+    <div class="parts" id="b-eyes"></div>
+
+    <p class="label">口</p>
+    <div class="parts" id="b-mouths"></div>
+
+    <p class="err" id="b-err"></p>
+    <button class="btn" id="b-next" onclick="nextBuild()">つぎへ</button>
+    <button class="btn btn-ghost" onclick="backBuild()">もどる</button>
+  </div>
+</div>
+
+<!-- PLACES -->
+<div class="screen" id="screen-places">
+  <div class="card fade-in">
+    <div class="progress" id="progress3"></div>
+    <div class="step-eyebrow">Step 3 · Places</div>
+    <p class="step-title">仮面をかぶる場所、外せる場所</p>
+    <p class="step-lead">あてはまるものを、いくつでもえらんでください。</p>
+
+    <p class="label">仮面をかぶっているのは…</p>
+    <div class="chips" id="p-mask"></div>
+
+    <p class="label">仮面を外せるのは…</p>
+    <p class="hint">場所でも、人でも、時間でもかまいません。</p>
+    <div class="chips" id="p-safe"></div>
+    <input type="text" id="p-free" maxlength="20" placeholder="ほかにあれば（例：あの喫茶店）">
+
+    <p class="err" id="p-err"></p>
+    <button class="btn" onclick="finish()">ふたつの顔を並べる</button>
+    <button class="btn btn-ghost" onclick="openBuild('face')">もどる</button>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div class="screen" id="screen-result">
+  <div class="card pair-card fade-in">
+    <div class="pair" id="r-pair"></div>
+    <div class="gap-meter">
+      <p class="gap-label">ふたつの顔のへだたり：<b id="r-gap-word"></b></p>
+      <div class="gap-bar" id="r-gap-bar"></div>
+    </div>
+  </div>
+
+  <div class="card msg-card">
+    <div class="sec-label">Message</div>
+    <div class="sec-title">ふたつの顔を並べてみて</div>
+    <p class="message" id="r-gap-msg"></p>
+  </div>
+
+  <div class="card">
+    <div class="sec-label">Thank you, mask</div>
+    <div class="sec-title">仮面は、あなたを守ってきた</div>
+    <p class="message" id="r-protect"></p>
+    <p class="message" id="r-wish"></p>
+  </div>
+
+  <div class="card">
+    <div class="sec-label">Places</div>
+    <div class="sec-title">仮面をかぶる場所・外せる場所</div>
+    <div id="r-places"></div>
+  </div>
+
+  <div class="card">
+    <div class="sec-label">Small step</div>
+    <div class="sec-title">素顔でいられる時間を、少しだけふやす一歩</div>
+    <div id="r-steps"></div>
+  </div>
+
+  <div class="card">
+    <div class="sec-label">Question</div>
+    <div class="sec-title">自分にそっと聞いてみる</div>
+    <p class="question" id="r-question"></p>
+    <textarea id="r-note" rows="4" placeholder="浮かんだことを、そのまま書いてみましょう。正解はありません。"></textarea>
+    <p class="saved" id="saved"></p>
+  </div>
+
+  <div class="session-card">
+    <div class="session-eyebrow">KoKoRoBeing</div>
+    <div class="session-title">仮面の下の気持ちを、ことばにしてみませんか</div>
+    <p class="session-lead">ずっとかぶってきた仮面は、すぐには外せなくて当たり前です。いつ、だれの前でなら少しゆるめられそうか。セッションでは、あなたのペースで、素顔の時間をふやすお手伝いをしています。</p>
+    <a class="btn session-btn" id="line-btn" target="_blank" rel="noopener">LINEで友だち追加する</a>
+    <p class="session-contact">セッションのご案内は <b>@KoKoRoBeing</b> まで</p>
+  </div>
+
+  <div class="card">
+    <p class="share-title">このゲームをシェアする</p>
+    <div class="share-grid">
+      <button class="share-btn share-x" onclick="shareTo('x')">X</button>
+      <button class="share-btn share-line" onclick="shareTo('line')">LINE</button>
+      <button class="share-btn share-threads" onclick="shareTo('threads')">Threads</button>
+      <button class="share-btn share-copy" onclick="copyShare()">コピー</button>
+    </div>
+    <p class="share-toast" id="share-toast"></p>
+  </div>
+
+  <div class="card"><p class="share-title">ほかの潜在意識ゲーム</p><div class="more-games"></div></div>
+
+  <p class="note">※このゲームは、自分の気持ちをふり返るためのセルフワークです。占いや心理検査・診断ではありません。出てきたことばは「答え」ではなく、自分に問いかけるヒントとして使ってください。つらさが続くときは、ひとりで抱えこまず、専門家にも相談してください。</p>
+
+  <button class="btn" onclick="startBreath()">もう一度つくる</button>
+  <div class="btn-row">
+    <button class="btn btn-ghost" onclick="showJournal()">これまでの記録</button>
+    <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+  </div>
+</div>
+
+<!-- JOURNAL -->
+<div class="screen" id="screen-journal">
+  <div class="card fade-in">
+    <p class="list-title">仮面と素顔の記録</p>
+    <p class="list-sub">この端末の中だけに保存されています。タップすると、そのときの結果をもう一度見られます。</p>
+    <div id="journal"></div>
+  </div>
+  <button class="btn" onclick="startBreath()">ふたつの顔をつくる</button>
+  <div class="btn-row">
+    <button class="btn btn-ghost" onclick="clearJournal()">記録を消す</button>
+    <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+  </div>
+</div>
+
+<script>
+const LINE_URL = 'https://lin.ee/v6xlqGl';
+const SHARE_URL = 'https://sakurajpau.github.io/thought-dump-game/mask.html';
+const STORE = 'kokoro-mask-v1';
+
+const COLORS = [
+  { id: 'sakura', name: 'さくら', c: '#F2C9C4' },
+  { id: 'himawari', name: 'ひまわり', c: '#F4DC8E' },
+  { id: 'wakaba', name: 'わかば', c: '#CADDB2' },
+  { id: 'sora', name: 'そら', c: '#BCD5E8' },
+  { id: 'fuji', name: 'ふじ', c: '#D5C6E3' },
+  { id: 'shiro', name: 'しろ', c: '#F8F5EF' },
+  { id: 'hai', name: 'はいいろ', c: '#C8C4BF' },
+  { id: 'yoru', name: 'よる', c: '#5F6A85', dark: true }
+];
+const EYES = [
+  { id: 'smile', name: 'にっこり', mood: 1 },
+  { id: 'round', name: 'まんまる', mood: 0 },
+  { id: 'flat', name: 'すんっ', mood: 0 },
+  { id: 'closed', name: 'とじる', mood: 0 },
+  { id: 'sharp', name: 'むっ', mood: -1 },
+  { id: 'tear', name: 'なみだ', mood: -2 }
+];
+const MOUTHS = [
+  { id: 'big', name: '大わらい', mood: 2 },
+  { id: 'smile', name: 'ほほえみ', mood: 1 },
+  { id: 'flat', name: 'まっすぐ', mood: 0 },
+  { id: 'o', name: 'ぽかん', mood: 0 },
+  { id: 'wave', name: 'もやもや', mood: -1 },
+  { id: 'frown', name: 'への字', mood: -1 }
+];
+
+const MASK_WORDS = [
+  { w: 'いつも笑顔', guard: '場の空気をやわらかく保ち、だれともぶつからずにいられる安心' },
+  { w: 'しっかり者', guard: '「頼られる自分」という居場所と、まわりが困らないための安心' },
+  { w: '聞き役', guard: '人とのつながりと、自分の気持ちをさらさずにすむ安全' },
+  { w: '気がきく', guard: '「役に立てる自分」でいられることと、そこにいていい理由' },
+  { w: '明るい', guard: 'みんなの笑顔と、弱いところを見せずにすむ心の平和' },
+  { w: 'クール', guard: '傷つきやすい、やわらかい心' },
+  { w: 'がんばり屋', guard: '認めてもらえることと、置いていかれないための安心' },
+  { w: 'いい人', guard: '人とのあいだのおだやかさと、きらわれないための安心' },
+  { w: '平気なふり', guard: 'まわりに心配をかけないことと、自分の弱さ' },
+  { w: 'まとめ役', guard: 'みんながばらばらにならない安心' },
+  { w: '大人っぽい', guard: '早く大人にならなければいけなかった、小さなころの自分' },
+  { w: 'ノリがいい', guard: '仲間の輪の中にいられること' }
+];
+const FACE_WORDS = [
+  { w: '本当はつかれている', wish: '「少し休みたい」', step: '今日の予定をひとつ減らすか、いつもより10分早くふとんに入ってみる。' },
+  { w: '甘えたい', wish: '「だれかに寄りかかりたい」', step: '信頼できる人に「ちょっと話を聞いてほしい」と、ひとことだけ送ってみる。' },
+  { w: 'ひとりが好き', wish: '「ひとりの時間を守りたい」', step: 'カレンダーに「ひとりの時間」を30分、ほかの予定と同じように書きこむ。' },
+  { w: '怒っている', wish: '「大切にされたい」「ここは越えないでほしい」', step: '紙に怒りをそのまま書いて、最後に「本当はこうしてほしかった」と1行足してみる。' },
+  { w: 'さみしい', wish: '「わかってほしい」', step: '胸に手を当てて、「さみしいね」と自分に声をかけてみる。' },
+  { w: '不安でいっぱい', wish: '「安心したい」', step: '不安なことを書き出して、その横に「いまできること」を1つだけ書く。' },
+  { w: 'のんびりしたい', wish: '「自分のペースでいたい」', step: '今日ひとつ、急がなくていいことを、わざとゆっくりやってみる。' },
+  { w: '泣きたい', wish: '「ためこんだものを流したい」', step: 'お風呂やふとんの中で、出てくる気持ちを止めずにそのままにしてみる。' },
+  { w: 'しゃべりたくない', wish: '「だまっていても大丈夫な時間がほしい」', step: 'スマホの通知を切って、返信をしない時間を1時間だけつくってみる。' },
+  { w: '子どもっぽい', wish: '「好きなことを好きなだけしたい」', step: '子どものころ好きだったことを、5分だけやってみる。' },
+  { w: 'わがままを言いたい', wish: '「自分の気持ちを先にしたい」', step: '小さなことでいいので、「わたしはこっちがいい」と口に出してみる。' },
+  { w: '自信がない', wish: '「このままの自分でいいと思いたい」', step: '寝る前に、今日できたことを3つ思い出してみる。' }
+];
+const MASK_PLACES = ['職場・学校', '家族', 'パートナー', '友だち', 'ママ友・ご近所', 'SNS', '親せき', '初対面の人'];
+const SAFE_PLACES = ['ひとりの部屋', 'お風呂', '寝る前のふとん', '信頼できる友だち', 'パートナー', '家族', 'ペット', '日記・ノート', '自然の中', 'まだ見つからない'];
+
+const BUILD = {
+  mask: {
+    eyebrow: 'Step 1 · Mask', title: '人前でかぶる「仮面」',
+    lead: 'まわりの人に見せている自分を思いうかべて。いいも悪いもありません。',
+    hint: '人からよく言われることや、つい演じてしまう役でも。',
+    words: MASK_WORDS, defaults: { color: 'himawari', eyes: 'smile', mouth: 'big' }
+  },
+  face: {
+    eyebrow: 'Step 2 · Face', title: 'ひとりのときの「素顔」',
+    lead: 'だれも見ていない夜、ふっと力がぬけたときの自分を思いうかべて。',
+    hint: '人には言っていない気持ちでも大丈夫。ここはあなただけの場所です。',
+    words: FACE_WORDS, defaults: { color: 'sora', eyes: 'closed', mouth: 'flat' }
+  }
+};
+
+const GAP = [
+  { word: 'ちいさめ', msg: 'ふたつの顔は、わりと近いところにあるようです。外でも、あなたらしさを少しずつ出せているのかもしれません。それでも、ほんの小さな「ずれ」が、知らないうちにつかれのもとになっていることもあります。' },
+  { word: 'ほどほど', msg: '仮面と素顔のあいだに、少しのへだたりがあるようです。場面によって顔をつかいわけるのは、人とうまくやっていくための自然な知恵。ただ、そのずれが毎日つづくと、気づかないうちに心のエネルギーが減っていきます。' },
+  { word: 'おおきめ', msg: 'ふたつの顔のあいだに、大きなへだたりがあるようです。それだけ長いあいだ、外ではがんばってきたということかもしれません。仮面をかぶりつづけるには、たくさんのエネルギーがいります。いまつかれを感じているなら、それはとても自然なことです。' }
+];
+const QUESTIONS = [
+  '仮面と素顔、どちらの顔のときのほうが、呼吸が楽になっている？',
+  'もし仮面を「半分だけ」外せるとしたら、それはだれの前？',
+  'もし1日だけ、仮面を外していい日があったら、まず何をしたい？'
+];
+
+let state = { build: 'mask', mask: null, face: null, places: [], safe: [], safeFree: '', entryIndex: -1 };
+
+function load() {
+  try { return JSON.parse(localStorage.getItem(STORE)) || { entries: [] }; }
+  catch (e) { return { entries: [] }; }
+}
+function save(data) {
+  try { localStorage.setItem(STORE, JSON.stringify(data)); } catch (e) {}
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+function fmtDate(t) {
+  const d = new Date(t);
+  return `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`;
+}
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+const byId = (list, id) => list.find(x => x.id === id) || list[0];
+
+/* FACE SVG */
+function eyesSVG(id, stroke) {
+  const s = `stroke="${stroke}" stroke-width="3.2" stroke-linecap="round" fill="none"`;
+  const f = `fill="${stroke}"`;
+  switch (id) {
+    case 'smile': return `<path d="M37 57 Q44 48 51 57" ${s}/><path d="M69 57 Q76 48 83 57" ${s}/>`;
+    case 'round': return `<circle cx="44" cy="54" r="4.5" ${f}/><circle cx="76" cy="54" r="4.5" ${f}/>`;
+    case 'flat': return `<path d="M37 55 H51" ${s}/><path d="M69 55 H83" ${s}/>`;
+    case 'closed': return `<path d="M37 52 Q44 60 51 52" ${s}/><path d="M69 52 Q76 60 83 52" ${s}/>`;
+    case 'sharp': return `<path d="M36 47 L51 51" ${s}/><path d="M84 47 L69 51" ${s}/><circle cx="44" cy="57" r="3.6" ${f}/><circle cx="76" cy="57" r="3.6" ${f}/>`;
+    case 'tear': return `<circle cx="44" cy="54" r="4.5" ${f}/><circle cx="76" cy="54" r="4.5" ${f}/><path d="M80 62 q-4 7 0 9 q4 -2 0 -9z" fill="#7FA9CF"/>`;
+  }
+  return '';
+}
+function mouthSVG(id, stroke) {
+  const s = `stroke="${stroke}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"`;
+  switch (id) {
+    case 'big': return `<path d="M44 76 Q60 96 76 76 Z" fill="${stroke}" stroke="${stroke}" stroke-width="2.4" stroke-linejoin="round"/>`;
+    case 'smile': return `<path d="M46 79 Q60 90 74 79" ${s}/>`;
+    case 'flat': return `<path d="M48 83 H72" ${s}/>`;
+    case 'o': return `<ellipse cx="60" cy="83" rx="5" ry="6" ${s}/>`;
+    case 'wave': return `<path d="M45 83 q4 -5 8 0 t8 0 t8 0 t7 0" ${s}/>`;
+    case 'frown': return `<path d="M46 88 Q60 77 74 88" ${s}/>`;
+  }
+  return '';
+}
+function faceSVG(kind, f, label) {
+  const col = byId(COLORS, f.color);
+  const ink = col.dark ? '#FFFFFF' : '#3A332D';
+  let base;
+  if (kind === 'mask') {
+    base = `<path d="M14 54 Q4 50 3 42" stroke="#9C8572" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M106 54 Q116 50 117 42" stroke="#9C8572" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M60 10 C88 10 106 30 106 58 C106 88 86 112 60 112 C34 112 14 88 14 58 C14 30 32 10 60 10 Z" fill="${col.c}" stroke="rgba(0,0,0,0.12)" stroke-width="1.5"/>
+      <path d="M30 34 Q40 20 56 18" stroke="rgba(255,255,255,0.55)" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  } else {
+    base = `<circle cx="60" cy="62" r="48" fill="${col.c}" stroke="rgba(0,0,0,0.12)" stroke-width="1.5"/>
+      <path d="M16 52 Q22 18 60 14 Q98 18 104 52 Q86 34 60 34 Q34 34 16 52 Z" fill="rgba(60,45,35,0.22)"/>
+      <circle cx="34" cy="72" r="6" fill="#E9A3A0" opacity="0.45"/><circle cx="86" cy="72" r="6" fill="#E9A3A0" opacity="0.45"/>`;
+  }
+  return `<svg viewBox="0 0 120 120" role="img" aria-label="${esc(label || (kind === 'mask' ? '仮面' : '素顔'))}">${base}${eyesSVG(f.eyes, ink)}${mouthSVG(f.mouth, ink)}</svg>`;
+}
+function moodOf(f) { return byId(EYES, f.eyes).mood + byId(MOUTHS, f.mouth).mood; }
+
+/* INTRO */
+function renderIntro() {
+  document.getElementById('intro-faces').innerHTML =
+    faceSVG('mask', { color: 'himawari', eyes: 'smile', mouth: 'big' }) + '<span>／</span>' +
+    faceSVG('face', { color: 'sora', eyes: 'closed', mouth: 'flat' });
+  const data = load();
+  const last = data.entries[0];
+  document.getElementById('last').innerHTML = last
+    ? `前回：${fmtDate(last.t)}　<a href="#" onclick="openResult(0);return false;">そのときの顔を見る</a>`
+    : '';
+}
+function goHome() { renderIntro(); showScreen('screen-intro'); }
+
+/* BREATH */
+let breathTimers = [];
+function clearBreath() { breathTimers.forEach(clearTimeout); breathTimers = []; }
+function startBreath() {
+  clearBreath();
+  state = { build: 'mask', mask: null, face: null, places: [], safe: [], safeFree: '', entryIndex: -1 };
+  showScreen('screen-breath');
+  const circle = document.getElementById('breath-circle');
+  const count = document.getElementById('breath-count');
+  const text = document.getElementById('breath-text');
+  circle.classList.remove('in');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const IN = reduced ? 1500 : 4000, OUT = reduced ? 1500 : 5000;
+  let t = 300;
+  for (let i = 0; i < 3; i++) {
+    breathTimers.push(setTimeout(() => {
+      count.textContent = `${i + 1} / 3`;
+      circle.textContent = '吸って';
+      circle.style.transitionDuration = IN + 'ms';
+      circle.classList.add('in');
+      text.innerHTML = i === 0 ? '鼻からゆっくり吸って、<br>口から細く長く吐きます。' : i === 1 ? '顔のまわりの力を、<br>ふっとゆるめてみます。' : '今日、人前で見せていた顔を、<br>そっと思いだしてみます。';
+    }, t));
+    t += IN;
+    breathTimers.push(setTimeout(() => {
+      circle.textContent = '吐いて';
+      circle.style.transitionDuration = OUT + 'ms';
+      circle.classList.remove('in');
+    }, t));
+    t += OUT;
+  }
+  breathTimers.push(setTimeout(() => openBuild('mask'), t + 200));
+}
+function skipBreath() { clearBreath(); openBuild('mask'); }
+
+/* BUILDER */
+function progressHTML(n) { return [1, 2, 3].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join(''); }
+function openBuild(kind) {
+  clearBreath();
+  state.build = kind;
+  const B = BUILD[kind];
+  if (!state[kind]) state[kind] = { words: [], free: '', ...B.defaults };
+  const f = state[kind];
+  document.getElementById('progress').innerHTML = progressHTML(kind === 'mask' ? 1 : 2);
+  document.getElementById('b-eyebrow').textContent = B.eyebrow;
+  document.getElementById('b-title').textContent = B.title;
+  document.getElementById('b-lead').textContent = B.lead;
+  document.getElementById('b-hint').textContent = B.hint;
+  document.getElementById('b-free').value = f.free;
+  document.getElementById('b-err').textContent = '';
+  document.getElementById('b-next').textContent = kind === 'mask' ? 'つぎは素顔へ' : 'つぎへ';
+  renderBuild();
+  showScreen('screen-build');
+}
+function renderBuild() {
+  const kind = state.build, f = state[kind], B = BUILD[kind];
+  document.getElementById('b-preview').innerHTML = faceSVG(kind, f);
+  document.getElementById('b-words').innerHTML = B.words.map((x, i) =>
+    `<button type="button" class="${f.words.includes(x.w) ? 'on' : ''}" aria-pressed="${f.words.includes(x.w)}" onclick="toggleWord(${i})">${x.w}</button>`).join('');
+  document.getElementById('b-colors').innerHTML = COLORS.map(c =>
+    `<button type="button" class="swatch${f.color === c.id ? ' on' : ''}" aria-pressed="${f.color === c.id}" onclick="setPart('color','${c.id}')"><i style="background:${c.c}"></i>${c.name}</button>`).join('');
+  document.getElementById('b-eyes').innerHTML = EYES.map(e =>
+    `<button type="button" class="part${f.eyes === e.id ? ' on' : ''}" aria-pressed="${f.eyes === e.id}" onclick="setPart('eyes','${e.id}')"><svg viewBox="30 42 60 30">${eyesSVG(e.id, '#3A332D')}</svg>${e.name}</button>`).join('');
+  document.getElementById('b-mouths').innerHTML = MOUTHS.map(m =>
+    `<button type="button" class="part${f.mouth === m.id ? ' on' : ''}" aria-pressed="${f.mouth === m.id}" onclick="setPart('mouth','${m.id}')"><svg viewBox="30 68 60 30">${mouthSVG(m.id, '#3A332D')}</svg>${m.name}</button>`).join('');
+}
+function toggleWord(i) {
+  const f = state[state.build];
+  const w = BUILD[state.build].words[i].w;
+  const err = document.getElementById('b-err');
+  err.textContent = '';
+  if (f.words.includes(w)) f.words = f.words.filter(x => x !== w);
+  else if (f.words.length >= 3) { err.textContent = 'ことばは3つまでです。どれかを外してからえらんでください。'; return; }
+  else f.words.push(w);
+  renderBuild();
+}
+function setPart(key, id) {
+  state[state.build][key] = id;
+  renderBuild();
+}
+function readFree() {
+  state[state.build].free = document.getElementById('b-free').value.trim();
+}
+function nextBuild() {
+  readFree();
+  const f = state[state.build];
+  if (!f.words.length && !f.free) {
+    document.getElementById('b-err').textContent = 'ことばを1つえらぶか、自分のことばで書いてください。';
+    return;
+  }
+  if (state.build === 'mask') openBuild('face');
+  else openPlaces();
+}
+function backBuild() {
+  readFree();
+  if (state.build === 'face') openBuild('mask');
+  else goHome();
+}
+
+/* PLACES */
+function openPlaces() {
+  document.getElementById('progress3').innerHTML = progressHTML(3);
+  document.getElementById('p-free').value = state.safeFree;
+  document.getElementById('p-err').textContent = '';
+  renderPlaces();
+  showScreen('screen-places');
+}
+function renderPlaces() {
+  document.getElementById('p-mask').innerHTML = MASK_PLACES.map((p, i) =>
+    `<button type="button" class="${state.places.includes(p) ? 'on' : ''}" aria-pressed="${state.places.includes(p)}" onclick="togglePlace('places', ${i})">${p}</button>`).join('');
+  document.getElementById('p-safe').innerHTML = SAFE_PLACES.map((p, i) =>
+    `<button type="button" class="${state.safe.includes(p) ? 'on' : ''}" aria-pressed="${state.safe.includes(p)}" onclick="togglePlace('safe', ${i})">${p}</button>`).join('');
+}
+function togglePlace(key, i) {
+  const list = key === 'places' ? MASK_PLACES : SAFE_PLACES;
+  const p = list[i];
+  let arr = state[key];
+  if (arr.includes(p)) arr = arr.filter(x => x !== p);
+  else if (key === 'safe' && p === 'まだ見つからない') arr = [p];
+  else { arr = arr.filter(x => x !== 'まだ見つからない'); arr.push(p); }
+  state[key] = arr;
+  renderPlaces();
+}
+function finish() {
+  state.safeFree = document.getElementById('p-free').value.trim();
+  if (!state.places.length) {
+    document.getElementById('p-err').textContent = '仮面をかぶっている場所を、1つ以上えらんでください。';
+    return;
+  }
+  const data = load();
+  data.entries.unshift({
+    t: Date.now(), mask: state.mask, face: state.face,
+    places: state.places, safe: state.safe, safeFree: state.safeFree, note: ''
+  });
+  data.entries = data.entries.slice(0, 100);
+  save(data);
+  openResult(0);
+}
+
+/* RESULT */
+function gapScore(e) {
+  let s = Math.abs(moodOf(e.mask) - moodOf(e.face));          // 0..5
+  if (e.mask.color !== e.face.color) s += 1;
+  s += Math.min(2, Math.floor(e.places.length / 2));
+  const safe = (e.safe || []).filter(x => x !== 'まだ見つからない');
+  if (!safe.length && !e.safeFree) s += 1;
+  return Math.min(10, s);
+}
+function gapLevel(score) { return score <= 2 ? 0 : score <= 5 ? 1 : 2; }
+function wordsOf(f) { return f.words.concat(f.free ? [f.free] : []); }
+
+function openResult(index) {
+  const data = load();
+  const e = data.entries[index];
+  if (!e) { goHome(); return; }
+  state.entryIndex = index;
+  const score = gapScore(e), lv = gapLevel(score);
+  const chipList = arr => `<div class="pair-words">${arr.map(w => `<span>${esc(w)}</span>`).join('')}</div>`;
+
+  document.getElementById('r-pair').innerHTML =
+    `<div class="pair-col"><div class="pair-tag">Mask</div><div class="pair-name">仮面</div>${faceSVG('mask', e.mask)}${chipList(wordsOf(e.mask))}</div>` +
+    `<div class="pair-col"><div class="pair-tag">Face</div><div class="pair-name">素顔</div>${faceSVG('face', e.face)}${chipList(wordsOf(e.face))}</div>`;
+  document.getElementById('r-gap-word').textContent = GAP[lv].word;
+  const filled = Math.max(1, Math.round(score / 2));
+  document.getElementById('r-gap-bar').innerHTML = [1, 2, 3, 4, 5].map(i => `<i class="${i <= filled ? 'on' : ''}"></i>`).join('');
+  document.getElementById('r-gap-msg').textContent = GAP[lv].msg;
+
+  // 仮面が守ってきたもの
+  const mw = MASK_WORDS.find(x => e.mask.words.includes(x.w));
+  const maskName = mw ? mw.w : (e.mask.free || '');
+  const guard = mw ? mw.guard : 'あなたの心';
+  document.getElementById('r-protect').textContent =
+    `「${maskName}」の仮面は、うそでも、悪者でもありません。それは、${guard}を守るために、あなたがつくりあげてきた大切な道具です。その仮面があったから、乗りこえられた場面もきっとあったはず。まずは「いままで、ありがとう」と声をかけてあげてください。`;
+  const fw = FACE_WORDS.find(x => e.face.words.includes(x.w));
+  const faceName = fw ? fw.w : (e.face.free || '');
+  document.getElementById('r-wish').textContent = fw
+    ? `そして仮面の下の「${faceName}」という素顔は、${fw.wish}という、あなたのやさしい願いを教えてくれているのかもしれません。仮面をぜんぶ外さなくてもいい。つけたり外したりを、あなたが選べるようになれば十分です。`
+    : `そして仮面の下の「${faceName}」という素顔にも、きっと大切な願いがかくれています。仮面をぜんぶ外さなくてもいい。つけたり外したりを、あなたが選べるようになれば十分です。`;
+
+  // 場所
+  const safe = (e.safe || []).filter(x => x !== 'まだ見つからない').concat(e.safeFree ? [e.safeFree] : []);
+  document.getElementById('r-places').innerHTML =
+    `<div class="place-row"><p>仮面をかぶる場所</p>${chipList(e.places)}</div>` +
+    `<div class="place-row"><p>仮面を外せる場所・人</p>${safe.length ? chipList(safe) : '<p style="color:var(--ink)">まだ見つかっていないようです。それは、それだけ気をはってきたというしるしかもしれません。</p>'}</div>`;
+
+  // 一歩
+  const steps = [];
+  if (safe.length) steps.push(`「${safe[0]}」で過ごす時間を、いつもより5分だけ長くしてみる。そこでは、仮面のことは思いださなくて大丈夫です。`);
+  else steps.push('寝る前の5分だけ、ノートの上で仮面を外してみる。「ほんとうは…」から始まる文を、だれにも見せずに1行書く。');
+  steps.push(fw ? fw.step : '素顔の自分がほっとすることを、今日ひとつだけ、自分にゆるしてあげる。');
+  if (lv === 2) steps.push(`「${e.places[0]}」で、ほんの1回だけ、仮面の力を1割ゆるめてみる（笑顔を少し小さくする、すぐに返事をしない、など）。`);
+  document.getElementById('r-steps').innerHTML = steps.map(s => `<p class="step">${esc(s)}</p>`).join('');
+
+  document.getElementById('r-question').textContent = QUESTIONS[lv];
+  document.getElementById('r-note').value = e.note || '';
+  document.getElementById('saved').textContent = '';
+  document.getElementById('share-toast').textContent = '';
+  showScreen('screen-result');
+}
+
+let noteTimer;
+document.addEventListener('input', ev => {
+  if (ev.target.id !== 'r-note') return;
+  clearTimeout(noteTimer);
+  noteTimer = setTimeout(() => {
+    const data = load();
+    const entry = data.entries[state.entryIndex];
+    if (!entry) return;
+    entry.note = ev.target.value;
+    save(data);
+    document.getElementById('saved').textContent = '記録に保存しました';
+  }, 500);
+});
+
+/* JOURNAL */
+function showJournal() {
+  clearBreath();
+  const data = load();
+  document.getElementById('journal').innerHTML = data.entries.length
+    ? data.entries.map((e, i) => {
+        const lv = gapLevel(gapScore(e));
+        return `<button class="entry" onclick="openResult(${i})">
+          <span class="entry-faces">${faceSVG('mask', e.mask)}${faceSVG('face', e.face)}</span>
+          <span class="entry-body">
+            <span class="entry-date">${fmtDate(e.t)}</span><span class="entry-gap">へだたり ${GAP[lv].word}</span>
+            <span class="entry-words" style="display:block">${esc(wordsOf(e.mask).join('・'))} ／ ${esc(wordsOf(e.face).join('・'))}</span>
+            ${e.note ? `<span class="entry-note" style="display:block">${esc(e.note)}</span>` : ''}
+          </span></button>`;
+      }).join('')
+    : '<p class="empty">まだ記録はありません。<br>ふたつの顔をつくってみましょう。</p>';
+  showScreen('screen-journal');
+}
+function clearJournal() {
+  if (!load().entries.length) return;
+  if (!confirm('これまでの仮面と素顔の記録とメモを、すべて消しますか？')) return;
+  save({ entries: [] });
+  showJournal();
+}
+
+/* SHARE */
+function shareText() {
+  return '人前でかぶる「仮面」と、ひとりのときの「素顔」。ふたつの顔を並べてみました🎭\n#KoKoRo仮面と素顔 #KoKoRoBeing';
+}
+function shareTo(service) {
+  const text = encodeURIComponent(shareText());
+  const url = encodeURIComponent(SHARE_URL);
+  const links = {
+    x: `https://twitter.com/intent/tweet?text=${text}&url=${url}`,
+    line: `https://social-plugins.line.me/lineit/share?url=${url}&text=${text}`,
+    threads: `https://www.threads.net/intent/post?text=${text}%0A${url}`
+  };
+  window.open(links[service], '_blank', 'noopener');
+}
+function copyShare() {
+  const s = shareText() + '\n' + SHARE_URL;
+  const done = () => { document.getElementById('share-toast').textContent = 'コピーしました'; };
+  if (navigator.clipboard) navigator.clipboard.writeText(s).then(done, () => {});
+  else {
+    const t = document.createElement('textarea'); t.value = s; document.body.appendChild(t);
+    t.select(); document.execCommand('copy'); t.remove(); done();
+  }
+}
+
+(function init() {
+  const lb = document.getElementById('line-btn');
+  if (LINE_URL) lb.href = LINE_URL; else lb.style.display = 'none';
+  renderIntro();
+})();
+</script>
+<script src="games.js"></script>
+</body>
+</html>

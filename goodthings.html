@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KoKoRo 今日の3つのよかった</title>
+<meta name="description" content="寝る前に、今日よかったことを3つだけ。どんなに小さなことでも大丈夫。書くたびに、光の粒が瓶にたまっていく夜のセルフワークです。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KoKoRo 今日の3つのよかった｜寝る前に、光の粒を瓶にためる">
+<meta property="og:description" content="寝る前に、今日よかったことを3つだけ。どんなに小さなことでも大丈夫。書くたびに、光の粒が瓶にたまっていく夜のセルフワークです。">
+<meta property="og:url" content="https://sakurajpau.github.io/thought-dump-game/goodthings.html">
+<meta property="og:image" content="https://sakurajpau.github.io/thought-dump-game/ogp-kokoro.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sakurajpau.github.io/thought-dump-game/goodthings.html">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --bg: #262840;
+    --surface: #FFFDF8;
+    --ink: #2B2722;
+    --ink-soft: #6B6459;
+    --dim: #948B7E;
+    --line: #E8DFD0;
+    --accent: #C08A3E;
+    --accent-bg: #F6EAD6;
+    --deep: #2E2C45;
+    --soft: #FBF5EA;
+    --night-ink: #EFE6D4;
+    --night-soft: #B9B3C9;
+    --radius: 16px;
+  }
+
+  body {
+    font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+    background: linear-gradient(180deg, #1F2138 0%, #2E2D48 55%, #4A3F4E 100%) fixed;
+    background-color: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 16px 60px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  button { font-family: inherit; color: inherit; cursor: pointer; }
+
+  header { text-align: center; margin-bottom: 28px; color: var(--night-ink); }
+  .eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; letter-spacing: 0.15em; color: #E3BE84;
+    text-transform: uppercase; margin-bottom: 10px;
+  }
+  h1 { font-size: 28px; font-weight: 300; letter-spacing: -0.01em; line-height: 1.3; }
+  h1 span { font-weight: 500; }
+  .subtitle { margin-top: 8px; font-size: 13px; color: var(--night-soft); font-weight: 300; }
+
+  .screen { display: none; width: 100%; max-width: 480px; }
+  .screen.active { display: block; }
+
+  .card {
+    background: var(--surface); border-radius: var(--radius);
+    padding: 28px 24px; margin-bottom: 16px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+  }
+
+  .rule-list { display: flex; flex-direction: column; gap: 12px; margin: 4px 0 26px; }
+  .rule-item { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.7; }
+  .rule-num {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--accent-bg); color: var(--accent);
+    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+  }
+
+  .btn {
+    display: block; width: 100%; padding: 15px;
+    background: var(--accent); color: white; border: none; border-radius: 12px;
+    font-size: 15px; font-weight: 500; letter-spacing: 0.05em; text-align: center; text-decoration: none;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .btn:active { transform: scale(0.98); opacity: 0.9; }
+  .btn:disabled { opacity: 0.4; cursor: default; }
+  .btn-ghost {
+    background: transparent; color: var(--ink-soft);
+    font-size: 13px; padding: 12px; margin-top: 8px; border: 1px solid #DDD2C0;
+  }
+  .btn-row { display: flex; gap: 8px; }
+  .btn-row .btn { margin-top: 8px; }
+  .night-btns .btn-ghost { color: var(--night-ink); border-color: rgba(239,230,212,0.35); }
+
+  .last { margin-top: 14px; font-size: 12px; color: var(--ink-soft); text-align: center; }
+  .last a { color: var(--accent); }
+  .today-box { background: var(--soft); border-radius: 12px; padding: 14px; margin-bottom: 14px; font-size: 13px; color: var(--ink-soft); text-align: center; }
+  .today-box b { color: var(--accent); font-weight: 500; }
+
+  /* JAR */
+  .jar-intro { width: 120px; margin: 0 auto 14px; display: block; }
+  .jar-svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .jar-svg .grain { transition: transform 0.9s cubic-bezier(.3,.6,.3,1), opacity 0.4s; }
+  .jar-svg .tw { animation: twinkle 3.2s ease-in-out infinite alternate; }
+  .jar-svg .tw2 { animation: twinkle 4.4s ease-in-out infinite alternate-reverse; }
+  @keyframes twinkle { from { opacity: 1; } to { opacity: 0.55; } }
+
+  /* BREATH */
+  .breath-wrap { text-align: center; padding: 36px 24px 30px; }
+  .breath-circle {
+    width: 150px; height: 150px; margin: 6px auto 26px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 45%, #FFF8E8 0%, var(--accent-bg) 70%);
+    border: 2px solid var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent); font-size: 15px;
+    transform: scale(0.7);
+    transition: transform 4s ease-in-out;
+  }
+  .breath-circle.in { transform: scale(1.05); }
+  .breath-count { font-family: 'DM Sans', sans-serif; font-size: 12px; letter-spacing: 0.15em; color: var(--dim); margin-bottom: 8px; }
+  .breath-text { font-size: 14px; color: var(--ink-soft); min-height: 48px; }
+
+  /* WRITE */
+  .write-jar { width: 110px; margin: 0 auto 6px; }
+  .grain-count { text-align: center; font-size: 12px; color: var(--accent); margin-bottom: 14px; min-height: 18px; }
+  .steps { display: flex; gap: 6px; justify-content: center; margin-bottom: 14px; }
+  .steps i { width: 26px; height: 4px; border-radius: 2px; background: #E6DCCB; }
+  .steps i.on { background: var(--accent); }
+  .step-no { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; color: var(--accent); text-transform: uppercase; margin-bottom: 4px; }
+  .label { font-size: 16px; font-weight: 500; margin-bottom: 4px; }
+  .hint { font-size: 12px; color: var(--ink-soft); margin-bottom: 12px; }
+  textarea, input[type=text] {
+    width: 100%; border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 14px; font-size: 16px; font-family: inherit; background: #FFFEFB;
+    resize: vertical; outline: none; line-height: 1.7; color: var(--ink);
+  }
+  textarea:focus, input[type=text]:focus { border-color: var(--accent); background: white; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+  .chips button {
+    font-size: 13px; padding: 8px 14px; border-radius: 999px; min-height: 36px;
+    border: 1px solid var(--line); background: white; color: var(--ink-soft);
+  }
+  .chips button.on { background: var(--accent-bg); border-color: var(--accent); color: var(--ink); }
+  .chip-q { font-size: 13px; line-height: 1.8; background: var(--soft); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; }
+  .chip-q:empty { display: none; }
+  .why-label { font-size: 13px; font-weight: 500; margin: 18px 0 2px; }
+  .why-label small { font-weight: 400; color: var(--dim); }
+  .put-btn { margin-top: 20px; }
+
+  /* RESULT */
+  .night-card {
+    position: relative; overflow: hidden; color: var(--night-ink);
+    background: radial-gradient(120% 80% at 50% 0%, #3C3A5C 0%, #24243B 60%, #1C1D30 100%);
+    border-radius: 18px; padding: 26px 22px 24px; margin-bottom: 16px; text-align: center;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.35);
+    animation: rise 0.9s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .night-card::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0.7;
+    background:
+      radial-gradient(1.5px 1.5px at 12% 18%, white 50%, transparent 51%),
+      radial-gradient(1px 1px at 80% 12%, white 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 88% 40%, white 50%, transparent 51%),
+      radial-gradient(1px 1px at 22% 46%, white 50%, transparent 51%),
+      radial-gradient(1px 1px at 64% 22%, white 50%, transparent 51%);
+  }
+  .nc-date { position: relative; font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.18em; opacity: 0.75; margin-bottom: 6px; }
+  .nc-title { position: relative; font-family: 'Noto Serif JP', serif; font-size: 20px; letter-spacing: 0.06em; margin-bottom: 10px; }
+  .result-jar { position: relative; width: 170px; margin: 0 auto 14px; }
+  .nc-stats { position: relative; display: flex; gap: 8px; }
+  .nc-stats div { flex: 1; background: rgba(255,255,255,0.08); border-radius: 10px; padding: 8px 4px; }
+  .nc-stats b { display: block; font-family: 'DM Sans', sans-serif; font-size: 22px; font-weight: 500; color: #F2CC88; }
+  .nc-stats span { font-size: 11px; opacity: 0.8; }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+  .sec-label {
+    font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .sec-title { font-size: 13px; color: var(--ink-soft); margin-bottom: 10px; }
+  .good { display: flex; gap: 12px; border-top: 1px solid var(--line); padding: 14px 0; }
+  .good:first-child { border-top: none; padding-top: 2px; }
+  .good-dot {
+    width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0; margin-top: 2px;
+    background: radial-gradient(circle at 40% 40%, #FFE9B8 0%, #E3AE5C 60%, #C08A3E 100%);
+    box-shadow: 0 0 10px rgba(232,180,95,0.6);
+    color: #5B3F14; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .good-text { font-size: 15px; line-height: 1.8; white-space: pre-wrap; word-break: break-word; }
+  .good-why { font-size: 13px; color: var(--ink-soft); margin-top: 4px; white-space: pre-wrap; word-break: break-word; }
+  .good-why::before { content: 'なぜ？ '; color: var(--accent); }
+  .msg-card { border-top: 3px solid var(--accent); }
+  .message { font-family: 'Noto Serif JP', serif; font-size: 16px; line-height: 2; }
+
+  .reveal-rest { opacity: 0; transform: translateY(10px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal-rest.show { opacity: 1; transform: none; }
+
+  /* SESSION / SHARE */
+  .session-card {
+    background: #3A3550; color: white; border-radius: var(--radius);
+    padding: 26px 24px; margin-bottom: 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  }
+  .session-eyebrow { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; opacity: 0.7; margin-bottom: 6px; }
+  .session-title { font-size: 18px; font-weight: 500; margin-bottom: 10px; }
+  .session-lead { font-size: 13px; line-height: 1.9; opacity: 0.9; margin-bottom: 16px; }
+  .session-btn { background: #06C755; color: white; }
+  .session-contact { font-size: 12px; text-align: center; opacity: 0.85; margin-top: 10px; }
+
+  .share-title { font-size: 13px; color: var(--ink-soft); text-align: center; margin-bottom: 12px; }
+  .share-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .share-btn { border: none; border-radius: 10px; padding: 12px 4px; font-size: 12px; color: white; }
+  .share-x { background: #1C1C1C; }
+  .share-line { background: #06C755; }
+  .share-threads { background: #555; }
+  .share-copy { background: #F1EBE0; color: var(--ink); }
+  .share-toast { text-align: center; font-size: 12px; color: var(--accent); margin-top: 8px; min-height: 18px; }
+
+  /* JOURNAL */
+  .list-title { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .list-sub { font-size: 12px; color: var(--ink-soft); margin-bottom: 16px; }
+  .stats { display: flex; gap: 8px; margin-bottom: 16px; }
+  .stat { flex: 1; background: var(--soft); border-radius: 10px; padding: 10px 4px; text-align: center; }
+  .stat b { display: block; font-family: 'DM Sans', sans-serif; font-size: 20px; font-weight: 500; }
+  .stat span { font-size: 11px; color: var(--ink-soft); }
+  .pick-box {
+    background: linear-gradient(160deg, #2E2D48, #3E3858); color: var(--night-ink);
+    border-radius: 14px; padding: 18px; margin: 10px 0 20px; text-align: center;
+    animation: rise 0.6s ease both;
+  }
+  .pick-box:empty { display: none; }
+  .pick-date { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; opacity: 0.7; margin-bottom: 6px; }
+  .pick-text { font-family: 'Noto Serif JP', serif; font-size: 16px; line-height: 1.9; white-space: pre-wrap; word-break: break-word; }
+  .pick-why { font-size: 12px; opacity: 0.8; margin-top: 6px; white-space: pre-wrap; word-break: break-word; }
+  .pick-lead { font-size: 12px; opacity: 0.75; margin-top: 10px; }
+  .entry { border-top: 1px solid var(--line); padding: 14px 0; }
+  .entry:first-child { border-top: none; padding-top: 0; }
+  .entry-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+  .entry-date { font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--accent); font-weight: 500; text-decoration: none; }
+  .entry-n { font-size: 11px; color: var(--dim); }
+  .entry-item { font-size: 13px; line-height: 1.7; padding-left: 14px; position: relative; word-break: break-word; }
+  .entry-item::before { content: ''; position: absolute; left: 2px; top: 0.75em; width: 6px; height: 6px; border-radius: 50%; background: #E3AE5C; }
+  .entry-item small { color: var(--ink-soft); font-size: 12px; }
+  .empty { font-size: 13px; color: var(--ink-soft); text-align: center; padding: 20px 0; }
+
+  /* MORE GAMES */
+  .more-games { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .more-games a {
+    display: block; text-decoration: none; color: var(--ink); font-size: 13px;
+    background: var(--soft); border-radius: 10px; padding: 10px 12px; line-height: 1.5;
+  }
+  .more-games a small { display: block; font-size: 11px; color: var(--ink-soft); }
+  .more-mini { margin-top: 14px; font-size: 12px; text-align: center; color: var(--ink-soft); line-height: 2; }
+  .more-mini a { color: var(--accent); margin: 0 4px; }
+
+  .note { font-size: 11px; color: var(--night-soft); line-height: 1.8; margin: 4px 4px 18px; }
+
+  .fade-in { animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Three good things</div>
+  <h1>KoKoRo <span>今日の3つのよかった</span></h1>
+  <p class="subtitle">寝る前に、今日よかったことを3つだけ。<br>小さな光の粒を、瓶にためていきましょう</p>
+</header>
+
+<!-- INTRO -->
+<div class="screen active" id="screen-intro">
+  <div class="card fade-in">
+    <div class="jar-intro" id="intro-jar"></div>
+    <div class="rule-list">
+      <div class="rule-item"><div class="rule-num">1</div><div>ふとんに入る前に、3回ゆっくり呼吸をして、今日一日をそっとふり返ります。</div></div>
+      <div class="rule-item"><div class="rule-num">2</div><div>今日あった「よかったこと」を3つ書きます。おいしかった、空がきれいだった…<b style="font-weight:500">どんなに小さなことでも大丈夫</b>。</div></div>
+      <div class="rule-item"><div class="rule-num">3</div><div>書けそうなら「それがあったのは、なぜ？」も添えてみます（書かなくてもOK）。</div></div>
+      <div class="rule-item"><div class="rule-num">4</div><div>ひとつ書くたびに、光の粒がひとつ瓶に入ります。毎晩つづけると、瓶が少しずつ満ちていきます。</div></div>
+    </div>
+    <div id="today-area"></div>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="showJournal()">瓶の記録</button>
+    </div>
+    <p class="last" id="last"></p>
+    <p class="more-mini"></p>
+  </div>
+</div>
+
+<!-- BREATH -->
+<div class="screen" id="screen-breath">
+  <div class="card breath-wrap fade-in">
+    <div class="breath-count" id="breath-count">1 / 3</div>
+    <div class="breath-circle" id="breath-circle">吸って</div>
+    <p class="breath-text" id="breath-text">鼻からゆっくり吸って、<br>口から細く長く吐きます。</p>
+    <button class="btn btn-ghost" onclick="skipBreath()">呼吸をとばす</button>
+  </div>
+</div>
+
+<!-- WRITE -->
+<div class="screen" id="screen-write">
+  <div class="card fade-in">
+    <div class="write-jar" id="write-jar"></div>
+    <p class="grain-count" id="grain-count"></p>
+    <div class="steps" id="steps"></div>
+    <div class="step-no" id="step-no">Good thing 1</div>
+    <p class="label" id="w-label">今日よかったこと、ひとつめ</p>
+    <p class="hint">どんなに小さくても大丈夫。思いつかないときは、ヒントをタップしてみてください。</p>
+    <div class="chips" id="hint-chips"></div>
+    <p class="chip-q" id="chip-q"></p>
+    <textarea id="w-text" rows="3" maxlength="200" placeholder="例：帰り道の夕焼けが、きれいだった"></textarea>
+    <p class="why-label">それがあったのは、なぜ？ <small>（書かなくても大丈夫）</small></p>
+    <p class="hint">自分がしたこと、だれかのおかげ、たまたま…どれでも。</p>
+    <input type="text" id="w-why" maxlength="120" placeholder="例：いつもより少し早く、仕事を切りあげたから">
+    <button class="btn put-btn" id="put-btn" onclick="putGrain()" disabled>瓶に入れる</button>
+    <button class="btn btn-ghost" id="close-btn" onclick="finishWrite()" hidden>ここまでで瓶をとじる</button>
+    <div class="btn-row">
+      <button class="btn btn-ghost" id="back-btn" onclick="prevItem()">ひとつ前へ</button>
+      <button class="btn btn-ghost" onclick="goHome()">やめる</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div class="screen" id="screen-result">
+  <div class="night-card" id="night-card">
+    <div class="nc-date" id="nc-date"></div>
+    <div class="nc-title" id="nc-title">今日の光の瓶</div>
+    <div class="result-jar" id="result-jar"></div>
+    <div class="nc-stats">
+      <div><b id="r-total">0</b><span>瓶の中の光</span></div>
+      <div><b id="r-streak">0</b><span>連続した夜</span></div>
+      <div><b id="r-days">0</b><span>書いた夜</span></div>
+    </div>
+  </div>
+
+  <div class="reveal-rest" id="reveal-rest">
+    <div class="card">
+      <div class="sec-label">Good things</div>
+      <div class="sec-title" id="goods-title">今日の3つのよかった</div>
+      <div id="r-goods"></div>
+    </div>
+
+    <div class="card msg-card">
+      <div class="sec-label">Message</div>
+      <div class="sec-title">おやすみ前の、ひとこと</div>
+      <p class="message" id="r-message"></p>
+    </div>
+
+    <div class="session-card">
+      <div class="session-eyebrow">KoKoRoBeing</div>
+      <div class="session-title">「よかった」に気づく力を、いっしょに育てませんか</div>
+      <p class="session-lead">人に振り回されて疲れていると、よかったことは、するりと見えなくなってしまいます。あなたが本当はなにに安心し、なにを大切にしたいのか。セッションでは、あなたの声をじっくり聴きながら一緒にさがしていきます。</p>
+      <a class="btn session-btn" id="line-btn" target="_blank" rel="noopener">LINEで友だち追加する</a>
+      <p class="session-contact">セッションのご案内は <b>@KoKoRoBeing</b> まで</p>
+    </div>
+
+    <div class="card">
+      <p class="share-title">今日の3つのよかったをシェアする</p>
+      <div class="share-grid">
+        <button class="share-btn share-x" onclick="shareTo('x')">X</button>
+        <button class="share-btn share-line" onclick="shareTo('line')">LINE</button>
+        <button class="share-btn share-threads" onclick="shareTo('threads')">Threads</button>
+        <button class="share-btn share-copy" onclick="copyShare()">コピー</button>
+      </div>
+      <p class="share-toast" id="share-toast"></p>
+    </div>
+
+    <div class="card"><p class="share-title">ほかの潜在意識ゲーム</p><div class="more-games"></div></div>
+
+    <p class="note">※これは、自分の気持ちをふり返るためのセルフワークです。占いや心理検査・診断ではありません。よかったことが思いつかない夜があっても大丈夫。つらい気持ちや眠れない日が続くときは、無理をせず専門家にも相談してください。</p>
+
+    <div class="night-btns">
+      <button class="btn" onclick="startFlow('append')">今日の瓶に書きたす</button>
+      <div class="btn-row">
+        <button class="btn btn-ghost" onclick="showJournal()">瓶の記録</button>
+        <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JOURNAL -->
+<div class="screen" id="screen-journal">
+  <div class="card fade-in">
+    <p class="list-title">瓶の記録</p>
+    <p class="list-sub">この端末の中だけに保存されています</p>
+    <div class="stats" id="stats"></div>
+    <button class="btn" id="pick-btn" onclick="pickOne()">瓶からひとつ取り出す</button>
+    <div class="pick-box" id="pick-box"></div>
+    <div id="journal"></div>
+  </div>
+  <div class="night-btns">
+    <button class="btn" onclick="goHome()">はじめに戻る</button>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="clearJournal()">記録を消す</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const LINE_URL = 'https://lin.ee/v6xlqGl';
+const SHARE_URL = 'https://sakurajpau.github.io/thought-dump-game/goodthings.html';
+const STORE = 'kokoro-goodthings-v1';
+
+const HINTS = [
+  { k: '食べたもの', q: 'おいしかったもの、あたたかい飲みもの、だれかが作ってくれたものは？', ph: '例：お昼のおにぎりが、ちょうどいい塩かげんだった' },
+  { k: '空', q: '見上げた空の色、光、風、月や星。ふと目に入った景色は？', ph: '例：朝、窓をあけたら空が高かった' },
+  { k: 'ことば', q: 'うれしかったひとこと、だれかの「ありがとう」、自分にかけたことばは？', ph: '例：コンビニの店員さんの「おつかれさまです」' },
+  { k: 'からだ', q: 'ほっとした瞬間、お風呂やふとんの気持ちよさ、からだが楽だったときは？', ph: '例：お風呂で肩までつかったら、ふうっと力がぬけた' },
+  { k: 'できたこと', q: '小さくても、できたこと・やめられたこと・断れたことは？', ph: '例：気がすすまない誘いを、やんわり断れた' }
+];
+const ORD = ['ひとつめ', 'ふたつめ', 'みっつめ'];
+const GRAIN_COLORS = ['#FFE7B0', '#F6D58E', '#EDBE6A', '#E0A54F', '#FFF3D6'];
+
+const MESSAGES = {
+  first: [
+    '今夜、はじめての光が瓶に入りました。よかったことをさがす目は、使うほどにやわらかく育っていきます。今日一日、ほんとうにおつかれさまでした。',
+    'どんなに小さなことでも、「よかった」と気づけたこと。それ自体が、あなたが自分を大切にしはじめたしるしです。今夜はこの光を胸に、ゆっくり休んでくださいね。'
+  ],
+  some: [
+    '一日の終わりに、だれかのためではなく、自分のための時間をとれましたね。瓶の中の光は、あなたの毎日に、ちゃんと小さな幸せがあった証です。',
+    'しんどい日でも、光の粒はちゃんと見つかります。それに気づけるあなたの心は、思っているよりずっとしなやかです。おやすみなさい。',
+    '「よかった」を書きとめるたびに、心はほっとできる場所の地図をつくっていきます。明日の朝、少しだけ軽く目ざめられますように。'
+  ],
+  streak: [
+    '夜がつながってきましたね。続けていること、それだけで十分すごいことです。瓶の光が増えるほど、人の気分にゆれても、もどってこられる場所ができていきます。',
+    'こつこつ重ねてきた光が、瓶の中でやさしく灯っています。うまくいかない日があっても、この瓶はあなたの味方です。今夜もよく眠れますように。'
+  ],
+  gap: [
+    'ひさしぶりの夜ですね。あいだがあいても、瓶はちゃんと待っていました。また書きはじめられたこと、それがいちばんの「よかった」かもしれません。'
+  ]
+};
+
+let state = { mode: 'new', items: [], idx: 0, base: 0, chip: -1 };
+
+function load() {
+  try {
+    const d = JSON.parse(localStorage.getItem(STORE));
+    return d && d.days ? d : { days: {} };
+  } catch (e) { return { days: {} }; }
+}
+function save(data) {
+  try { localStorage.setItem(STORE, JSON.stringify(data)); } catch (e) {}
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+function pad(n) { return String(n).padStart(2, '0'); }
+function dayKey(d) { d = d || new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
+function keyToDate(k) { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); }
+function fmtKey(k) { const d = keyToDate(k); return `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`; }
+function sortedKeys(data) { return Object.keys(data.days).filter(k => (data.days[k].items || []).length).sort().reverse(); }
+function totalGrains(data) { return sortedKeys(data).reduce((n, k) => n + data.days[k].items.length, 0); }
+function streakOf(data, fromKey) {
+  const keys = new Set(sortedKeys(data));
+  const d = fromKey ? keyToDate(fromKey) : new Date();
+  if (!fromKey && !keys.has(dayKey(d))) d.setDate(d.getDate() - 1);
+  let n = 0;
+  while (keys.has(dayKey(d))) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function hash(s) { let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* JAR (SVG) */
+const COLS = 11, ROWS = 15, CAP = COLS * ROWS;
+function rand(i, s) { const x = Math.sin(i * 12.9898 + s * 78.233) * 43758.5453; return x - Math.floor(x); }
+function grainPos(i) {
+  const slot = i % CAP;
+  const row = Math.floor(slot / COLS);
+  const col = (slot * 7 + row * 3) % COLS;
+  const x = 52 + col * 9.6 + (row % 2 ? 4 : 0) + (rand(i, 1) - 0.5) * 4;
+  const y = 236 - row * 9.2 + (rand(i, 2) - 0.5) * 3;
+  const r = 2.8 + rand(i, 3) * 1.6;
+  return { x: Math.min(150, Math.max(50, x)), y, r, c: GRAIN_COLORS[Math.floor(rand(i, 4) * GRAIN_COLORS.length)] };
+}
+function jarSVG(count, id) {
+  const shown = Math.min(count, CAP);
+  let grains = '';
+  for (let i = 0; i < shown; i++) {
+    const p = grainPos(i);
+    const tw = i % 3 === 0 ? ' tw' : i % 3 === 1 ? ' tw2' : '';
+    grains += `<circle class="grain${tw}" data-i="${i}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.r.toFixed(1)}" fill="${p.c}"/>`;
+  }
+  const glow = Math.min(0.55, 0.08 + count * 0.004);
+  return `<svg class="jar-svg" viewBox="0 0 200 260" role="img" aria-label="光の粒が${count}こ入った瓶">
+    <defs>
+      <filter id="${id}-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <radialGradient id="${id}-glow" cx="50%" cy="70%" r="60%"><stop offset="0%" stop-color="#FFD58A" stop-opacity="${glow}"/><stop offset="100%" stop-color="#FFD58A" stop-opacity="0"/></radialGradient>
+      <clipPath id="${id}-clip"><path d="M72 46c0 8-28 14-28 38v138c0 12 9 20 21 20h70c12 0 21-8 21-20V84c0-24-28-30-28-38z"/></clipPath>
+    </defs>
+    <ellipse cx="100" cy="180" rx="95" ry="80" fill="url(#${id}-glow)"/>
+    <g clip-path="url(#${id}-clip)" filter="url(#${id}-blur)" class="grains">${grains}</g>
+    <path d="M70 34h60v12c0 8 30 14 30 38v138c0 14-10 24-24 24H64c-14 0-24-10-24-24V84c0-24 30-30 30-38z" fill="rgba(255,255,255,0.07)" stroke="#E9DCC3" stroke-opacity="0.75" stroke-width="2.2"/>
+    <path d="M52 96c-2 30-2 80 0 120" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <rect x="64" y="18" width="72" height="18" rx="5" fill="#C08A3E"/>
+    <rect x="64" y="18" width="72" height="6" rx="3" fill="#D9A65C"/>
+    <path d="M70 40h60" stroke="#E9DCC3" stroke-opacity="0.5" stroke-width="1.5"/>
+  </svg>`;
+}
+function renderJar(elId, count, animateFrom) {
+  const el = document.getElementById(elId);
+  el.innerHTML = jarSVG(count, elId);
+  if (animateFrom == null || animateFrom >= count) return;
+  el.querySelectorAll('.grain').forEach(c => {
+    const i = +c.dataset.i;
+    if (i < animateFrom) return;
+    const x = +c.getAttribute('cx'), y = +c.getAttribute('cy');
+    c.style.transition = 'none';
+    c.style.opacity = '0';
+    c.style.transform = `translate(${(100 - x).toFixed(1)}px, ${(6 - y).toFixed(1)}px)`;
+    void c.getBoundingClientRect();
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      c.style.transition = '';
+      c.style.transitionDelay = ((i - animateFrom) * 0.18) + 's';
+      c.style.opacity = '1';
+      c.style.transform = 'translate(0px, 0px)';
+    }));
+  });
+}
+
+/* INTRO */
+function renderIntro() {
+  const data = load();
+  const today = data.days[dayKey()];
+  const total = totalGrains(data);
+  renderJar('intro-jar', total);
+  const area = document.getElementById('today-area');
+  if (today && today.items.length) {
+    area.innerHTML = `<div class="today-box">今夜の分は、もう瓶に入っています（<b>${today.items.length}つ</b>）。</div>
+      <button class="btn" onclick="openDay('${dayKey()}')">今日の瓶を見る</button>
+      <div class="btn-row">
+        <button class="btn btn-ghost" onclick="startFlow('append')">書きたす</button>
+        <button class="btn btn-ghost" onclick="startFlow('over')">書きなおす</button>
+      </div>`;
+  } else {
+    area.innerHTML = `<button class="btn" onclick="startFlow('new')">今日をふり返る</button>`;
+  }
+  document.getElementById('last').textContent = total
+    ? `瓶の中の光：${total}粒　／　連続：${streakOf(data)}日`
+    : '';
+}
+function goHome() { clearBreath(); renderIntro(); showScreen('screen-intro'); }
+
+/* BREATH */
+let breathTimers = [];
+function clearBreath() { breathTimers.forEach(clearTimeout); breathTimers = []; }
+function startFlow(mode) {
+  if (mode === 'over') {
+    if (!confirm('今日の瓶に入れた分を消して、書きなおしますか？')) return;
+  }
+  const data = load();
+  const todayN = (data.days[dayKey()] || { items: [] }).items.length;
+  state = { mode, items: [], idx: 0, chip: -1, base: totalGrains(data) - (mode === 'over' ? todayN : 0) };
+  if (mode === 'append') return goWrite();
+  startBreath();
+}
+function startBreath() {
+  clearBreath();
+  showScreen('screen-breath');
+  const circle = document.getElementById('breath-circle');
+  const count = document.getElementById('breath-count');
+  const text = document.getElementById('breath-text');
+  circle.classList.remove('in');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const IN = reduced ? 1500 : 4000, OUT = reduced ? 1500 : 5000;
+  let t = 300;
+  for (let i = 0; i < 3; i++) {
+    breathTimers.push(setTimeout(() => {
+      count.textContent = `${i + 1} / 3`;
+      circle.textContent = '吸って';
+      circle.style.transitionDuration = IN + 'ms';
+      circle.classList.add('in');
+      text.innerHTML = i === 0 ? '鼻からゆっくり吸って、<br>口から細く長く吐きます。' : i === 1 ? '今日一日、よくがんばりましたね。<br>肩の力を、ふっとぬいて。' : '朝から今までの時間を、<br>ゆっくり思いうかべます。';
+    }, t));
+    t += IN;
+    breathTimers.push(setTimeout(() => {
+      circle.textContent = '吐いて';
+      circle.style.transitionDuration = OUT + 'ms';
+      circle.classList.remove('in');
+    }, t));
+    t += OUT;
+  }
+  breathTimers.push(setTimeout(goWrite, t + 200));
+}
+function skipBreath() { clearBreath(); goWrite(); }
+
+/* WRITE */
+function goWrite() {
+  clearBreath();
+  renderJar('write-jar', state.base + state.items.length);
+  renderItem();
+  showScreen('screen-write');
+}
+function renderItem() {
+  const i = state.idx;
+  const it = state.items[i] || { text: '', why: '' };
+  document.getElementById('steps').innerHTML = [0, 1, 2].map(n => `<i class="${n <= i ? 'on' : ''}"></i>`).join('');
+  document.getElementById('step-no').textContent = 'Good thing ' + (i + 1);
+  document.getElementById('w-label').textContent = (state.mode === 'append' ? '書きたす「よかった」、' : '今日よかったこと、') + ORD[i];
+  document.getElementById('w-text').value = it.text;
+  document.getElementById('w-why').value = it.why;
+  state.chip = -1;
+  renderChips();
+  updateWriteButtons();
+}
+function renderChips() {
+  document.getElementById('hint-chips').innerHTML = HINTS.map((h, n) =>
+    `<button type="button" class="${state.chip === n ? 'on' : ''}" aria-pressed="${state.chip === n}" onclick="pickHint(${n})">${h.k}</button>`).join('');
+  const h = HINTS[state.chip];
+  document.getElementById('chip-q').textContent = h ? h.q : '';
+  document.getElementById('w-text').placeholder = h ? h.ph : '例：帰り道の夕焼けが、きれいだった';
+}
+function pickHint(n) {
+  state.chip = state.chip === n ? -1 : n;
+  renderChips();
+}
+function updateWriteButtons() {
+  const has = document.getElementById('w-text').value.trim().length > 0;
+  document.getElementById('put-btn').disabled = !has;
+  document.getElementById('put-btn').textContent = state.items[state.idx] ? 'なおして次へ' : '瓶に入れる';
+  document.getElementById('back-btn').disabled = state.idx === 0;
+  document.getElementById('close-btn').hidden = !(state.items.length >= 1 && state.idx < 3);
+  const n = state.base + state.items.length;
+  document.getElementById('grain-count').textContent = n ? `瓶の中の光：${n}粒` : 'まだ瓶はからっぽ。最初の光を入れましょう';
+}
+document.addEventListener('input', ev => {
+  if (ev.target.id === 'w-text') updateWriteButtons();
+});
+let putLock = false;
+function putGrain() {
+  if (putLock) return;
+  const text = document.getElementById('w-text').value.trim();
+  if (!text) return;
+  const why = document.getElementById('w-why').value.trim();
+  const isNew = !state.items[state.idx];
+  state.items[state.idx] = { text, why };
+  const n = state.base + state.items.length;
+  if (isNew) renderJar('write-jar', n, n - 1);
+  updateWriteButtons();
+  putLock = true;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setTimeout(() => {
+    putLock = false;
+    if (state.idx >= 2) return finishWrite();
+    state.idx++;
+    renderItem();
+    document.getElementById('w-text').focus({ preventScroll: true });
+  }, isNew && !reduced ? 1000 : 150);
+}
+function prevItem() {
+  if (state.idx === 0) return;
+  state.idx--;
+  renderItem();
+}
+function finishWrite() {
+  const cur = document.getElementById('w-text').value.trim();
+  if (cur && state.idx < 3) state.items[state.idx] = { text: cur, why: document.getElementById('w-why').value.trim() };
+  const items = state.items.filter(Boolean);
+  if (!items.length) return;
+  const data = load();
+  const k = dayKey();
+  const prev = data.days[k] && state.mode === 'append' ? data.days[k].items : [];
+  data.days[k] = { items: prev.concat(items), t: Date.now() };
+  save(data);
+  openDay(k, true);
+}
+
+/* RESULT */
+function pickMessage(data, k) {
+  const total = totalGrains(data);
+  const streak = streakOf(data, k);
+  const keys = sortedKeys(data);
+  const pos = keys.indexOf(k);
+  const prevKey = keys[pos + 1];
+  let list;
+  if (total <= data.days[k].items.length) list = MESSAGES.first;
+  else if (streak >= 3) list = MESSAGES.streak;
+  else if (prevKey && (keyToDate(k) - keyToDate(prevKey)) / 86400000 > 7) list = MESSAGES.gap;
+  else list = MESSAGES.some;
+  return list[hash(k) % list.length];
+}
+function openDay(k, animateFrom) {
+  const data = load();
+  const day = data.days[k];
+  if (!day || !day.items.length) return goHome();
+  const total = totalGrains(data);
+  const isToday = k === dayKey();
+  document.getElementById('nc-date').textContent = (isToday ? 'TONIGHT · ' : '') + fmtKey(k);
+  document.getElementById('nc-title').textContent = isToday ? '今夜の光の瓶' : `${fmtKey(k)} の光`;
+  document.getElementById('r-total').textContent = total;
+  document.getElementById('r-streak').textContent = streakOf(data, isToday ? null : k);
+  document.getElementById('r-days').textContent = sortedKeys(data).length;
+  document.getElementById('goods-title').textContent = isToday
+    ? (day.items.length === 3 ? '今日の3つのよかった' : `今日の${day.items.length}つのよかった`)
+    : `${fmtKey(k)} のよかった`;
+  document.getElementById('r-goods').innerHTML = day.items.map((it, i) =>
+    `<div class="good"><span class="good-dot">${i + 1}</span><div><div class="good-text">${esc(it.text)}</div>${it.why ? `<div class="good-why">${esc(it.why)}</div>` : ''}</div></div>`).join('');
+  document.getElementById('r-message').textContent = pickMessage(data, k);
+  document.getElementById('share-toast').textContent = '';
+
+  const card = document.getElementById('night-card');
+  card.style.animation = 'none'; void card.offsetWidth; card.style.animation = '';
+  const rest = document.getElementById('reveal-rest');
+  rest.classList.remove('show');
+  showScreen('screen-result');
+  const animate = animateFrom === true;
+  renderJar('result-jar', total, animate ? Math.max(0, total - day.items.length) : null);
+  setTimeout(() => rest.classList.add('show'), animate ? 900 : 80);
+}
+
+/* JOURNAL */
+function showJournal() {
+  const data = load();
+  const keys = sortedKeys(data);
+  document.getElementById('stats').innerHTML =
+    `<div class="stat"><b>${keys.length}</b><span>書いた夜</span></div>` +
+    `<div class="stat"><b>${totalGrains(data)}</b><span>瓶の中の光</span></div>` +
+    `<div class="stat"><b>${streakOf(data)}</b><span>連続した夜</span></div>`;
+  document.getElementById('pick-btn').disabled = !keys.length;
+  document.getElementById('pick-box').innerHTML = '';
+  document.getElementById('journal').innerHTML = keys.length
+    ? keys.map(k => {
+        const its = data.days[k].items;
+        return `<div class="entry">
+          <div class="entry-head"><a href="#" class="entry-date" onclick="openDay('${k}');return false;">${fmtKey(k)}</a><span class="entry-n">${its.length}粒</span></div>
+          ${its.map(it => `<div class="entry-item">${esc(it.text)}${it.why ? `<br><small>なぜ？ ${esc(it.why)}</small>` : ''}</div>`).join('')}
+        </div>`;
+      }).join('')
+    : '<p class="empty">まだ瓶はからっぽです。<br>今夜の「よかった」から、はじめてみましょう。</p>';
+  showScreen('screen-journal');
+}
+let lastPick = '';
+function pickOne() {
+  const data = load();
+  const all = [];
+  sortedKeys(data).forEach(k => data.days[k].items.forEach((it, i) => all.push({ k, i, it })));
+  if (!all.length) return;
+  const past = all.filter(a => a.k !== dayKey());
+  let pool = past.length ? past : all;
+  if (pool.length > 1) pool = pool.filter(a => a.k + a.i !== lastPick);
+  const a = pool[Math.floor(Math.random() * pool.length)];
+  lastPick = a.k + a.i;
+  const box = document.getElementById('pick-box');
+  box.style.animation = 'none'; void box.offsetWidth; box.style.animation = '';
+  box.innerHTML = `<div class="pick-date">${fmtKey(a.k)} の光</div>
+    <div class="pick-text">${esc(a.it.text)}</div>
+    ${a.it.why ? `<div class="pick-why">なぜ？ ${esc(a.it.why)}</div>` : ''}
+    <div class="pick-lead">あの日のあなたにも、ちゃんと「よかった」がありました。</div>`;
+}
+function clearJournal() {
+  if (!sortedKeys(load()).length) return;
+  if (!confirm('瓶の中の光（これまでの記録）を、すべて消しますか？')) return;
+  save({ days: {} });
+  showJournal();
+}
+
+/* SHARE（本人が書いた内容は入れない） */
+function shareText() {
+  return '寝る前に、今日よかったことを3つだけ。光の粒を瓶にためる「KoKoRo 今日の3つのよかった」✨\n#KoKoRo今日の3つのよかった #KoKoRoBeing';
+}
+function shareTo(service) {
+  const text = encodeURIComponent(shareText());
+  const url = encodeURIComponent(SHARE_URL);
+  const links = {
+    x: `https://twitter.com/intent/tweet?text=${text}&url=${url}`,
+    line: `https://social-plugins.line.me/lineit/share?url=${url}&text=${text}`,
+    threads: `https://www.threads.net/intent/post?text=${text}%0A${url}`
+  };
+  window.open(links[service], '_blank', 'noopener');
+}
+function copyShare() {
+  const s = shareText() + '\n' + SHARE_URL;
+  const done = () => { document.getElementById('share-toast').textContent = 'コピーしました'; };
+  if (navigator.clipboard) navigator.clipboard.writeText(s).then(done, () => {});
+  else {
+    const t = document.createElement('textarea'); t.value = s; document.body.appendChild(t);
+    t.select(); document.execCommand('copy'); t.remove(); done();
+  }
+}
+
+(function init() {
+  const lb = document.getElementById('line-btn');
+  if (LINE_URL) lb.href = LINE_URL; else lb.style.display = 'none';
+  renderIntro();
+})();
+</script>
+<script src="games.js"></script>
+</body>
+</html>

@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KoKoRo エネルギーの出入り帳</title>
+<meta name="description" content="なにが自分を満たして、なにがすり減らしているのか。人・こと・場所・習慣を、ふたつの器に分けて棚卸しするセルフワークです。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KoKoRo エネルギーの出入り帳｜満たすもの・すり減らすものの棚卸し">
+<meta property="og:description" content="なにが自分を満たして、なにがすり減らしているのか。人・こと・場所・習慣を、ふたつの器に分けて棚卸しするセルフワークです。">
+<meta property="og:url" content="https://sakurajpau.github.io/thought-dump-game/energy.html">
+<meta property="og:image" content="https://sakurajpau.github.io/thought-dump-game/ogp-kokoro.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sakurajpau.github.io/thought-dump-game/energy.html">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --bg: #EDF3EF;
+    --surface: #FFFFFF;
+    --ink: #252A27;
+    --ink-soft: #636B66;
+    --dim: #8A928D;
+    --line: #DBE4DE;
+    --accent: #4E8A6A;
+    --accent-bg: #E3EFE8;
+    --deep: #2F5843;
+    --soft: #F4F8F5;
+    --drain: #B07C5A;
+    --drain-bg: #F4EAE2;
+    --radius: 16px;
+  }
+
+  body {
+    font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+    background: linear-gradient(180deg, #E5F0E9 0%, #F2F1EA 100%) fixed;
+    background-color: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 16px 60px;
+    line-height: 1.7;
+  }
+
+  button { font-family: inherit; color: inherit; cursor: pointer; }
+
+  header { text-align: center; margin-bottom: 28px; }
+  .eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; letter-spacing: 0.15em; color: var(--ink-soft);
+    text-transform: uppercase; margin-bottom: 10px;
+  }
+  h1 { font-size: 28px; font-weight: 300; letter-spacing: -0.01em; line-height: 1.3; }
+  h1 span { font-weight: 500; }
+  .subtitle { margin-top: 8px; font-size: 13px; color: var(--ink-soft); font-weight: 300; }
+
+  .screen { display: none; width: 100%; max-width: 480px; }
+  .screen.active { display: block; }
+
+  .card {
+    background: var(--surface); border-radius: var(--radius);
+    padding: 28px 24px; margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+
+  .rule-list { display: flex; flex-direction: column; gap: 12px; margin: 4px 0 26px; }
+  .rule-item { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.7; }
+  .rule-num {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--accent-bg); color: var(--accent);
+    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+  }
+
+  .btn {
+    display: block; width: 100%; padding: 15px;
+    background: var(--accent); color: white; border: none; border-radius: 12px;
+    font-size: 15px; font-weight: 500; letter-spacing: 0.05em; text-align: center; text-decoration: none;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .btn:active { transform: scale(0.98); opacity: 0.9; }
+  .btn:disabled { opacity: 0.4; cursor: default; }
+  .btn-ghost {
+    background: transparent; color: var(--ink-soft);
+    font-size: 13px; padding: 11px; margin-top: 8px; border: 1px solid #D0DAD4;
+  }
+  .btn-row { display: flex; gap: 8px; }
+  .btn-row .btn { margin-top: 8px; }
+
+  .last { margin-top: 14px; font-size: 12px; color: var(--ink-soft); text-align: center; }
+  .last a { color: var(--accent); }
+
+  .intro-art { display: flex; justify-content: center; gap: 14px; margin: 0 auto 18px; }
+  .intro-art svg { width: 56px; height: 72px; }
+
+  /* BREATH */
+  .breath-wrap { text-align: center; padding: 36px 24px 30px; }
+  .breath-circle {
+    width: 150px; height: 150px; margin: 6px auto 26px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, var(--accent-bg) 70%);
+    border: 2px solid var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent); font-size: 15px;
+    transform: scale(0.7);
+    transition: transform 4s ease-in-out;
+  }
+  .breath-circle.in { transform: scale(1.05); }
+  .breath-count { font-family: 'DM Sans', sans-serif; font-size: 12px; letter-spacing: 0.15em; color: var(--dim); margin-bottom: 8px; }
+  .breath-text { font-size: 14px; color: var(--ink-soft); min-height: 48px; }
+
+  /* STEPS */
+  .steps { display: flex; gap: 6px; justify-content: center; margin-bottom: 16px; }
+  .steps i { width: 26px; height: 4px; border-radius: 2px; background: #D2DDD6; }
+  .steps i.on { background: var(--accent); }
+  .step-no { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; color: var(--accent); text-transform: uppercase; margin-bottom: 4px; }
+  .label { font-size: 16px; font-weight: 500; margin-bottom: 4px; }
+  .hint { font-size: 12px; color: var(--ink-soft); margin-bottom: 14px; }
+  textarea, input[type=text] {
+    width: 100%; border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 14px; font-size: 16px; font-family: inherit; background: #FBFCFB;
+    resize: vertical; outline: none; line-height: 1.6;
+  }
+  textarea:focus, input[type=text]:focus { border-color: var(--accent); background: white; }
+
+  /* STEP 1: ADD */
+  .add-row { display: flex; gap: 8px; margin-bottom: 6px; }
+  .add-row input { flex: 1; min-width: 0; }
+  .add-row button {
+    flex-shrink: 0; border: none; border-radius: 12px; background: var(--accent); color: white;
+    font-size: 14px; padding: 0 16px; min-height: 48px;
+  }
+  .tpl-note { font-size: 12px; color: var(--accent); min-height: 18px; margin-bottom: 8px; }
+  .cat-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 6px 0 10px; }
+  .cat-tabs button {
+    border: 1px solid var(--line); background: white; border-radius: 10px; padding: 9px 2px;
+    font-size: 13px; color: var(--ink-soft);
+  }
+  .cat-tabs button.on { background: var(--accent); border-color: var(--accent); color: white; }
+  .cand { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+  .cand button {
+    font-size: 13px; padding: 8px 12px; border-radius: 999px; min-height: 38px;
+    border: 1px solid var(--line); background: white; color: var(--ink);
+  }
+  .cand button.added { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); }
+  .cand button.tpl { border-style: dashed; }
+  .picked-title { font-size: 13px; font-weight: 500; margin-bottom: 8px; display: flex; justify-content: space-between; }
+  .picked-title span { color: var(--accent); font-family: 'DM Sans', sans-serif; }
+  .picked { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; min-height: 30px; }
+  .picked .pk {
+    display: inline-flex; align-items: center; gap: 2px; font-size: 13px;
+    background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 3px 4px 3px 12px;
+    max-width: 100%;
+  }
+  .picked .pk span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .picked .pk button { border: none; background: none; width: 30px; height: 30px; font-size: 16px; color: var(--dim); flex-shrink: 0; }
+  .picked .empty-pk { font-size: 12px; color: var(--dim); }
+
+  /* VESSELS */
+  .vessels {
+    display: flex; justify-content: center; gap: 18px;
+    position: sticky; top: 0; z-index: 2; background: white;
+    padding: 10px 0 8px; margin: -6px 0 10px; border-bottom: 1px solid var(--line);
+  }
+  .vessel { text-align: center; width: 120px; }
+  .vessel svg { width: 92px; height: 118px; display: block; margin: 0 auto; }
+  .vessel-name { font-size: 12px; color: var(--ink-soft); }
+  .vessel-num { font-family: 'DM Sans', sans-serif; font-size: 18px; font-weight: 500; line-height: 1.2; }
+  .vessel.fill .vessel-num { color: var(--accent); }
+  .vessel.drain .vessel-num { color: var(--drain); }
+  .water-y { transition: transform 0.9s cubic-bezier(.3,.7,.3,1); }
+  .wave { animation: wave 3.2s linear infinite; }
+  .wave.b { animation-duration: 4.6s; opacity: 0.5; }
+  @keyframes wave { from { transform: translateX(-60px); } to { transform: translateX(0); } }
+
+  /* STEP 2: SORT */
+  .sort-item { border-top: 1px solid var(--line); padding: 14px 0; }
+  .sort-item:first-of-type { border-top: none; }
+  .sort-name { font-size: 15px; font-weight: 500; margin-bottom: 8px; word-break: break-all; }
+  .sort-name small { font-size: 11px; font-weight: 400; color: var(--dim); margin-left: 6px; }
+  .side-row, .amt-row { display: grid; gap: 6px; }
+  .side-row { grid-template-columns: 1fr 1fr 1fr; }
+  .amt-row { grid-template-columns: auto 1fr 1fr 1fr; align-items: center; margin-top: 6px; }
+  .amt-row[hidden] { display: none; }
+  .amt-row > span { font-size: 12px; color: var(--ink-soft); padding-right: 4px; }
+  .side-row button, .amt-row button {
+    border: 1px solid var(--line); background: white; border-radius: 10px;
+    font-size: 13px; min-height: 42px; padding: 4px 2px; color: var(--ink-soft);
+  }
+  .side-row button.on.fill { background: var(--accent); border-color: var(--accent); color: white; }
+  .side-row button.on.drain { background: var(--drain); border-color: var(--drain); color: white; }
+  .side-row button.on.mid { background: #EEF0EE; border-color: #B9C1BC; color: var(--ink); }
+  .amt-row button.on { background: var(--accent-bg); border-color: var(--accent); color: var(--ink); }
+  .amt-row.drain button.on { background: var(--drain-bg); border-color: var(--drain); }
+  .sort-left { text-align: center; font-size: 12px; color: var(--accent); min-height: 18px; margin: 6px 0 12px; }
+
+  /* STEP 3/4: PLANS */
+  .plan { border-top: 1px solid var(--line); padding: 16px 0; }
+  .plan:first-of-type { border-top: none; padding-top: 4px; }
+  .plan-head { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; margin-bottom: 10px; word-break: break-all; }
+  .plan-head .rank { font-family: 'DM Sans', sans-serif; font-size: 12px; color: white; width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .plan.drain .rank { background: var(--drain); }
+  .plan.fill .rank { background: var(--accent); }
+  .plan-head .amt { font-size: 11px; font-weight: 400; color: var(--dim); flex-shrink: 0; }
+  .opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+  .opt-grid.five { grid-template-columns: repeat(3, 1fr); }
+  .opt-grid button {
+    border: 1px solid var(--line); background: white; border-radius: 10px; font-size: 13px;
+    min-height: 44px; padding: 6px 4px; text-align: center; line-height: 1.35;
+  }
+  .opt-grid button small { display: block; font-size: 10px; color: var(--dim); }
+  .plan.drain .opt-grid button.on { background: var(--drain-bg); border-color: var(--drain); }
+  .plan.fill .opt-grid button.on { background: var(--accent-bg); border-color: var(--accent); }
+  .plan input[type=text] { font-size: 15px; padding: 10px 12px; }
+  .plan-none { font-size: 14px; line-height: 1.9; color: var(--ink-soft); background: var(--soft); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+
+  /* RESULT */
+  .bal-card {
+    position: relative; overflow: hidden; color: white;
+    background: linear-gradient(165deg, #2F5843 0%, #4E8A6A 55%, #9DBFA9 100%);
+    border-radius: 18px; padding: 28px 22px 24px; margin-bottom: 16px;
+    box-shadow: 0 6px 24px rgba(47,88,67,0.25);
+    animation: rise 0.9s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .bal-card::before { content: ''; position: absolute; inset: 10px; border: 1px solid rgba(255,255,255,0.25); border-radius: 12px; pointer-events: none; }
+  .bal-date { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.18em; opacity: 0.8; margin-bottom: 6px; position: relative; }
+  .bal-title { font-family: 'Noto Serif JP', serif; font-size: 24px; font-weight: 500; letter-spacing: 0.06em; line-height: 1.5; position: relative; }
+  .bal-sub { font-size: 13px; opacity: 0.9; margin-bottom: 12px; position: relative; }
+  .bal-vessels { display: flex; justify-content: center; gap: 22px; position: relative; }
+  .bal-vessels .vessel-name { color: rgba(255,255,255,0.85); }
+  .bal-vessels .vessel-num { color: white !important; }
+  .bal-meter { position: relative; margin-top: 14px; height: 10px; border-radius: 5px; background: rgba(255,255,255,0.2); overflow: hidden; display: flex; }
+  .bal-meter i { display: block; height: 100%; }
+  .bal-meter .f { background: #D9F0E1; }
+  .bal-meter .d { background: #E9B999; }
+  .bal-legend { position: relative; display: flex; justify-content: space-between; font-size: 11px; opacity: 0.85; margin-top: 4px; }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+  .msg-card { border-top: 3px solid var(--accent); }
+  .sec-label {
+    font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .sec-label.drain { color: var(--drain); }
+  .sec-title { font-size: 13px; color: var(--ink-soft); margin-bottom: 10px; }
+  .message { font-family: 'Noto Serif JP', serif; font-size: 16px; line-height: 2; }
+
+  .r-plan { border-top: 1px solid var(--line); padding: 12px 0; }
+  .r-plan:first-of-type { border-top: none; padding-top: 2px; }
+  .r-plan-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-weight: 500; font-size: 15px; word-break: break-all; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 400; border-radius: 999px; padding: 1px 9px; }
+  .tag.drain { background: var(--drain-bg); color: #8A5B3D; }
+  .tag.fill { background: var(--accent-bg); color: var(--deep); }
+  .r-plan-step { font-size: 14px; line-height: 1.8; margin-top: 4px; }
+  .r-plan-step.none { color: var(--ink-soft); font-size: 13px; }
+  .r-q { font-size: 14px; line-height: 1.8; background: var(--soft); border-radius: 10px; padding: 10px 12px; margin-top: 10px; }
+  .r-q::before { content: 'Q. '; font-family: 'DM Sans', sans-serif; color: var(--accent); font-weight: 500; }
+
+  .inv { display: flex; flex-direction: column; gap: 6px; }
+  .inv-head { font-size: 12px; font-weight: 500; margin: 10px 0 4px; }
+  .inv-head:first-child { margin-top: 0; }
+  .inv-row { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+  .inv-row .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dots { display: inline-flex; gap: 3px; flex-shrink: 0; }
+  .dots i { width: 9px; height: 9px; border-radius: 50%; background: #E4E9E6; }
+  .dots.fill i.on { background: var(--accent); }
+  .dots.drain i.on { background: var(--drain); }
+  .inv-mid { font-size: 12px; color: var(--ink-soft); margin-top: 8px; }
+
+  .reveal-rest { opacity: 0; transform: translateY(10px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal-rest.show { opacity: 1; transform: none; }
+
+  /* SESSION / SHARE */
+  .session-card { background: var(--deep); color: white; border-radius: var(--radius); padding: 26px 24px; margin-bottom: 16px; }
+  .session-eyebrow { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; opacity: 0.7; margin-bottom: 6px; }
+  .session-title { font-size: 18px; font-weight: 500; margin-bottom: 10px; }
+  .session-lead { font-size: 13px; line-height: 1.9; opacity: 0.9; margin-bottom: 16px; }
+  .session-btn { background: #06C755; color: white; }
+  .session-contact { font-size: 12px; text-align: center; opacity: 0.85; margin-top: 10px; }
+
+  .share-title { font-size: 13px; color: var(--ink-soft); text-align: center; margin-bottom: 12px; }
+  .share-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .share-btn { border: none; border-radius: 10px; padding: 10px 4px; font-size: 12px; color: white; }
+  .share-x { background: #1C1C1C; }
+  .share-line { background: #06C755; }
+  .share-threads { background: #555; }
+  .share-copy { background: #EEF2EF; color: var(--ink); }
+  .share-toast { text-align: center; font-size: 12px; color: var(--accent); margin-top: 8px; min-height: 18px; }
+
+  /* JOURNAL */
+  .list-title { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .list-sub { font-size: 12px; color: var(--ink-soft); margin-bottom: 16px; }
+  .entry { border-top: 1px solid var(--line); padding: 14px 0; }
+  .entry:first-of-type { border-top: none; padding-top: 0; }
+  .entry-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; }
+  .entry-date { font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--dim); flex-shrink: 0; }
+  .entry-name { font-weight: 500; font-size: 15px; color: var(--accent); text-decoration: none; }
+  .entry-sub { font-size: 12px; color: var(--ink-soft); word-break: break-all; }
+  .empty { font-size: 13px; color: var(--ink-soft); text-align: center; padding: 20px 0; }
+  .stats { display: flex; gap: 8px; margin-bottom: 18px; }
+  .stat { flex: 1; background: var(--soft); border-radius: 10px; padding: 10px; text-align: center; }
+  .stat b { display: block; font-family: 'DM Sans', sans-serif; font-size: 20px; font-weight: 500; }
+  .stat span { font-size: 11px; color: var(--ink-soft); }
+
+  .chart { margin-bottom: 20px; }
+  .chart-title { font-size: 13px; font-weight: 500; margin-bottom: 4px; }
+  .chart-sub { font-size: 11px; color: var(--ink-soft); margin-bottom: 10px; }
+  .bars { display: flex; align-items: flex-end; gap: 4px; height: 96px; border-bottom: 1px solid var(--line); padding: 0 2px; }
+  .bar-col { flex: 1; min-width: 0; height: 100%; display: flex; align-items: flex-end; justify-content: center; gap: 2px; cursor: pointer; background: none; border: none; padding: 0; }
+  .bar-col i { display: block; width: 42%; max-width: 12px; border-radius: 3px 3px 0 0; min-height: 2px; }
+  .bar-col i.f { background: var(--accent); }
+  .bar-col i.d { background: var(--drain); }
+  .bar-dates { display: flex; gap: 4px; padding: 3px 2px 0; }
+  .bar-dates span { flex: 1; min-width: 0; text-align: center; font-family: 'DM Sans', sans-serif; font-size: 9px; color: var(--dim); overflow: hidden; white-space: nowrap; }
+  .legend { display: flex; gap: 14px; justify-content: center; font-size: 11px; color: var(--ink-soft); margin-top: 8px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+
+  /* MORE GAMES */
+  .more-games { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .more-games a {
+    display: block; text-decoration: none; color: var(--ink); font-size: 13px;
+    background: var(--soft); border-radius: 10px; padding: 10px 12px; line-height: 1.5;
+  }
+  .more-games a small { display: block; font-size: 11px; color: var(--ink-soft); }
+  .more-mini { margin-top: 14px; font-size: 12px; text-align: center; color: var(--ink-soft); line-height: 2; }
+  .more-mini a { color: var(--accent); margin: 0 4px; }
+
+  .note { font-size: 11px; color: var(--ink-soft); line-height: 1.8; margin: 4px 4px 18px; }
+
+  .fade-in { animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Energy ledger</div>
+  <h1>KoKoRo <span>エネルギーの出入り帳</span></h1>
+  <p class="subtitle">なにが、わたしを満たしてくれる？<br>なにが、わたしをすり減らしている？</p>
+</header>
+
+<!-- INTRO -->
+<div class="screen active" id="screen-intro">
+  <div class="card fade-in">
+    <div class="intro-art" id="intro-art"></div>
+    <div class="rule-list">
+      <div class="rule-item"><div class="rule-num">1</div><div>最近の毎日にある「人・こと・場所・習慣」を、思いつくままに書き出します。</div></div>
+      <div class="rule-item"><div class="rule-num">2</div><div>ひとつずつ、「満たされる器」と「すり減る器」に分けて、その量を小・中・大でえらびます。</div></div>
+      <div class="rule-item"><div class="rule-num">3</div><div>すり減るものには、ちいさな一歩を。満たされるものは、今週わざと増やす計画を立てます。</div></div>
+      <div class="rule-item"><div class="rule-num">4</div><div>ふたつの器の水位で、いまの心の収支をながめます。</div></div>
+    </div>
+    <button class="btn" onclick="startBreath()">棚卸しをはじめる</button>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="showJournal()">出入り帳の記録</button>
+    </div>
+    <p class="last" id="last"></p>
+    <p class="more-mini"></p>
+  </div>
+</div>
+
+<!-- BREATH -->
+<div class="screen" id="screen-breath">
+  <div class="card breath-wrap fade-in">
+    <div class="breath-count" id="breath-count">1 / 3</div>
+    <div class="breath-circle" id="breath-circle">吸って</div>
+    <p class="breath-text" id="breath-text">鼻からゆっくり吸って、<br>口から細く長く吐きます。</p>
+    <button class="btn btn-ghost" onclick="skipBreath()">呼吸をとばす</button>
+  </div>
+</div>
+
+<!-- STEP 1: LIST -->
+<div class="screen" id="screen-list">
+  <div class="steps" id="steps-1"></div>
+  <div class="card fade-in">
+    <div class="step-no">Step 1</div>
+    <p class="label">最近の毎日にあるものを、書き出しましょう</p>
+    <p class="hint">人・こと・場所・習慣。いいものも、しんどいものも、まぜこぜで大丈夫。下の候補をタップしても、自分で書いても。</p>
+    <div class="add-row">
+      <input type="text" id="add-input" maxlength="24" placeholder="例：職場のAさん、日曜の夕方" enterkeyhint="done">
+      <button type="button" onclick="addFromInput()">追加</button>
+    </div>
+    <p class="tpl-note" id="tpl-note"></p>
+    <div class="cat-tabs" id="cat-tabs"></div>
+    <div class="cand" id="cand"></div>
+    <p class="picked-title">書き出したもの<span id="picked-count">0</span></p>
+    <div class="picked" id="picked"></div>
+    <button class="btn" id="list-next" onclick="goSort()" disabled>器に分ける</button>
+    <button class="btn btn-ghost" onclick="goHome()">やめる</button>
+  </div>
+</div>
+
+<!-- STEP 2: SORT -->
+<div class="screen" id="screen-sort">
+  <div class="steps" id="steps-2"></div>
+  <div class="card fade-in">
+    <div class="step-no">Step 2</div>
+    <p class="label">満たされる？　すり減る？</p>
+    <p class="hint">それにふれたあと、心がふくらむ感じがするなら「満たされる」。ため息が出る感じなら「すり減る」。どちらとも言えないものは、そのままで。</p>
+    <div class="vessels" id="sort-vessels"></div>
+    <div id="sort-list"></div>
+    <p class="sort-left" id="sort-left"></p>
+    <button class="btn" id="sort-next" onclick="goDrain()" disabled>つぎへ</button>
+    <button class="btn btn-ghost" onclick="showScreen('screen-list')">もどる</button>
+  </div>
+</div>
+
+<!-- STEP 3: DRAIN PLAN -->
+<div class="screen" id="screen-drain">
+  <div class="steps" id="steps-3"></div>
+  <div class="card fade-in">
+    <div class="step-no">Step 3</div>
+    <p class="label">すり減るものに、ちいさな一歩を</p>
+    <p class="hint">ぜんぶ変えなくて大丈夫。いちばんできそうなやり方をえらんで、ほんの少しの一歩を書いてみましょう。決めきれないものは、空けたままでもOKです。</p>
+    <div id="drain-list"></div>
+    <button class="btn" onclick="goFill()">つぎへ</button>
+    <button class="btn btn-ghost" onclick="showScreen('screen-sort')">もどる</button>
+  </div>
+</div>
+
+<!-- STEP 4: FILL PLAN -->
+<div class="screen" id="screen-fill">
+  <div class="steps" id="steps-4"></div>
+  <div class="card fade-in">
+    <div class="step-no">Step 4</div>
+    <p class="label">今週、わざと増やすなら？</p>
+    <p class="hint">満たされるものは、つい後回しにしがち。だからこそ、先に予定に入れてしまいます。いつ・どんなふうに増やすか、えらんでみましょう。</p>
+    <div id="fill-list"></div>
+    <button class="btn" onclick="finish()">収支をみる</button>
+    <button class="btn btn-ghost" onclick="backFromFill()">もどる</button>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div class="screen" id="screen-result">
+  <div class="bal-card" id="bal-card">
+    <div class="bal-date" id="bal-date"></div>
+    <div class="bal-title" id="bal-title"></div>
+    <div class="bal-sub" id="bal-sub"></div>
+    <div class="bal-vessels" id="bal-vessels"></div>
+    <div class="bal-meter" id="bal-meter"></div>
+    <div class="bal-legend"><span>満たされる</span><span>すり減る</span></div>
+  </div>
+
+  <div class="reveal-rest" id="reveal-rest">
+    <div class="card msg-card">
+      <div class="sec-label">Message</div>
+      <div class="sec-title" id="msg-title">いまの収支から</div>
+      <p class="message" id="r-message"></p>
+    </div>
+
+    <div class="card" id="r-drain-card">
+      <div class="sec-label drain">Less</div>
+      <div class="sec-title">すり減るものへの、ちいさな一歩</div>
+      <div id="r-drain"></div>
+    </div>
+
+    <div class="card" id="r-fill-card">
+      <div class="sec-label">More</div>
+      <div class="sec-title">今週、わざと増やすもの</div>
+      <div id="r-fill"></div>
+    </div>
+
+    <div class="card">
+      <div class="sec-label">Inventory</div>
+      <div class="sec-title">ふたつの器の中身</div>
+      <div class="inv" id="r-inv"></div>
+    </div>
+
+    <div class="session-card">
+      <div class="session-eyebrow">KoKoRoBeing</div>
+      <div class="session-title">すり減らないための線を、一緒に</div>
+      <p class="session-lead">「断ったら悪い気がする」「距離をとるのがこわい」。わかっていても動けないのは、その奥にあなたなりの理由があるからです。セッションでは、あなたの声をじっくり聴きながら、無理のない線の引き方を一緒にさがしていきます。</p>
+      <a class="btn session-btn" id="line-btn" target="_blank" rel="noopener">LINEで友だち追加する</a>
+      <p class="session-contact">セッションのご案内は <b>@KoKoRoBeing</b> まで</p>
+    </div>
+
+    <div class="card">
+      <p class="share-title">エネルギーの出入り帳をシェアする</p>
+      <div class="share-grid">
+        <button class="share-btn share-x" onclick="shareTo('x')">X</button>
+        <button class="share-btn share-line" onclick="shareTo('line')">LINE</button>
+        <button class="share-btn share-threads" onclick="shareTo('threads')">Threads</button>
+        <button class="share-btn share-copy" onclick="copyShare()">コピー</button>
+      </div>
+      <p class="share-toast" id="share-toast"></p>
+    </div>
+
+    <div class="card"><p class="share-title">ほかの潜在意識ゲーム</p><div class="more-games"></div></div>
+
+    <p class="note">※この出入り帳は、自分の気持ちをふり返るためのセルフワークです。占いや心理検査・診断ではありません。器の水位は、そのときのあなたの感じ方をうつしたもので、よい・わるいを決めるものではありません。つらさや疲れが続くときは、無理をせず専門家にも相談してください。</p>
+
+    <button class="btn" onclick="startBreath()">もう一度棚卸しする</button>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="showJournal()">出入り帳の記録</button>
+      <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+    </div>
+  </div>
+</div>
+
+<!-- JOURNAL -->
+<div class="screen" id="screen-journal">
+  <div class="card fade-in">
+    <p class="list-title">出入り帳の記録</p>
+    <p class="list-sub">この端末の中だけに保存されています</p>
+    <div class="stats" id="stats"></div>
+    <div class="chart" id="chart"></div>
+    <div id="journal"></div>
+  </div>
+  <button class="btn" onclick="startBreath()">棚卸しをする</button>
+  <div class="btn-row">
+    <button class="btn btn-ghost" onclick="clearJournal()">記録を消す</button>
+    <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+  </div>
+</div>
+
+<script>
+const LINE_URL = 'https://lin.ee/v6xlqGl';
+const SHARE_URL = 'https://sakurajpau.github.io/thought-dump-game/energy.html';
+const STORE = 'kokoro-energy-v1';
+
+const CATS = [
+  { k: 'person', name: '人' },
+  { k: 'thing', name: 'こと' },
+  { k: 'place', name: '場所' },
+  { k: 'habit', name: '習慣' }
+];
+const CAT_NAME = Object.fromEntries(CATS.map(c => [c.k, c.name]));
+
+/* 候補チップ。tpl があるものは、入力欄に書き出しを入れて、続きを自分で書いてもらう */
+const CANDS = [
+  { c: 'person', n: '職場の〇〇さん', tpl: '職場の' },
+  { c: 'person', n: '家族の〇〇', tpl: '家族の' },
+  { c: 'person', n: '友だちの〇〇', tpl: '友だちの' },
+  { c: 'person', n: 'パートナー' },
+  { c: 'person', n: '親' },
+  { c: 'person', n: 'きょうだい' },
+  { c: 'person', n: '子ども' },
+  { c: 'person', n: 'ペット' },
+  { c: 'person', n: '上司' },
+  { c: 'person', n: '気をつかう知り合い' },
+  { c: 'person', n: 'グチを聞かされる人' },
+  { c: 'person', n: '昔からの友だち' },
+  { c: 'thing', n: 'SNS' },
+  { c: 'thing', n: '家事' },
+  { c: 'thing', n: '断れない頼まれごと' },
+  { c: 'thing', n: '仕事のメール・チャット' },
+  { c: 'thing', n: '会議' },
+  { c: 'thing', n: 'ニュース' },
+  { c: 'thing', n: '好きな音楽' },
+  { c: 'thing', n: '推し活' },
+  { c: 'thing', n: '料理' },
+  { c: 'thing', n: '読書' },
+  { c: 'thing', n: '人の顔色をうかがうこと' },
+  { c: 'thing', n: '予定のつめこみ' },
+  { c: 'thing', n: '話を聞いてもらうこと' },
+  { c: 'thing', n: '声を出して笑うこと' },
+  { c: 'place', n: '職場' },
+  { c: 'place', n: '満員電車' },
+  { c: 'place', n: '自分の部屋' },
+  { c: 'place', n: 'お気に入りのカフェ' },
+  { c: 'place', n: '自然の中' },
+  { c: 'place', n: '実家' },
+  { c: 'place', n: '人ごみ' },
+  { c: 'place', n: '図書館・本屋' },
+  { c: 'habit', n: '朝の散歩' },
+  { c: 'habit', n: 'ひとりの時間' },
+  { c: 'habit', n: '夜ふかし' },
+  { c: 'habit', n: 'スマホのながら見' },
+  { c: 'habit', n: 'ストレッチ' },
+  { c: 'habit', n: '早寝' },
+  { c: 'habit', n: '寝る前の考えごと' },
+  { c: 'habit', n: '湯船につかる' },
+  { c: 'habit', n: '深呼吸' }
+];
+
+const AMTS = [{ v: 1, n: '小' }, { v: 2, n: '中' }, { v: 3, n: '大' }];
+const AMT_NAME = { 1: '小', 2: '中', 3: '大' };
+
+const ACTS = [
+  { k: 'less', name: '減らす', sub: '回数・時間を', ph: '例：見るのは夜9時まで、と決める' },
+  { k: 'no', name: '断る', sub: 'ていねいに', ph: '例：「今回は難しいです」とひとこと返す' },
+  { k: 'far', name: '距離をとる', sub: '心も物理的にも', ph: '例：返信は急がず、翌日にする' },
+  { k: 'change', name: 'やり方を変える', sub: 'ちがう形で', ph: '例：まとめてやらず、5分ずつに分ける' }
+];
+const ACT_BY = Object.fromEntries(ACTS.map(a => [a.k, a]));
+
+const WHENS = [
+  { k: 'morning', name: '平日の朝' },
+  { k: 'lunch', name: '昼休み' },
+  { k: 'night', name: '夜' },
+  { k: 'weekend', name: '週末' },
+  { k: 'gap', name: 'すきま時間' },
+  { k: 'any', name: '毎日少し' }
+];
+const WHEN_NAME = Object.fromEntries(WHENS.map(w => [w.k, w.name]));
+
+const BALANCES = {
+  full: { title: 'うるおっている', sub: '満たされる水が、たっぷりあります',
+    msg: '満たしてくれるものが、ちゃんとあなたのまわりにあります。それは、あなたが自分の「好き」や「ほっとする」を知っているという証。すり減るものがあっても、こうして注ぎなおせる場所があるから大丈夫。今週もその水を、遠慮なく自分に注いであげてください。' },
+  even: { title: 'とんとん', sub: '出ていく分と入ってくる分が、ほぼ同じ',
+    msg: '出ていく分と入ってくる分が、だいたい同じくらい。なんとかやれているけれど、余白は少なめかもしれません。どちらかに少しかたむくだけで、ずいぶん楽になることも。すり減るものをひとつ小さくするか、満たされるものをひとつ足すか。やりやすいほうから、ためしてみませんか。' },
+  low: { title: '少しすり減り気味', sub: '出ていく水のほうが、少し多めです',
+    msg: '気づかないうちに、出ていく水のほうが多くなっているようです。それでも毎日をまわしてきたあなたは、もう十分がんばっています。まずは、すり減るもののなかから「ほんの少しだけ」手をゆるめられそうなものをひとつ。満たされる時間は、ごほうびではなく必要なメンテナンスです。' },
+  empty: { title: 'からっぽ気味', sub: '満たされる水が、かなり足りていません',
+    msg: '器の水が、だいぶ少なくなっているようです。疲れているのは、あなたが弱いからではなく、出ていくものが多すぎるから。いまは、がんばる計画より「休む」「断る」を優先していい時期かもしれません。ひとりで抱えきれないときは、だれかに頼ることも、大切な一歩です。' }
+};
+
+let state = newState();
+function newState() { return { items: [], cat: 'person', tpl: '', drainPlans: {}, fillPlans: {}, entryIndex: -1 }; }
+
+function load() {
+  try { return JSON.parse(localStorage.getItem(STORE)) || { entries: [] }; }
+  catch (e) { return { entries: [] }; }
+}
+function save(data) {
+  try { localStorage.setItem(STORE, JSON.stringify(data)); } catch (e) {}
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+function fmtDate(t) {
+  const d = new Date(t);
+  return `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`;
+}
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function renderSteps(n) {
+  document.getElementById('steps-' + n).innerHTML = [1, 2, 3, 4].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('');
+}
+
+/* VESSEL（SVGの器。水位は 0〜1） */
+let vesselSeq = 0;
+const JAR = 'M34 10h52v8c0 4-4 6-4 10 18 6 30 22 30 46v50c0 14-10 24-24 24H32c-14 0-24-10-24-24V74c0-24 12-40 30-46 0-4-4-6-4-10z';
+const WATER_TOP = 30, WATER_BOTTOM = 148;
+function vesselSVG(kind, light) {
+  const id = 'jar' + (++vesselSeq);
+  const color = kind === 'fill' ? (light ? '#D9F0E1' : '#4E8A6A') : (light ? '#E9B999' : '#B07C5A');
+  const stroke = light ? 'rgba(255,255,255,0.85)' : (kind === 'fill' ? '#4E8A6A' : '#B07C5A');
+  const glass = light ? 'rgba(255,255,255,0.12)' : (kind === 'fill' ? '#F4F9F6' : '#FBF6F2');
+  const wave = 'M-120 6q15-8 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0V200H-120z';
+  return `<svg viewBox="0 0 120 152" aria-hidden="true">
+    <defs><clipPath id="${id}"><path d="${JAR}"/></clipPath></defs>
+    <path d="${JAR}" fill="${glass}"/>
+    <g clip-path="url(#${id})">
+      <g class="water-y" data-water style="transform:translateY(${WATER_BOTTOM}px)">
+        <g class="wave b"><path d="${wave}" fill="${color}"/></g>
+        <g class="wave"><path d="${wave}" fill="${color}" transform="translate(0 4)"/></g>
+      </g>
+    </g>
+    <path d="${JAR}" fill="none" stroke="${stroke}" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M30 18h60" stroke="${stroke}" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+  </svg>`;
+}
+function setLevel(el, frac) {
+  const g = el.querySelector('[data-water]');
+  if (!g) return;
+  const f = Math.max(0, Math.min(1, frac));
+  const y = WATER_BOTTOM - f * (WATER_BOTTOM - WATER_TOP) - (f > 0 ? 4 : -4);
+  g.style.transform = `translateY(${y}px)`;
+}
+function vesselBlock(kind, light) {
+  return `<div class="vessel ${kind}">${vesselSVG(kind, light)}
+    <div class="vessel-name">${kind === 'fill' ? '満たされる器' : 'すり減る器'}</div>
+    <div class="vessel-num" data-num>0</div></div>`;
+}
+function totals(items) {
+  let f = 0, d = 0;
+  items.forEach(it => { if (it.side === 'fill') f += it.amt; else if (it.side === 'drain') d += it.amt; });
+  return { f, d };
+}
+function scaleFor(f, d) { return Math.max(9, f, d) * 1.12; }
+function paintVessels(wrap, items, delay) {
+  const { f, d } = totals(items);
+  const cap = scaleFor(f, d);
+  const [vf, vd] = wrap.querySelectorAll('.vessel');
+  vf.querySelector('[data-num]').textContent = f;
+  vd.querySelector('[data-num]').textContent = d;
+  const run = () => { setLevel(vf, f / cap); setLevel(vd, d / cap); };
+  if (delay) setTimeout(run, delay); else requestAnimationFrame(run);
+}
+
+/* INTRO */
+function renderIntro() {
+  const data = load();
+  const last = data.entries[0];
+  document.getElementById('last').innerHTML = last
+    ? `前回の棚卸し：${fmtDate(last.t)}「${esc(BALANCES[balanceOf(last.items)].title)}」　<a href="#" onclick="openEntry(0);return false;">もう一度みる</a>`
+    : '';
+}
+function goHome() { clearBreath(); renderIntro(); showScreen('screen-intro'); }
+
+/* BREATH */
+let breathTimers = [];
+function clearBreath() { breathTimers.forEach(clearTimeout); breathTimers = []; }
+function startBreath() {
+  clearBreath();
+  state = newState();
+  showScreen('screen-breath');
+  const circle = document.getElementById('breath-circle');
+  const count = document.getElementById('breath-count');
+  const text = document.getElementById('breath-text');
+  circle.classList.remove('in');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const IN = reduced ? 1500 : 4000, OUT = reduced ? 1500 : 5000;
+  let t = 300;
+  for (let i = 0; i < 3; i++) {
+    breathTimers.push(setTimeout(() => {
+      count.textContent = `${i + 1} / 3`;
+      circle.textContent = '吸って';
+      circle.style.transitionDuration = IN + 'ms';
+      circle.classList.add('in');
+      text.innerHTML = i === 0 ? '鼻からゆっくり吸って、<br>口から細く長く吐きます。' : i === 1 ? 'この一週間の自分を、<br>少しはなれた場所からながめます。' : 'どんなときに、ほっとした？<br>どんなときに、ため息が出た？';
+    }, t));
+    t += IN;
+    breathTimers.push(setTimeout(() => {
+      circle.textContent = '吐いて';
+      circle.style.transitionDuration = OUT + 'ms';
+      circle.classList.remove('in');
+    }, t));
+    t += OUT;
+  }
+  breathTimers.push(setTimeout(goList, t + 200));
+}
+function skipBreath() { clearBreath(); goList(); }
+
+/* STEP 1 */
+function goList() {
+  clearBreath();
+  document.getElementById('add-input').value = '';
+  document.getElementById('tpl-note').textContent = '';
+  state.tpl = '';
+  renderCatTabs();
+  renderCands();
+  renderPicked();
+  renderSteps(1);
+  showScreen('screen-list');
+}
+function renderCatTabs() {
+  document.getElementById('cat-tabs').innerHTML = CATS.map(c =>
+    `<button type="button" class="${state.cat === c.k ? 'on' : ''}" onclick="pickCat('${c.k}')">${c.name}</button>`).join('');
+}
+function pickCat(k) { state.cat = k; renderCatTabs(); renderCands(); }
+function hasItem(name) { return state.items.some(it => it.name === name); }
+function renderCands() {
+  document.getElementById('cand').innerHTML = CANDS.map((c, i) => c.c !== state.cat ? '' :
+    `<button type="button" class="${c.tpl ? 'tpl' : ''}${!c.tpl && hasItem(c.n) ? ' added' : ''}" onclick="tapCand(${i})">${c.tpl ? '＋' : ''}${esc(c.n)}</button>`).join('');
+}
+function tapCand(i) {
+  const c = CANDS[i];
+  if (c.tpl) {
+    const input = document.getElementById('add-input');
+    input.value = c.tpl;
+    state.tpl = c.c;
+    document.getElementById('tpl-note').textContent = `「${c.n}」の〇〇のところを書きたして、「追加」を押してください（呼び名やイニシャルで）`;
+    input.focus();
+    try { input.setSelectionRange(input.value.length, input.value.length); } catch (e) {}
+    return;
+  }
+  const idx = state.items.findIndex(it => it.name === c.n);
+  if (idx >= 0) state.items.splice(idx, 1);
+  else state.items.push({ name: c.n, cat: c.c, side: '', amt: 2 });
+  renderCands();
+  renderPicked();
+}
+function addFromInput() {
+  const input = document.getElementById('add-input');
+  const name = input.value.trim().slice(0, 24);
+  const bare = CANDS.some(c => c.tpl && c.tpl === name);
+  if (!name || bare) { input.focus(); return; }
+  if (!hasItem(name)) state.items.push({ name, cat: state.tpl || state.cat, side: '', amt: 2 });
+  input.value = '';
+  state.tpl = '';
+  document.getElementById('tpl-note').textContent = '';
+  renderCands();
+  renderPicked();
+}
+function removeItem(i) {
+  state.items.splice(i, 1);
+  renderCands();
+  renderPicked();
+}
+function renderPicked() {
+  const el = document.getElementById('picked');
+  el.innerHTML = state.items.length
+    ? state.items.map((it, i) => `<span class="pk"><span>${esc(it.name)}</span><button type="button" aria-label="${esc(it.name)}をはずす" onclick="removeItem(${i})">×</button></span>`).join('')
+    : '<span class="empty-pk">まだありません。3〜10こくらいあると、収支が見えやすくなります。</span>';
+  document.getElementById('picked-count').textContent = state.items.length;
+  document.getElementById('list-next').disabled = state.items.length < 2;
+}
+
+/* STEP 2 */
+function goSort() {
+  if (state.items.length < 2) return;
+  const wrap = document.getElementById('sort-vessels');
+  wrap.innerHTML = vesselBlock('fill') + vesselBlock('drain');
+  renderSortList();
+  renderSteps(2);
+  showScreen('screen-sort');
+  paintVessels(wrap, state.items, 60);
+}
+function renderSortList() {
+  document.getElementById('sort-list').innerHTML = state.items.map((it, i) => `
+    <div class="sort-item" id="si-${i}">
+      <div class="sort-name">${esc(it.name)}<small>${CAT_NAME[it.cat] || ''}</small></div>
+      <div class="side-row">
+        <button type="button" class="fill${it.side === 'fill' ? ' on' : ''}" aria-pressed="${it.side === 'fill'}" onclick="setSide(${i},'fill')">満たされる</button>
+        <button type="button" class="drain${it.side === 'drain' ? ' on' : ''}" aria-pressed="${it.side === 'drain'}" onclick="setSide(${i},'drain')">すり減る</button>
+        <button type="button" class="mid${it.side === 'mid' ? ' on' : ''}" aria-pressed="${it.side === 'mid'}" onclick="setSide(${i},'mid')">どちらとも</button>
+      </div>
+      <div class="amt-row ${it.side}"${it.side === 'fill' || it.side === 'drain' ? '' : ' hidden'}>
+        <span>量</span>
+        ${AMTS.map(a => `<button type="button" class="${it.amt === a.v ? 'on' : ''}" aria-pressed="${it.amt === a.v}" onclick="setAmt(${i},${a.v})">${a.n}</button>`).join('')}
+      </div>
+    </div>`).join('');
+  updateSortState();
+}
+function setSide(i, side) {
+  state.items[i].side = side;
+  const row = document.getElementById('si-' + i);
+  row.querySelectorAll('.side-row button').forEach(b => {
+    const on = b.classList.contains(side);
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+  const amt = row.querySelector('.amt-row');
+  amt.hidden = side === 'mid';
+  amt.className = 'amt-row ' + side;
+  updateSortState();
+}
+function setAmt(i, v) {
+  state.items[i].amt = v;
+  document.getElementById('si-' + i).querySelectorAll('.amt-row button').forEach((b, j) => {
+    b.classList.toggle('on', AMTS[j].v === v);
+    b.setAttribute('aria-pressed', String(AMTS[j].v === v));
+  });
+  updateSortState();
+}
+function updateSortState() {
+  paintVessels(document.getElementById('sort-vessels'), state.items);
+  const left = state.items.filter(it => !it.side).length;
+  const counted = state.items.filter(it => it.side === 'fill' || it.side === 'drain').length;
+  document.getElementById('sort-left').textContent = left
+    ? `あと${left}こ。迷ったら「どちらとも」でも大丈夫です`
+    : 'ぜんぶ分けられました';
+  document.getElementById('sort-next').disabled = left > 0 || counted === 0;
+}
+
+/* 上位3つ（量の多い順、同じなら書き出した順） */
+function topOf(items, side) {
+  return items.map((it, i) => ({ it, i })).filter(x => x.it.side === side)
+    .sort((a, b) => b.it.amt - a.it.amt || a.i - b.i).slice(0, 3).map(x => x.it);
+}
+
+/* STEP 3 */
+function goDrain() {
+  const tops = topOf(state.items, 'drain');
+  if (!tops.length) { goFill(); return; }
+  document.getElementById('drain-list').innerHTML = tops.map((it, n) => {
+    const p = state.drainPlans[it.name] || {};
+    const ph = p.act ? ACT_BY[p.act].ph : '例：まずは、今週1回だけためしてみる';
+    return `<div class="plan drain" data-name="${esc(it.name)}">
+      <div class="plan-head"><span class="rank">${n + 1}</span><span>${esc(it.name)}</span><span class="amt">すり減り：${AMT_NAME[it.amt]}</span></div>
+      <div class="opt-grid">${ACTS.map(a => `<button type="button" data-act="${a.k}" class="${p.act === a.k ? 'on' : ''}" aria-pressed="${p.act === a.k}" onclick="pickAct(this,'${a.k}')">${a.name}<small>${a.sub}</small></button>`).join('')}</div>
+      <input type="text" maxlength="60" placeholder="${esc(ph)}" value="${esc(p.step || '')}" oninput="setStep(this)" aria-label="${esc(it.name)}への一歩">
+    </div>`;
+  }).join('');
+  renderSteps(3);
+  showScreen('screen-drain');
+}
+function planName(el) { return el.closest('.plan').dataset.name; }
+function pickAct(btn, k) {
+  const name = planName(btn);
+  const p = state.drainPlans[name] || (state.drainPlans[name] = {});
+  p.act = p.act === k ? '' : k;
+  btn.parentElement.querySelectorAll('button').forEach(b => {
+    const on = b.dataset.act === p.act;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+  btn.closest('.plan').querySelector('input').placeholder = p.act ? ACT_BY[p.act].ph : '例：まずは、今週1回だけためしてみる';
+}
+function setStep(input) {
+  const name = planName(input);
+  (state.drainPlans[name] || (state.drainPlans[name] = {})).step = input.value;
+}
+
+/* STEP 4 */
+function goFill() {
+  const tops = topOf(state.items, 'fill');
+  document.getElementById('fill-list').innerHTML = tops.length
+    ? tops.map((it, n) => {
+        const p = state.fillPlans[it.name] || {};
+        return `<div class="plan fill" data-name="${esc(it.name)}">
+          <div class="plan-head"><span class="rank">${n + 1}</span><span>${esc(it.name)}</span><span class="amt">満たされ：${AMT_NAME[it.amt]}</span></div>
+          <div class="opt-grid five">${WHENS.map(w => `<button type="button" data-when="${w.k}" class="${p.when === w.k ? 'on' : ''}" aria-pressed="${p.when === w.k}" onclick="pickWhen(this,'${w.k}')">${w.name}</button>`).join('')}</div>
+          <input type="text" maxlength="60" placeholder="例：いつもより10分長く、と決めておく" value="${esc(p.how || '')}" oninput="setHow(this)" aria-label="${esc(it.name)}の増やしかた">
+        </div>`;
+      }).join('')
+    : `<div class="plan-none">今回は「満たされる器」に入ったものがありませんでした。それだけ、いまは余裕がない時期なのかもしれません。<br>ほんの少しでも、ほっとできそうなことをひとつ、ここに書いてみませんか。</div>
+       <div class="plan fill" data-name="">
+         <div class="opt-grid five">${WHENS.map(w => `<button type="button" data-when="${w.k}" class="${(state.fillPlans[''] || {}).when === w.k ? 'on' : ''}" onclick="pickWhen(this,'${w.k}')">${w.name}</button>`).join('')}</div>
+         <input type="text" maxlength="60" placeholder="例：あたたかい飲みものを、座ってゆっくり飲む" value="${esc((state.fillPlans[''] || {}).how || '')}" oninput="setHow(this)" aria-label="ためしてみたいこと">
+       </div>`;
+  renderSteps(4);
+  showScreen('screen-fill');
+}
+function pickWhen(btn, k) {
+  const name = planName(btn);
+  const p = state.fillPlans[name] || (state.fillPlans[name] = {});
+  p.when = p.when === k ? '' : k;
+  btn.parentElement.querySelectorAll('button').forEach(b => {
+    const on = b.dataset.when === p.when;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+}
+function setHow(input) {
+  const name = planName(input);
+  (state.fillPlans[name] || (state.fillPlans[name] = {})).how = input.value;
+}
+function backFromFill() {
+  if (topOf(state.items, 'drain').length) goDrain(); else showScreen('screen-sort');
+}
+
+/* FINISH */
+function finish() {
+  const items = state.items.map(it => ({ name: it.name, cat: it.cat, side: it.side || 'mid', amt: it.amt }));
+  const drains = topOf(items, 'drain').map(it => {
+    const p = state.drainPlans[it.name] || {};
+    return { name: it.name, act: p.act || '', step: (p.step || '').trim().slice(0, 60) };
+  });
+  const fillTops = topOf(items, 'fill');
+  let fills = fillTops.map(it => {
+    const p = state.fillPlans[it.name] || {};
+    return { name: it.name, when: p.when || '', how: (p.how || '').trim().slice(0, 60) };
+  });
+  if (!fillTops.length) {
+    const p = state.fillPlans[''] || {};
+    if ((p.how || '').trim() || p.when) fills = [{ name: '', when: p.when || '', how: (p.how || '').trim().slice(0, 60) }];
+  }
+  const data = load();
+  data.entries.unshift({ t: Date.now(), items, drains, fills });
+  data.entries = data.entries.slice(0, 200);
+  save(data);
+  openEntry(0, true);
+}
+
+function balanceOf(items) {
+  const { f, d } = totals(items);
+  if (d === 0 && f > 0) return 'full';
+  if (f >= d * 1.5 && f - d >= 2) return 'full';
+  if (Math.abs(f - d) <= 1 || (f >= d)) return 'even';
+  if (d >= f * 2 && d - f >= 3) return 'empty';
+  return 'low';
+}
+
+/* RESULT */
+function openEntry(index, animate) {
+  const data = load();
+  const e = data.entries[index];
+  if (!e) return goHome();
+  state.entryIndex = index;
+  const { f, d } = totals(e.items);
+  const bk = balanceOf(e.items);
+  const b = BALANCES[bk];
+
+  document.getElementById('bal-date').textContent = 'ENERGY · ' + fmtDate(e.t);
+  document.getElementById('bal-title').textContent = b.title;
+  document.getElementById('bal-sub').textContent = b.sub;
+  const vw = document.getElementById('bal-vessels');
+  vw.innerHTML = vesselBlock('fill', true) + vesselBlock('drain', true);
+  const sum = f + d || 1;
+  document.getElementById('bal-meter').innerHTML = `<i class="f" style="width:${f / sum * 100}%"></i><i class="d" style="width:${d / sum * 100}%"></i>`;
+
+  document.getElementById('msg-title').textContent = `いまの収支「${b.title}」から`;
+  document.getElementById('r-message').textContent = b.msg;
+
+  const drainCard = document.getElementById('r-drain-card');
+  drainCard.hidden = !e.drains.length;
+  document.getElementById('r-drain').innerHTML = e.drains.map(p => `<div class="r-plan">
+      <div class="r-plan-head">${esc(p.name)}${p.act ? `<span class="tag drain">${ACT_BY[p.act].name}</span>` : ''}</div>
+      ${p.step ? `<p class="r-plan-step">${esc(p.step)}</p>` : `<p class="r-plan-step none">一歩は、まだ決めなくても大丈夫。気づけたことが、もう最初の一歩です。</p>`}
+    </div>`).join('') +
+    `<p class="r-q">${e.drains[0] ? esc(e.drains[0].name) + 'に「いいよ」と言うとき、本当は何に「いや」と言っている？' : ''}</p>`;
+
+  document.getElementById('r-fill').innerHTML = e.fills.length
+    ? e.fills.map(p => `<div class="r-plan">
+        <div class="r-plan-head">${esc(p.name || 'ためしてみたいこと')}${p.when ? `<span class="tag fill">${WHEN_NAME[p.when]}</span>` : ''}</div>
+        ${p.how ? `<p class="r-plan-step">${esc(p.how)}</p>` : `<p class="r-plan-step none">${p.when ? 'その時間を、先に予定に入れておきましょう。' : 'いつでも大丈夫。思い出したときに、少しだけ。'}</p>`}
+      </div>`).join('') + `<p class="r-q">満たされる時間を、だれかの許可なしに、自分にあげていいとしたら？</p>`
+    : `<p class="r-plan-step none">今回は、満たされるものが見つかりませんでした。それも大切な気づきです。今週は「何をすると少しほっとするか」を、さがす一週間にしてみませんか。</p>`;
+
+  const inv = e.items;
+  const dots = (side, n) => `<span class="dots ${side}">${[1, 2, 3].map(v => `<i class="${v <= n ? 'on' : ''}"></i>`).join('')}</span>`;
+  const list = side => inv.filter(it => it.side === side).sort((a, b) => b.amt - a.amt)
+    .map(it => `<div class="inv-row"><span class="nm">${esc(it.name)}</span>${dots(side, it.amt)}</div>`).join('');
+  const mids = inv.filter(it => it.side === 'mid');
+  document.getElementById('r-inv').innerHTML =
+    `<p class="inv-head" style="color:var(--accent)">満たされる器（${f}）</p>${list('fill') || '<p class="inv-mid">なし</p>'}` +
+    `<p class="inv-head" style="color:var(--drain)">すり減る器（${d}）</p>${list('drain') || '<p class="inv-mid">なし</p>'}` +
+    (mids.length ? `<p class="inv-mid">どちらとも：${mids.map(it => esc(it.name)).join('、')}</p>` : '');
+
+  document.getElementById('share-toast').textContent = '';
+  const card = document.getElementById('bal-card');
+  card.style.animation = 'none'; void card.offsetWidth; card.style.animation = '';
+  const rest = document.getElementById('reveal-rest');
+  rest.classList.remove('show');
+  showScreen('screen-result');
+  paintVessels(vw, e.items, animate ? 500 : 120);
+  setTimeout(() => rest.classList.add('show'), animate ? 900 : 80);
+}
+
+/* JOURNAL */
+function showJournal() {
+  clearBreath();
+  const data = load();
+  const es = data.entries;
+  const latest = es[0] ? BALANCES[balanceOf(es[0].items)].title : '—';
+  document.getElementById('stats').innerHTML =
+    `<div class="stat"><b>${es.length}</b><span>棚卸しの回数</span></div>` +
+    `<div class="stat"><b style="font-size:15px;line-height:30px;font-family:inherit">${esc(latest)}</b><span>いちばん最近の収支</span></div>`;
+
+  const recent = es.slice(0, 12).map((e, i) => ({ e, i })).reverse();
+  if (recent.length) {
+    const tt = recent.map(x => totals(x.e.items));
+    const max = Math.max(1, ...tt.map(t => Math.max(t.f, t.d)));
+    document.getElementById('chart').innerHTML = `<p class="chart-title">これまでの収支</p>
+      <p class="chart-sub">左から古い順。棒をタップすると、そのときの結果を開きます。</p>
+      <div class="bars">${recent.map((x, j) => `<button type="button" class="bar-col" aria-label="${fmtDate(x.e.t)}の結果を開く" onclick="openEntry(${x.i})">
+        <i class="f" style="height:${tt[j].f / max * 100}%"></i><i class="d" style="height:${tt[j].d / max * 100}%"></i></button>`).join('')}</div>
+      <div class="bar-dates">${recent.map(x => { const d = new Date(x.e.t); return `<span>${d.getMonth() + 1}/${d.getDate()}</span>`; }).join('')}</div>
+      <div class="legend"><span><i style="background:var(--accent)"></i>満たされる</span><span><i style="background:var(--drain)"></i>すり減る</span></div>`;
+  } else {
+    document.getElementById('chart').innerHTML = '';
+  }
+
+  document.getElementById('journal').innerHTML = es.length
+    ? es.map((e, i) => {
+        const { f, d } = totals(e.items);
+        const topD = topOf(e.items, 'drain')[0], topF = topOf(e.items, 'fill')[0];
+        return `<div class="entry">
+          <div class="entry-head"><span class="entry-date">${fmtDate(e.t)}</span>
+          <a href="#" class="entry-name" onclick="openEntry(${i});return false;">${esc(BALANCES[balanceOf(e.items)].title)}</a></div>
+          <div class="entry-sub">満たされる ${f} ／ すり減る ${d}${topF ? '　満：' + esc(topF.name) : ''}${topD ? '　減：' + esc(topD.name) : ''}</div>
+        </div>`;
+      }).join('')
+    : '<p class="empty">まだ記録はありません。<br>この一週間の自分から、ながめてみましょう。</p>';
+  showScreen('screen-journal');
+}
+function clearJournal() {
+  if (!load().entries.length) return;
+  if (!confirm('これまでの出入り帳の記録を、すべて消しますか？')) return;
+  save({ entries: [] });
+  showJournal();
+}
+
+/* SHARE（本人が書いた内容は入れない） */
+function shareText() {
+  return 'なにが自分を満たして、なにがすり減らしているのか。ふたつの器で棚卸しする「KoKoRo エネルギーの出入り帳」🌿\n#KoKoRoエネルギーの出入り帳 #KoKoRoBeing';
+}
+function shareTo(service) {
+  const text = encodeURIComponent(shareText());
+  const url = encodeURIComponent(SHARE_URL);
+  const links = {
+    x: `https://twitter.com/intent/tweet?text=${text}&url=${url}`,
+    line: `https://social-plugins.line.me/lineit/share?url=${url}&text=${text}`,
+    threads: `https://www.threads.net/intent/post?text=${text}%0A${url}`
+  };
+  window.open(links[service], '_blank', 'noopener');
+}
+function copyShare() {
+  const s = shareText() + '\n' + SHARE_URL;
+  const done = () => { document.getElementById('share-toast').textContent = 'コピーしました'; };
+  if (navigator.clipboard) navigator.clipboard.writeText(s).then(done, () => {});
+  else {
+    const t = document.createElement('textarea'); t.value = s; document.body.appendChild(t);
+    t.select(); document.execCommand('copy'); t.remove(); done();
+  }
+}
+
+(function init() {
+  const lb = document.getElementById('line-btn');
+  if (LINE_URL) lb.href = LINE_URL; else lb.style.display = 'none';
+  document.getElementById('add-input').addEventListener('keydown', ev => {
+    if (ev.key === 'Enter' && !ev.isComposing) { ev.preventDefault(); addFromInput(); }
+  });
+  const art = document.getElementById('intro-art');
+  art.innerHTML = vesselSVG('fill') + vesselSVG('drain');
+  const [a, b] = art.querySelectorAll('svg');
+  setTimeout(() => { setLevel(a, 0.72); setLevel(b, 0.38); }, 200);
+  renderIntro();
+})();
+</script>
+<script src="games.js"></script>
+</body>
+</html>

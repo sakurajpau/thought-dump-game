@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KoKoRo 自分会議</title>
+<meta name="description" content="迷っているとき、心の中ではふたつの気持ちがぶつかっています。それぞれに話をさせて、議長の「わたし」が両方の願いをくんだ第三の案を見つけるセルフワークです。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KoKoRo 自分会議｜ぶつかるふたつの気持ちに、話をさせる">
+<meta property="og:description" content="迷っているとき、心の中ではふたつの気持ちがぶつかっています。それぞれに話をさせて、議長の「わたし」が両方の願いをくんだ第三の案を見つけるセルフワークです。">
+<meta property="og:url" content="https://sakurajpau.github.io/thought-dump-game/council.html">
+<meta property="og:image" content="https://sakurajpau.github.io/thought-dump-game/ogp-kokoro.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sakurajpau.github.io/thought-dump-game/council.html">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --bg: #ECF0F2;
+    --surface: #FFFFFF;
+    --ink: #262A2D;
+    --ink-soft: #626A70;
+    --dim: #8A9298;
+    --line: #DCE3E7;
+    --accent: #4A6A7A;
+    --accent-bg: #E3ECF0;
+    --deep: #314C59;
+    --soft: #F4F7F8;
+    --warm: #9A7552;
+    --warm-bg: #F4ECE2;
+    --radius: 16px;
+  }
+
+  body {
+    font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+    background: linear-gradient(180deg, #E5ECF0 0%, #EFF0EE 100%) fixed;
+    background-color: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 16px 60px;
+    line-height: 1.7;
+  }
+
+  button { font-family: inherit; color: inherit; cursor: pointer; }
+
+  header { text-align: center; margin-bottom: 28px; }
+  .eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; letter-spacing: 0.15em; color: var(--ink-soft);
+    text-transform: uppercase; margin-bottom: 10px;
+  }
+  h1 { font-size: 28px; font-weight: 300; letter-spacing: -0.01em; line-height: 1.3; }
+  h1 span { font-weight: 500; }
+  .subtitle { margin-top: 8px; font-size: 13px; color: var(--ink-soft); font-weight: 300; }
+
+  .screen { display: none; width: 100%; max-width: 480px; }
+  .screen.active { display: block; }
+
+  .card {
+    background: var(--surface); border-radius: var(--radius);
+    padding: 28px 24px; margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+
+  .rule-list { display: flex; flex-direction: column; gap: 12px; margin: 4px 0 26px; }
+  .rule-item { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.7; }
+  .rule-num {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--accent-bg); color: var(--accent);
+    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+  }
+
+  .btn {
+    display: block; width: 100%; padding: 15px;
+    background: var(--accent); color: white; border: none; border-radius: 12px;
+    font-size: 15px; font-weight: 500; letter-spacing: 0.05em; text-align: center; text-decoration: none;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .btn:active { transform: scale(0.98); opacity: 0.9; }
+  .btn:disabled { opacity: 0.4; cursor: default; }
+  .btn-ghost {
+    background: transparent; color: var(--ink-soft);
+    font-size: 13px; padding: 11px; margin-top: 8px; border: 1px solid #D0D9DE;
+  }
+  .btn-row { display: flex; gap: 8px; }
+  .btn-row .btn { margin-top: 8px; }
+
+  .last { margin-top: 14px; font-size: 12px; color: var(--ink-soft); text-align: center; }
+  .last a { color: var(--accent); }
+
+  .intro-icon { width: 64px; height: 64px; margin: 0 auto 18px; color: var(--accent); display: block; }
+
+  /* BREATH */
+  .breath-wrap { text-align: center; padding: 36px 24px 30px; }
+  .breath-circle {
+    width: 150px; height: 150px; margin: 6px auto 26px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, var(--accent-bg) 70%);
+    border: 2px solid var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent); font-size: 15px;
+    transform: scale(0.7);
+    transition: transform 4s ease-in-out;
+  }
+  .breath-circle.in { transform: scale(1.05); }
+  .breath-count { font-family: 'DM Sans', sans-serif; font-size: 12px; letter-spacing: 0.15em; color: var(--dim); margin-bottom: 8px; }
+  .breath-text { font-size: 14px; color: var(--ink-soft); min-height: 48px; }
+
+  /* STEPS */
+  .steps { display: flex; gap: 6px; justify-content: center; margin-bottom: 16px; }
+  .steps i { width: 26px; height: 4px; border-radius: 2px; background: #D0DADF; }
+  .steps i.on { background: var(--accent); }
+  .step-no { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; color: var(--accent); text-transform: uppercase; margin-bottom: 4px; }
+  .label { font-size: 16px; font-weight: 500; margin-bottom: 4px; }
+  .sub-label { font-size: 14px; font-weight: 500; margin: 20px 0 4px; }
+  .hint { font-size: 12px; color: var(--ink-soft); margin-bottom: 14px; }
+  textarea, input[type=text] {
+    width: 100%; border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 14px; font-size: 16px; font-family: inherit; background: #FBFCFC;
+    resize: vertical; outline: none; line-height: 1.7;
+  }
+  textarea:focus, input[type=text]:focus { border-color: var(--accent); background: white; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 18px; }
+  .chips button {
+    font-size: 13px; padding: 7px 13px; border-radius: 999px; min-height: 36px;
+    border: 1px solid var(--line); background: white; color: var(--ink-soft);
+  }
+  .chips button:active { background: var(--accent-bg); }
+
+  .names { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: end; margin: 6px 0 4px; }
+  .names label { display: block; font-size: 11px; margin-bottom: 4px; }
+  .names .a label { color: var(--accent); }
+  .names .b label { color: var(--warm); }
+  .names input { text-align: center; font-family: 'Noto Serif JP', serif; padding: 12px 6px; }
+  .names .a input { border-color: #BCCDD5; }
+  .names .b input { border-color: #DCCBB7; }
+  .names .vs { font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--dim); padding-bottom: 14px; }
+
+  /* CHAT */
+  .chat-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .who { display: flex; align-items: center; gap: 6px; font-size: 12px; min-width: 0; }
+  .who b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .who i { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .who.a i { background: var(--accent); }
+  .who.b i { background: var(--warm); }
+  .who.b { flex-direction: row-reverse; }
+  .round { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.1em; color: var(--dim); flex-shrink: 0; }
+  .topic-mini { font-size: 12px; color: var(--ink-soft); background: var(--soft); border-radius: 10px; padding: 8px 12px; margin-bottom: 14px; word-break: break-word; }
+
+  .chat { display: flex; flex-direction: column; gap: 10px; }
+  .q {
+    align-self: center; text-align: center; font-size: 12px; color: var(--ink-soft);
+    background: var(--soft); border-radius: 999px; padding: 5px 14px; max-width: 92%;
+    animation: fadeIn 0.4s ease;
+  }
+  .q b { color: var(--ink); font-weight: 500; }
+  .bubble-row { display: flex; flex-direction: column; animation: fadeIn 0.4s ease; }
+  .bubble-row.b { align-items: flex-end; }
+  .bubble-row.a { align-items: flex-start; }
+  .bubble-name { font-size: 11px; margin: 0 6px 2px; }
+  .bubble-row.a .bubble-name { color: var(--accent); }
+  .bubble-row.b .bubble-name { color: var(--warm); }
+  .bubble {
+    max-width: 84%; padding: 10px 14px; font-size: 14px; line-height: 1.8;
+    white-space: pre-wrap; word-break: break-word;
+  }
+  .bubble-row.a .bubble { background: var(--accent-bg); border-radius: 4px 16px 16px 16px; }
+  .bubble-row.b .bubble { background: var(--warm-bg); border-radius: 16px 4px 16px 16px; }
+  .bubble.pass { color: var(--dim); font-style: normal; }
+
+  .composer { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 14px; }
+  .composer-label { font-size: 13px; font-weight: 500; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+  .composer-label i { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .composer.a textarea { border-color: #BCCDD5; }
+  .composer.b textarea { border-color: #DCCBB7; }
+  .composer-btns { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; margin-top: 8px; }
+  .composer-btns .btn { margin-top: 0; }
+  .composer.b .send { background: var(--warm); }
+  .ask-hint { font-size: 12px; color: var(--ink-soft); margin-bottom: 8px; }
+
+  .wish-box { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 6px 0 4px; }
+  .wish { border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.7; word-break: break-word; white-space: pre-wrap; }
+  .wish small { display: block; font-size: 11px; margin-bottom: 2px; }
+  .wish.a { background: var(--accent-bg); }
+  .wish.a small { color: var(--accent); }
+  .wish.b { background: var(--warm-bg); }
+  .wish.b small { color: var(--warm); }
+
+  /* RESULT: MINUTES */
+  .minutes {
+    position: relative; background: #FFFEFB; border-radius: 6px;
+    padding: 30px 22px 24px; margin-bottom: 16px;
+    box-shadow: 0 6px 24px rgba(49,76,89,0.16);
+    border-top: 6px solid var(--deep);
+    animation: rise 0.9s cubic-bezier(.2,.7,.2,1) both;
+    background-image: repeating-linear-gradient(180deg, transparent 0, transparent 31px, #EEF1F2 31px, #EEF1F2 32px);
+  }
+  .mn-title { font-family: 'Noto Serif JP', serif; font-size: 22px; font-weight: 500; text-align: center; letter-spacing: 0.2em; margin-bottom: 2px; }
+  .mn-date { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.18em; text-align: center; color: var(--dim); margin-bottom: 18px; }
+  .mn-row { display: grid; grid-template-columns: 74px 1fr; gap: 10px; font-size: 14px; padding: 6px 0; border-bottom: 1px dashed #D6DEE2; }
+  .mn-row dt { font-size: 12px; color: var(--accent); padding-top: 2px; }
+  .mn-row dd { word-break: break-word; white-space: pre-wrap; line-height: 1.8; }
+  .mn-row dd .a { color: var(--accent); }
+  .mn-row dd .b { color: var(--warm); }
+  .mn-sec { font-size: 12px; color: var(--accent); letter-spacing: 0.1em; margin: 18px 0 6px; }
+  .mn-plan { font-family: 'Noto Serif JP', serif; font-size: 17px; line-height: 1.9; background: var(--accent-bg); border-radius: 10px; padding: 12px 14px; white-space: pre-wrap; word-break: break-word; }
+  .mn-step { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.8; word-break: break-word; }
+  .mn-step span:first-child { color: var(--accent); flex-shrink: 0; }
+  .mn-seal { text-align: right; font-size: 12px; color: var(--ink-soft); margin-top: 16px; }
+  .mn-seal b { display: inline-block; border: 1.5px solid #B5534A; color: #B5534A; border-radius: 50%; width: 38px; height: 38px; line-height: 35px; text-align: center; font-family: 'Noto Serif JP', serif; font-weight: 500; margin-left: 6px; transform: rotate(-8deg); }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+  .msg-card { border-top: 3px solid var(--accent); }
+  .sec-label {
+    font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .sec-title { font-size: 13px; color: var(--ink-soft); margin-bottom: 10px; }
+  .message { font-family: 'Noto Serif JP', serif; font-size: 15px; line-height: 2; }
+  details summary { font-size: 13px; color: var(--accent); cursor: pointer; padding: 4px 0; }
+  details .chat { margin-top: 12px; }
+  .saved { font-size: 12px; color: var(--accent); margin-top: 8px; min-height: 18px; }
+
+  .reveal-rest { opacity: 0; transform: translateY(10px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal-rest.show { opacity: 1; transform: none; }
+
+  /* SESSION / SHARE */
+  .session-card {
+    background: var(--deep); color: white; border-radius: var(--radius);
+    padding: 26px 24px; margin-bottom: 16px;
+  }
+  .session-eyebrow { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; opacity: 0.7; margin-bottom: 6px; }
+  .session-title { font-size: 18px; font-weight: 500; margin-bottom: 10px; }
+  .session-lead { font-size: 13px; line-height: 1.9; opacity: 0.9; margin-bottom: 16px; }
+  .session-btn { background: #06C755; color: white; }
+  .session-contact { font-size: 12px; text-align: center; opacity: 0.85; margin-top: 10px; }
+
+  .share-title { font-size: 13px; color: var(--ink-soft); text-align: center; margin-bottom: 12px; }
+  .share-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .share-btn { border: none; border-radius: 10px; padding: 10px 4px; font-size: 12px; color: white; min-height: 42px; }
+  .share-x { background: #1C1C1C; }
+  .share-line { background: #06C755; }
+  .share-threads { background: #555; }
+  .share-copy { background: #EEF2F3; color: var(--ink); }
+  .share-toast { text-align: center; font-size: 12px; color: var(--accent); margin-top: 8px; min-height: 18px; }
+
+  /* JOURNAL */
+  .list-title { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .list-sub { font-size: 12px; color: var(--ink-soft); margin-bottom: 16px; }
+  .entry { border-top: 1px solid var(--line); padding: 14px 0; }
+  .entry:first-of-type { border-top: none; padding-top: 0; }
+  .entry-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; }
+  .entry-date { font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--dim); flex-shrink: 0; }
+  .entry-name { font-weight: 500; font-size: 15px; color: var(--accent); text-decoration: none; word-break: break-word; min-width: 0; }
+  .entry-sub { font-size: 12px; color: var(--ink-soft); word-break: break-word; }
+  .entry-note { font-size: 13px; color: var(--ink); margin-top: 4px; white-space: pre-wrap; word-break: break-word; }
+  .empty { font-size: 13px; color: var(--ink-soft); text-align: center; padding: 20px 0; }
+  .stats { display: flex; gap: 8px; margin-bottom: 18px; }
+  .stat { flex: 1; background: var(--soft); border-radius: 10px; padding: 10px; text-align: center; }
+  .stat b { display: block; font-family: 'DM Sans', sans-serif; font-size: 20px; font-weight: 500; }
+  .stat span { font-size: 11px; color: var(--ink-soft); }
+
+  /* MORE GAMES */
+  .more-games { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .more-games a {
+    display: block; text-decoration: none; color: var(--ink); font-size: 13px;
+    background: var(--soft); border-radius: 10px; padding: 10px 12px; line-height: 1.5;
+  }
+  .more-games a small { display: block; font-size: 11px; color: var(--ink-soft); }
+  .more-mini { margin-top: 14px; font-size: 12px; text-align: center; color: var(--ink-soft); line-height: 2; }
+  .more-mini a { color: var(--accent); margin: 0 4px; }
+
+  .note { font-size: 11px; color: var(--ink-soft); line-height: 1.8; margin: 4px 4px 18px; }
+
+  .fade-in { animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Inner council</div>
+  <h1>KoKoRo <span>自分会議</span></h1>
+  <p class="subtitle">迷うのは、どちらの気持ちも本物だから。<br>ふたつの声に話をさせて、わたしが議長になる</p>
+</header>
+
+<!-- INTRO -->
+<div class="screen active" id="screen-intro">
+  <div class="card fade-in">
+    <svg class="intro-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-9l-5 4v-4H4"/><path d="M44 20H28a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3h9l5 4v-4h2"/><circle cx="24" cy="40" r="3"/><path d="M18 46c1-2.5 3-3.5 6-3.5s5 1 6 3.5"/></svg>
+    <div class="rule-list">
+      <div class="rule-item"><div class="rule-num">1</div><div>3回ゆっくり呼吸をしてから、いま迷っていることをひとつ書きます。</div></div>
+      <div class="rule-item"><div class="rule-num">2</div><div>心の中でぶつかっている、ふたつの気持ちに名前をつけます。</div></div>
+      <div class="rule-item"><div class="rule-num">3</div><div>議長の問いかけにそって、ふたつの気持ちに交互に話をさせます（4往復）。</div></div>
+      <div class="rule-item"><div class="rule-num">4</div><div>最後に議長の「わたし」が、両方の願いをくんだ「第三の案」と、最初の一歩を決めます。</div></div>
+    </div>
+    <button class="btn" onclick="startGame()">会議をひらく</button>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="showJournal()">会議の記録</button>
+    </div>
+    <p class="last" id="last"></p>
+    <p class="more-mini"></p>
+  </div>
+</div>
+
+<!-- BREATH -->
+<div class="screen" id="screen-breath">
+  <div class="card breath-wrap fade-in">
+    <div class="breath-count" id="breath-count">1 / 3</div>
+    <div class="breath-circle" id="breath-circle">吸って</div>
+    <p class="breath-text" id="breath-text">鼻からゆっくり吸って、<br>口から細く長く吐きます。</p>
+    <button class="btn btn-ghost" onclick="skipBreath()">呼吸をとばす</button>
+  </div>
+</div>
+
+<!-- STEP 1: TOPIC -->
+<div class="screen" id="screen-topic">
+  <div class="steps" id="steps-1"></div>
+  <div class="card fade-in">
+    <div class="step-no">Step 1</div>
+    <p class="label">今日の議題は？</p>
+    <p class="hint">いま迷っていること、決められずにいることを、ひとつだけ書きます。大きなことでも、小さなことでも。</p>
+    <textarea id="topic" rows="3" maxlength="200" placeholder="例：仕事をやめたいけれど、ふみだせない"></textarea>
+    <p class="hint" style="margin:12px 0 0">たとえば：</p>
+    <div class="chips" id="topic-chips"></div>
+    <button class="btn" id="topic-next" onclick="goNames()" disabled>つぎへ</button>
+    <button class="btn btn-ghost" onclick="goHome()">やめる</button>
+  </div>
+</div>
+
+<!-- STEP 2: NAMES -->
+<div class="screen" id="screen-names">
+  <div class="steps" id="steps-2"></div>
+  <div class="card fade-in">
+    <div class="step-no">Step 2</div>
+    <p class="label">ぶつかっている、ふたつの気持ちは？</p>
+    <p class="hint">それぞれに、短い名前をつけます。どちらが正しいかは、いまは決めなくて大丈夫。</p>
+    <div class="names">
+      <div class="a"><label for="name-a">ひとつめの気持ち</label><input type="text" id="name-a" maxlength="12" placeholder="やりたい"></div>
+      <div class="vs">と</div>
+      <div class="b"><label for="name-b">ふたつめの気持ち</label><input type="text" id="name-b" maxlength="12" placeholder="こわい"></div>
+    </div>
+    <p class="hint" style="margin:14px 0 0">よくある組みあわせ（タップで入ります）：</p>
+    <div class="chips" id="pair-chips"></div>
+    <button class="btn" id="names-next" onclick="goChat()" disabled>会議をはじめる</button>
+    <button class="btn btn-ghost" onclick="showScreen('screen-topic')">もどる</button>
+  </div>
+</div>
+
+<!-- STEP 3: CHAT -->
+<div class="screen" id="screen-chat">
+  <div class="steps" id="steps-3"></div>
+  <div class="card fade-in">
+    <div class="step-no">Step 3</div>
+    <div class="chat-head">
+      <div class="who a"><i></i><b id="who-a"></b></div>
+      <div class="round" id="round"></div>
+      <div class="who b"><i></i><b id="who-b"></b></div>
+    </div>
+    <div class="topic-mini" id="topic-mini"></div>
+    <div class="chat" id="chat" aria-live="polite"></div>
+
+    <div class="composer" id="composer">
+      <p class="composer-label" id="composer-label"></p>
+      <p class="ask-hint" id="ask-hint"></p>
+      <textarea id="say" rows="3" maxlength="300"></textarea>
+      <div class="composer-btns">
+        <button class="btn btn-ghost" onclick="passTurn()">うまく言えない</button>
+        <button class="btn send" id="send" onclick="sendTurn()" disabled>話す</button>
+      </div>
+    </div>
+    <div id="chat-done" hidden>
+      <button class="btn" onclick="goChair()" style="margin-top:18px">議長の「わたし」にもどる</button>
+    </div>
+    <button class="btn btn-ghost" id="undo" onclick="undoTurn()">ひとつもどる</button>
+  </div>
+</div>
+
+<!-- STEP 4: CHAIR -->
+<div class="screen" id="screen-chair">
+  <div class="steps" id="steps-4"></div>
+  <div class="card fade-in">
+    <div class="step-no">Step 4</div>
+    <p class="label">議長の「わたし」として</p>
+    <p class="hint">ふたつの気持ちは、どちらもあなたを大切に思って話していました。それぞれが本当に望んでいたことは：</p>
+    <div class="wish-box" id="wish-box"></div>
+
+    <p class="sub-label">両方の願いをくんだ「第三の案」は？</p>
+    <p class="hint">どちらかを負かすのではなく、両方が「それなら」と言えそうな道を。ヒントをタップすると書き出しが入ります。</p>
+    <div class="chips" id="plan-chips"></div>
+    <textarea id="plan" rows="4" maxlength="400" placeholder="例：いきなりやめずに、3か月だけ副業で試してみる。そのあいだに貯金を半年分にする"></textarea>
+
+    <p class="sub-label">最初の一歩は？</p>
+    <p class="hint">今週のうちにできる、小さなひとつ。</p>
+    <input type="text" id="first-step" maxlength="80" placeholder="例：土曜日に、気になる講座の説明会を予約する">
+
+    <button class="btn" id="chair-next" onclick="finish()" disabled style="margin-top:20px">議事録をつくる</button>
+    <button class="btn btn-ghost" onclick="backToChat()">会議にもどる</button>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div class="screen" id="screen-result">
+  <div class="minutes" id="minutes">
+    <div class="mn-title">議 事 録</div>
+    <div class="mn-date" id="mn-date"></div>
+    <dl>
+      <div class="mn-row"><dt>議題</dt><dd id="mn-topic"></dd></div>
+      <div class="mn-row"><dt>出席</dt><dd id="mn-members"></dd></div>
+    </dl>
+    <div class="mn-sec">それぞれの願い</div>
+    <dl id="mn-wishes"></dl>
+    <div class="mn-sec">決まったこと（第三の案）</div>
+    <div class="mn-plan" id="mn-plan"></div>
+    <div class="mn-sec">最初の一歩</div>
+    <div class="mn-step" id="mn-step"></div>
+    <div class="mn-seal">議長<b>私</b></div>
+  </div>
+
+  <div class="reveal-rest" id="reveal-rest">
+    <div class="card msg-card">
+      <div class="sec-label">Message</div>
+      <div class="sec-title">議長の「わたし」へ</div>
+      <p class="message" id="r-message"></p>
+    </div>
+
+    <div class="card">
+      <div class="sec-label">Log</div>
+      <details>
+        <summary>会議のやりとりを読みかえす</summary>
+        <div class="chat" id="r-log"></div>
+      </details>
+    </div>
+
+    <div class="card">
+      <div class="sec-label">Memo</div>
+      <div class="sec-title">やってみてどうだった？（あとから書きたしてもOK）</div>
+      <textarea id="r-note" rows="3" placeholder="最初の一歩をやってみたら、どんな気持ちになった？　ふたつの気持ちは、いまどう言っている？"></textarea>
+      <p class="saved" id="saved"></p>
+    </div>
+
+    <div class="session-card">
+      <div class="session-eyebrow">KoKoRoBeing</div>
+      <div class="session-title">ふたつの気持ちの声を、一緒に聴いてみませんか</div>
+      <p class="session-lead">迷いの奥には、どちらにも大切な願いがかくれています。ひとりでは片方の声ばかり大きく聞こえてしまうときも、ていねいに聴いていくと、思いがけない道が見えてくることがあります。セッションでは、あなたのペースで一緒に会議をすすめます。</p>
+      <a class="btn session-btn" id="line-btn" target="_blank" rel="noopener">LINEで友だち追加する</a>
+      <p class="session-contact">セッションのご案内は <b>@KoKoRoBeing</b> まで</p>
+    </div>
+
+    <div class="card">
+      <p class="share-title">自分会議をシェアする</p>
+      <div class="share-grid">
+        <button class="share-btn share-x" onclick="shareTo('x')">X</button>
+        <button class="share-btn share-line" onclick="shareTo('line')">LINE</button>
+        <button class="share-btn share-threads" onclick="shareTo('threads')">Threads</button>
+        <button class="share-btn share-copy" onclick="copyShare()">コピー</button>
+      </div>
+      <p class="share-toast" id="share-toast"></p>
+    </div>
+
+    <div class="card"><p class="share-title">ほかの潜在意識ゲーム</p><div class="more-games"></div></div>
+
+    <p class="note">※この自分会議は、自分の気持ちをふり返るためのセルフワークです。占いや心理検査・診断ではありません。問いかけやヒントは考えるきっかけのひとつで、どの道をえらぶかを決めるのはあなた自身です。大きな決断に迷い続けるときや、つらい気持ちが続くときは、無理をせず専門家にも相談してください。</p>
+
+    <button class="btn" onclick="startGame()">べつの議題で会議をひらく</button>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="showJournal()">会議の記録</button>
+      <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+    </div>
+  </div>
+</div>
+
+<!-- JOURNAL -->
+<div class="screen" id="screen-journal">
+  <div class="card fade-in">
+    <p class="list-title">会議の記録</p>
+    <p class="list-sub">この端末の中だけに保存されています</p>
+    <div class="stats" id="stats"></div>
+    <div id="journal"></div>
+  </div>
+  <button class="btn" onclick="startGame()">会議をひらく</button>
+  <div class="btn-row">
+    <button class="btn btn-ghost" onclick="clearJournal()">記録を消す</button>
+    <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+  </div>
+</div>
+
+<script>
+const LINE_URL = 'https://lin.ee/v6xlqGl';
+const SHARE_URL = 'https://sakurajpau.github.io/thought-dump-game/council.html';
+const STORE = 'kokoro-council-v1';
+
+const TOPIC_IDEAS = ['仕事をやめたい', 'あの人に言うか迷う', '誘いを断りたい', '引っこしするか迷う', '連絡を返すか迷う', '新しいことをはじめたい', '距離をおきたい人がいる'];
+const PAIRS = [
+  ['やりたい', 'こわい'],
+  ['変わりたい', 'このままでいたい'],
+  ['言いたい', 'きらわれたくない'],
+  ['休みたい', 'がんばりたい'],
+  ['自由になりたい', '安心していたい'],
+  ['離れたい', 'ひとりはさみしい'],
+  ['頼りたい', '迷惑をかけたくない'],
+  ['断りたい', 'いい人でいたい']
+];
+
+/* 4往復の問いかけ。{me}=話す気持ち、{other}=相手の気持ち */
+const ROUNDS = [
+  { tag: 'あなたの言い分は？',
+    q: '「{me}」さん、あなたの言い分を聞かせてください。',
+    ph: { a: '例：もう限界。このまま続けたら、自分がすり減ってしまう', b: '例：いまやめたら、生活が成り立たなくなるかもしれない' },
+    tip: 'えんりょせず、思っていることをそのまま。' },
+  { tag: '何を心配している？',
+    q: '「{me}」さんは、何を心配していますか？　何を守ろうとしている？',
+    ph: { a: '例：このまま何年も、がまんだけで過ぎていくのが心配', b: '例：失敗して、まわりに「ほら見たことか」と言われるのが心配' },
+    tip: 'その気持ちが、あなたのために守ろうとしているものは？' },
+  { tag: '相手の気持ちのどこはわかる？',
+    q: '「{me}」さん、「{other}」さんの気持ちのなかで、わかるところはどこ？',
+    ph: { a: '例：お金の不安は、たしかにある。そこはわかる', b: '例：毎朝つらそうなのは、見ていてわかる' },
+    tip: '全部でなくていいので、「そこはわかる」と言えるところを。' },
+  { tag: '本当に望んでいることは？',
+    q: '「{me}」さんが、本当に望んでいることは何ですか？',
+    ph: { a: '例：自分の時間を大切にしながら、好きなことで働きたい', b: '例：安心できる土台を持ったまま、変わっていきたい' },
+    tip: 'いちばん奥にある願いを、ひとことで。' }
+];
+const PLAN_HINTS = [
+  ['小さく試す', 'まずは小さく試してみる：'],
+  ['期限を決める', '〇月までと期限を決めて：'],
+  ['条件をつける', '〜ができたら、そのときに：'],
+  ['半分ずつ', '両方の願いを半分ずつかなえるなら：'],
+  ['だれかに相談', '信頼できる人に相談してから：'],
+  ['いまは保留', 'いまは決めずに、〇〇まで様子を見る：']
+];
+const PASS = '（まだ、うまくことばにならない）';
+
+let state = { topic: '', a: '', b: '', turns: [], entryIndex: -1 };
+
+function load() {
+  try { return JSON.parse(localStorage.getItem(STORE)) || { entries: [] }; }
+  catch (e) { return { entries: [] }; }
+}
+function save(data) {
+  try { localStorage.setItem(STORE, JSON.stringify(data)); } catch (e) {}
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+function fmtDate(t) {
+  const d = new Date(t);
+  return `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`;
+}
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function renderSteps(n) {
+  document.getElementById('steps-' + n).innerHTML = [1, 2, 3, 4].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('');
+}
+
+/* INTRO */
+function renderIntro() {
+  const last = load().entries[0];
+  document.getElementById('last').innerHTML = last
+    ? `前回の会議：${fmtDate(last.t)}「${esc(last.a)}」と「${esc(last.b)}」　<a href="#" onclick="openEntry(0);return false;">議事録を読む</a>`
+    : '';
+}
+function goHome() { clearBreath(); renderIntro(); showScreen('screen-intro'); }
+
+/* BREATH */
+let breathTimers = [];
+function clearBreath() { breathTimers.forEach(clearTimeout); breathTimers = []; }
+function startGame() {
+  state = { topic: '', a: '', b: '', turns: [], entryIndex: -1 };
+  ['topic', 'name-a', 'name-b', 'say', 'plan', 'first-step'].forEach(id => { document.getElementById(id).value = ''; });
+  startBreath();
+}
+function startBreath() {
+  clearBreath();
+  showScreen('screen-breath');
+  const circle = document.getElementById('breath-circle');
+  const count = document.getElementById('breath-count');
+  const text = document.getElementById('breath-text');
+  circle.classList.remove('in');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const IN = reduced ? 1500 : 4000, OUT = reduced ? 1500 : 5000;
+  let t = 300;
+  for (let i = 0; i < 3; i++) {
+    breathTimers.push(setTimeout(() => {
+      count.textContent = `${i + 1} / 3`;
+      circle.textContent = '吸って';
+      circle.style.transitionDuration = IN + 'ms';
+      circle.classList.add('in');
+      text.innerHTML = i === 0 ? '鼻からゆっくり吸って、<br>口から細く長く吐きます。' : i === 1 ? '心の中の会議室に、<br>静かに入っていきます。' : 'あなたは今日の議長。<br>どちらの声も、さえぎらずに聴きます。';
+    }, t));
+    t += IN;
+    breathTimers.push(setTimeout(() => {
+      circle.textContent = '吐いて';
+      circle.style.transitionDuration = OUT + 'ms';
+      circle.classList.remove('in');
+    }, t));
+    t += OUT;
+  }
+  breathTimers.push(setTimeout(goTopic, t + 200));
+}
+function skipBreath() { clearBreath(); goTopic(); }
+
+/* STEP 1 */
+function goTopic() {
+  document.getElementById('topic-chips').innerHTML = TOPIC_IDEAS.map(v =>
+    `<button type="button" onclick="setTopic(this)">${esc(v)}</button>`).join('');
+  updateTopicNext();
+  renderSteps(1);
+  showScreen('screen-topic');
+}
+function setTopic(btn) {
+  document.getElementById('topic').value = btn.textContent;
+  updateTopicNext();
+}
+function updateTopicNext() {
+  document.getElementById('topic-next').disabled = !document.getElementById('topic').value.trim();
+}
+document.getElementById('topic').addEventListener('input', updateTopicNext);
+
+/* STEP 2 */
+function goNames() {
+  state.topic = document.getElementById('topic').value.trim();
+  if (!state.topic) return;
+  document.getElementById('pair-chips').innerHTML = PAIRS.map((p, i) =>
+    `<button type="button" onclick="setPair(${i})">${esc(p[0])} と ${esc(p[1])}</button>`).join('');
+  updateNamesNext();
+  renderSteps(2);
+  showScreen('screen-names');
+}
+function setPair(i) {
+  document.getElementById('name-a').value = PAIRS[i][0];
+  document.getElementById('name-b').value = PAIRS[i][1];
+  updateNamesNext();
+}
+function cleanName(v) { return v.trim().replace(/^[「『]|[」』]$/g, ''); }
+function updateNamesNext() {
+  const a = cleanName(document.getElementById('name-a').value);
+  const b = cleanName(document.getElementById('name-b').value);
+  document.getElementById('names-next').disabled = !(a && b && a !== b);
+}
+document.getElementById('name-a').addEventListener('input', updateNamesNext);
+document.getElementById('name-b').addEventListener('input', updateNamesNext);
+
+/* STEP 3: CHAT */
+const TOTAL = ROUNDS.length * 2;
+function sideName(side) { return side === 'a' ? state.a : state.b; }
+function questionText(r, side) {
+  const me = sideName(side), other = sideName(side === 'a' ? 'b' : 'a');
+  return ROUNDS[r].q.replace('{me}', me).replace('{other}', other);
+}
+function goChat() {
+  const a = cleanName(document.getElementById('name-a').value);
+  const b = cleanName(document.getElementById('name-b').value);
+  if (!a || !b || a === b) return;
+  if (a !== state.a || b !== state.b) state.turns = [];
+  state.a = a; state.b = b;
+  document.getElementById('who-a').textContent = a;
+  document.getElementById('who-b').textContent = b;
+  document.getElementById('topic-mini').textContent = '議題：' + state.topic;
+  renderSteps(3);
+  renderChat();
+  showScreen('screen-chat');
+}
+function logHtml(turns, a, b) {
+  return turns.map(t => {
+    const name = t.side === 'a' ? a : b;
+    const other = t.side === 'a' ? b : a;
+    const q = ROUNDS[t.r].q.replace('{me}', name).replace('{other}', other);
+    return `<div class="q">議長：<b>${esc(q)}</b></div>
+      <div class="bubble-row ${t.side}"><span class="bubble-name">${esc(name)}</span>
+      <div class="bubble${t.pass ? ' pass' : ''}">${esc(t.text)}</div></div>`;
+  }).join('');
+}
+function renderChat() {
+  const n = state.turns.length;
+  document.getElementById('chat').innerHTML = logHtml(state.turns, state.a, state.b);
+  const done = n >= TOTAL;
+  const composer = document.getElementById('composer');
+  composer.hidden = done;
+  document.getElementById('chat-done').hidden = !done;
+  document.getElementById('undo').textContent = n ? 'ひとつもどる' : '名前をつけなおす';
+  if (done) {
+    document.getElementById('round').textContent = 'おしまい';
+    return;
+  }
+  const r = Math.floor(n / 2), side = n % 2 === 0 ? 'a' : 'b';
+  document.getElementById('round').textContent = `${r + 1} / ${ROUNDS.length}`;
+  composer.className = 'composer ' + side;
+  document.getElementById('composer-label').innerHTML =
+    `<i style="background:${side === 'a' ? 'var(--accent)' : 'var(--warm)'}"></i>「${esc(sideName(side))}」になって話す`;
+  document.getElementById('ask-hint').textContent = '議長：' + questionText(r, side) + '　' + ROUNDS[r].tip;
+  const say = document.getElementById('say');
+  say.value = '';
+  say.placeholder = ROUNDS[r].ph[side];
+  document.getElementById('send').disabled = true;
+}
+document.getElementById('say').addEventListener('input', e => {
+  document.getElementById('send').disabled = !e.target.value.trim();
+});
+function pushTurn(text, pass) {
+  const n = state.turns.length;
+  if (n >= TOTAL) return;
+  state.turns.push({ r: Math.floor(n / 2), side: n % 2 === 0 ? 'a' : 'b', text, pass: !!pass });
+  renderChat();
+  const chat = document.getElementById('chat');
+  const lastRow = chat.lastElementChild;
+  if (lastRow && lastRow.scrollIntoView) lastRow.scrollIntoView({ block: 'center', behavior: 'smooth' });
+}
+function sendTurn() {
+  const v = document.getElementById('say').value.trim();
+  if (!v) return;
+  pushTurn(v, false);
+}
+function passTurn() { pushTurn(PASS, true); }
+function undoTurn() {
+  if (!state.turns.length) { showScreen('screen-names'); return; }
+  const t = state.turns.pop();
+  renderChat();
+  if (!t.pass) document.getElementById('say').value = t.text;
+  document.getElementById('send').disabled = t.pass;
+}
+function backToChat() { renderChat(); showScreen('screen-chat'); }
+
+/* STEP 4: CHAIR */
+function wishOf(turns, side) {
+  const t = turns.find(x => x.r === ROUNDS.length - 1 && x.side === side);
+  return t && !t.pass ? t.text : '';
+}
+function goChair() {
+  if (state.turns.length < TOTAL) return;
+  document.getElementById('wish-box').innerHTML = ['a', 'b'].map(s =>
+    `<div class="wish ${s}"><small>「${esc(sideName(s))}」の願い</small>${esc(wishOf(state.turns, s) || '（まだことばになっていない願い）')}</div>`).join('');
+  document.getElementById('plan-chips').innerHTML = PLAN_HINTS.map((h, i) =>
+    `<button type="button" onclick="addPlanHint(${i})">${esc(h[0])}</button>`).join('');
+  updateChairNext();
+  renderSteps(4);
+  showScreen('screen-chair');
+}
+function addPlanHint(i) {
+  const ta = document.getElementById('plan');
+  const v = PLAN_HINTS[i][1];
+  ta.value = ta.value.trim() ? ta.value.trim() + '\n' + v : v;
+  ta.focus();
+  updateChairNext();
+}
+function updateChairNext() {
+  const plan = document.getElementById('plan').value.trim();
+  const isOnlyHint = PLAN_HINTS.some(h => plan === h[1]);
+  document.getElementById('chair-next').disabled = !plan || isOnlyHint;
+}
+document.getElementById('plan').addEventListener('input', updateChairNext);
+
+function finish() {
+  const plan = document.getElementById('plan').value.trim();
+  if (!plan) return;
+  const data = load();
+  data.entries.unshift({
+    t: Date.now(), topic: state.topic, a: state.a, b: state.b,
+    turns: state.turns.map(x => ({ r: x.r, side: x.side, text: x.text, pass: x.pass })),
+    plan, step: document.getElementById('first-step').value.trim(), note: ''
+  });
+  data.entries = data.entries.slice(0, 200);
+  save(data);
+  openEntry(0, true);
+}
+
+/* RESULT */
+function openEntry(index, animate) {
+  const data = load();
+  const e = data.entries[index];
+  if (!e) return goHome();
+  state.entryIndex = index;
+
+  document.getElementById('mn-date').textContent = 'INNER COUNCIL · ' + fmtDate(e.t);
+  document.getElementById('mn-topic').textContent = e.topic;
+  document.getElementById('mn-members').innerHTML =
+    `<span class="a">「${esc(e.a)}」</span>　<span class="b">「${esc(e.b)}」</span>\n議長：わたし`;
+  document.getElementById('mn-wishes').innerHTML = ['a', 'b'].map(s =>
+    `<div class="mn-row"><dt class="${s}">「${esc(e[s])}」</dt><dd>${esc(wishOf(e.turns || [], s) || '（まだことばになっていない）')}</dd></div>`).join('');
+  document.getElementById('mn-plan').textContent = e.plan;
+  document.getElementById('mn-step').innerHTML = e.step
+    ? `<span>□</span><span>${esc(e.step)}</span>`
+    : `<span>□</span><span style="color:var(--ink-soft)">（今週のうちに、小さなひとつを決めてみましょう）</span>`;
+
+  document.getElementById('r-message').textContent =
+    `「${e.a}」も「${e.b}」も、どちらもあなたを大切に思うからこそ生まれた気持ちです。どちらかを黙らせなくても大丈夫。今日、あなたは議長として、両方の声に最後まで耳をかたむけました。第三の案は、何度でも見直していいもの。最初の一歩をやってみたら、またこの会議室にもどってきて、ふたつの気持ちの声を聴いてみてください。`;
+
+  document.getElementById('r-log').innerHTML = logHtml(e.turns || [], e.a, e.b);
+  document.querySelector('#screen-result details').open = false;
+
+  document.getElementById('r-note').value = e.note || '';
+  document.getElementById('saved').textContent = '';
+  document.getElementById('share-toast').textContent = '';
+
+  const card = document.getElementById('minutes');
+  card.style.animation = 'none'; void card.offsetWidth; card.style.animation = '';
+  const rest = document.getElementById('reveal-rest');
+  rest.classList.remove('show');
+  showScreen('screen-result');
+  setTimeout(() => rest.classList.add('show'), animate ? 700 : 80);
+}
+
+let noteTimer;
+document.getElementById('r-note').addEventListener('input', ev => {
+  clearTimeout(noteTimer);
+  noteTimer = setTimeout(() => {
+    const data = load();
+    const entry = data.entries[state.entryIndex];
+    if (!entry) return;
+    entry.note = ev.target.value;
+    save(data);
+    document.getElementById('saved').textContent = '記録に保存しました';
+  }, 500);
+});
+
+/* JOURNAL */
+function showJournal() {
+  clearBreath();
+  const data = load();
+  const steps = data.entries.filter(e => e.step).length;
+  document.getElementById('stats').innerHTML =
+    `<div class="stat"><b>${data.entries.length}</b><span>ひらいた会議</span></div>` +
+    `<div class="stat"><b>${steps}</b><span>決めた最初の一歩</span></div>`;
+  document.getElementById('journal').innerHTML = data.entries.length
+    ? data.entries.map((e, i) => `<div class="entry">
+        <div class="entry-head"><span class="entry-date">${fmtDate(e.t)}</span>
+        <a href="#" class="entry-name" onclick="openEntry(${i});return false;">${esc(e.topic)}</a></div>
+        <div class="entry-sub">「${esc(e.a)}」と「${esc(e.b)}」</div>
+        <div class="entry-note">第三の案：${esc(e.plan)}</div>
+        ${e.note ? `<div class="entry-sub" style="margin-top:4px">メモ：${esc(e.note)}</div>` : ''}
+      </div>`).join('')
+    : '<p class="empty">まだ記録はありません。<br>いま迷っていることから、会議をひらいてみましょう。</p>';
+  showScreen('screen-journal');
+}
+function clearJournal() {
+  if (!load().entries.length) return;
+  if (!confirm('これまでの会議の記録とメモを、すべて消しますか？')) return;
+  save({ entries: [] });
+  showJournal();
+}
+
+/* SHARE（本人が書いた内容は入れない） */
+function shareText() {
+  return 'ぶつかるふたつの気持ちに話をさせて、第三の案を見つける「KoKoRo 自分会議」🪑\n#KoKoRo自分会議 #KoKoRoBeing';
+}
+function shareTo(service) {
+  const text = encodeURIComponent(shareText());
+  const url = encodeURIComponent(SHARE_URL);
+  const links = {
+    x: `https://twitter.com/intent/tweet?text=${text}&url=${url}`,
+    line: `https://social-plugins.line.me/lineit/share?url=${url}&text=${text}`,
+    threads: `https://www.threads.net/intent/post?text=${text}%0A${url}`
+  };
+  window.open(links[service], '_blank', 'noopener');
+}
+function copyShare() {
+  const s = shareText() + '\n' + SHARE_URL;
+  const done = () => { document.getElementById('share-toast').textContent = 'コピーしました'; };
+  if (navigator.clipboard) navigator.clipboard.writeText(s).then(done, () => {});
+  else {
+    const t = document.createElement('textarea'); t.value = s; document.body.appendChild(t);
+    t.select(); document.execCommand('copy'); t.remove(); done();
+  }
+}
+
+(function init() {
+  const lb = document.getElementById('line-btn');
+  if (LINE_URL) lb.href = LINE_URL; else lb.style.display = 'none';
+  renderIntro();
+})();
+</script>
+<script src="games.js"></script>
+</body>
+</html>
