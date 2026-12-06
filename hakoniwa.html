@@ -749,6 +749,7 @@ function buildHints(items) {
   const hints = [];
   const me = items.find(i => i.k === 'me');
   const others = items.filter(i => i.k !== 'me');
+  const nearestK = others.length ? others.slice().sort((a, b) => dist(me, a) - dist(me, b))[0].k : '';
 
   // 1. わたしの位置
   const ex = Math.min(me.x, 1 - me.x), ey = Math.min(me.y, 1 - me.y);
@@ -822,11 +823,11 @@ function buildHints(items) {
   const dears = others.filter(i => i.k === 'dear');
   if (dears.length) {
     const dd = Math.min(...dears.map(o => dist(me, o)));
-    if (dd < 0.3) {
+    if (dd < 0.3 && nearestK !== 'dear') {
       hints.push({ h: '大切な人が、そばに',
         b: 'あたたかい存在が、すぐ近くにいます。ささえてくれる人がいることを、心はちゃんと知っているようです。',
         q: 'その人に、いま伝えたいことは？' });
-    } else if (dd > 0.55) {
+    } else if (dd > 0.55 && nearestK !== 'dear') {
       hints.push({ h: '大切な人は、少し遠くに',
         b: '大切な人を、少しはなれた場所に置きました。会いたい気持ち、もっと近づきたい気持ちが、心の奥にあるのかもしれません。',
         q: 'その人との距離を、どうしたい？' });
