@@ -101,7 +101,7 @@
   .today-box b { color: var(--accent); font-weight: 500; }
 
   /* JAR */
-  .jar-intro { width: 120px; margin: 0 auto 14px; display: block; }
+  .jar-intro { width: 150px; margin: 0 auto 18px; display: block; background: radial-gradient(120% 90% at 50% 0%, #3C3A5C 0%, #24243B 70%); border-radius: 14px; padding: 12px 18px 6px; }
   .jar-svg { display: block; width: 100%; height: auto; overflow: visible; }
   .jar-svg .grain { transition: transform 0.9s cubic-bezier(.3,.6,.3,1), opacity 0.4s; }
   .jar-svg .tw { animation: twinkle 3.2s ease-in-out infinite alternate; }
@@ -124,8 +124,9 @@
   .breath-text { font-size: 14px; color: var(--ink-soft); min-height: 48px; }
 
   /* WRITE */
-  .write-jar { width: 110px; margin: 0 auto 6px; }
-  .grain-count { text-align: center; font-size: 12px; color: var(--accent); margin-bottom: 14px; min-height: 18px; }
+  .jar-panel { background: radial-gradient(120% 90% at 50% 0%, #3C3A5C 0%, #24243B 70%); border-radius: 14px; padding: 14px 10px 8px; margin-bottom: 14px; }
+  .write-jar { width: 104px; margin: 0 auto 4px; }
+  .grain-count { text-align: center; font-size: 12px; color: #F2CC88; min-height: 18px; }
   .steps { display: flex; gap: 6px; justify-content: center; margin-bottom: 14px; }
   .steps i { width: 26px; height: 4px; border-radius: 2px; background: #E6DCCB; }
   .steps i.on { background: var(--accent); }
@@ -306,8 +307,10 @@
 <!-- WRITE -->
 <div class="screen" id="screen-write">
   <div class="card fade-in">
-    <div class="write-jar" id="write-jar"></div>
-    <p class="grain-count" id="grain-count"></p>
+    <div class="jar-panel">
+      <div class="write-jar" id="write-jar"></div>
+      <p class="grain-count" id="grain-count"></p>
+    </div>
     <div class="steps" id="steps"></div>
     <div class="step-no" id="step-no">Good thing 1</div>
     <p class="label" id="w-label">今日よかったこと、ひとつめ</p>
