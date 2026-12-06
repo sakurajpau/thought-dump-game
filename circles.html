@@ -151,7 +151,8 @@
   .board .tok { cursor: grab; outline: none; }
   .board .tok:focus-visible .tok-ring { stroke: var(--deep); stroke-width: 3; }
   .board-status { font-size: 12px; color: var(--accent); text-align: center; min-height: 20px; margin-bottom: 12px; padding: 0 8px; }
-  .board-card .btn { width: auto; margin-left: 8px; margin-right: 8px; }
+  .board-card > .btn { width: calc(100% - 16px); margin-left: 8px; }
+  .board-card .btn-row .btn { flex: 1; }
 
   /* RESULT */
   .map-card {
@@ -813,10 +814,9 @@ boardEl.addEventListener('keydown', ev => {
   const step = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] }[ev.key];
   if (!step) return;
   ev.preventDefault();
-  let pos = posOf(i);
-  if (board.phase === 'a' && !state.people[i].a) pos = [CX, CY - MAX_D + 10];
-  setPos(i, pos[0] + step[0], pos[1] + step[1], true);
-  if (board.phase === 'a' && !state.people[i].a) state.people[i].a = clampBoard(pos[0], pos[1]);
+  const pos = posOf(i);
+  if (board.phase === 'a' && !state.people[i].a) state.people[i].a = clampBoard(CX, CY - 170);
+  else setPos(i, pos[0] + step[0], pos[1] + step[1], true);
   board.focus = i;
   renderBoard();
 });
@@ -936,8 +936,8 @@ function showJournal() {
           <div class="entry-head"><span class="entry-date">${fmtDate(e.t)}</span>
           <a href="#" class="entry-name" onclick="openEntry(${i});return false;">${e.people.length}人の円をひらく</a></div>
           <div class="minis">
-            <div class="mini">${staticSVG(e.people, 'a', { labels: false })}<span>いまの距離</span></div>
-            <div class="mini">${staticSVG(e.people, 'b', { labels: false })}<span>本当はこのくらい</span></div>
+            <div class="mini">${staticSVG(e.people, 'a', { labels: false, names: false })}<span>いまの距離</span></div>
+            <div class="mini">${staticSVG(e.people, 'b', { labels: false, names: false })}<span>本当はこのくらい</span></div>
           </div>
           <div class="entry-sub">${sub}</div>
           ${e.note ? `<div class="entry-note">${esc(e.note)}</div>` : ''}

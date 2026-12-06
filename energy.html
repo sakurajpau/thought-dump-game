@@ -993,7 +993,7 @@ function openEntry(index, animate) {
       <div class="r-plan-head">${esc(p.name)}${p.act ? `<span class="tag drain">${ACT_BY[p.act].name}</span>` : ''}</div>
       ${p.step ? `<p class="r-plan-step">${esc(p.step)}</p>` : `<p class="r-plan-step none">一歩は、まだ決めなくても大丈夫。気づけたことが、もう最初の一歩です。</p>`}
     </div>`).join('') +
-    `<p class="r-q">${e.drains[0] ? esc(e.drains[0].name) + 'に「いいよ」と言うとき、本当は何に「いや」と言っている？' : ''}</p>`;
+    `<p class="r-q">${e.drains[0] ? esc(e.drains[0].name) + 'にかけている時間や気力を、もし少し取りもどせたら、何に使いたい？' : ''}</p>`;
 
   document.getElementById('r-fill').innerHTML = e.fills.length
     ? e.fills.map(p => `<div class="r-plan">

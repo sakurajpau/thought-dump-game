@@ -195,7 +195,7 @@
     position: absolute; top: 31%; height: 54%; width: 37%;
     display: flex; align-items: center; justify-content: center; text-align: center;
     font-family: 'Noto Serif JP', serif; line-height: 1.5; word-break: break-all; overflow: hidden;
-    padding: 0 6px; transition: transform 0.6s cubic-bezier(.3,.7,.3,1), opacity 0.6s, filter 0.6s, color 0.6s;
+    padding: 0 6px; text-wrap: balance; transition: transform 0.6s cubic-bezier(.3,.7,.3,1), opacity 0.6s, filter 0.6s, color 0.6s;
   }
   .lens-text.l { left: 7.6%; }
   .lens-text.r { right: 7.6%; }
@@ -817,11 +817,12 @@ let lensTimers = [];
 function paintLens(which, text) {
   const stage = document.getElementById('stage');
   const [a, b] = splitHalf(text);
-  const len = Math.max([...a].length, [...b].length);
+  const len = Math.max([...a].length, [...b].length, 1);
   const w = stage.clientWidth || 300;
-  const lensW = w * 0.37 - 12;
-  let fs = Math.floor(Math.min(18, lensW / Math.max(3, Math.ceil(len / 3)) ));
-  fs = Math.max(11, Math.min(fs, Math.floor(lensW / Math.min(len, 6))));
+  const lensW = w * 0.37 - 14;
+  // 1行に入れる文字数：短ければ1行、ふつうは2行、長ければ3行以上に
+  const perLine = len <= 5 ? len : len <= 12 ? Math.ceil(len / 2) : Math.ceil(len / 3);
+  const fs = Math.max(11, Math.min(18, Math.floor(lensW / Math.max(perLine, 3))));
   ['l', 'r'].forEach((s, i) => {
     const el = document.getElementById('lens-text-' + s);
     el.textContent = i === 0 ? a : b;

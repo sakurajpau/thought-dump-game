@@ -989,7 +989,6 @@ function roundRect(ctx, x, y, w, h, r) {
 function savePng() {
   const entry = state.entry;
   if (!entry) return;
-  const c = drawCard(entry);
   const d = new Date(entry.t);
   const fname = `kokoro-constellation-${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}.png`;
   const go = href => {
@@ -997,8 +996,9 @@ function savePng() {
     a.href = href; a.download = fname;
     document.body.appendChild(a); a.click(); a.remove();
   };
-  if (c.toBlob) c.toBlob(b => { if (!b) return; const u = URL.createObjectURL(b); go(u); setTimeout(() => URL.revokeObjectURL(u), 4000); }, 'image/png');
-  else go(c.toDataURL('image/png'));
+  // 結果画面で描いた画像をそのまま使う（タップ直後に保存できるように）
+  const img = document.getElementById('r-img');
+  go(img.src && img.src.startsWith('data:') ? img.src : drawCard(entry).toDataURL('image/png'));
 }
 
 /* JOURNAL */
