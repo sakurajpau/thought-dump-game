@@ -85,13 +85,17 @@
     el.__kokoroHtml = html;
     if (hideTarget) hideTarget.style.display = empty ? 'none' : '';
   }
+  var MAX = 6; // ここに並べる数。多いときは新しいものから6本＋「ぜんぶ見る」
   function render() {
-    var list = window.KOKORO.others();
-    var empty = list.length === 0;
+    var all = window.KOKORO.others();
+    var empty = all.length === 0;
+    var list = all.slice().reverse().slice(0, MAX);
+    var more = all.length > MAX;
     var grid = list.map(function (g) {
       return '<a href="' + g.href + '">' + esc(g.name) + '<small>' + esc(g.sub) + '</small></a>';
-    }).join('');
-    var links = list.map(function (g) { return '<a href="' + g.href + '">' + esc(g.name) + '</a>'; }).join('');
+    }).join('') + (more ? '<a href="games.html">ぜんぶ見る<small>' + (all.length + 1) + '本のゲーム一覧</small></a>' : '');
+    var links = list.map(function (g) { return '<a href="' + g.href + '">' + esc(g.name) + '</a>'; }).join('') +
+      (more ? '<a href="games.html">ぜんぶ見る</a>' : '');
     document.querySelectorAll(GRID).forEach(function (el) {
       paint(el, grid, el.closest('.card') || el, empty);
     });

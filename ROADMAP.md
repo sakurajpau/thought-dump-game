@@ -4,7 +4,6 @@ LINE のメニューに **毎月2本ずつ** 追加していく計画です。
 組み合わせは「さっと遊べる軽いもの」と「じっくり向き合うもの」を1本ずつにして、毎月どちらのタイプの人にも届くようにしています。
 
 - ✅ … 完成（ファイルあり）
-- 📝 … これから作る
 - 公開URL：`https://sakurajpau.github.io/thought-dump-game/<ファイル名>`
 
 ## 公開ずみ
@@ -22,18 +21,18 @@ LINE のメニューに **毎月2本ずつ** 追加していく計画です。
 | 2027年3月 | ✅ 連想ことばゲーム `association.html` | ✅ からだの声マップ `bodymap.html` |
 | 2027年4月 | ✅ インクのしみ `inkblot.html` | ✅ こころの箱庭 `hakoniwa.html` |
 | 2027年5月 | ✅ 夢のかけら日記 `dream.html` | ✅ 小さなわたしとの対話 `innerchild.html` |
-| 2027年6月 | 📝 こころの天気予報 `weather.html` | 📝 境界線の円 `circles.html` |
-| 2027年7月 | 📝 手放しの風船 `balloon.html` | 📝 ゆるせない人は鏡 `mirror.html` |
-| 2027年8月 | 📝 感情の名前さがし `feelings.html` | 📝 こころの中の住人たち `parts.html` |
-| 2027年9月 | 📝 三つの扉 `doors.html` | 📝 人生の山と谷 `lifeline.html` |
-| 2027年10月 | 📝 ことばのお守り `omamori.html` | 📝 思いこみのメガネ `beliefs.html` |
-| 2027年11月 | 📝 エネルギーの出入り帳 `energy.html` | 📝 出さない手紙 `letter.html` |
-| 2027年12月 | 📝 今日の3つのよかった `goodthings.html` | 📝 未来のわたしからの手紙 `future.html` |
-| 2028年1月 | 📝 口ぐせの書きかえ `kuchiguse.html` | 📝 自分会議（ふたつの気持ち） `council.html` |
-| 2028年2月 | 📝 仮面と素顔 `mask.html` | 📝 こころの部屋の片づけ `rooms.html` |
-| 2028年3月 | 📝 わたしの星座 `stars.html` | 📝 こころの植物を育てる（30日） `plant.html` |
+| 2027年6月 | ✅ こころの天気予報 `weather.html` | ✅ 境界線の円 `circles.html` |
+| 2027年7月 | ✅ 手放しの風船 `balloon.html` | ✅ ゆるせない人は鏡 `mirror.html` |
+| 2027年8月 | ✅ 感情の名前さがし `feelings.html` | ✅ こころの中の住人たち `parts.html` |
+| 2027年9月 | ✅ 三つの扉 `doors.html` | ✅ 人生の山と谷 `lifeline.html` |
+| 2027年10月 | ✅ ことばのお守り `omamori.html` | ✅ 思いこみのメガネ `beliefs.html` |
+| 2027年11月 | ✅ エネルギーの出入り帳 `energy.html` | ✅ 出さない手紙 `letter.html` |
+| 2027年12月 | ✅ 今日の3つのよかった `goodthings.html` | ✅ 未来のわたしからの手紙 `future.html` |
+| 2028年1月 | ✅ 口ぐせの書きかえ `kuchiguse.html` | ✅ 自分会議（ふたつの気持ち） `council.html` |
+| 2028年2月 | ✅ 仮面と素顔 `mask.html` | ✅ こころの部屋の片づけ `rooms.html` |
+| 2028年3月 | ✅ わたしの星座 `stars.html` | ✅ こころの植物を育てる（30日） `plant.html` |
 
-## これから作る20本の中身
+## 追加した20本の中身
 
 | # | ゲーム | 遊び方 | 気づけること |
 |---|---|---|---|
