@@ -40,7 +40,17 @@
     { href: 'mask.html',         name: '仮面と素顔',              sub: '外の顔と本音',          from: '2028-01' },
     { href: 'rooms.html',        name: 'こころの部屋の片づけ',    sub: 'しまいこんだ気持ち',    from: '2028-01' },
     { href: 'stars.html',        name: 'わたしの星座',            sub: '強みをつなぐ',          from: '2028-02' },
-    { href: 'plant.html',        name: 'こころの植物を育てる',    sub: '30日のひとこと',        from: '2028-02' }
+    { href: 'plant.html',        name: 'こころの植物を育てる',    sub: '30日のひとこと',        from: '2028-02' },
+    { href: 'coin.html',         name: '迷ったらコイン',          sub: '表と裏で本音を知る',    from: '2028-03' },
+    { href: 'freewrite.html',    name: '止まらないペン',          sub: '3分間、書きつづける',   from: '2028-03' },
+    { href: 'treasure.html',     name: 'いまここの宝さがし',      sub: '五感で見つける',        from: '2028-04' },
+    { href: 'tree.html',         name: 'こころの木',              sub: 'わたしの木を描く',      from: '2028-04' },
+    { href: 'sound.html',        name: 'こころの音さがし',        sub: '直感でえらぶ音',        from: '2028-05' },
+    { href: 'friend.html',       name: '親友に話すように',        sub: '自分にやさしいことば',  from: '2028-05' },
+    { href: 'wish100.html',      name: '願いごと100',             sub: '5分で書けるだけ',       from: '2028-06' },
+    { href: 'hats.html',         name: 'わたしの帽子',            sub: 'いくつもの役割',        from: '2028-06' },
+    { href: 'day.html',          name: '理想の一日',              sub: 'いまの一日とくらべる',  from: '2028-07' },
+    { href: 'memory.html',       name: '思い出の引き出し',        sub: '3つの思い出から',       from: '2028-07' }
   ];
 
   var START = '2026-12-07';   // 1本目が始まる日（日本時間）。直感ふたつの道 から
