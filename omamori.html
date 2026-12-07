@@ -293,6 +293,19 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
+  .cover-art { display: block; width: 100%; height: auto; margin: 0 0 18px; border-radius: 14px; }
+  .cover-art .bg { fill: var(--accent-bg); }
+  .cover-art .a { fill: var(--accent); }
+  .cover-art .d { fill: var(--deep); }
+  .cover-art .w { fill: #FFFFFF; }
+  .cover-art .sun { fill: #F6E3B4; }
+  .cover-art .soft { fill: var(--accent); opacity: 0.16; }
+  .cover-art .mid { fill: var(--accent); opacity: 0.34; }
+  .cover-art .s { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .cover-art .sw { fill: none; stroke: #FFFFFF; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .cover-art .sd { fill: none; stroke: var(--deep); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .cover-art .t { fill: var(--deep); font-size: 15px; font-weight: 500; }
+  .cover-art + svg { display: none; } /* 前からあった小さなアイコンは、イラストと重なるので隠す */
 </style>
 </head>
 <body>
@@ -306,6 +319,13 @@
 <!-- INTRO -->
 <div class="screen active" id="screen-intro">
   <div class="card fade-in">
+    <svg class="cover-art" viewBox="0 0 320 170" role="img" aria-label="お守りのイラスト"><rect class="bg" width="320" height="170"/><path class="soft" d="M0 118 Q80 92 160 110 T320 104 V170 H0 Z"/><path class="mid" d="M0 140 Q90 120 170 136 T320 130 V170 H0 Z"/>
+  <path class="s" d="M160 20 q-22 6 -10 22 M160 20 q22 6 10 22" style="stroke-width:3"/>
+  <path class="a" d="M124 60 L146 40 H174 L196 60 V140 Q196 148 188 148 H132 Q124 148 124 140 Z"/>
+  <rect class="w" x="142" y="72" width="36" height="58" rx="3"/>
+  <path class="sd" d="M152 86 H168 M152 100 H168 M152 114 H168"/>
+  <circle class="sun" cx="160" cy="52" r="6"/><circle class="sun" cx="248" cy="46" r="5"/><circle class="sun" cx="66" cy="60" r="4"/>
+    </svg>
     <div class="intro-sample"><small>たとえば、こんなひとこと</small>わたしは／ゆっくりで／いい</div>
     <div class="rule-list">
       <div class="rule-item"><div class="rule-num">1</div><div>3回、ゆっくり呼吸をして、心を静かにします。</div></div>

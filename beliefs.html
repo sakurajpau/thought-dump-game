@@ -278,6 +278,19 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
+  .cover-art { display: block; width: 100%; height: auto; margin: 0 0 18px; border-radius: 14px; }
+  .cover-art .bg { fill: var(--accent-bg); }
+  .cover-art .a { fill: var(--accent); }
+  .cover-art .d { fill: var(--deep); }
+  .cover-art .w { fill: #FFFFFF; }
+  .cover-art .sun { fill: #F6E3B4; }
+  .cover-art .soft { fill: var(--accent); opacity: 0.16; }
+  .cover-art .mid { fill: var(--accent); opacity: 0.34; }
+  .cover-art .s { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .cover-art .sw { fill: none; stroke: #FFFFFF; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .cover-art .sd { fill: none; stroke: var(--deep); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .cover-art .t { fill: var(--deep); font-size: 15px; font-weight: 500; }
+  .cover-art + svg { display: none; } /* 前からあった小さなアイコンは、イラストと重なるので隠す */
 </style>
 </head>
 <body>
@@ -291,6 +304,13 @@
 <!-- INTRO -->
 <div class="screen active" id="screen-intro">
   <div class="card fade-in">
+    <svg class="cover-art" viewBox="0 0 320 170" role="img" aria-label="メガネのイラスト"><rect class="bg" width="320" height="170"/><path class="soft" d="M0 118 Q80 92 160 110 T320 104 V170 H0 Z"/><path class="mid" d="M0 140 Q90 120 170 136 T320 130 V170 H0 Z"/>
+  <circle class="w" cx="112" cy="84" r="36"/><circle class="w" cx="208" cy="84" r="36"/>
+  <circle class="s" cx="112" cy="84" r="36" style="stroke-width:5"/><circle class="s" cx="208" cy="84" r="36" style="stroke-width:5"/>
+  <path class="s" d="M148 80 q12 -10 24 0 M76 78 L48 66 M244 78 L272 66" style="stroke-width:5"/>
+  <path class="sun" d="M96 70 l8 -8 M104 78 l14 -14" stroke="#F6E3B4" stroke-width="5" stroke-linecap="round"/>
+  <path d="M192 70 l8 -8 M200 78 l14 -14" stroke="#F6E3B4" stroke-width="5" stroke-linecap="round" fill="none"/>
+    </svg>
     <div class="rule-list">
       <div class="rule-item"><div class="rule-num">1</div><div>よく心に浮かぶ「〜すべき」「どうせ〜」「嫌われるかも」のことばに、チェックをつけます。</div></div>
       <div class="rule-item"><div class="rule-num">2</div><div>その中から、いちばん重く感じるものを1つえらびます。</div></div>

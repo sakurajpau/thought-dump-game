@@ -291,6 +291,19 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
+  .cover-art { display: block; width: 100%; height: auto; margin: 0 0 18px; border-radius: 14px; }
+  .cover-art .bg { fill: var(--accent-bg); }
+  .cover-art .a { fill: var(--accent); }
+  .cover-art .d { fill: var(--deep); }
+  .cover-art .w { fill: #FFFFFF; }
+  .cover-art .sun { fill: #F6E3B4; }
+  .cover-art .soft { fill: var(--accent); opacity: 0.16; }
+  .cover-art .mid { fill: var(--accent); opacity: 0.34; }
+  .cover-art .s { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .cover-art .sw { fill: none; stroke: #FFFFFF; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .cover-art .sd { fill: none; stroke: var(--deep); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .cover-art .t { fill: var(--deep); font-size: 15px; font-weight: 500; }
+  .cover-art + svg { display: none; } /* 前からあった小さなアイコンは、イラストと重なるので隠す */
 </style>
 </head>
 <body>
@@ -304,6 +317,12 @@
 <!-- INTRO -->
 <div class="screen active" id="screen-intro">
   <div class="card fade-in">
+    <svg class="cover-art" viewBox="0 0 320 170" role="img" aria-label="もやもやに名前のふだをつけるイラスト"><rect class="bg" width="320" height="170"/><path class="soft" d="M0 118 Q80 92 160 110 T320 104 V170 H0 Z"/><path class="mid" d="M0 140 Q90 120 170 136 T320 130 V170 H0 Z"/>
+  <path class="w" d="M92 116 q-26 0 -26 -24 q0 -22 24 -24 q8 -26 38 -22 q22 -16 44 4 q32 0 34 30 q0 36 -32 36 Z"/>
+  <path class="s" d="M104 84 q10 -14 20 0 t20 0 t20 0 M112 100 q8 -10 16 0 t16 0" style="opacity:.55"/>
+  <path class="s" d="M196 104 L226 124" style="stroke-width:2"/>
+  <g transform="rotate(14 250 132)"><rect class="a" x="222" y="118" width="62" height="30" rx="6"/><circle class="w" cx="232" cy="133" r="3.5"/><path class="sw" d="M244 128 H274 M244 138 H264"/></g>
+    </svg>
     <svg class="intro-mark" viewBox="0 0 64 64" aria-hidden="true">
       <circle cx="32" cy="32" r="28" fill="#F4E8DD"/>
       <path d="M32 4a28 28 0 0 1 24.2 14L32 32z" fill="#C9A043" opacity=".75"/>

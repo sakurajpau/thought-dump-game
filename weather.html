@@ -283,6 +283,19 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
+  .cover-art { display: block; width: 100%; height: auto; margin: 0 0 18px; border-radius: 14px; }
+  .cover-art .bg { fill: var(--accent-bg); }
+  .cover-art .a { fill: var(--accent); }
+  .cover-art .d { fill: var(--deep); }
+  .cover-art .w { fill: #FFFFFF; }
+  .cover-art .sun { fill: #F6E3B4; }
+  .cover-art .soft { fill: var(--accent); opacity: 0.16; }
+  .cover-art .mid { fill: var(--accent); opacity: 0.34; }
+  .cover-art .s { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .cover-art .sw { fill: none; stroke: #FFFFFF; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .cover-art .sd { fill: none; stroke: var(--deep); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .cover-art .t { fill: var(--deep); font-size: 15px; font-weight: 500; }
+  .cover-art + svg { display: none; } /* 前からあった小さなアイコンは、イラストと重なるので隠す */
 </style>
 </head>
 <body>
@@ -296,6 +309,12 @@
 <!-- INTRO -->
 <div class="screen active" id="screen-intro">
   <div class="card fade-in">
+    <svg class="cover-art" viewBox="0 0 320 170" role="img" aria-label="太陽と雲と雨のイラスト"><rect class="bg" width="320" height="170"/><path class="soft" d="M0 118 Q80 92 160 110 T320 104 V170 H0 Z"/><path class="mid" d="M0 140 Q90 120 170 136 T320 130 V170 H0 Z"/>
+  <circle class="sun" cx="112" cy="58" r="26"/>
+  <path d="M112 18 v-8 M112 106 v-6 M72 58 h-8 M84 30 l-6 -6 M140 30 l6 -6" stroke="#F6E3B4" stroke-width="4" stroke-linecap="round"/>
+  <path class="w" d="M122 112 q-22 0 -22 -20 q0 -18 20 -20 q8 -22 32 -18 q20 -14 38 4 q26 0 28 26 q0 28 -26 28 Z"/>
+  <path class="s" d="M150 124 l-6 16 M178 124 l-6 16 M206 124 l-6 16"/>
+    </svg>
     <svg class="hero-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="17" r="7"/><path d="M18 4v3M5 17h3M8.8 7.8l2.1 2.1M27.2 7.8l-2.1 2.1"/><path d="M14 38h20a7 7 0 0 0 1-13.9A9 9 0 0 0 18.3 26 6 6 0 0 0 14 38z"/></svg>
     <div class="rule-list">
       <div class="rule-item"><div class="rule-num">1</div><div>ひと呼吸して、いまの心を空にたとえたら、どんな天気かな？と感じてみます。</div></div>

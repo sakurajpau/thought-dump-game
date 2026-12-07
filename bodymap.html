@@ -263,6 +263,19 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
+  .cover-art { display: block; width: 100%; height: auto; margin: 0 0 18px; border-radius: 14px; }
+  .cover-art .bg { fill: var(--accent-bg); }
+  .cover-art .a { fill: var(--accent); }
+  .cover-art .d { fill: var(--deep); }
+  .cover-art .w { fill: #FFFFFF; }
+  .cover-art .sun { fill: #F6E3B4; }
+  .cover-art .soft { fill: var(--accent); opacity: 0.16; }
+  .cover-art .mid { fill: var(--accent); opacity: 0.34; }
+  .cover-art .s { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .cover-art .sw { fill: none; stroke: #FFFFFF; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .cover-art .sd { fill: none; stroke: var(--deep); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .cover-art .t { fill: var(--deep); font-size: 15px; font-weight: 500; }
+  .cover-art + svg { display: none; } /* 前からあった小さなアイコンは、イラストと重なるので隠す */
 </style>
 </head>
 <body>
@@ -276,6 +289,13 @@
 <!-- INTRO -->
 <div class="screen active" id="screen-intro">
   <div class="card fade-in">
+    <svg class="cover-art" viewBox="0 0 320 170" role="img" aria-label="からだのあちこちに光がともるイラスト"><rect class="bg" width="320" height="170"/><path class="soft" d="M0 118 Q80 92 160 110 T320 104 V170 H0 Z"/><path class="mid" d="M0 140 Q90 120 170 136 T320 130 V170 H0 Z"/>
+  <circle class="w" cx="160" cy="40" r="16"/>
+  <path class="w" d="M132 150 V86 Q132 62 160 62 Q188 62 188 86 V150 Z"/>
+  <path class="w" d="M132 78 Q108 92 104 128 L116 130 Q120 104 136 96 Z M188 78 Q212 92 216 128 L204 130 Q200 104 184 96 Z"/>
+  <circle class="sun" cx="160" cy="40" r="6"/><circle class="a" cx="160" cy="84" r="7"/><circle class="mid" cx="160" cy="84" r="13"/>
+  <circle class="a" cx="160" cy="118" r="6"/><circle class="mid" cx="160" cy="118" r="11"/><circle class="a" cx="110" cy="124" r="4"/><circle class="a" cx="210" cy="124" r="4"/>
+    </svg>
     <div class="rule-list">
       <div class="rule-item"><div class="rule-num">1</div><div>3回ゆっくり呼吸をして、意識を頭から、からだの内側へおろします。</div></div>
       <div class="rule-item"><div class="rule-num">2</div><div>人のかたちの中で、<b style="font-weight:500">なんとなく気になる場所</b>をタップ。重い・かたい・ざわざわ…など、いちばん近い感覚と強さを選びます。いくつ選んでも大丈夫。</div></div>

@@ -265,6 +265,19 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
+  .cover-art { display: block; width: 100%; height: auto; margin: 0 0 18px; border-radius: 14px; }
+  .cover-art .bg { fill: var(--accent-bg); }
+  .cover-art .a { fill: var(--accent); }
+  .cover-art .d { fill: var(--deep); }
+  .cover-art .w { fill: #FFFFFF; }
+  .cover-art .sun { fill: #F6E3B4; }
+  .cover-art .soft { fill: var(--accent); opacity: 0.16; }
+  .cover-art .mid { fill: var(--accent); opacity: 0.34; }
+  .cover-art .s { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .cover-art .sw { fill: none; stroke: #FFFFFF; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .cover-art .sd { fill: none; stroke: var(--deep); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .cover-art .t { fill: var(--deep); font-size: 15px; font-weight: 500; }
+  .cover-art + svg { display: none; } /* 前からあった小さなアイコンは、イラストと重なるので隠す */
 </style>
 </head>
 <body>
@@ -278,6 +291,13 @@
 <!-- INTRO -->
 <div class="screen active" id="screen-intro">
   <div class="card fade-in">
+    <svg class="cover-art" viewBox="0 0 320 170" role="img" aria-label="小さな箱庭のイラスト"><rect class="bg" width="320" height="170"/>  <path class="a" d="M40 78 H280 L300 144 H20 Z" style="opacity:.9"/><path class="w" d="M56 86 H264 L278 134 H42 Z"/>
+  <path class="soft" d="M56 86 H264 L278 134 H42 Z"/>
+  <rect class="d" x="92" y="92" width="34" height="24"/><path class="a" d="M86 94 l23 -18 23 18 Z"/><rect class="w" x="104" y="102" width="9" height="14"/>
+  <path class="a" d="M186 116 l16 -44 16 44 Z"/><rect class="d" x="199" y="114" width="6" height="10"/>
+  <ellipse class="mid" cx="154" cy="122" rx="14" ry="7"/><ellipse class="d" cx="240" cy="120" rx="10" ry="6"/>
+  <path class="s" d="M60 124 q12 -8 24 0" style="opacity:.6"/><circle class="sun" cx="262" cy="38" r="14"/>
+    </svg>
     <div class="rule-list">
       <div class="rule-item"><div class="rule-num">1</div><div>まず3回、ゆっくり呼吸をして、頭の中のおしゃべりを静かにします。</div></div>
       <div class="rule-item"><div class="rule-num">2</div><div>砂の箱に、<b style="font-weight:500">理由を考えずに</b>置きたいものを置いていきます。「わたし」だけは、かならずひとつ置いてください。</div></div>

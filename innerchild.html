@@ -309,6 +309,19 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
+  .cover-art { display: block; width: 100%; height: auto; margin: 0 0 18px; border-radius: 14px; }
+  .cover-art .bg { fill: var(--accent-bg); }
+  .cover-art .a { fill: var(--accent); }
+  .cover-art .d { fill: var(--deep); }
+  .cover-art .w { fill: #FFFFFF; }
+  .cover-art .sun { fill: #F6E3B4; }
+  .cover-art .soft { fill: var(--accent); opacity: 0.16; }
+  .cover-art .mid { fill: var(--accent); opacity: 0.34; }
+  .cover-art .s { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .cover-art .sw { fill: none; stroke: #FFFFFF; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .cover-art .sd { fill: none; stroke: var(--deep); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .cover-art .t { fill: var(--deep); font-size: 15px; font-weight: 500; }
+  .cover-art + svg { display: none; } /* 前からあった小さなアイコンは、イラストと重なるので隠す */
 </style>
 </head>
 <body>
@@ -322,6 +335,12 @@
 <!-- INTRO -->
 <div class="screen active" id="screen-intro">
   <div class="card fade-in">
+    <svg class="cover-art" viewBox="0 0 320 170" role="img" aria-label="大きなわたしと小さなわたしが向きあうイラスト"><rect class="bg" width="320" height="170"/><path class="soft" d="M0 118 Q80 92 160 110 T320 104 V170 H0 Z"/><path class="mid" d="M0 140 Q90 120 170 136 T320 130 V170 H0 Z"/>
+  <circle class="a" cx="116" cy="52" r="15"/><path class="a" d="M92 150 V96 Q92 72 116 72 Q140 72 140 96 V150 Z"/>
+  <circle class="d" cx="206" cy="92" r="11"/><path class="d" d="M190 150 V120 Q190 106 206 106 Q222 106 222 120 V150 Z"/>
+  <path d="M164 74 q-9 -12 -17 -3 q-7 9 17 25 q24 -16 17 -25 q-8 -9 -17 3 Z" fill="#E7A5A0"/>
+  <path class="sw" d="M140 106 q18 8 30 0 M190 124 q-12 -4 -20 -12"/>
+    </svg>
     <div class="rule-list">
       <div class="rule-item"><div class="rule-num">1</div><div>3回ゆっくり呼吸をして、心を静かにします。</div></div>
       <div class="rule-item"><div class="rule-num">2</div><div>会いにいく“小さなわたし”の年ごろを選んで、そのころの自分を少しだけ思い出します。</div></div>
