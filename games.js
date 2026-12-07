@@ -11,7 +11,7 @@
 (function () {
   var GAMES = [
     { href: 'subconscious.html', name: '潜在意識カード',          sub: '直感で1枚ひく',         from: '2026-11' },
-    { href: 'twoway.html',       name: '直感ふたつの道',          sub: '3秒で選ぶ二択',         from: '2026-12' },
+    { href: 'twoway.html',       name: '直感ふたつの道',          sub: '直感で選ぶ二択',         from: '2026-12' },
     { href: 'forest.html',       name: 'こころの森の散歩',        sub: 'イメージの旅',          from: '2026-12' },
     { href: 'color.html',        name: 'こころの色えらび',        sub: '直感で選ぶ5つの色',     from: '2027-01' },
     { href: 'sentence.html',     name: '「ほんとうは」文章完成',  sub: '書き出しの続きを書く',  from: '2027-01' },
