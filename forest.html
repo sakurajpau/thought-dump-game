@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KoKoRo こころの森の散歩</title>
+<meta name="description" content="目をとじて、心の中の森を歩くイメージの旅。直感でえらんだ7つの景色が、いまのあなたの心の地図になります。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KoKoRo こころの森の散歩｜直感でえがく、心の地図">
+<meta property="og:description" content="目をとじて、心の中の森を歩くイメージの旅。直感でえらんだ7つの景色が、いまのあなたの心の地図になります。">
+<meta property="og:url" content="https://sakurajpau.github.io/thought-dump-game/forest.html">
+<meta property="og:image" content="https://sakurajpau.github.io/thought-dump-game/ogp-kokoro.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sakurajpau.github.io/thought-dump-game/forest.html">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --bg: #EDF2E8;
+    --surface: #FFFFFF;
+    --ink: #26292B;
+    --ink-soft: #6B6660;
+    --dim: #8E8983;
+    --line: #E0DDD9;
+    --accent: #4F6B3A;
+    --accent-bg: #E6EEDD;
+    --deep: #34482A;
+    --radius: 16px;
+  }
+
+  body {
+    font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+    background-color: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 16px 60px;
+    line-height: 1.7;
+  }
+  #sky {
+    position: fixed; inset: 0; z-index: -1;
+    background-color: #EDF2E8;
+    background-image: linear-gradient(180deg, rgba(255,255,255,0.35) 0%, rgba(79,107,58,0.08) 100%);
+    transition: background-color 2.4s ease;
+  }
+
+  button { font-family: inherit; color: inherit; cursor: pointer; }
+
+  header { text-align: center; margin-bottom: 28px; }
+  .eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; letter-spacing: 0.15em; color: var(--ink-soft);
+    text-transform: uppercase; margin-bottom: 10px;
+  }
+  h1 { font-size: 28px; font-weight: 300; letter-spacing: -0.01em; line-height: 1.3; }
+  h1 span { font-weight: 500; }
+  .subtitle { margin-top: 8px; font-size: 13px; color: var(--ink-soft); font-weight: 300; }
+
+  .screen { display: none; width: 100%; max-width: 480px; }
+  .screen.active { display: block; }
+
+  .card {
+    background: var(--surface); border-radius: var(--radius);
+    padding: 28px 24px; margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+
+  .rule-list { display: flex; flex-direction: column; gap: 12px; margin: 4px 0 26px; }
+  .rule-item { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.7; }
+  .rule-num {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--accent-bg); color: var(--accent);
+    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+  }
+
+  .btn {
+    display: block; width: 100%; padding: 15px;
+    background: var(--accent); color: white; border: none; border-radius: 12px;
+    font-size: 15px; font-weight: 500; letter-spacing: 0.05em; text-align: center; text-decoration: none;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .btn:active { transform: scale(0.98); opacity: 0.9; }
+  .btn:disabled { opacity: 0.35; cursor: default; }
+  .btn-ghost {
+    background: transparent; color: var(--ink-soft);
+    font-size: 13px; padding: 11px; margin-top: 8px; border: 1px solid #D3D9CE;
+  }
+  .btn-row { display: flex; gap: 8px; }
+  .btn-row .btn { margin-top: 8px; }
+
+  .last { margin-top: 14px; font-size: 12px; color: var(--ink-soft); text-align: center; }
+  .last a { color: var(--accent); }
+
+  /* BREATH */
+  .breath-wrap { text-align: center; padding: 36px 24px 30px; }
+  .breath-circle {
+    width: 150px; height: 150px; margin: 6px auto 26px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, var(--accent-bg) 70%);
+    border: 2px solid var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent); font-size: 15px;
+    transform: scale(0.7);
+    transition: transform 4s ease-in-out;
+  }
+  .breath-circle.in { transform: scale(1.05); }
+  .breath-count { font-family: 'DM Sans', sans-serif; font-size: 12px; letter-spacing: 0.15em; color: var(--dim); margin-bottom: 8px; }
+  .breath-text { font-size: 14px; color: var(--ink-soft); min-height: 48px; }
+
+  /* WALK */
+  .walk-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .walk-step { font-family: 'DM Sans', sans-serif; font-size: 12px; letter-spacing: 0.15em; color: var(--ink-soft); }
+  .dots { display: flex; gap: 6px; }
+  .dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(79,107,58,0.2); transition: background 0.4s; }
+  .dots i.on { background: var(--accent); }
+  .scene-card { text-align: center; padding: 30px 24px 26px; }
+  .scene-icon { width: 64px; height: 64px; margin: 0 auto 10px; color: var(--accent); }
+  .scene-label { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.18em; color: var(--accent); text-transform: uppercase; }
+  .scene-title { font-size: 12px; color: var(--ink-soft); margin-bottom: 14px; }
+  .story { font-family: 'Noto Serif JP', serif; font-size: 15px; line-height: 2.1; text-align: left; margin-bottom: 16px; }
+  .ask { font-size: 16px; font-weight: 500; line-height: 1.8; }
+  .fade-scene { animation: sceneIn 0.9s ease both; }
+  @keyframes sceneIn { from { opacity: 0; transform: translateY(8px); filter: blur(2px); } to { opacity: 1; transform: none; filter: none; } }
+
+  .options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+  .opt {
+    display: flex; align-items: center; gap: 12px; text-align: left;
+    background: white; border: 1px solid var(--line); border-radius: 12px;
+    padding: 13px 14px; font-size: 14px; line-height: 1.6;
+    transition: border-color 0.2s, background 0.2s, transform 0.1s;
+    animation: sceneIn 0.6s ease both;
+  }
+  .opt:active { transform: scale(0.99); }
+  .opt i { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--accent); flex-shrink: 0; transition: background 0.2s; }
+  .opt small { display: block; font-size: 12px; color: var(--ink-soft); }
+  .opt.on { border-color: var(--accent); background: var(--accent-bg); }
+  .opt.on i { background: var(--accent); }
+
+  .label { font-size: 13px; font-weight: 500; margin-bottom: 4px; }
+  .hint { font-size: 12px; color: var(--ink-soft); margin-bottom: 10px; }
+  textarea, input[type=text] {
+    width: 100%; border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 14px; font-size: 15px; font-family: inherit; background: #FBFCFA;
+    resize: vertical; outline: none; line-height: 1.7;
+  }
+  textarea:focus, input[type=text]:focus { border-color: var(--accent); background: white; }
+  .word-wrap { opacity: 0.45; transition: opacity 0.4s; }
+  .word-wrap.ready { opacity: 1; }
+
+  /* MAP */
+  .result-intro { text-align: center; margin-bottom: 22px; }
+  .result-intro h2 { font-size: 22px; font-weight: 300; margin-bottom: 6px; }
+  .result-intro p { font-size: 13px; color: var(--ink-soft); }
+  .map { border-top: 3px solid var(--accent); padding-top: 26px; }
+  .map-title { font-family: 'Noto Serif JP', serif; font-size: 18px; text-align: center; margin-bottom: 4px; letter-spacing: 0.08em; }
+  .map-sub { font-size: 12px; color: var(--ink-soft); text-align: center; margin-bottom: 22px; }
+  .stop { position: relative; padding: 0 0 22px 30px; }
+  .stop::before { content: ''; position: absolute; left: 7px; top: 18px; bottom: 0; border-left: 1.5px dashed rgba(79,107,58,0.35); }
+  .stop:last-child { padding-bottom: 0; }
+  .stop:last-child::before { display: none; }
+  .stop-dot { position: absolute; left: 0; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--stop, var(--accent)); box-shadow: 0 0 0 3px white, 0 0 0 4px rgba(79,107,58,0.25); }
+  .stop-head { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.12em; color: var(--dim); }
+  .stop-pick { font-family: 'Noto Serif JP', serif; font-size: 16px; font-weight: 500; margin: 2px 0; }
+  .stop-word { font-size: 13px; color: var(--ink-soft); margin-bottom: 6px; padding-left: 10px; border-left: 2px solid var(--line); }
+  .stop-mirror { font-size: 12px; color: var(--accent); margin-bottom: 4px; }
+  .stop-read { font-size: 13px; line-height: 1.9; margin-bottom: 6px; }
+  .stop-q { font-size: 13px; line-height: 1.8; background: #F5F8F2; border-radius: 10px; padding: 10px 12px; }
+
+  .sec-label {
+    font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .sec-title { font-size: 13px; color: var(--ink-soft); margin-bottom: 10px; }
+  .message { font-family: 'Noto Serif JP', serif; font-size: 15px; line-height: 2; }
+  .saved { font-size: 12px; color: var(--accent); margin-top: 8px; min-height: 18px; }
+
+  /* SESSION / SHARE */
+  .session-card {
+    background: var(--deep); color: white; border-radius: var(--radius);
+    padding: 26px 24px; margin-bottom: 16px;
+  }
+  .session-eyebrow { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; opacity: 0.7; margin-bottom: 6px; }
+  .session-title { font-size: 18px; font-weight: 500; margin-bottom: 10px; }
+  .session-lead { font-size: 13px; line-height: 1.9; opacity: 0.9; margin-bottom: 16px; }
+  .session-btn { background: #06C755; color: white; }
+  .session-contact { font-size: 12px; text-align: center; opacity: 0.85; margin-top: 10px; }
+
+  .share-title { font-size: 13px; color: var(--ink-soft); text-align: center; margin-bottom: 12px; }
+  .share-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .share-btn { border: none; border-radius: 10px; padding: 10px 4px; font-size: 12px; color: white; }
+  .share-x { background: #1C1C1C; }
+  .share-line { background: #06C755; }
+  .share-threads { background: #555; }
+  .share-copy { background: #F0F2EE; color: var(--ink); }
+  .share-toast { text-align: center; font-size: 12px; color: var(--accent); margin-top: 8px; min-height: 18px; }
+
+  /* OTHER GAMES */
+  .games { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .games a {
+    display: block; text-decoration: none; color: var(--ink);
+    background: #F5F8F2; border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.5;
+  }
+  .games a small { display: block; font-size: 11px; color: var(--ink-soft); }
+  .games-mini { margin-top: 18px; font-size: 12px; color: var(--ink-soft); text-align: center; line-height: 2; }
+  .games-mini a { color: var(--accent); text-decoration: none; margin: 0 6px; white-space: nowrap; }
+
+  /* JOURNAL */
+  .list-title { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .list-sub { font-size: 12px; color: var(--ink-soft); margin-bottom: 16px; }
+  .entry { border-top: 1px solid var(--line); padding: 14px 0; }
+  .entry:first-of-type { border-top: none; padding-top: 0; }
+  .entry-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; }
+  .entry-date { font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--dim); }
+  .entry-name { font-weight: 500; font-size: 14px; color: var(--accent); text-decoration: none; }
+  .entry-path { font-size: 12px; color: var(--ink-soft); }
+  .entry-note { font-size: 13px; margin-top: 4px; white-space: pre-wrap; }
+  .empty { font-size: 13px; color: var(--ink-soft); text-align: center; padding: 20px 0; }
+
+  .note { font-size: 11px; color: var(--ink-soft); line-height: 1.8; margin: 4px 4px 18px; }
+
+  .fade-in { animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div id="sky"></div>
+
+<header>
+  <div class="eyebrow">Inner forest walk</div>
+  <h1>KoKoRo <span>こころの森の散歩</span></h1>
+  <p class="subtitle">目をとじて、心の中の森をゆっくり歩く。<br>直感でえらんだ景色が、いまのあなたの“心の地図”になります</p>
+</header>
+
+<!-- INTRO -->
+<div class="screen active" id="screen-intro">
+  <div class="card fade-in">
+    <div class="rule-list">
+      <div class="rule-item"><div class="rule-num">1</div><div>3回ゆっくり呼吸をして、頭のおしゃべりを少し静かにします。</div></div>
+      <div class="rule-item"><div class="rule-num">2</div><div>物語にそって、心の中の森を歩きます。場面は全部で7つ。</div></div>
+      <div class="rule-item"><div class="rule-num">3</div><div>それぞれの場面で、<b style="font-weight:500">考えずに、最初に浮かんだ景色</b>をえらびます。ぴったりのものがなくても、いちばん近いものでだいじょうぶ。</div></div>
+      <div class="rule-item"><div class="rule-num">4</div><div>歩きおえると、あなたの「森の地図」と、心をのぞくヒントが届きます。</div></div>
+    </div>
+    <button class="btn" onclick="startBreath()">森へ出かける</button>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="showJournal()">散歩の記録</button>
+    </div>
+    <p class="last" id="last"></p>
+  </div>
+  <p class="games-mini" id="games-mini"></p>
+</div>
+
+<!-- BREATH -->
+<div class="screen" id="screen-breath">
+  <div class="card breath-wrap fade-in">
+    <div class="breath-count" id="breath-count">1 / 3</div>
+    <div class="breath-circle" id="breath-circle">吸って</div>
+    <p class="breath-text" id="breath-text">鼻からゆっくり吸って、<br>口から細く長く吐きます。</p>
+    <button class="btn btn-ghost" onclick="skipBreath()">呼吸をとばす</button>
+  </div>
+</div>
+
+<!-- WALK -->
+<div class="screen" id="screen-walk">
+  <div class="walk-top">
+    <span class="walk-step" id="walk-step">1 / 7</span>
+    <span class="dots" id="dots"></span>
+  </div>
+  <div class="card scene-card" id="scene-card">
+    <svg class="scene-icon" id="scene-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></svg>
+    <div class="scene-label" id="scene-label"></div>
+    <div class="scene-title" id="scene-title"></div>
+    <p class="story" id="story"></p>
+    <p class="ask" id="ask"></p>
+  </div>
+  <div class="options" id="options"></div>
+  <div class="card word-wrap" id="word-wrap">
+    <p class="label">もう少しだけ、見えたものは？</p>
+    <p class="hint">色・におい・音・気分など、ひとことで。書かなくても先へ進めます。</p>
+    <input type="text" id="word" maxlength="40" placeholder="">
+  </div>
+  <button class="btn" id="next-btn" onclick="nextScene()" disabled>先へ進む</button>
+  <button class="btn btn-ghost" id="back-btn" onclick="prevScene()">ひとつ戻る</button>
+</div>
+
+<!-- MAP -->
+<div class="screen" id="screen-map">
+  <div class="result-intro fade-in">
+    <h2>森を歩きおえました</h2>
+    <p id="map-date"></p>
+  </div>
+
+  <div class="card map fade-in">
+    <p class="map-title">あなたの森の地図</p>
+    <p class="map-sub">景色は「答え」ではなく、心をのぞくためのヒントです。<br>ピンとくるところだけ、受けとってください。</p>
+    <div id="map"></div>
+  </div>
+
+  <div class="card">
+    <div class="sec-label">Message</div>
+    <div class="sec-title">森からのことづけ</div>
+    <p class="message" id="r-message"></p>
+  </div>
+
+  <div class="card">
+    <div class="sec-label">Note</div>
+    <div class="sec-title">歩いてみて、気づいたこと</div>
+    <textarea id="r-note" rows="4" placeholder="いちばん心が動いた景色はどこでしたか？　浮かんだことを、そのまま書いてみましょう。"></textarea>
+    <p class="saved" id="saved"></p>
+  </div>
+
+  <div class="session-card">
+    <div class="session-eyebrow">KoKoRoBeing</div>
+    <div class="session-title">この森の続きを、ことばにしてみませんか</div>
+    <p class="session-lead">イメージの中の景色は、ふだん気づかない心の声を、そっと形にしてくれます。なぜその動物だったのか、小屋の中に何を見たのか。セッションでは、あなたの声をじっくり聴きながら一緒にほどいていきます。</p>
+    <a class="btn session-btn" id="line-btn" target="_blank" rel="noopener">LINEで友だち追加する</a>
+    <p class="session-contact">セッションのご案内は <b>@KoKoRoBeing</b> まで</p>
+  </div>
+
+  <div class="card">
+    <p class="share-title">今日の森をシェアする</p>
+    <div class="share-grid">
+      <button class="share-btn share-x" onclick="shareTo('x')">X</button>
+      <button class="share-btn share-line" onclick="shareTo('line')">LINE</button>
+      <button class="share-btn share-threads" onclick="shareTo('threads')">Threads</button>
+      <button class="share-btn share-copy" onclick="copyShare()">コピー</button>
+    </div>
+    <p class="share-toast" id="share-toast"></p>
+  </div>
+
+  <div class="card">
+    <div class="sec-label">More</div>
+    <div class="sec-title">ほかの潜在意識ゲーム</div>
+    <div class="games" id="games"></div>
+  </div>
+
+  <p class="note">※この散歩は、自分の気持ちをふり返るためのセルフワークです。占いや心理検査・診断ではありません。読み解きは「あなたはこういう人」という答えではなく、自分に問いかけるきっかけとして使ってください。つらさが続くときは、専門家にも相談してください。</p>
+
+  <button class="btn" onclick="startBreath()">もう一度、森を歩く</button>
+  <div class="btn-row">
+    <button class="btn btn-ghost" onclick="showJournal()">散歩の記録</button>
+    <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+  </div>
+</div>
+
+<!-- JOURNAL -->
+<div class="screen" id="screen-journal">
+  <div class="card fade-in">
+    <p class="list-title">散歩の記録</p>
+    <p class="list-sub">この端末の中だけに保存されています。タップで地図をもう一度ひらけます。</p>
+    <div id="journal"></div>
+  </div>
+  <button class="btn" onclick="startBreath()">森へ出かける</button>
+  <div class="btn-row">
+    <button class="btn btn-ghost" onclick="clearJournal()">記録を消す</button>
+    <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+  </div>
+</div>
+
+<script>
+const LINE_URL = 'https://lin.ee/v6xlqGl';
+const SHARE_URL = 'https://sakurajpau.github.io/thought-dump-game/forest.html';
+const STORE = 'kokoro-forest-v1';
+const SELF = 'forest.html';
+
+const GAMES = [
+  { href: 'subconscious.html', name: '潜在意識カード', sub: '直感で1枚ひく' },
+  { href: 'association.html', name: '連想ことばゲーム', sub: 'ことばの連想から' },
+  { href: 'color.html', name: 'こころの色えらび', sub: '直感で選ぶ5つの色' },
+  { href: 'forest.html', name: 'こころの森の散歩', sub: 'イメージの旅' },
+  { href: 'sentence.html', name: '「ほんとうは」文章完成', sub: '書き出しの続きを書く' },
+  { href: 'twoway.html', name: '直感ふたつの道', sub: '3秒で選ぶ二択' },
+  { href: 'dream.html', name: '夢のかけら日記', sub: '夢のしるしを読む' },
+  { href: 'inkblot.html', name: 'インクのしみ', sub: 'なにに見える？' },
+  { href: 'innerchild.html', name: '小さなわたしとの対話', sub: '内なる子に話しかける' },
+  { href: 'hakoniwa.html', name: 'こころの箱庭', sub: 'ちいさな世界をつくる' },
+  { href: 'bodymap.html', name: 'からだの声マップ', sub: 'からだのサインを聴く' }
+];
+
+const BG_HOME = '#EDF2E8';
+
+const SCENES = [
+  { en: 'Entrance', title: '森の入口', mirror: 'いまの心のようす', bg: '#E7EFE0',
+    icon: '<path d="M14 40V28M34 40V26"/><path d="M14 8l-8 14h4l-5 8h18l-5-8h4z"/><path d="M34 6l-9 15h4l-6 9h22l-6-9h4z"/><path d="M4 40h40"/>',
+    story: 'あなたは、ひとりで森の入口に立っています。だれもいそがせない、だれの声も聞こえない場所。足もとの土のにおいを感じながら、ゆっくり顔を上げてみましょう。',
+    ask: '目の前に広がるのは、どんな森ですか？',
+    ph: '例：しずかで、少しひんやりしている',
+    opts: [
+      { label: '木もれ日のさす、明るい森', sub: '光がやわらかくこぼれている',
+        read: '光を受けとれる余白が、いまの心にはあるのかもしれません。外の世界とほどよくつながれている、という合図にも見えます。',
+        q: 'いま、あなたに光をくれているものは何でしょう？' },
+      { label: '深くて、しんとした森', sub: '奥まで木が重なっている',
+        read: '外の声から少しはなれて、自分の内側にこもりたい気持ちがあるのかもしれません。それは、休みどきを知らせる大切なサインです。',
+        q: 'だれにも会わなくていい一日があったら、何をしたい？' },
+      { label: '霧につつまれた森', sub: '先がよく見えない',
+        read: '先が見えない不安や、どちらへ進めばいいか分からない迷いが、心のどこかにあるのかもしれません。霧は、ゆっくり歩けば晴れていくものです。',
+        q: 'いちばん「見えない」と感じているのは、どんなこと？' },
+      { label: '花や実のなる、にぎやかな森', sub: '鳥や虫の気配がいっぱい',
+        read: 'たくさんの人やできごとに囲まれて、心がいそがしく動いているのかもしれません。にぎやかさの中で、自分の声がまぎれていないか、そっと確かめてみて。',
+        q: 'その中で、あなたが本当に心地いいと感じるのは何？' }
+    ] },
+  { en: 'Path', title: '森の道', mirror: 'これからの歩き方', bg: '#E9EEDD',
+    icon: '<path d="M20 44c0-10 10-12 10-20S20 14 22 4"/><path d="M30 44c0-8 8-12 8-20s-8-12-6-20"/>',
+    story: '森に足をふみ入れると、一本の道が続いています。歩くたびに、葉っぱがかさりと鳴ります。少し先まで、目をこらしてみましょう。',
+    ask: 'あなたの前にあるのは、どんな道ですか？',
+    ph: '例：やわらかい落ち葉の道',
+    opts: [
+      { label: 'まっすぐ整った、歩きやすい道', sub: '先まで見通せる',
+        read: '進む方向が、心の中ではもうある程度決まっているのかもしれません。安心して歩ける道は、あなたが大事にしている「安定」を映しているようにも見えます。',
+        q: 'その道は、あなたが自分でえらんだ道？　それとも、だれかにしかれた道？' },
+      { label: '曲がりくねった、細い道', sub: 'カーブの先が見えない',
+        read: '遠まわりしているように感じていても、心はちゃんと自分のペースで進んでいるのかもしれません。曲がり道には、まっすぐな道にはない景色があります。',
+        q: 'これまでの「遠まわり」で、得たものは何でしょう？' },
+      { label: '道がなく、草をかきわけて進む', sub: '自分で道をつくる',
+        read: 'だれかの決めた道ではなく、自分のやり方で進みたい気持ちが、心の奥にあるのかもしれません。少し大変でも、それはあなたらしさのあらわれです。',
+        q: '本当は、だれにも合わせずにやってみたいことは？' },
+      { label: 'ふたつに分かれる、分かれ道', sub: 'どちらへ行くか迷う',
+        read: 'いま、何かをえらぶときが近づいているのかもしれません。迷っているのは、どちらも大切に思えるからこそ。',
+        q: 'どちらかをえらぶとしたら、からだが少し軽くなるのはどっち？' }
+    ] },
+  { en: 'Animal', title: '出会う動物', mirror: '人との関わり方、身近な人への感じ方', bg: '#ECECDC',
+    icon: '<path d="M14 18c-4-6-2-12 2-12s4 6 4 10M34 18c4-6 2-12-2-12s-4 6-4 10"/><ellipse cx="24" cy="28" rx="12" ry="12"/><circle cx="19.5" cy="26" r="1" fill="currentColor"/><circle cx="28.5" cy="26" r="1" fill="currentColor"/><path d="M22 32c1 1 3 1 4 0"/>',
+    story: 'しばらく歩くと、木のかげから、何かがこちらを見ています。こわがらなくてだいじょうぶ。そっと立ちどまって、その子の姿を見てみましょう。',
+    ask: 'あなたが出会ったのは、どんな動物ですか？',
+    ph: '例：遠くから、じっとこちらを見ていた',
+    opts: [
+      { label: '小さなうさぎ', sub: 'ふるえながら、こちらをうかがっている',
+        read: '人と関わるとき、まず相手の顔色をうかがったり、傷つかないように身がまえたりしているのかもしれません。その繊細さは、やさしさの裏がわでもあります。',
+        q: 'あなたが「この人の前ではふるえなくていい」と思えるのは、だれ？' },
+      { label: '大きなくま', sub: 'どっしりして、少しこわい',
+        read: '身近に、大きな存在感をもつ人や、少し圧を感じる相手がいるのかもしれません。あるいは、あなた自身の中にある、まだ使っていない力かも。',
+        q: 'あなたにとって「くま」のような人はいる？　その人の前で、あなたはどうしている？' },
+      { label: '空をまう鳥', sub: '近づいたり、はなれたり',
+        read: '人とつながりたい気持ちと、自由でいたい気持ち。その両方を、心が大事にしているのかもしれません。ほどよい距離があることで、楽に息ができるタイプにも見えます。',
+        q: 'いま、もう少しはなれたい関係と、近づきたい関係は？' },
+      { label: 'しずかな鹿', sub: 'やさしい目で、じっとこちらを見ている',
+        read: 'おだやかで、言葉がなくても分かりあえる関係を、心が求めているのかもしれません。あなた自身が、まわりにとってそういう存在なのかも。',
+        q: 'だれかと、何も話さずにいて心地よかったのは、どんなとき？' }
+    ] },
+  { en: 'Water', title: '水辺', mirror: 'いまの気持ち・感情のようす', bg: '#E1EBEA',
+    icon: '<path d="M6 22c4-3 8-3 12 0s8 3 12 0 8-3 12 0"/><path d="M6 30c4-3 8-3 12 0s8 3 12 0 8-3 12 0"/><path d="M6 38c4-3 8-3 12 0s8 3 12 0 8-3 12 0"/><path d="M24 6c3 4 5 7 5 9a5 5 0 0 1-10 0c0-2 2-5 5-9z"/>',
+    story: '動物とわかれて先へ進むと、水の音が聞こえてきました。木々のあいだから、水辺が見えます。そばにしゃがんで、水をのぞきこんでみましょう。',
+    ask: 'そこにあるのは、どんな水ですか？',
+    ph: '例：つめたくて、きらきらしている',
+    opts: [
+      { label: '底まで見える、すんだ泉', sub: 'しずかに湧きでている',
+        read: 'いまの気持ちを、わりと素直に見つめられている状態なのかもしれません。自分の感情に気づける力が、ちゃんと働いています。',
+        q: 'いまの気持ちに名前をつけるとしたら、どんな言葉？' },
+      { label: 'いきおいよく流れる川', sub: 'ごうごうと音を立てている',
+        read: '気持ちが大きく動いていたり、ためこんだ感情があふれそうになっていたりするのかもしれません。流れは、止めるより、安全に流してあげることが大切です。',
+        q: 'いま、だれにも言えずに抱えている気持ちはある？' },
+      { label: '底の見えない、しずかな池', sub: '水面はおだやかで、深い',
+        read: '表はおだやかでも、心の奥に、まだことばになっていない気持ちがしずんでいるのかもしれません。むりにのぞかなくても、そこに「ある」と知るだけで十分です。',
+        q: '「なんとなく、ずっとある」気持ちは、どんな手ざわり？' },
+      { label: 'ちょろちょろ流れる小川', sub: '細くて、すこし頼りない',
+        read: '気持ちのエネルギーが、少し細くなっているのかもしれません。がんばりすぎて、心の水が足りなくなっているサインかも。',
+        q: '最近、心がうるおったと感じたのは、どんなとき？' }
+    ] },
+  { en: 'Cabin', title: '森の小屋', mirror: 'あなたの内側、ほんとうの自分', bg: '#EFE8DC',
+    icon: '<path d="M8 22L24 8l16 14"/><path d="M12 19v21h24V19"/><rect x="20" y="28" width="8" height="12"/><rect x="28" y="22" width="5" height="5"/>',
+    story: '水辺をはなれてしばらく歩くと、ぽつんと小さな小屋が建っていました。扉は、鍵がかかっていません。そっと開けて、中に入ってみましょう。',
+    ask: '小屋の中には、何がありますか？',
+    ph: '例：古い木のテーブルと、ひとつのいす',
+    opts: [
+      { label: 'あたたかい暖炉と、やわらかいいす', sub: 'ぱちぱちと火がゆれている',
+        read: 'あなたの内側には、自分をあたためて休ませる場所が、ちゃんとあるのかもしれません。外でつかれたら、いつでも帰ってこられる場所です。',
+        q: '日々のなかで、あなたにとっての「暖炉」はどこ？' },
+      { label: 'なにもない、からっぽの部屋', sub: 'しずかで、がらんとしている',
+        read: 'まわりに合わせるうちに、「自分は何が好きだったっけ」と分からなくなっているのかもしれません。からっぽは、これから好きなもので満たせる、ということでもあります。',
+        q: 'この部屋に、ひとつだけ好きなものを置くとしたら？' },
+      { label: '本や、思い出の品がいっぱい', sub: 'なつかしいものが並んでいる',
+        read: 'これまでの経験や、大切にしてきたものが、あなたの中にたくさん積みかさなっているのかもしれません。過去は、あなたを支える宝ものにもなります。',
+        q: 'その中で、いちばん手にとりたくなったのは何？' },
+      { label: 'だれかが、待っていた', sub: 'こちらを見て、ほほえんでいる',
+        read: 'だれかに「おかえり」と迎えてほしい気持ちが、心の奥にあるのかもしれません。その人は、あなた自身の、やさしい一面かもしれません。',
+        q: 'その人は、あなたにどんな言葉をかけてくれた？' }
+    ] },
+  { en: 'Key', title: '鍵を見つける', mirror: 'チャンスや可能性との向き合い方', bg: '#EDE6D6',
+    icon: '<circle cx="16" cy="24" r="8"/><circle cx="16" cy="24" r="3"/><path d="M24 24h18M36 24v6M41 24v5"/>',
+    story: '小屋を出ようとしたとき、足もとで何かが光りました。拾いあげると、それは小さな鍵でした。どこの鍵なのかは、分かりません。',
+    ask: 'あなたは、その鍵をどうしますか？',
+    ph: '例：金色で、思ったより重い',
+    opts: [
+      { label: 'ポケットに入れて、持っていく', sub: 'いつか使うときのために',
+        read: 'いますぐでなくても、チャンスをちゃんと手もとに置いておける人なのかもしれません。あなたの中には、まだ開けていない扉がありそうです。',
+        q: '「いつかやりたい」と、しまってあることは何？' },
+      { label: 'すぐに、合う扉をさがしにいく', sub: '開けてみたくてたまらない',
+        read: '新しいことに向かうエネルギーが、いま心の中でふくらんでいるのかもしれません。好奇心は、あなたを前へ運んでくれる力です。',
+        q: 'いま、いちばん開けてみたい扉はどこ？' },
+      { label: 'そのまま、そっと置いていく', sub: '自分のものではない気がする',
+        read: 'チャンスが来ても「わたしなんて」とゆずってしまうクセが、少しあるのかもしれません。あるいは、いまは足すより、手放したい時期なのかも。',
+        q: 'もし「受けとっていい」と言われたら、本当は受けとりたい？' },
+      { label: 'だれかに届けようとする', sub: '落とした人がいるはず',
+        read: '自分のことより先に、まわりのことを考える人なのかもしれません。そのやさしさを、ときどき自分にも向けてあげてください。',
+        q: '最近、自分のための時間を、ちゃんととれている？' }
+    ] },
+  { en: 'Exit', title: '森の出口', mirror: '心の奥で望んでいる、これから', bg: '#F1ECDB',
+    icon: '<path d="M4 34h40"/><circle cx="24" cy="34" r="10"/><path d="M24 16v-6M12 22l-4-4M36 22l4-4"/><path d="M4 40h40" opacity=".5"/>',
+    story: '鍵を手に歩いていくと、木々がだんだん少なくなり、まぶしい光が見えてきました。森の出口です。最後の一歩をふみだして、外の景色をながめてみましょう。',
+    ask: '森の外には、どんな景色が広がっていますか？',
+    ph: '例：風が気持ちよくて、遠くまで見える',
+    opts: [
+      { label: 'どこまでも広がる草原', sub: '風がふきぬけていく',
+        read: 'しばられずに、のびのびと自分らしく生きたい。そんな願いが、心の奥にあるのかもしれません。',
+        q: 'あなたを「しばっている」と感じるものは、何？' },
+      { label: 'きらきら光る、ひろい海', sub: '波の音がきこえる',
+        read: '気持ちのままに、ゆったりと、自由に感じていたい。あるいは、まだ見ぬ世界へ出ていきたい気持ちがあるのかもしれません。',
+        q: '海の向こうに、何があったらうれしい？' },
+      { label: 'なつかしい町', sub: 'あかりのともる家々',
+        read: '安心できる人たちとの、あたたかいつながりを、心が求めているのかもしれません。帰る場所があることが、あなたの力になります。',
+        q: 'あなたが「帰りたい」と思う場所や人は？' },
+      { label: '朝日がのぼる山', sub: '空がだんだん明るくなる',
+        read: '新しいはじまりや、何かを目指して進む力が、あなたの中でめざめはじめているのかもしれません。',
+        q: '次の朝、どんな自分で目をさましたい？' }
+    ] }
+];
+
+const MESSAGES = [
+  '森の景色は、だれかに見せるためのものではなく、あなただけのものです。どの景色にも、まちがいはありません。今日えらんだ景色を、ときどき思い出してあげてください。',
+  '人の気持ちばかり考えて歩いてきた日々のなかでも、あなたの心の中には、こんなに豊かな森がありました。それを知っているだけで、少し深く息ができます。',
+  'いちばん印象に残った場面が、いま、あなたの心がいちばん伝えたいことかもしれません。そこにだけ、もう少し耳をすませてみてください。',
+  '景色は、日によって変わります。今日のあなたの森は、今日のあなたの心のかたち。また歩きたくなったら、いつでも戻ってきてください。'
+];
+
+let state = { step: 0, picks: [], words: [], entryIndex: -1 };
+
+function load() {
+  try { return JSON.parse(localStorage.getItem(STORE)) || { entries: [] }; }
+  catch (e) { return { entries: [] }; }
+}
+function save(data) {
+  try { localStorage.setItem(STORE, JSON.stringify(data)); } catch (e) {}
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+function fmtDate(t) {
+  const d = new Date(t);
+  return `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`;
+}
+function setSky(color) { document.getElementById('sky').style.backgroundColor = color; }
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* INTRO */
+function renderGames() {
+  const list = GAMES.filter(g => g.href !== SELF);
+  document.getElementById('games').innerHTML = list.map(g =>
+    `<a href="${g.href}">${esc(g.name)}<small>${esc(g.sub)}</small></a>`).join('');
+  document.getElementById('games-mini').innerHTML = 'ほかの潜在意識ゲーム<br>' + list.map(g =>
+    `<a href="${g.href}">${esc(g.name)}</a>`).join('');
+}
+function renderIntro() {
+  setSky(BG_HOME);
+  const last = load().entries[0];
+  document.getElementById('last').innerHTML = last
+    ? `前回の散歩：${fmtDate(last.t)}　<a href="#" onclick="openMap(0);return false;">地図をもう一度見る</a>`
+    : '';
+}
+function goHome() { clearBreath(); renderIntro(); showScreen('screen-intro'); }
+
+/* BREATH */
+let breathTimers = [];
+function clearBreath() { breathTimers.forEach(clearTimeout); breathTimers = []; }
+function startBreath() {
+  clearBreath();
+  setSky(BG_HOME);
+  showScreen('screen-breath');
+  const circle = document.getElementById('breath-circle');
+  const count = document.getElementById('breath-count');
+  const text = document.getElementById('breath-text');
+  circle.classList.remove('in');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const IN = reduced ? 1500 : 4000, OUT = reduced ? 1500 : 5000;
+  let t = 300;
+  for (let i = 0; i < 3; i++) {
+    breathTimers.push(setTimeout(() => {
+      count.textContent = `${i + 1} / 3`;
+      circle.textContent = '吸って';
+      circle.style.transitionDuration = IN + 'ms';
+      circle.classList.add('in');
+      text.innerHTML = i === 0 ? '鼻からゆっくり吸って、<br>口から細く長く吐きます。' : i === 1 ? 'もし大丈夫なら、<br>そっと目をとじてみてください。' : '心の中に、<br>しずかな森を思いうかべます。';
+    }, t));
+    t += IN;
+    breathTimers.push(setTimeout(() => {
+      circle.textContent = '吐いて';
+      circle.style.transitionDuration = OUT + 'ms';
+      circle.classList.remove('in');
+    }, t));
+    t += OUT;
+  }
+  breathTimers.push(setTimeout(startWalk, t + 200));
+}
+function skipBreath() { clearBreath(); startWalk(); }
+
+/* WALK */
+function startWalk() {
+  clearBreath();
+  state = { step: 0, picks: new Array(SCENES.length).fill(-1), words: new Array(SCENES.length).fill(''), entryIndex: -1 };
+  showScreen('screen-walk');
+  renderScene();
+}
+function renderScene() {
+  const i = state.step;
+  const s = SCENES[i];
+  setSky(s.bg);
+  document.getElementById('walk-step').textContent = `${i + 1} / ${SCENES.length}`;
+  document.getElementById('dots').innerHTML = SCENES.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('');
+  const card = document.getElementById('scene-card');
+  card.classList.remove('fade-scene'); void card.offsetWidth; card.classList.add('fade-scene');
+  document.getElementById('scene-icon').innerHTML = s.icon;
+  document.getElementById('scene-label').textContent = s.en;
+  document.getElementById('scene-title').textContent = s.title;
+  document.getElementById('story').textContent = s.story;
+  document.getElementById('ask').textContent = s.ask;
+  document.getElementById('options').innerHTML = s.opts.map((o, k) =>
+    `<button type="button" class="opt${state.picks[i] === k ? ' on' : ''}" style="animation-delay:${400 + k * 120}ms" onclick="pick(${k})"><i></i><span>${esc(o.label)}<small>${esc(o.sub)}</small></span></button>`).join('');
+  const word = document.getElementById('word');
+  word.value = state.words[i];
+  word.placeholder = s.ph;
+  updateWalkButtons();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function updateWalkButtons() {
+  const picked = state.picks[state.step] >= 0;
+  document.getElementById('word-wrap').classList.toggle('ready', picked);
+  const next = document.getElementById('next-btn');
+  next.disabled = !picked;
+  next.textContent = state.step === SCENES.length - 1 ? '森の地図をひらく' : '先へ進む';
+  document.getElementById('back-btn').textContent = state.step === 0 ? 'はじめに戻る' : 'ひとつ戻る';
+}
+function pick(k) {
+  state.picks[state.step] = k;
+  document.querySelectorAll('#options .opt').forEach((b, idx) => b.classList.toggle('on', idx === k));
+  updateWalkButtons();
+}
+function keepWord() { state.words[state.step] = document.getElementById('word').value.trim(); }
+function nextScene() {
+  if (state.picks[state.step] < 0) return;
+  keepWord();
+  if (state.step < SCENES.length - 1) { state.step++; renderScene(); return; }
+  const data = load();
+  data.entries.unshift({ t: Date.now(), picks: state.picks.slice(), words: state.words.slice(), note: '', m: Math.floor(Math.random() * MESSAGES.length) });
+  data.entries = data.entries.slice(0, 100);
+  save(data);
+  openMap(0);
+}
+function prevScene() {
+  keepWord();
+  if (state.step === 0) { goHome(); return; }
+  state.step--; renderScene();
+}
+document.getElementById('word').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); nextScene(); }
+});
+
+/* MAP */
+function openMap(entryIndex) {
+  const data = load();
+  const e = data.entries[entryIndex];
+  if (!e) return goHome();
+  state.entryIndex = entryIndex;
+  state.picks = e.picks.slice();
+  state.words = e.words.slice();
+  setSky('#E6EEDD');
+  document.getElementById('map-date').textContent = `${fmtDate(e.t)} の森`;
+  document.getElementById('map').innerHTML = SCENES.map((s, i) => {
+    const o = s.opts[e.picks[i]];
+    if (!o) return '';
+    return `<div class="stop" style="--stop:${s.bg === '#F1ECDB' ? '#A9792B' : 'var(--accent)'}">
+      <span class="stop-dot"></span>
+      <div class="stop-head">${String(i + 1).padStart(2, '0')}　${esc(s.title)}</div>
+      <div class="stop-pick">${esc(o.label)}</div>
+      ${e.words[i] ? `<div class="stop-word">${esc(e.words[i])}</div>` : ''}
+      <div class="stop-mirror">ヒント：${esc(s.mirror)}を映しているのかも</div>
+      <div class="stop-read">${esc(o.read)}</div>
+      <div class="stop-q">${esc(o.q)}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('r-message').textContent = MESSAGES[e.m || 0];
+  document.getElementById('r-note').value = e.note || '';
+  document.getElementById('saved').textContent = '';
+  document.getElementById('share-toast').textContent = '';
+  showScreen('screen-map');
+}
+
+let noteTimer;
+document.addEventListener('input', ev => {
+  if (ev.target.id !== 'r-note') return;
+  clearTimeout(noteTimer);
+  noteTimer = setTimeout(() => {
+    const data = load();
+    const entry = data.entries[state.entryIndex];
+    if (!entry) return;
+    entry.note = ev.target.value;
+    save(data);
+    document.getElementById('saved').textContent = '記録に保存しました';
+  }, 500);
+});
+
+/* JOURNAL */
+function showJournal() {
+  clearBreath();
+  setSky(BG_HOME);
+  const data = load();
+  document.getElementById('journal').innerHTML = data.entries.length
+    ? data.entries.map((e, i) => {
+        const animal = SCENES[2].opts[e.picks[2]];
+        const exit = SCENES[6].opts[e.picks[6]];
+        return `<div class="entry">
+          <div class="entry-head"><span class="entry-date">${fmtDate(e.t)}</span>
+          <a href="#" class="entry-name" onclick="openMap(${i});return false;">森の地図をひらく</a></div>
+          <div class="entry-path">出会った動物：${esc(animal ? animal.label : '-')}　／　出口：${esc(exit ? exit.label : '-')}</div>
+          ${e.note ? `<div class="entry-note">${esc(e.note)}</div>` : ''}
+        </div>`;
+      }).join('')
+    : '<p class="empty">まだ記録はありません。<br>最初の散歩に出かけてみましょう。</p>';
+  showScreen('screen-journal');
+}
+function clearJournal() {
+  if (!load().entries.length) return;
+  if (!confirm('これまでの散歩の記録とメモを、すべて消しますか？')) return;
+  save({ entries: [] });
+  showJournal();
+}
+
+/* SHARE */
+function shareText() {
+  const a = SCENES[2].opts[state.picks[2]];
+  const x = SCENES[6].opts[state.picks[6]];
+  return a && x
+    ? `こころの森で出会ったのは「${a.label}」。出口に見えたのは「${x.label}」でした🌲\n#KoKoRo森の散歩 #KoKoRoBeing`
+    : '目をとじて、心の中の森を歩く「KoKoRo こころの森の散歩」🌲\n#KoKoRo森の散歩 #KoKoRoBeing';
+}
+function shareTo(service) {
+  const text = encodeURIComponent(shareText());
+  const url = encodeURIComponent(SHARE_URL);
+  const links = {
+    x: `https://twitter.com/intent/tweet?text=${text}&url=${url}`,
+    line: `https://social-plugins.line.me/lineit/share?url=${url}&text=${text}`,
+    threads: `https://www.threads.net/intent/post?text=${text}%0A${url}`
+  };
+  window.open(links[service], '_blank', 'noopener');
+}
+function copyShare() {
+  const s = shareText() + '\n' + SHARE_URL;
+  const done = () => { document.getElementById('share-toast').textContent = 'コピーしました'; };
+  if (navigator.clipboard) navigator.clipboard.writeText(s).then(done, () => {});
+  else {
+    const t = document.createElement('textarea'); t.value = s; document.body.appendChild(t);
+    t.select(); document.execCommand('copy'); t.remove(); done();
+  }
+}
+
+(function init() {
+  const lb = document.getElementById('line-btn');
+  if (LINE_URL) lb.href = LINE_URL; else lb.style.display = 'none';
+  renderGames();
+  renderIntro();
+})();
+</script>
+<script src="games.js"></script>
+</body>
+</html>

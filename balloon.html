@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KoKoRo 手放しの風船</title>
+<meta name="description" content="気になっていることを、ひとつずつ風船にして。呼吸をひとつするたびに、手放してもいい風船を空へ。まだ持っていたいものは、手元に残してもいいセルフワークです。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KoKoRo 手放しの風船｜気がかりを、ひとつずつ空へ">
+<meta property="og:description" content="気になっていることを、ひとつずつ風船にして。呼吸をひとつするたびに、手放してもいい風船を空へ。まだ持っていたいものは、手元に残してもいいセルフワークです。">
+<meta property="og:url" content="https://sakurajpau.github.io/thought-dump-game/balloon.html">
+<meta property="og:image" content="https://sakurajpau.github.io/thought-dump-game/ogp-kokoro.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sakurajpau.github.io/thought-dump-game/balloon.html">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --bg: #EAF1F4;
+    --surface: #FFFFFF;
+    --ink: #25292C;
+    --ink-soft: #626B70;
+    --dim: #8A9397;
+    --line: #DBE3E7;
+    --accent: #5B8FA3;
+    --accent-bg: #E3EEF2;
+    --deep: #3D6474;
+    --soft: #F4F8FA;
+    --dusk: #E9A98B;
+    --radius: 16px;
+  }
+
+  body {
+    font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+    background: linear-gradient(180deg, #E2EDF2 0%, #F4ECE6 100%) fixed;
+    background-color: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 16px 60px;
+    line-height: 1.7;
+  }
+
+  button { font-family: inherit; color: inherit; cursor: pointer; }
+
+  header { text-align: center; margin-bottom: 28px; }
+  .eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; letter-spacing: 0.15em; color: var(--ink-soft);
+    text-transform: uppercase; margin-bottom: 10px;
+  }
+  h1 { font-size: 28px; font-weight: 300; letter-spacing: -0.01em; line-height: 1.3; }
+  h1 span { font-weight: 500; }
+  .subtitle { margin-top: 8px; font-size: 13px; color: var(--ink-soft); font-weight: 300; }
+
+  .screen { display: none; width: 100%; max-width: 480px; }
+  .screen.active { display: block; }
+
+  .card {
+    background: var(--surface); border-radius: var(--radius);
+    padding: 28px 24px; margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+
+  .rule-list { display: flex; flex-direction: column; gap: 12px; margin: 4px 0 26px; }
+  .rule-item { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.7; }
+  .rule-num {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--accent-bg); color: var(--accent);
+    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+  }
+
+  .btn {
+    display: block; width: 100%; padding: 15px;
+    background: var(--accent); color: white; border: none; border-radius: 12px;
+    font-size: 15px; font-weight: 500; letter-spacing: 0.05em; text-align: center; text-decoration: none;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .btn:active { transform: scale(0.98); opacity: 0.9; }
+  .btn:disabled { opacity: 0.4; cursor: default; }
+  .btn-ghost {
+    background: transparent; color: var(--ink-soft);
+    font-size: 13px; padding: 11px; margin-top: 8px; border: 1px solid #D0DBE0;
+  }
+  .btn-row { display: flex; gap: 8px; }
+  .btn-row .btn { margin-top: 8px; }
+
+  .last { margin-top: 14px; font-size: 12px; color: var(--ink-soft); text-align: center; }
+  .last a { color: var(--accent); }
+
+  .intro-art { display: flex; justify-content: center; gap: 4px; margin: -6px 0 14px; height: 92px; }
+  .intro-art svg { width: 40px; height: 88px; }
+  .intro-art svg:nth-child(2) { margin-top: -6px; }
+
+  /* BREATH (full) */
+  .breath-wrap { text-align: center; padding: 36px 24px 30px; }
+  .breath-circle {
+    width: 150px; height: 150px; margin: 6px auto 26px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, var(--accent-bg) 70%);
+    border: 2px solid var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent); font-size: 15px;
+    transform: scale(0.7);
+    transition: transform 4s ease-in-out;
+  }
+  .breath-circle.in { transform: scale(1.05); }
+  .breath-count { font-family: 'DM Sans', sans-serif; font-size: 12px; letter-spacing: 0.15em; color: var(--dim); margin-bottom: 8px; }
+  .breath-text { font-size: 14px; color: var(--ink-soft); min-height: 48px; }
+
+  /* WRITE */
+  .step-no { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; color: var(--accent); text-transform: uppercase; margin-bottom: 4px; }
+  .label { font-size: 16px; font-weight: 500; margin-bottom: 4px; }
+  .hint { font-size: 12px; color: var(--ink-soft); margin-bottom: 14px; }
+  textarea, input[type=text] {
+    width: 100%; border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 14px; font-size: 16px; font-family: inherit; background: #FBFCFD;
+    resize: vertical; outline: none; line-height: 1.7;
+  }
+  textarea:focus, input[type=text]:focus { border-color: var(--accent); background: white; }
+  .add-row { display: flex; gap: 8px; }
+  .add-row input { flex: 1; min-width: 0; }
+  .add-btn {
+    flex-shrink: 0; border: none; border-radius: 12px; background: var(--accent); color: white;
+    font-size: 14px; padding: 0 14px; font-weight: 500;
+  }
+  .add-btn:disabled { opacity: 0.4; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 18px; }
+  .chips button {
+    font-size: 12px; padding: 7px 12px; border-radius: 999px;
+    border: 1px solid var(--line); background: white; color: var(--ink-soft);
+  }
+  .chips button:active { background: var(--accent-bg); }
+  .count-note { font-size: 12px; color: var(--ink-soft); text-align: right; margin-top: 6px; min-height: 18px; }
+  .item-list { list-style: none; margin: 14px 0 18px; display: flex; flex-direction: column; gap: 6px; }
+  .item-list li {
+    display: flex; align-items: center; gap: 10px; font-size: 14px;
+    background: var(--soft); border-radius: 10px; padding: 6px 6px 6px 12px;
+  }
+  .item-list li i { width: 12px; height: 15px; border-radius: 50% 50% 50% 50% / 55% 55% 45% 45%; flex-shrink: 0; }
+  .item-list li span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .item-list li button {
+    border: none; background: none; color: var(--dim); font-size: 18px;
+    width: 40px; height: 40px; border-radius: 8px; flex-shrink: 0;
+  }
+
+  /* SKY */
+  .sky {
+    position: relative; overflow: hidden; border-radius: var(--radius);
+    background:
+      radial-gradient(ellipse 70% 40% at 50% 112%, rgba(255, 214, 170, 0.95) 0%, rgba(255, 214, 170, 0) 70%),
+      linear-gradient(180deg, #5B8FA3 0%, #86AABB 38%, #C9C3C4 68%, #F0CDB5 100%);
+    min-height: 220px; padding: 46px 8px 14px;
+    display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-end; gap: 0 4px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .sky.big { min-height: 330px; }
+  .sky::before, .sky::after {
+    content: ''; position: absolute; border-radius: 999px; background: rgba(255,255,255,0.28);
+    pointer-events: none;
+  }
+  .sky::before { width: 90px; height: 18px; top: 18px; left: 12%; box-shadow: 30px -8px 0 -2px rgba(255,255,255,0.22); }
+  .sky::after { width: 70px; height: 14px; top: 44px; right: 10%; }
+  .sky-empty { align-self: center; color: rgba(255,255,255,0.92); font-size: 13px; text-align: center; padding: 30px 10px; line-height: 1.9; }
+  .sky-caption {
+    position: absolute; left: 0; right: 0; top: 10px; text-align: center; z-index: 1;
+    font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; color: rgba(255,255,255,0.85);
+  }
+
+  .bln {
+    position: relative; width: 70px; height: 140px; border: none; background: none; padding: 0;
+    flex-shrink: 0; z-index: 2;
+  }
+  .bln:nth-child(even) { margin-top: 20px; }
+  .bln[disabled] { cursor: default; }
+  .bln-sway {
+    position: absolute; inset: 0; transform-origin: 50% 100%;
+    animation: sway var(--sw, 4s) ease-in-out var(--sd, 0s) infinite alternate;
+  }
+  .bln svg { width: 70px; height: 140px; display: block; overflow: visible; }
+  .bln-label {
+    position: absolute; left: 11px; right: 11px; top: 24px; max-height: 29px;
+    font-size: 10px; line-height: 1.45; color: #2A3439; text-align: center;
+    overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow-wrap: anywhere; pointer-events: none;
+  }
+  @keyframes sway {
+    from { transform: rotate(-4deg) translateY(0); }
+    to { transform: rotate(4deg) translateY(-4px); }
+  }
+  .bln.new { animation: popIn 0.6s cubic-bezier(.3,1.4,.5,1) both; }
+  @keyframes popIn { from { transform: scale(0.2) translateY(30px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .sky.wait .bln { cursor: default; }
+  .sky.choose .bln:not(.kept):not(.gone) .bln-sway { filter: drop-shadow(0 0 5px rgba(255,255,255,0.75)); }
+  .bln.sel .bln-sway { filter: drop-shadow(0 0 10px #fff) !important; }
+  .bln.sel { transform: scale(1.08); }
+  .bln.kept .bln-sway { animation-duration: 7s; }
+  .bln.kept::after {
+    content: '手元に'; position: absolute; left: 50%; bottom: -2px; transform: translateX(-50%);
+    font-size: 10px; color: white; background: rgba(61,100,116,0.85); border-radius: 999px;
+    padding: 1px 8px; white-space: nowrap;
+  }
+  .bln.flying {
+    transition: transform 3.4s cubic-bezier(.45,0,.7,1), opacity 3.4s ease-in;
+    transform: translate(var(--dx, 0px), -460px) scale(0.22);
+    opacity: 0; pointer-events: none;
+  }
+  .bln.quiet { transition: opacity 1.8s ease; opacity: 0; pointer-events: none; }
+  .bln.gone { visibility: hidden; pointer-events: none; }
+
+  /* RELEASE PANEL */
+  .guide { display: flex; align-items: center; gap: 14px; padding: 18px 20px; }
+  .mini-circle {
+    width: 58px; height: 58px; border-radius: 50%; flex-shrink: 0;
+    background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, var(--accent-bg) 70%);
+    border: 2px solid var(--accent); color: var(--accent); font-size: 11px;
+    display: flex; align-items: center; justify-content: center;
+    transform: scale(0.72); transition: transform 4s ease-in-out;
+  }
+  .mini-circle.in { transform: scale(1.05); }
+  .guide-count { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.12em; color: var(--dim); }
+  .guide-text { font-size: 14px; line-height: 1.7; }
+  .guide-skip { border: none; background: none; color: var(--accent); font-size: 12px; text-decoration: underline; padding: 6px 0; }
+
+  .sheet { border-top: 3px solid var(--accent); }
+  .sheet-text {
+    font-family: 'Noto Serif JP', serif; font-size: 16px; line-height: 1.9; margin-bottom: 16px;
+    padding-left: 12px; border-left: 4px solid var(--bc, var(--accent)); overflow-wrap: anywhere;
+  }
+  .sheet-word { font-family: 'Noto Serif JP', serif; font-size: 15px; line-height: 2; color: var(--deep); }
+  .sheet-sub { font-size: 12px; color: var(--ink-soft); margin-top: 8px; }
+
+  /* RESULT */
+  .r-sky { min-height: 320px; padding-top: 130px; flex-direction: column; align-items: center; justify-content: flex-end; flex-wrap: nowrap; }
+  .r-head { position: absolute; left: 18px; top: 14px; z-index: 1; color: white; }
+  .r-head .d { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; opacity: 0.85; }
+  .r-head .t { font-family: 'Noto Serif JP', serif; font-size: 18px; letter-spacing: 0.08em; }
+  .r-dots { position: absolute; inset: 0; pointer-events: none; }
+  .r-dots svg { position: absolute; width: 16px; height: 32px; opacity: 0.8; }
+  .r-kept .bln.kept::after { display: none; }
+  .r-kept { display: flex; justify-content: center; gap: 0; position: relative; z-index: 2; }
+  .r-kept .bln { width: 50px; height: 100px; }
+  .r-kept .bln svg { width: 50px; height: 100px; }
+  .r-kept .bln:nth-child(even) { margin-top: 10px; }
+  .r-nums { display: flex; gap: 10px; position: relative; z-index: 2; margin-top: 10px; }
+  .r-nums div { background: rgba(255,255,255,0.78); border-radius: 10px; padding: 6px 14px; font-size: 12px; color: var(--ink-soft); text-align: center; }
+  .r-nums b { display: block; font-family: 'DM Sans', sans-serif; font-size: 20px; font-weight: 500; color: var(--deep); line-height: 1.3; }
+
+  .msg-card { border-top: 3px solid var(--accent); }
+  .sec-label {
+    font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .sec-title { font-size: 13px; color: var(--ink-soft); margin-bottom: 10px; }
+  .message { font-family: 'Noto Serif JP', serif; font-size: 16px; line-height: 2; }
+  .question { font-size: 16px; font-weight: 500; line-height: 1.9; margin: 14px 0; }
+  .step { font-size: 14px; line-height: 1.9; background: var(--soft); border-radius: 10px; padding: 12px 14px; }
+  .saved { font-size: 12px; color: var(--accent); margin-top: 8px; min-height: 18px; }
+  .r-item { display: flex; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .r-item:first-child { border-top: none; padding-top: 0; }
+  .r-item i { width: 12px; height: 15px; border-radius: 50% 50% 50% 50% / 55% 55% 45% 45%; flex-shrink: 0; margin-top: 6px; }
+  .r-item .tx { font-size: 14px; overflow-wrap: anywhere; }
+  .r-item .wd { font-family: 'Noto Serif JP', serif; font-size: 13px; color: var(--deep); margin-top: 4px; line-height: 1.9; }
+  .r-none { font-size: 13px; color: var(--ink-soft); }
+  .affirm { font-size: 13px; line-height: 1.9; background: var(--accent-bg); border-radius: 10px; padding: 10px 14px; margin-top: 14px; color: var(--deep); }
+
+  .reveal-rest { opacity: 0; transform: translateY(10px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal-rest.show { opacity: 1; transform: none; }
+
+  /* SESSION / SHARE */
+  .session-card {
+    background: var(--deep); color: white; border-radius: var(--radius);
+    padding: 26px 24px; margin-bottom: 16px;
+  }
+  .session-eyebrow { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; opacity: 0.7; margin-bottom: 6px; }
+  .session-title { font-size: 18px; font-weight: 500; margin-bottom: 10px; }
+  .session-lead { font-size: 13px; line-height: 1.9; opacity: 0.9; margin-bottom: 16px; }
+  .session-btn { background: #06C755; color: white; }
+  .session-contact { font-size: 12px; text-align: center; opacity: 0.85; margin-top: 10px; }
+
+  .share-title { font-size: 13px; color: var(--ink-soft); text-align: center; margin-bottom: 12px; }
+  .share-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .share-btn { border: none; border-radius: 10px; padding: 10px 4px; font-size: 12px; color: white; }
+  .share-x { background: #1C1C1C; }
+  .share-line { background: #06C755; }
+  .share-threads { background: #555; }
+  .share-copy { background: #F0F2F3; color: var(--ink); }
+  .share-toast { text-align: center; font-size: 12px; color: var(--accent); margin-top: 8px; min-height: 18px; }
+
+  /* JOURNAL */
+  .list-title { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .list-sub { font-size: 12px; color: var(--ink-soft); margin-bottom: 16px; }
+  .list-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+  .toggle-btn {
+    border: 1px solid var(--line); background: white; color: var(--accent);
+    border-radius: 999px; font-size: 12px; padding: 6px 14px; flex-shrink: 0;
+  }
+  .entry { border-top: 1px solid var(--line); padding: 12px 0; }
+  .entry:first-child { border-top: none; padding-top: 0; }
+  .entry-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .entry-date { font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--dim); }
+  .entry-name { font-weight: 500; font-size: 14px; color: var(--accent); text-decoration: none; }
+  .entry-sub { font-size: 12px; color: var(--ink-soft); }
+  .rel-item { display: flex; gap: 10px; align-items: baseline; font-size: 13px; padding: 6px 0; border-top: 1px dashed var(--line); }
+  .rel-item:first-child { border-top: none; }
+  .rel-item i { width: 9px; height: 11px; border-radius: 50%; flex-shrink: 0; transform: translateY(1px); }
+  .rel-item span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .rel-item small { font-family: 'DM Sans', sans-serif; font-size: 11px; color: var(--dim); flex-shrink: 0; }
+  .masked { color: var(--dim); letter-spacing: 0.1em; }
+  .empty { font-size: 13px; color: var(--ink-soft); text-align: center; padding: 20px 0; }
+  .stats { display: flex; gap: 8px; margin-bottom: 18px; }
+  .stat { flex: 1; background: var(--soft); border-radius: 10px; padding: 10px 6px; text-align: center; }
+  .stat b { display: block; font-family: 'DM Sans', sans-serif; font-size: 20px; font-weight: 500; }
+  .stat span { font-size: 11px; color: var(--ink-soft); }
+
+  .more-games { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .more-games a {
+    display: block; text-decoration: none; color: var(--ink); font-size: 13px;
+    background: var(--soft); border-radius: 10px; padding: 10px 12px; line-height: 1.5;
+  }
+  .more-games a small { display: block; font-size: 11px; color: var(--ink-soft); }
+  .more-mini { margin-top: 14px; font-size: 12px; text-align: center; color: var(--ink-soft); line-height: 2; }
+  .more-mini a { color: var(--accent); margin: 0 4px; }
+
+  .note { font-size: 11px; color: var(--ink-soft); line-height: 1.8; margin: 4px 4px 18px; }
+
+  .fade-in { animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .bln.quiet { transition: opacity 1.8s ease !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Let it go</div>
+  <h1>KoKoRo <span>手放しの風船</span></h1>
+  <p class="subtitle">気になっていることを、ひとつずつ風船に。<br>ひと呼吸ごとに、そっと空へあずけるセルフワーク</p>
+</header>
+
+<!-- INTRO -->
+<div class="screen active" id="screen-intro">
+  <div class="card fade-in">
+    <div class="intro-art" id="intro-art" aria-hidden="true"></div>
+    <div class="rule-list">
+      <div class="rule-item"><div class="rule-num">1</div><div>頭の中でぐるぐるしている「気になっていること」を、ひとつずつ書きます（7つまで）。ひとつ書くごとに、風船がひとつふくらみます。</div></div>
+      <div class="rule-item"><div class="rule-num">2</div><div>ゆっくり呼吸を1回。吐ききったら、<b style="font-weight:500">手放してもいい</b>と感じる風船をひとつタップして、空へ。</div></div>
+      <div class="rule-item"><div class="rule-num">3</div><div>「まだ持っていたい」風船は、手元に残してかまいません。それも、大切な選択です。</div></div>
+      <div class="rule-item"><div class="rule-num">4</div><div>最後に、手放したもの・残したものを、そっとふり返ります。</div></div>
+    </div>
+    <button class="btn" onclick="startBreath()">はじめる</button>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="showJournal()">手放しの記録</button>
+    </div>
+    <p class="last" id="last"></p>
+    <p class="more-mini"></p>
+  </div>
+</div>
+
+<!-- BREATH -->
+<div class="screen" id="screen-breath">
+  <div class="card breath-wrap fade-in">
+    <div class="breath-count" id="breath-count">1 / 3</div>
+    <div class="breath-circle" id="breath-circle">吸って</div>
+    <p class="breath-text" id="breath-text">鼻からゆっくり吸って、<br>口から細く長く吐きます。</p>
+    <button class="btn btn-ghost" onclick="skipBreath()">呼吸をとばす</button>
+  </div>
+</div>
+
+<!-- WRITE -->
+<div class="screen" id="screen-write">
+  <div class="sky" id="sky-write"></div>
+  <div class="card fade-in">
+    <div class="step-no">Step 1</div>
+    <p class="label">いま、気になっていることは？</p>
+    <p class="hint">ひとつずつ、短く書いて「風船にする」。大きなことも、小さなことも、同じ1個の風船です。</p>
+    <div class="add-row">
+      <input type="text" id="item-input" maxlength="40" placeholder="例：あの人に言われたひと言" enterkeyhint="done">
+      <button class="add-btn" id="add-btn" onclick="addItem()">風船にする</button>
+    </div>
+    <p class="count-note" id="count-note"></p>
+    <p class="hint" style="margin:4px 0 0">思いつかないときは、こちらから：</p>
+    <div class="chips" id="ex-chips"></div>
+    <ul class="item-list" id="item-list"></ul>
+    <button class="btn" id="go-release" onclick="goRelease()" disabled>手放しの時間へ</button>
+    <button class="btn btn-ghost" onclick="goHome()">やめる</button>
+  </div>
+</div>
+
+<!-- RELEASE -->
+<div class="screen" id="screen-release">
+  <div class="card guide fade-in">
+    <div class="mini-circle" id="mini-circle">吸って</div>
+    <div style="flex:1;min-width:0">
+      <div class="guide-count" id="guide-count"></div>
+      <div class="guide-text" id="guide-text"></div>
+      <button class="guide-skip" id="guide-skip" onclick="endBreathNow()">呼吸をとばす</button>
+    </div>
+  </div>
+  <div class="sky big" id="sky-release"></div>
+  <div class="card sheet" id="sheet" hidden></div>
+  <button class="btn" id="finish-btn" onclick="finishRelease()">ここまでにする（残りは手元に）</button>
+  <button class="btn btn-ghost" onclick="backToWrite()">風船を書きなおす</button>
+</div>
+
+<!-- RESULT -->
+<div class="screen" id="screen-result">
+  <div class="sky r-sky" id="r-sky"></div>
+
+  <div class="reveal-rest" id="reveal-rest">
+    <div class="card msg-card">
+      <div class="sec-label">Message</div>
+      <div class="sec-title">今日の手放しから</div>
+      <p class="message" id="r-message"></p>
+    </div>
+
+    <div class="card">
+      <div class="sec-label">Let go</div>
+      <div class="sec-title">空へあずけたもの</div>
+      <div id="r-released"></div>
+    </div>
+
+    <div class="card">
+      <div class="sec-label">Keep</div>
+      <div class="sec-title">手元に残したもの</div>
+      <div id="r-kept"></div>
+      <p class="question" id="r-question"></p>
+      <textarea id="r-note" rows="4" placeholder="浮かんだことを、そのまま書いてみましょう。正解はありません。"></textarea>
+      <p class="saved" id="saved"></p>
+    </div>
+
+    <div class="card">
+      <div class="sec-label">Small step</div>
+      <div class="sec-title">今日の小さな一歩</div>
+      <p class="step" id="r-step"></p>
+    </div>
+
+    <div class="session-card">
+      <div class="session-eyebrow">KoKoRoBeing</div>
+      <div class="session-title">手放せないものを、一緒にほどいてみませんか</div>
+      <p class="session-lead">何度手放しても戻ってくる気がかりには、まだことばになっていない思いがかくれていることがあります。なぜそれを持ち続けているのか、その奥にどんな願いがあるのか。セッションでは、あなたの声をじっくり聴きながら一緒にほどいていきます。</p>
+      <a class="btn session-btn" id="line-btn" target="_blank" rel="noopener">LINEで友だち追加する</a>
+      <p class="session-contact">セッションのご案内は <b>@KoKoRoBeing</b> まで</p>
+    </div>
+
+    <div class="card">
+      <p class="share-title">手放しの風船をシェアする</p>
+      <div class="share-grid">
+        <button class="share-btn share-x" onclick="shareTo('x')">X</button>
+        <button class="share-btn share-line" onclick="shareTo('line')">LINE</button>
+        <button class="share-btn share-threads" onclick="shareTo('threads')">Threads</button>
+        <button class="share-btn share-copy" onclick="copyShare()">コピー</button>
+      </div>
+      <p class="share-toast" id="share-toast"></p>
+    </div>
+
+    <div class="card"><p class="share-title">ほかの潜在意識ゲーム</p><div class="more-games"></div></div>
+
+    <p class="note">※この風船は、自分の気持ちをふり返るためのセルフワークです。占いや心理検査・診断ではありません。手放す・残すに正解はなく、どちらを選んでもかまいません。つらさが続くときは、無理をせず専門家にも相談してください。</p>
+
+    <button class="btn" onclick="startBreath()">もう一度、風船をつくる</button>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="showJournal()">手放しの記録</button>
+      <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+    </div>
+  </div>
+</div>
+
+<!-- JOURNAL -->
+<div class="screen" id="screen-journal">
+  <div class="card fade-in">
+    <p class="list-title">手放しの記録</p>
+    <p class="list-sub">この端末の中だけに保存されています</p>
+    <div class="stats" id="stats"></div>
+    <div class="list-head">
+      <p class="label" style="font-size:14px;margin:0">これまでに空へあずけたもの</p>
+      <button class="toggle-btn" id="toggle-btn" onclick="toggleReveal()">表示する</button>
+    </div>
+    <p class="hint" id="mask-hint">人に見られても大丈夫なように、文は伏せてあります。</p>
+    <div id="released-all"></div>
+  </div>
+  <div class="card">
+    <p class="label" style="font-size:14px;margin-bottom:12px">ふり返りの一覧</p>
+    <div id="journal"></div>
+  </div>
+  <button class="btn" onclick="startBreath()">風船をつくる</button>
+  <div class="btn-row">
+    <button class="btn btn-ghost" onclick="clearJournal()">記録を消す</button>
+    <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+  </div>
+</div>
+
+<script>
+const LINE_URL = 'https://lin.ee/v6xlqGl';
+const SHARE_URL = 'https://sakurajpau.github.io/thought-dump-game/balloon.html';
+const STORE = 'kokoro-balloon-v1';
+const MAX = 7;
+
+const COLORS = ['#EBA49A', '#F2C38E', '#B9AADB', '#8FC3CB', '#F1B6CA', '#A9CB9F', '#86AACB'];
+
+const EXAMPLES = [
+  'あの人に言われたひと言', '返していない連絡', '職場の人間関係', '家族のこと',
+  'お金の心配', 'ちゃんとできなかった自分', 'これからの不安', 'SNSで見たこと',
+  '断れなかったお願い', '体調のこと'
+];
+
+const WORDS = [
+  'よく抱えてきましたね。もう、空にあずけて大丈夫。',
+  'あなたが持っていなくても、しばらく空が預かってくれます。',
+  '重さを下ろしたぶん、呼吸がすこし深くなりますように。',
+  '手放すことは、忘れることではなく、ゆるめること。',
+  'またふと戻ってきても大丈夫。そのときは、もう一度手放せばいい。',
+  'ここまで持ってきたあなたに、おつかれさま。',
+  '空いた手で、今日は自分をいたわってあげてください。'
+];
+
+const STEPS = [
+  '寝る前に、手のひらをぎゅっと握って、ゆっくりひらく。空いた手の軽さを、3秒だけ感じてみる。',
+  '今日いちど空を見上げて、風船がのぼっていった先を思いうかべる。',
+  '気がかりがまた浮かんだら、「いまは空にあずけてある」と心の中でつぶやく。',
+  '手元に残したものについて、今日はそれ以上考えない時間を30分つくる。',
+  '空いたぶんの心のすきまに、好きな飲みものを一杯、ゆっくり注ぐ。'
+];
+
+let items = [];          // { text, color, status: '' | 'released' | 'kept' }
+let phase = 'idle';      // breath | choose | flying | done
+let selected = -1;
+let breathNo = 0;
+let lastAdded = -1;
+let state = { entryIndex: -1, entry: null };
+let revealAll = false;
+
+function load() {
+  try { return JSON.parse(localStorage.getItem(STORE)) || { entries: [] }; }
+  catch (e) { return { entries: [] }; }
+}
+function save(data) {
+  try { localStorage.setItem(STORE, JSON.stringify(data)); } catch (e) {}
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+function fmtDate(t) {
+  const d = new Date(t);
+  return `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`;
+}
+function reduced() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' });
+}
+
+/* BALLOON SVG */
+let gid = 0;
+function balloonSVG(color) {
+  const id = 'bg' + (++gid);
+  return `<svg viewBox="0 0 70 140" aria-hidden="true">
+    <defs><radialGradient id="${id}" cx="36%" cy="30%" r="72%">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.7"/>
+      <stop offset="0.32" stop-color="${color}"/>
+      <stop offset="1" stop-color="${color}"/>
+    </radialGradient></defs>
+    <path d="M35 70 C 30 84, 41 96, 35 110 S 32 128, 36 140" stroke="rgba(55,62,70,0.5)" stroke-width="1.2" fill="none"/>
+    <ellipse cx="35" cy="37" rx="27" ry="32" fill="url(#${id})"/>
+    <path d="M30.5 74 L39.5 74 L35 67.5 Z" fill="${color}"/>
+    <ellipse cx="24" cy="23" rx="5" ry="9" fill="#FFFFFF" opacity="0.35" transform="rotate(-22 24 23)"/>
+  </svg>`;
+}
+function balloonHTML(it, i, opts) {
+  const sw = (3.6 + (i * 0.7) % 2.2).toFixed(2) + 's';
+  const sd = (-(i * 0.9) % 3).toFixed(2) + 's';
+  const label = opts.label ? `<span class="bln-label">${esc(it.text)}</span>` : '';
+  const cls = ['bln'];
+  if (it.status === 'kept') cls.push('kept');
+  if (it.status === 'released') cls.push('gone');
+  if (opts.isNew) cls.push('new');
+  const attrs = opts.tap
+    ? `onclick="tapBalloon(${i})" aria-label="風船：${esc(it.text)}"`
+    : `disabled tabindex="-1" aria-label="風船：${esc(it.text)}"`;
+  return `<button type="button" class="${cls.join(' ')}" id="${opts.prefix}${i}" ${attrs} style="--sw:${sw};--sd:${sd};--dx:${(i % 2 ? 1 : -1) * (20 + i * 9)}px">
+    <span class="bln-sway">${balloonSVG(it.color)}${label}</span></button>`;
+}
+
+/* INTRO */
+function renderIntro() {
+  document.getElementById('intro-art').innerHTML = [COLORS[0], COLORS[3], COLORS[1]].map(c => balloonSVG(c)).join('');
+  const data = load();
+  const last = data.entries[0];
+  document.getElementById('last').innerHTML = last
+    ? `前回：${fmtDate(last.t)}　空へ ${last.items.filter(x => x.status === 'released').length}個　<a href="#" onclick="openEntry(0);return false;">ふり返る</a>`
+    : '';
+}
+function goHome() { clearBreath(); renderIntro(); showScreen('screen-intro'); }
+
+/* BREATH (3 times at the start) */
+let breathTimers = [];
+function clearBreath() { breathTimers.forEach(clearTimeout); breathTimers = []; }
+function startBreath() {
+  clearBreath();
+  showScreen('screen-breath');
+  const circle = document.getElementById('breath-circle');
+  const count = document.getElementById('breath-count');
+  const text = document.getElementById('breath-text');
+  circle.classList.remove('in');
+  const IN = reduced() ? 1500 : 4000, OUT = reduced() ? 1500 : 5000;
+  let t = 300;
+  for (let i = 0; i < 3; i++) {
+    breathTimers.push(setTimeout(() => {
+      count.textContent = `${i + 1} / 3`;
+      circle.textContent = '吸って';
+      circle.style.transitionDuration = IN + 'ms';
+      circle.classList.add('in');
+      text.innerHTML = i === 0 ? '鼻からゆっくり吸って、<br>口から細く長く吐きます。' : i === 1 ? '胸のあたりにある重たいものを、<br>そっと感じてみます。' : '肩の力をぬいて、<br>いま気になっていることを思いうかべます。';
+    }, t));
+    t += IN;
+    breathTimers.push(setTimeout(() => {
+      circle.textContent = '吐いて';
+      circle.style.transitionDuration = OUT + 'ms';
+      circle.classList.remove('in');
+    }, t));
+    t += OUT;
+  }
+  breathTimers.push(setTimeout(goWrite, t + 200));
+}
+function skipBreath() { clearBreath(); goWrite(); }
+
+/* WRITE */
+function goWrite() {
+  clearBreath();
+  items = [];
+  lastAdded = -1;
+  document.getElementById('item-input').value = '';
+  document.getElementById('ex-chips').innerHTML = EXAMPLES.map(e =>
+    `<button type="button" onclick="addItem(this.textContent)">${esc(e)}</button>`).join('');
+  renderWrite();
+  showScreen('screen-write');
+}
+function freeColor() {
+  const used = new Set(items.map(x => x.color));
+  return COLORS.find(c => !used.has(c)) || COLORS[items.length % COLORS.length];
+}
+function addItem(text) {
+  const input = document.getElementById('item-input');
+  const v = (typeof text === 'string' ? text : input.value).trim();
+  if (!v || items.length >= MAX) return;
+  items.push({ text: v.slice(0, 40), color: freeColor(), status: '' });
+  lastAdded = items.length - 1;
+  if (typeof text !== 'string') input.value = '';
+  renderWrite();
+}
+function removeItem(i) {
+  items.splice(i, 1);
+  lastAdded = -1;
+  renderWrite();
+}
+function renderWrite() {
+  const sky = document.getElementById('sky-write');
+  sky.innerHTML = items.length
+    ? `<div class="sky-caption">${items.length} / ${MAX}</div>` + items.map((it, i) => balloonHTML(it, i, { prefix: 'w', label: true, isNew: i === lastAdded })).join('')
+    : '<p class="sky-empty">ここに、あなたの風船が<br>ふくらんでいきます</p>';
+  document.getElementById('item-list').innerHTML = items.map((it, i) =>
+    `<li><i style="background:${it.color}"></i><span>${esc(it.text)}</span><button type="button" aria-label="この風船をけす" onclick="removeItem(${i})">×</button></li>`).join('');
+  const full = items.length >= MAX;
+  document.getElementById('add-btn').disabled = full;
+  document.getElementById('item-input').disabled = full;
+  document.querySelectorAll('#ex-chips button').forEach(b => { b.disabled = full; });
+  document.getElementById('count-note').textContent = full
+    ? '7つになりました。今日はここまでで十分です。'
+    : items.length ? `あと${MAX - items.length}つまで書けます` : '';
+  document.getElementById('go-release').disabled = items.length === 0;
+}
+document.addEventListener('keydown', e => {
+  if (e.target.id === 'item-input' && e.key === 'Enter' && !e.isComposing) { e.preventDefault(); addItem(); }
+});
+
+/* RELEASE */
+function goRelease() {
+  if (!items.length) return;
+  items.forEach(it => { it.status = ''; });
+  breathNo = 0;
+  selected = -1;
+  renderSky();
+  showScreen('screen-release');
+  oneBreath();
+}
+function backToWrite() {
+  clearBreath();
+  items.forEach(it => { it.status = ''; });
+  lastAdded = -1;
+  renderWrite();
+  showScreen('screen-write');
+}
+function renderSky() {
+  const sky = document.getElementById('sky-release');
+  sky.innerHTML = items.map((it, i) => balloonHTML(it, i, { prefix: 'r', label: true, tap: true })).join('');
+  sky.className = 'sky big ' + (phase === 'choose' ? 'choose' : 'wait');
+}
+function remaining() { return items.filter(it => !it.status).length; }
+function setGuide(count, text, showSkip) {
+  document.getElementById('guide-count').textContent = count;
+  document.getElementById('guide-text').innerHTML = text;
+  document.getElementById('guide-skip').hidden = !showSkip;
+}
+function setSkyMode() {
+  const sky = document.getElementById('sky-release');
+  sky.classList.toggle('choose', phase === 'choose');
+  sky.classList.toggle('wait', phase !== 'choose');
+}
+function updateFinish() {
+  const btn = document.getElementById('finish-btn');
+  if (phase === 'done') {
+    btn.textContent = '結果を見る';
+    btn.classList.remove('btn-ghost');
+  } else {
+    btn.textContent = 'ここまでにする（残りは手元に）';
+    btn.classList.add('btn-ghost');
+  }
+}
+function oneBreath() {
+  clearBreath();
+  phase = 'breath';
+  breathNo++;
+  selected = -1;
+  hideSheet();
+  setSkyMode();
+  updateFinish();
+  const circle = document.getElementById('mini-circle');
+  circle.classList.remove('in');
+  const IN = reduced() ? 1500 : 4000, OUT = reduced() ? 1800 : 5000;
+  setGuide(`呼吸 ${breathNo} 回目`, '鼻からゆっくり、吸って…', true);
+  breathTimers.push(setTimeout(() => {
+    circle.textContent = '吸って';
+    circle.style.transitionDuration = IN + 'ms';
+    circle.classList.add('in');
+  }, 150));
+  breathTimers.push(setTimeout(() => {
+    circle.textContent = '吐いて';
+    circle.style.transitionDuration = OUT + 'ms';
+    circle.classList.remove('in');
+    setGuide(`呼吸 ${breathNo} 回目`, '口から細く長く、吐いて…', true);
+  }, 150 + IN));
+  breathTimers.push(setTimeout(enterChoose, 150 + IN + OUT));
+}
+function endBreathNow() {
+  clearBreath();
+  const circle = document.getElementById('mini-circle');
+  circle.classList.remove('in');
+  enterChoose();
+}
+function enterChoose() {
+  clearBreath();
+  phase = 'choose';
+  const c = document.getElementById('mini-circle');
+  c.textContent = '…';
+  setSkyMode();
+  setGuide(`呼吸 ${breathNo} 回目`, '手放してもいい、と感じる風船を<br>ひとつタップしてください', false);
+}
+function tapBalloon(i) {
+  if (phase !== 'choose' || items[i].status) return;
+  document.querySelectorAll('#sky-release .bln').forEach(b => b.classList.remove('sel'));
+  document.getElementById('r' + i).classList.add('sel');
+  selected = i;
+  const sheet = document.getElementById('sheet');
+  sheet.style.setProperty('--bc', items[i].color);
+  sheet.innerHTML = `<div class="sec-label">This balloon</div>
+    <p class="sheet-text">${esc(items[i].text)}</p>
+    <button class="btn" onclick="releaseSel()">空へ手放す</button>
+    <button class="btn btn-ghost" onclick="keepSel()">まだ持っていたい（手元に残す）</button>`;
+  sheet.hidden = false;
+  sheet.classList.remove('fade-in'); void sheet.offsetWidth; sheet.classList.add('fade-in');
+  sheet.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'nearest' });
+}
+function hideSheet() {
+  const sheet = document.getElementById('sheet');
+  sheet.hidden = true;
+  sheet.innerHTML = '';
+}
+function showWord(html) {
+  const sheet = document.getElementById('sheet');
+  sheet.innerHTML = html;
+  sheet.hidden = false;
+  sheet.classList.remove('fade-in'); void sheet.offsetWidth; sheet.classList.add('fade-in');
+}
+function releaseSel() {
+  const i = selected;
+  if (i < 0 || phase !== 'choose') return;
+  phase = 'flying';
+  items[i].status = 'released';
+  setSkyMode();
+  const el = document.getElementById('r' + i);
+  el.classList.remove('sel');
+  const quiet = reduced();
+  el.classList.add(quiet ? 'quiet' : 'flying');
+  const n = items.filter(it => it.status === 'released').length;
+  const word = WORDS[(n - 1) % WORDS.length];
+  setGuide(`呼吸 ${breathNo} 回目`, quiet ? '風船が、しずかに見えなくなっていきます' : '風船が、空へのぼっていきます', false);
+  showWord(`<div class="sec-label">Let go</div><p class="sheet-word">${esc(word)}</p>`);
+  const wait = quiet ? 2000 : 3500;
+  breathTimers.push(setTimeout(() => {
+    el.classList.remove('flying', 'quiet');
+    el.classList.add('gone');
+    afterChoice();
+  }, wait));
+}
+function keepSel() {
+  const i = selected;
+  if (i < 0 || phase !== 'choose') return;
+  items[i].status = 'kept';
+  const el = document.getElementById('r' + i);
+  el.classList.remove('sel');
+  el.classList.add('kept');
+  el.disabled = true;
+  selected = -1;
+  showWord(`<div class="sec-label">Keep</div><p class="sheet-word">「まだ持っていたい」と感じたのも、大切な選択です。いまのあなたに必要なものなのかもしれません。</p>
+    <p class="sheet-sub">${remaining() ? 'この呼吸のまま、ほかの風船をえらんでもかまいません。' : ''}</p>`);
+  if (!remaining()) done();
+}
+function afterChoice() {
+  if (!remaining()) { done(); return; }
+  oneBreath();
+}
+function done() {
+  clearBreath();
+  phase = 'done';
+  setSkyMode();
+  document.getElementById('mini-circle').textContent = '✓';
+  setGuide('おつかれさまでした', 'すべての風船と、向きあいました', false);
+  updateFinish();
+}
+function finishRelease() {
+  clearBreath();
+  items.forEach(it => { if (!it.status) it.status = 'kept'; });
+  const data = load();
+  data.entries.unshift({ t: Date.now(), items: items.map(it => ({ text: it.text, color: it.color, status: it.status })), note: '' });
+  data.entries = data.entries.slice(0, 200);
+  save(data);
+  phase = 'idle';
+  openEntry(0, true);
+}
+
+/* RESULT */
+function messageFor(rel, kept) {
+  if (rel && !kept) return 'きょうは、すべての風船を空にあずけました。ずっと抱えてきたものを下ろせたのは、あなたが自分の重さにちゃんと気づけたから。軽くなった手のひらを、しばらく味わってみてください。';
+  if (!rel) return 'きょうは、どの風船も手元に残しました。それで大丈夫です。手放すタイミングは、あなたの心がいちばんよく知っています。「まだ持っていたい」と感じられたことも、自分の気持ちに正直でいられた、ということです。';
+  return `${rel}つを空へ、${kept}つを手元に。何を手放して、何を持っておくのか。それを人に決められるのではなく、あなた自身が選べたこと。それが、いちばん大切なことです。`;
+}
+function openEntry(index, animate) {
+  const data = load();
+  const e = data.entries[index];
+  if (!e) return;
+  state.entryIndex = index;
+  state.entry = e;
+  const rel = e.items.filter(x => x.status === 'released');
+  const kept = e.items.filter(x => x.status === 'kept');
+
+  // sky card
+  let k = 0;
+  const dots = rel.map((x, i) => {
+    const left = 8 + ((i * 37 + 11) % 80);
+    const top = 22 + ((i * 7) % 12);
+    return `<svg viewBox="0 0 70 140" style="left:${left}%;top:${top}%">${'<ellipse cx="35" cy="37" rx="27" ry="32" fill="' + x.color + '"/><path d="M35 70 C 30 90, 40 110, 35 140" stroke="rgba(255,255,255,0.7)" stroke-width="3" fill="none"/>'}</svg>`;
+  }).join('');
+  document.getElementById('r-sky').innerHTML =
+    `<div class="r-head"><div class="d">LET IT GO · ${fmtDate(e.t)}</div><div class="t">今日の手放し</div></div>
+     <div class="r-dots">${dots}</div>
+     <div class="r-kept">${kept.map(x => balloonHTML(x, k++, { prefix: 'rk', label: false })).join('')}</div>
+     <div class="r-nums"><div><b>${rel.length}</b>空へ</div><div><b>${kept.length}</b>手元に</div></div>`;
+
+  document.getElementById('r-message').textContent = messageFor(rel.length, kept.length);
+  document.getElementById('r-released').innerHTML = rel.length
+    ? rel.map((x, i) => `<div class="r-item"><i style="background:${x.color}"></i><div><div class="tx">${esc(x.text)}</div><div class="wd">${esc(WORDS[i % WORDS.length])}</div></div></div>`).join('')
+    : '<p class="r-none">きょうは、空へあずけたものはありません。それも、ひとつの選択です。</p>';
+  document.getElementById('r-kept').innerHTML = kept.length
+    ? kept.map(x => `<div class="r-item"><i style="background:${x.color}"></i><div class="tx">${esc(x.text)}</div></div>`).join('') +
+      '<p class="affirm">まだ持っていたいものは、いまのあなたにとって意味があるもの。無理に手放さなくていい。持っておくと決めたことも、大切な選択です。</p>'
+    : '<p class="r-none">きょうは、ぜんぶ空にあずけました。</p>';
+  document.getElementById('r-question').textContent = kept.length
+    ? 'それを持ち続けることで、あなたが守っているものは？'
+    : '軽くなったその手で、いま、なにを受け取りたい？';
+  document.getElementById('r-step').textContent = STEPS[Math.floor(e.t / 1000) % STEPS.length];
+
+  const note = document.getElementById('r-note');
+  note.value = e.note || '';
+  document.getElementById('saved').textContent = '';
+  document.getElementById('share-toast').textContent = '';
+
+  const rest = document.getElementById('reveal-rest');
+  rest.classList.remove('show');
+  showScreen('screen-result');
+  setTimeout(() => rest.classList.add('show'), animate ? 500 : 60);
+}
+
+let noteTimer;
+document.addEventListener('input', e => {
+  if (e.target.id !== 'r-note') return;
+  clearTimeout(noteTimer);
+  const idx = state.entryIndex, t = state.entry && state.entry.t;
+  noteTimer = setTimeout(() => {
+    const data = load();
+    const entry = data.entries[idx];
+    if (!entry || entry.t !== t) return;
+    entry.note = e.target.value;
+    save(data);
+    document.getElementById('saved').textContent = '記録に保存しました';
+  }, 500);
+});
+
+/* JOURNAL */
+function masked(s) { return '●'.repeat(Math.min(Math.max(String(s).length, 3), 10)); }
+function showJournal() {
+  clearBreath();
+  revealAll = false;
+  renderJournal();
+  showScreen('screen-journal');
+}
+function renderJournal() {
+  const data = load();
+  let rel = 0, kept = 0;
+  const relList = [];
+  data.entries.forEach(e => e.items.forEach(x => {
+    if (x.status === 'released') { rel++; relList.push({ x, t: e.t }); } else kept++;
+  }));
+  document.getElementById('stats').innerHTML =
+    `<div class="stat"><b>${rel}</b><span>手放した数</span></div>` +
+    `<div class="stat"><b>${kept}</b><span>手元に残した数</span></div>` +
+    `<div class="stat"><b>${data.entries.length}</b><span>ふり返った回数</span></div>`;
+  document.getElementById('toggle-btn').textContent = revealAll ? '伏せる' : '表示する';
+  document.getElementById('toggle-btn').hidden = !relList.length;
+  document.getElementById('mask-hint').hidden = !relList.length;
+  document.getElementById('released-all').innerHTML = relList.length
+    ? relList.map(r => `<div class="rel-item"><i style="background:${r.x.color}"></i>${revealAll ? `<span>${esc(r.x.text)}</span>` : `<span class="masked" aria-label="伏せ字">${masked(r.x.text)}</span>`}<small>${fmtDate(r.t)}</small></div>`).join('')
+    : '<p class="empty">まだ空へあずけた風船はありません。</p>';
+  document.getElementById('journal').innerHTML = data.entries.length
+    ? data.entries.map((e, i) => {
+        const r = e.items.filter(x => x.status === 'released').length;
+        const k = e.items.length - r;
+        return `<div class="entry"><div class="entry-head"><span class="entry-date">${fmtDate(e.t)}</span>
+          <a href="#" class="entry-name" onclick="openEntry(${i});return false;">空へ ${r}・手元に ${k}</a>
+          ${e.note ? '<span class="entry-sub">メモあり</span>' : ''}</div></div>`;
+      }).join('')
+    : '<p class="empty">まだ記録はありません。<br>最初の風船をつくってみましょう。</p>';
+}
+function toggleReveal() { revealAll = !revealAll; renderJournal(); }
+function clearJournal() {
+  if (!load().entries.length) return;
+  if (!confirm('これまでの手放しの記録とメモを、すべて消しますか？')) return;
+  save({ entries: [] });
+  renderJournal();
+}
+
+/* SHARE */
+function shareText() {
+  const e = state.entry;
+  const n = e ? e.items.filter(x => x.status === 'released').length : 0;
+  return n
+    ? `気がかりを風船にして、ひと呼吸ごとに空へ。きょうは${n}個の風船を手放しました🎈\n#KoKoRo手放しの風船 #KoKoRoBeing`
+    : '気がかりを風船にして、ひと呼吸ごとに空へあずける「KoKoRo 手放しの風船」🎈\n#KoKoRo手放しの風船 #KoKoRoBeing';
+}
+function shareTo(service) {
+  const text = encodeURIComponent(shareText());
+  const url = encodeURIComponent(SHARE_URL);
+  const links = {
+    x: `https://twitter.com/intent/tweet?text=${text}&url=${url}`,
+    line: `https://social-plugins.line.me/lineit/share?url=${url}&text=${text}`,
+    threads: `https://www.threads.net/intent/post?text=${text}%0A${url}`
+  };
+  window.open(links[service], '_blank', 'noopener');
+}
+function copyShare() {
+  const s = shareText() + '\n' + SHARE_URL;
+  const done = () => { document.getElementById('share-toast').textContent = 'コピーしました'; };
+  if (navigator.clipboard) navigator.clipboard.writeText(s).then(done, () => {});
+  else {
+    const t = document.createElement('textarea'); t.value = s; document.body.appendChild(t);
+    t.select(); document.execCommand('copy'); t.remove(); done();
+  }
+}
+
+(function init() {
+  const lb = document.getElementById('line-btn');
+  if (LINE_URL) lb.href = LINE_URL; else lb.style.display = 'none';
+  renderIntro();
+})();
+</script>
+<script src="games.js"></script>
+</body>
+</html>

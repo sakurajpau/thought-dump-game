@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KoKoRo 出さない手紙</title>
+<meta name="description" content="言えなかったあの人へ、出さないと決めて書く手紙。本当はほしかった返事も自分で書いて、最後に手紙をとっておくか、封をするか、燃やすかを選びます。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KoKoRo 出さない手紙｜言えなかったことばを、出さない前提で">
+<meta property="og:description" content="言えなかったあの人へ、出さないと決めて書く手紙。本当はほしかった返事も自分で書いて、最後に手紙をとっておくか、封をするか、燃やすかを選びます。">
+<meta property="og:url" content="https://sakurajpau.github.io/thought-dump-game/letter.html">
+<meta property="og:image" content="https://sakurajpau.github.io/thought-dump-game/ogp-kokoro.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sakurajpau.github.io/thought-dump-game/letter.html">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --bg: #F2EEF2;
+    --surface: #FFFFFF;
+    --ink: #2A2629;
+    --ink-soft: #6A6268;
+    --dim: #938A90;
+    --line: #E4DCE3;
+    --accent: #8E6E8C;
+    --accent-bg: #F0E8EF;
+    --deep: #5A4258;
+    --soft: #F8F4F7;
+    --radius: 16px;
+  }
+
+  body {
+    font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+    background: linear-gradient(180deg, #EFE7EF 0%, #F4F0EC 100%) fixed;
+    background-color: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 16px 60px;
+    line-height: 1.7;
+  }
+
+  button { font-family: inherit; color: inherit; cursor: pointer; }
+
+  header { text-align: center; margin-bottom: 28px; }
+  .eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; letter-spacing: 0.15em; color: var(--ink-soft);
+    text-transform: uppercase; margin-bottom: 10px;
+  }
+  h1 { font-size: 28px; font-weight: 300; letter-spacing: -0.01em; line-height: 1.3; }
+  h1 span { font-weight: 500; }
+  .subtitle { margin-top: 8px; font-size: 13px; color: var(--ink-soft); font-weight: 300; }
+
+  .screen { display: none; width: 100%; max-width: 480px; }
+  .screen.active { display: block; }
+
+  .card {
+    background: var(--surface); border-radius: var(--radius);
+    padding: 28px 24px; margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+
+  .rule-list { display: flex; flex-direction: column; gap: 12px; margin: 4px 0 26px; }
+  .rule-item { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.7; }
+  .rule-num {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--accent-bg); color: var(--accent);
+    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+  }
+  .promise { font-size: 13px; line-height: 1.9; background: var(--soft); border-radius: 12px; padding: 12px 14px; margin: -8px 0 22px; color: var(--ink-soft); }
+
+  .btn {
+    display: block; width: 100%; padding: 15px;
+    background: var(--accent); color: white; border: none; border-radius: 12px;
+    font-size: 15px; font-weight: 500; letter-spacing: 0.05em; text-align: center; text-decoration: none;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .btn:active { transform: scale(0.98); opacity: 0.9; }
+  .btn:disabled { opacity: 0.4; cursor: default; }
+  .btn-ghost {
+    background: transparent; color: var(--ink-soft);
+    font-size: 13px; padding: 11px; margin-top: 8px; border: 1px solid #DDD3DB;
+  }
+  .btn-row { display: flex; gap: 8px; }
+  .btn-row .btn { margin-top: 8px; }
+
+  .last { margin-top: 14px; font-size: 12px; color: var(--ink-soft); text-align: center; }
+  .last a { color: var(--accent); }
+
+  .intro-icon { width: 64px; height: 64px; margin: 0 auto 18px; display: block; color: var(--accent); }
+
+  /* BREATH */
+  .breath-wrap { text-align: center; padding: 36px 24px 30px; }
+  .breath-circle {
+    width: 150px; height: 150px; margin: 6px auto 26px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, var(--accent-bg) 70%);
+    border: 2px solid var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent); font-size: 15px;
+    transform: scale(0.7);
+    transition: transform 4s ease-in-out;
+  }
+  .breath-circle.in { transform: scale(1.05); }
+  .breath-count { font-family: 'DM Sans', sans-serif; font-size: 12px; letter-spacing: 0.15em; color: var(--dim); margin-bottom: 8px; }
+  .breath-text { font-size: 14px; color: var(--ink-soft); min-height: 48px; }
+
+  /* STEPS */
+  .steps { display: flex; gap: 6px; justify-content: center; margin-bottom: 16px; }
+  .steps i { width: 26px; height: 4px; border-radius: 2px; background: #DDD2DB; }
+  .steps i.on { background: var(--accent); }
+  .step-no { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; color: var(--accent); text-transform: uppercase; margin-bottom: 4px; }
+  .label { font-size: 16px; font-weight: 500; margin-bottom: 4px; }
+  .hint { font-size: 12px; color: var(--ink-soft); margin-bottom: 14px; }
+  .sub-label { font-size: 13px; font-weight: 500; margin: 18px 0 8px; }
+  textarea, input[type=text] {
+    width: 100%; border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 14px; font-size: 16px; font-family: inherit; background: #FCFBFC;
+    resize: vertical; outline: none; line-height: 1.7;
+  }
+  textarea:focus, input[type=text]:focus { border-color: var(--accent); background: white; }
+
+  .rel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 22px; }
+  .rel-grid button {
+    border: 1px solid var(--line); background: white; border-radius: 10px;
+    font-size: 13px; min-height: 44px; padding: 4px 2px;
+  }
+  .rel-grid button.on { background: var(--accent-bg); border-color: var(--accent); }
+
+  /* PAPERS */
+  .paper-kinari {
+    background-color: #FBF7EE;
+    background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 31px, #E5D8C3 31px, #E5D8C3 32px);
+    color: #3A332A;
+  }
+  .paper-fuji {
+    background-color: #F8F3F8;
+    background-image: linear-gradient(#EBDDEA 1px, transparent 1px), linear-gradient(90deg, #EBDDEA 1px, transparent 1px);
+    background-size: 16px 16px, 16px 16px;
+    color: #3B2E3A;
+  }
+  .paper-sora {
+    background-color: #F2F6F9;
+    background-image: radial-gradient(circle, #BFD0DD 1px, transparent 1.4px);
+    background-size: 8px 32px;
+    background-position: 0 15.5px;
+    color: #27323A;
+  }
+  .paper-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 22px; }
+  .paper-opt {
+    border: 2px solid transparent; border-radius: 12px; padding: 0; background: none; text-align: center;
+  }
+  .paper-opt .sw {
+    display: block; height: 108px; border-radius: 9px; box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+    font-family: 'Noto Serif JP', serif; font-size: 11px; padding: 0 8px; text-align: left; line-height: 32px; overflow: hidden; word-break: break-all;
+  }
+  .paper-opt b { display: block; font-size: 12px; font-weight: 500; margin: 6px 0 2px; }
+  .paper-opt.on { border-color: var(--accent); }
+  .paper-opt.on b { color: var(--accent); }
+
+  /* WRITE */
+  .sheet { border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); padding: 0 16px 14px; margin-bottom: 12px; }
+  .sheet-to { font-family: 'Noto Serif JP', serif; font-size: 16px; line-height: 32px; height: 32px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sheet textarea {
+    border: none; border-radius: 0; background: transparent !important; padding: 0;
+    font-family: 'Noto Serif JP', serif; font-size: 15px; line-height: 32px; color: inherit;
+    min-height: 256px; resize: none;
+  }
+  .sheet textarea:focus { background: transparent; }
+  .sheet-from { font-family: 'Noto Serif JP', serif; font-size: 14px; line-height: 32px; text-align: right; }
+  .starters { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+  .starters button {
+    font-size: 13px; padding: 7px 12px; border-radius: 999px; min-height: 36px;
+    border: 1px solid var(--line); background: white; color: var(--ink-soft); text-align: left;
+  }
+  .starters button:active { background: var(--accent-bg); }
+  .count { font-size: 11px; color: var(--dim); text-align: right; margin-bottom: 16px; font-family: 'DM Sans', sans-serif; }
+
+  /* FATE */
+  .fate-grid { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+  .fate {
+    display: flex; align-items: center; gap: 14px; text-align: left;
+    border: 1px solid var(--line); background: white; border-radius: 14px; padding: 14px;
+  }
+  .fate svg { width: 40px; height: 40px; flex-shrink: 0; color: var(--accent); }
+  .fate b { display: block; font-size: 15px; font-weight: 500; }
+  .fate small { display: block; font-size: 12px; color: var(--ink-soft); line-height: 1.6; }
+  .fate.on { border-color: var(--accent); background: var(--accent-bg); }
+
+  /* CEREMONY */
+  .stage { position: relative; min-height: 360px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .letter-view {
+    width: 100%; border-radius: 10px; box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    padding: 0 18px 16px; position: relative; overflow: hidden;
+    font-family: 'Noto Serif JP', serif; font-size: 14px; line-height: 32px;
+  }
+  .lv-to { font-size: 15px; word-break: break-all; }
+  .lv-body { white-space: pre-wrap; word-break: break-all; }
+  .lv-from { text-align: right; }
+  .lv-reply { margin-top: 16px; padding-top: 0; border-top: 1px dashed rgba(0,0,0,0.18); }
+  .lv-reply-label { font-family: 'Noto Sans JP', sans-serif; font-size: 11px; opacity: 0.7; line-height: 32px; }
+  .lv-body.masked, .masked { letter-spacing: 0.05em; opacity: 0.55; }
+  .letter-view.blur .lv-body, .letter-view.blur .lv-reply-body { filter: blur(4px); transition: filter 0.8s ease; }
+
+  .letter-view.keep-go { transition: transform 1.2s cubic-bezier(.5,0,.3,1), opacity 1.2s ease; transform: translateY(40px) scale(0.3); opacity: 0; }
+  .letter-view.burning { -webkit-mask-image: radial-gradient(circle at 50% 108%, transparent var(--r, -10%), #000 calc(var(--r, -10%) + 6%)); mask-image: radial-gradient(circle at 50% 108%, transparent var(--r, -10%), #000 calc(var(--r, -10%) + 6%)); }
+  .letter-view .flame {
+    position: absolute; inset: 0; pointer-events: none; display: none;
+    background: radial-gradient(circle at 50% 108%, transparent calc(var(--r, -10%) - 0.5%), rgba(255,170,60,0.95) var(--r, -10%), rgba(110,50,20,0.85) calc(var(--r, -10%) + 2.5%), rgba(110,60,30,0.25) calc(var(--r, -10%) + 6%), transparent calc(var(--r, -10%) + 9%));
+  }
+  .letter-view.burning .flame { display: block; }
+  .ash {
+    position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #8C8580; pointer-events: none;
+    animation: ashUp 2.4s ease-out forwards;
+  }
+  .ash.ember { background: #F0A050; box-shadow: 0 0 6px #F7B36A; }
+  @keyframes ashUp {
+    0% { opacity: 0; transform: translate(0,0) scale(1); }
+    15% { opacity: 0.9; }
+    100% { opacity: 0; transform: translate(var(--dx, 0px), -140px) scale(0.4); }
+  }
+  .end-art { text-align: center; animation: fadeIn 0.8s ease both; }
+  .end-art svg { width: 120px; height: 100px; display: block; margin: 0 auto 12px; }
+  .end-title { font-family: 'Noto Serif JP', serif; font-size: 18px; margin-bottom: 6px; }
+  .end-sub { font-size: 13px; color: var(--ink-soft); line-height: 1.9; }
+  .seal-pop { animation: pop 0.6s cubic-bezier(.3,1.6,.5,1) both; transform-origin: 60px 58px; }
+  @keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+
+  /* RESULT */
+  .feel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .feel {
+    border: 1px solid var(--line); background: white; border-radius: 12px;
+    padding: 12px 10px; font-size: 14px; text-align: left; display: flex; align-items: center; gap: 8px; min-height: 48px;
+  }
+  .feel i { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+  .feel.on { border-color: var(--accent); background: var(--accent-bg); }
+
+  .msg-card { border-top: 3px solid var(--accent); animation: fadeIn 0.5s ease; }
+  .sec-label {
+    font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .sec-title { font-size: 13px; color: var(--ink-soft); margin-bottom: 10px; }
+  .message { font-family: 'Noto Serif JP', serif; font-size: 16px; line-height: 2; }
+  .nosend { background: var(--soft); border: 1px solid var(--line); }
+  .nosend p { font-size: 14px; line-height: 1.95; }
+  .nosend p + p { margin-top: 8px; }
+  .fate-tag { display: inline-block; font-size: 11px; border-radius: 999px; padding: 1px 9px; background: var(--accent-bg); color: var(--deep); margin-left: 6px; vertical-align: 1px; }
+  .saved { font-size: 12px; color: var(--accent); margin-top: 8px; min-height: 18px; }
+
+  /* SESSION / SHARE */
+  .session-card { background: var(--deep); color: white; border-radius: var(--radius); padding: 26px 24px; margin-bottom: 16px; }
+  .session-eyebrow { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; opacity: 0.7; margin-bottom: 6px; }
+  .session-title { font-size: 18px; font-weight: 500; margin-bottom: 10px; }
+  .session-lead { font-size: 13px; line-height: 1.9; opacity: 0.9; margin-bottom: 16px; }
+  .session-btn { background: #06C755; color: white; }
+  .session-contact { font-size: 12px; text-align: center; opacity: 0.85; margin-top: 10px; }
+
+  .share-title { font-size: 13px; color: var(--ink-soft); text-align: center; margin-bottom: 12px; }
+  .share-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .share-btn { border: none; border-radius: 10px; padding: 10px 4px; font-size: 12px; color: white; }
+  .share-x { background: #1C1C1C; }
+  .share-line { background: #06C755; }
+  .share-threads { background: #555; }
+  .share-copy { background: #F1EDF0; color: var(--ink); }
+  .share-toast { text-align: center; font-size: 12px; color: var(--accent); margin-top: 8px; min-height: 18px; }
+
+  /* JOURNAL */
+  .list-title { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .list-sub { font-size: 12px; color: var(--ink-soft); margin-bottom: 16px; }
+  .entry { border-top: 1px solid var(--line); padding: 14px 0; }
+  .entry:first-of-type { border-top: none; padding-top: 0; }
+  .entry-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; flex-wrap: wrap; }
+  .entry-date { font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--dim); flex-shrink: 0; }
+  .entry-name { font-weight: 500; font-size: 15px; color: var(--accent); text-decoration: none; word-break: break-all; }
+  .entry-sub { font-size: 12px; color: var(--ink-soft); word-break: break-all; }
+  .empty { font-size: 13px; color: var(--ink-soft); text-align: center; padding: 20px 0; }
+  .stats { display: flex; gap: 8px; margin-bottom: 18px; }
+  .stat { flex: 1; background: var(--soft); border-radius: 10px; padding: 10px 4px; text-align: center; }
+  .stat b { display: block; font-family: 'DM Sans', sans-serif; font-size: 20px; font-weight: 500; }
+  .stat span { font-size: 11px; color: var(--ink-soft); }
+
+  /* MORE GAMES */
+  .more-games { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .more-games a {
+    display: block; text-decoration: none; color: var(--ink); font-size: 13px;
+    background: var(--soft); border-radius: 10px; padding: 10px 12px; line-height: 1.5;
+  }
+  .more-games a small { display: block; font-size: 11px; color: var(--ink-soft); }
+  .more-mini { margin-top: 14px; font-size: 12px; text-align: center; color: var(--ink-soft); line-height: 2; }
+  .more-mini a { color: var(--accent); margin: 0 4px; }
+
+  .note { font-size: 11px; color: var(--ink-soft); line-height: 1.8; margin: 4px 4px 18px; }
+
+  .fade-in { animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Unsent letter</div>
+  <h1>KoKoRo <span>出さない手紙</span></h1>
+  <p class="subtitle">あの人に、言えなかったことばを。<br>出さないと決めているから、書けることがある</p>
+</header>
+
+<!-- INTRO -->
+<div class="screen active" id="screen-intro">
+  <div class="card fade-in">
+    <svg class="intro-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="12" width="36" height="26" rx="3"/><path d="M7 14l17 13 17-13"/><path d="M30 6c2 1 3 3 2 5" opacity=".6"/><path d="M36 4c1 2 1 4-1 6" opacity=".6"/></svg>
+    <div class="rule-list">
+      <div class="rule-item"><div class="rule-num">1</div><div>宛先を決めます。呼び名だけ、イニシャルだけでも大丈夫です。</div></div>
+      <div class="rule-item"><div class="rule-num">2</div><div>便箋をえらんで、書き出しのヒントを借りながら、言えなかったことを書きます。</div></div>
+      <div class="rule-item"><div class="rule-num">3</div><div>書き終えたら、その人から「本当はほしかった返事」を、自分で書いてみます。</div></div>
+      <div class="rule-item"><div class="rule-num">4</div><div>最後に、手紙を「とっておく・封をする・燃やす」から選びます。</div></div>
+    </div>
+    <p class="promise">この手紙は、だれにも送られません。相手に届くことはないので、ていねいなことばでなくても、まとまっていなくても大丈夫です。</p>
+    <button class="btn" onclick="startBreath()">手紙を書く</button>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="showJournal()">手紙の引き出し</button>
+    </div>
+    <p class="last" id="last"></p>
+    <p class="more-mini"></p>
+  </div>
+</div>
+
+<!-- BREATH -->
+<div class="screen" id="screen-breath">
+  <div class="card breath-wrap fade-in">
+    <div class="breath-count" id="breath-count">1 / 3</div>
+    <div class="breath-circle" id="breath-circle">吸って</div>
+    <p class="breath-text" id="breath-text">鼻からゆっくり吸って、<br>口から細く長く吐きます。</p>
+    <button class="btn btn-ghost" onclick="skipBreath()">呼吸をとばす</button>
+  </div>
+</div>
+
+<!-- STEP 1: TO -->
+<div class="screen" id="screen-to">
+  <div class="steps" id="steps-1"></div>
+  <div class="card fade-in">
+    <div class="step-no">Step 1</div>
+    <p class="label">だれに書きますか？</p>
+    <p class="hint">呼び名だけ、イニシャルだけで大丈夫。思いうかんだ人で。</p>
+    <input type="text" id="to-input" maxlength="16" placeholder="例：お母さん、Kさん、5年前のわたし">
+    <p class="sub-label">その人との関係は？</p>
+    <div class="rel-grid" id="rel-grid"></div>
+    <button class="btn" onclick="goPaper()">つぎへ</button>
+    <button class="btn btn-ghost" onclick="goHome()">やめる</button>
+  </div>
+</div>
+
+<!-- STEP 2: PAPER -->
+<div class="screen" id="screen-paper">
+  <div class="steps" id="steps-2"></div>
+  <div class="card fade-in">
+    <div class="step-no">Step 2</div>
+    <p class="label">便箋をえらびましょう</p>
+    <p class="hint">いまの気持ちに、なんとなく合うものを。</p>
+    <div class="paper-grid" id="paper-grid"></div>
+    <button class="btn" onclick="goWrite()">この便箋に書く</button>
+    <button class="btn btn-ghost" onclick="showScreen('screen-to')">もどる</button>
+  </div>
+</div>
+
+<!-- STEP 3: WRITE -->
+<div class="screen" id="screen-write">
+  <div class="steps" id="steps-3"></div>
+  <div class="card fade-in">
+    <div class="step-no">Step 3</div>
+    <p class="label">言えなかったことを、書きましょう</p>
+    <p class="hint">書き出しに迷ったら、下のことばをタップ。カーソルの位置に入ります。だれも読まないので、思ったままに。</p>
+    <div class="starters" id="starters"></div>
+    <div class="sheet" id="write-sheet">
+      <div class="sheet-to" id="write-to"></div>
+      <textarea id="body" maxlength="2000" rows="8" aria-label="手紙の本文"></textarea>
+      <div class="sheet-from">わたしより</div>
+    </div>
+    <p class="count" id="body-count">0 / 2000</p>
+    <button class="btn" id="write-next" onclick="goReply()" disabled>書き終えた</button>
+    <button class="btn btn-ghost" onclick="showScreen('screen-paper')">もどる</button>
+  </div>
+</div>
+
+<!-- STEP 4: REPLY -->
+<div class="screen" id="screen-reply">
+  <div class="steps" id="steps-4"></div>
+  <div class="card fade-in">
+    <div class="step-no">Step 4</div>
+    <p class="label">本当は、ほしかった返事</p>
+    <p class="hint" id="reply-hint"></p>
+    <div class="starters" id="reply-starters"></div>
+    <div class="sheet" id="reply-sheet">
+      <div class="sheet-to">わたしへ</div>
+      <textarea id="reply" maxlength="1000" rows="6" aria-label="ほしかった返事"></textarea>
+      <div class="sheet-from" id="reply-from"></div>
+    </div>
+    <p class="count" id="reply-count">0 / 1000</p>
+    <button class="btn" onclick="goFate()">つぎへ</button>
+    <button class="btn btn-ghost" onclick="showScreen('screen-write')">もどる</button>
+  </div>
+</div>
+
+<!-- STEP 5: FATE -->
+<div class="screen" id="screen-fate">
+  <div class="steps" id="steps-5"></div>
+  <div class="card fade-in">
+    <div class="step-no">Step 5</div>
+    <p class="label">この手紙を、どうしますか？</p>
+    <p class="hint">どれを選んでも、相手に送られることはありません。</p>
+    <div class="fate-grid" id="fate-grid"></div>
+    <button class="btn" id="fate-go" onclick="doFate()" disabled>これで決める</button>
+    <button class="btn btn-ghost" onclick="showScreen('screen-reply')">もどる</button>
+  </div>
+</div>
+
+<!-- CEREMONY -->
+<div class="screen" id="screen-ceremony">
+  <div class="card">
+    <div class="stage" id="stage"></div>
+    <button class="btn" id="cer-next" onclick="afterCeremony()" style="margin-top:18px;visibility:hidden">つぎへ</button>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div class="screen" id="screen-result">
+  <div class="card fade-in" id="r-letter-card">
+    <div class="sec-label" id="r-letter-label">Letter</div>
+    <div class="sec-title" id="r-letter-title"></div>
+    <div id="r-letter"></div>
+  </div>
+
+  <div class="card">
+    <div class="sec-label">Feeling</div>
+    <div class="sec-title">書き終えたいま、どんな気持ち？</div>
+    <div class="feel-grid" id="feel-grid"></div>
+    <p class="saved" id="saved"></p>
+  </div>
+
+  <div class="card msg-card" id="msg-card" hidden>
+    <div class="sec-label">Message</div>
+    <div class="sec-title" id="msg-title"></div>
+    <p class="message" id="r-message"></p>
+  </div>
+
+  <div class="card nosend">
+    <div class="sec-label">Not sent</div>
+    <div class="sec-title">この手紙は、送られません</div>
+    <p>ここで書いた手紙は、相手には届きません。どこにも送信されず、とっておいた手紙も、この端末の中にだけしまわれます。</p>
+    <p>もし、いつか本当に相手に伝えたくなったら。それは、気持ちが落ち着いてから、ゆっくり決めれば大丈夫です。伝えないままにしておくことも、ちゃんとひとつの答えです。</p>
+  </div>
+
+  <div class="session-card">
+    <div class="session-eyebrow">KoKoRoBeing</div>
+    <div class="session-title">言えなかった気持ちを、ひとりで抱えないで</div>
+    <p class="session-lead">ずっと飲みこんできたことばには、それだけの重さがあります。書いてみて出てきた気持ちを、だれかと一緒にほどいてみたいとき。セッションでは、あなたのペースで、じっくりお話を聴いていきます。</p>
+    <a class="btn session-btn" id="line-btn" target="_blank" rel="noopener">LINEで友だち追加する</a>
+    <p class="session-contact">セッションのご案内は <b>@KoKoRoBeing</b> まで</p>
+  </div>
+
+  <div class="card">
+    <p class="share-title">出さない手紙をシェアする</p>
+    <div class="share-grid">
+      <button class="share-btn share-x" onclick="shareTo('x')">X</button>
+      <button class="share-btn share-line" onclick="shareTo('line')">LINE</button>
+      <button class="share-btn share-threads" onclick="shareTo('threads')">Threads</button>
+      <button class="share-btn share-copy" onclick="copyShare()">コピー</button>
+    </div>
+    <p class="share-toast" id="share-toast"></p>
+  </div>
+
+  <div class="card"><p class="share-title">ほかの潜在意識ゲーム</p><div class="more-games"></div></div>
+
+  <p class="note">※この手紙は、自分の気持ちをふり返るためのセルフワークです。占いや心理検査・診断ではありません。書いているうちに、思っていたよりつらい気持ちが出てくることもあります。そんなときは手をとめて、深呼吸を。つらさが続くときは、無理をせず専門家にも相談してください。</p>
+
+  <button class="btn" onclick="startBreath()">べつの手紙を書く</button>
+  <div class="btn-row">
+    <button class="btn btn-ghost" onclick="showJournal()">手紙の引き出し</button>
+    <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+  </div>
+</div>
+
+<!-- JOURNAL -->
+<div class="screen" id="screen-journal">
+  <div class="card fade-in">
+    <p class="list-title">手紙の引き出し</p>
+    <p class="list-sub">この端末の中だけに保存されています。燃やした手紙は、数だけを残しています。</p>
+    <div class="stats" id="stats"></div>
+    <div id="journal"></div>
+  </div>
+  <button class="btn" onclick="startBreath()">手紙を書く</button>
+  <div class="btn-row">
+    <button class="btn btn-ghost" onclick="clearJournal()">記録を消す</button>
+    <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+  </div>
+</div>
+
+<script>
+const LINE_URL = 'https://lin.ee/v6xlqGl';
+const SHARE_URL = 'https://sakurajpau.github.io/thought-dump-game/letter.html';
+const STORE = 'kokoro-letter-v1';
+
+const RELS = ['家族', 'パートナー', '友だち', '職場の人', '昔の自分', 'もういない人', '昔の恋人', '先生・恩人', 'そのほか'];
+
+const PAPERS = [
+  { k: 'kinari', name: '生成りの罫線', sub: 'あたたかく' },
+  { k: 'fuji', name: '藤色の方眼', sub: 'しずかに' },
+  { k: 'sora', name: '空色の点線', sub: 'かろやかに' }
+];
+
+const STARTERS = [
+  'ずっと言えなかったのは、',
+  'あのとき、わたしは',
+  '本当はわかってほしかったのは、',
+  'いまだから言えるのは、',
+  'あのことで、本当は傷ついていました。',
+  '本当は、怒っていました。',
+  'ありがとうと言いたかったのは、',
+  'もし時間をもどせるなら、',
+  'これからのわたしは、'
+];
+
+const REPLY_STARTERS = [
+  '言ってくれて、ありがとう。',
+  'あのときは、ごめんね。',
+  'あなたの気持ちに、気づいていたよ。',
+  'あなたは、何も悪くなかったよ。',
+  '本当は、ずっと大切に思っていたよ。',
+  'もう、がまんしなくていいよ。',
+  'あなたなら、大丈夫。',
+  'よくここまで、がんばってきたね。'
+];
+
+const FATES = [
+  { k: 'keep', name: 'とっておく', sub: '引き出しにしまって、また読み返せるようにします',
+    icon: '<rect x="6" y="18" width="36" height="22" rx="2"/><path d="M4 12h40v6H4z"/><path d="M20 26h8"/>' },
+  { k: 'seal', name: '封をする', sub: '中身は伏せ字（●）にしてしまいます。書いたことだけが残ります',
+    icon: '<rect x="6" y="12" width="36" height="26" rx="3"/><path d="M7 14l17 13 17-13"/><circle cx="24" cy="27" r="4" fill="currentColor" opacity=".35"/>' },
+  { k: 'burn', name: '燃やす', sub: '灰になって消えます。どこにも保存しません',
+    icon: '<path d="M24 42c-8 0-13-5-13-12 0-6 4-9 6-14 1 4 3 6 5 6-1-6 2-12 7-16 0 6 4 9 7 13 2 3 3 6 3 10 0 8-6 13-15 13z"/><path d="M24 42c-3 0-5-2-5-5 0-3 3-5 4-8 2 3 6 4 6 8 0 3-2 5-5 5z"/>' }
+];
+const FATE_BY = Object.fromEntries(FATES.map(f => [f.k, f]));
+
+const FEELS = [
+  { k: 'light', name: 'すっきりした', color: '#9CC3B0',
+    msg: 'ずっと胸の中にあったことばが、外に出られたのですね。すっきりしたのは、そのことばが、あなたの中で長いあいだ場所をとっていたから。空いたところに、今日はやさしいものを入れてあげてください。' },
+  { k: 'relief', name: 'ほっとした', color: '#B7C7A2',
+    msg: 'ほっとできたなら、あなたはもう、自分の気持ちを受けとめる場所をつくれたということ。言えなかったことを言えなかったまま抱えてきたあなたも、今日ことばにしたあなたも、どちらも大切なあなたです。' },
+  { k: 'cry', name: '泣きたい', color: '#9EB1CC',
+    msg: '泣きたくなるのは、それだけ大事なことだったから。涙は、こらえてきた気持ちがやっと動きだしたしるしです。泣けるなら、泣いて大丈夫。泣けないときは、あたたかい飲みものを両手で持って、ゆっくり息をしてみてください。' },
+  { k: 'foggy', name: 'まだもやもや', color: '#B3AEB4',
+    msg: '一度書いただけで、すべてが晴れるわけではありません。もやもやが残るのは、まだことばになっていない気持ちがあるから。急がなくて大丈夫。また書きたくなったら、何度でもここに来てください。' },
+  { k: 'angry', name: '怒りが出てきた', color: '#D39A8C',
+    msg: '怒りが出てきたのは、あなたが自分を大切にしようとしているサインです。怒りは、こえられたくなかった線を教えてくれます。その気持ちを「持っていていい」と、自分に許してあげてください。相手にぶつけるかどうかは、また別の話です。' },
+  { k: 'lonely', name: 'さみしい', color: '#B59BBF',
+    msg: '書いてみて、さみしさにふれたのかもしれません。さみしさは、つながりを大切に思う心の裏がわ。いまは、そのさみしさのとなりに、そっと座ってあげるだけで十分です。' },
+  { k: 'warm', name: 'あたたかい', color: '#E0B48E',
+    msg: 'あたたかい気持ちが残ったなら、その人とのあいだに、たしかに大切なものがあったのですね。言えなかったことも、伝わらなかったことも、そのあたたかさを消してしまうわけではありません。' },
+  { k: 'empty', name: 'からっぽ', color: '#C8C2BE',
+    msg: 'からっぽに感じるのは、たくさんのものを出しきったからかもしれません。いまは何かで埋めようとしなくて大丈夫。からっぽは、つぎに何かが入ってくるための、静かな余白です。' }
+];
+const FEEL_BY = Object.fromEntries(FEELS.map(f => [f.k, f]));
+
+let state = newState();
+function newState() { return { to: '', rel: '', paper: 'kinari', body: '', reply: '', fate: '', feel: '', entryIndex: -1, burnedNow: false }; }
+
+function load() {
+  try {
+    const d = JSON.parse(localStorage.getItem(STORE)) || {};
+    return { entries: Array.isArray(d.entries) ? d.entries : [], burned: d.burned || 0 };
+  } catch (e) { return { entries: [], burned: 0 }; }
+}
+function save(data) {
+  try { localStorage.setItem(STORE, JSON.stringify(data)); } catch (e) {}
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+function fmtDate(t) {
+  const d = new Date(t);
+  return `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`;
+}
+function mask(s) { return String(s).replace(/[^\n]/g, '●'); }
+function toName(to) { return to || 'あなた'; }
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function renderSteps(n) {
+  document.getElementById('steps-' + n).innerHTML = [1, 2, 3, 4, 5].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('');
+}
+function svgIcon(inner) {
+  return `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+}
+function reduced() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+
+/* INTRO */
+function renderIntro() {
+  const data = load();
+  const last = data.entries[0];
+  document.getElementById('last').innerHTML = last
+    ? `前回の手紙：${fmtDate(last.t)}「${esc(toName(last.to))}へ」　<a href="#" onclick="openEntry(0);return false;">ひらく</a>`
+    : '';
+}
+function goHome() { clearBreath(); clearCeremony(); renderIntro(); showScreen('screen-intro'); }
+
+/* BREATH */
+let breathTimers = [];
+function clearBreath() { breathTimers.forEach(clearTimeout); breathTimers = []; }
+function startBreath() {
+  clearBreath();
+  clearCeremony();
+  state = newState();
+  showScreen('screen-breath');
+  const circle = document.getElementById('breath-circle');
+  const count = document.getElementById('breath-count');
+  const text = document.getElementById('breath-text');
+  circle.classList.remove('in');
+  const IN = reduced() ? 1500 : 4000, OUT = reduced() ? 1500 : 5000;
+  let t = 300;
+  for (let i = 0; i < 3; i++) {
+    breathTimers.push(setTimeout(() => {
+      count.textContent = `${i + 1} / 3`;
+      circle.textContent = '吸って';
+      circle.style.transitionDuration = IN + 'ms';
+      circle.classList.add('in');
+      text.innerHTML = i === 0 ? '鼻からゆっくり吸って、<br>口から細く長く吐きます。' : i === 1 ? 'のどの奥や胸のあたりに、<br>止まっていることばはありますか。' : 'ここでは、だれにも<br>気をつかわなくて大丈夫です。';
+    }, t));
+    t += IN;
+    breathTimers.push(setTimeout(() => {
+      circle.textContent = '吐いて';
+      circle.style.transitionDuration = OUT + 'ms';
+      circle.classList.remove('in');
+    }, t));
+    t += OUT;
+  }
+  breathTimers.push(setTimeout(goTo, t + 200));
+}
+function skipBreath() { clearBreath(); goTo(); }
+
+/* STEP 1 */
+function goTo() {
+  clearBreath();
+  document.getElementById('to-input').value = state.to;
+  renderRel();
+  renderSteps(1);
+  showScreen('screen-to');
+}
+function renderRel() {
+  document.getElementById('rel-grid').innerHTML = RELS.map(r =>
+    `<button type="button" class="${state.rel === r ? 'on' : ''}" aria-pressed="${state.rel === r}" onclick="pickRel(this)">${r}</button>`).join('');
+}
+function pickRel(btn) {
+  const r = btn.textContent;
+  state.rel = state.rel === r ? '' : r;
+  renderRel();
+}
+
+/* STEP 2 */
+function goPaper() {
+  state.to = document.getElementById('to-input').value.trim().slice(0, 16);
+  renderPapers();
+  renderSteps(2);
+  showScreen('screen-paper');
+}
+function renderPapers() {
+  const to = esc(toName(state.to));
+  document.getElementById('paper-grid').innerHTML = PAPERS.map(p =>
+    `<button type="button" class="paper-opt${state.paper === p.k ? ' on' : ''}" aria-pressed="${state.paper === p.k}" onclick="pickPaper('${p.k}')">
+      <span class="sw paper-${p.k}">${to}へ</span><b>${p.name}</b></button>`).join('');
+}
+function pickPaper(k) { state.paper = k; renderPapers(); }
+function applyPaper(el) {
+  PAPERS.forEach(p => el.classList.remove('paper-' + p.k));
+  el.classList.add('paper-' + (state.paper || 'kinari'));
+}
+
+/* STEP 3 */
+function goWrite() {
+  applyPaper(document.getElementById('write-sheet'));
+  document.getElementById('write-to').textContent = toName(state.to) + 'へ';
+  document.getElementById('starters').innerHTML = STARTERS.map((s, i) =>
+    `<button type="button" onclick="insertStarter('body', STARTERS[${i}])">${esc(s.replace(/[、。]$/, ''))}…</button>`).join('');
+  const ta = document.getElementById('body');
+  ta.value = state.body;
+  updateCount('body');
+  renderSteps(3);
+  showScreen('screen-write');
+}
+function insertStarter(id, text) {
+  const ta = document.getElementById(id);
+  const start = ta.selectionStart != null ? ta.selectionStart : ta.value.length;
+  const end = ta.selectionEnd != null ? ta.selectionEnd : ta.value.length;
+  const before = ta.value.slice(0, start), after = ta.value.slice(end);
+  const pre = before && !before.endsWith('\n') ? '\n' : '';
+  const ins = pre + text;
+  if ((before + ins + after).length > ta.maxLength) return;
+  ta.value = before + ins + after;
+  const pos = before.length + ins.length;
+  ta.focus();
+  try { ta.setSelectionRange(pos, pos); } catch (e) {}
+  updateCount(id);
+}
+function updateCount(id) {
+  const ta = document.getElementById(id);
+  autoGrow(ta);
+  document.getElementById(id + '-count').textContent = `${ta.value.length} / ${ta.maxLength}`;
+  if (id === 'body') {
+    state.body = ta.value;
+    document.getElementById('write-next').disabled = !ta.value.trim();
+  } else {
+    state.reply = ta.value;
+  }
+}
+function autoGrow(ta) {
+  ta.style.height = 'auto';
+  ta.style.height = Math.max(ta.scrollHeight, 32 * (ta.id === 'body' ? 8 : 6)) + 'px';
+}
+
+/* STEP 4 */
+function goReply() {
+  state.body = document.getElementById('body').value;
+  if (!state.body.trim()) return;
+  const to = toName(state.to);
+  applyPaper(document.getElementById('reply-sheet'));
+  document.getElementById('reply-hint').textContent =
+    `こんどは、${to}になったつもりで。相手が本当に言いそうなことではなく、あなたが「こう言ってほしかった」ことばを書いてみましょう。書けそうになければ、空けたまま進んでも大丈夫です。`;
+  document.getElementById('reply-from').textContent = to + 'より';
+  document.getElementById('reply-starters').innerHTML = REPLY_STARTERS.map((s, i) =>
+    `<button type="button" onclick="insertStarter('reply', REPLY_STARTERS[${i}])">${esc(s)}</button>`).join('');
+  document.getElementById('reply').value = state.reply;
+  updateCount('reply');
+  renderSteps(4);
+  showScreen('screen-reply');
+}
+
+/* STEP 5 */
+function goFate() {
+  state.reply = document.getElementById('reply').value;
+  renderFates();
+  renderSteps(5);
+  showScreen('screen-fate');
+}
+function renderFates() {
+  document.getElementById('fate-grid').innerHTML = FATES.map(f =>
+    `<button type="button" class="fate${state.fate === f.k ? ' on' : ''}" aria-pressed="${state.fate === f.k}" onclick="pickFate('${f.k}')">${svgIcon(f.icon)}<span><b>${f.name}</b><small>${f.sub}</small></span></button>`).join('');
+  document.getElementById('fate-go').disabled = !state.fate;
+  document.getElementById('fate-go').textContent = state.fate === 'burn' ? '燃やす' : state.fate === 'seal' ? '封をする' : state.fate === 'keep' ? 'とっておく' : 'これで決める';
+}
+function pickFate(k) { state.fate = k; renderFates(); }
+
+/* LETTER VIEW */
+function letterHTML(e, masked) {
+  const body = masked ? mask(e.body) : e.body;
+  const reply = masked ? mask(e.reply || '') : (e.reply || '');
+  const to = toName(e.to);
+  return `<div class="lv-to">${esc(to)}へ</div>
+    <div class="lv-body${masked ? ' masked' : ''}">${esc(body)}</div>
+    <div class="lv-from">わたしより</div>
+    ${reply.trim() ? `<div class="lv-reply"><div class="lv-reply-label">ほしかった返事</div>
+      <div class="lv-to">わたしへ</div><div class="lv-body lv-reply-body${masked ? ' masked' : ''}">${esc(reply)}</div>
+      <div class="lv-from">${esc(to)}より</div></div>` : ''}`;
+}
+
+/* CEREMONY */
+let cerTimers = [], burnRaf = 0;
+function clearCeremony() {
+  cerTimers.forEach(clearTimeout); cerTimers = [];
+  if (burnRaf) cancelAnimationFrame(burnRaf); burnRaf = 0;
+}
+function later(fn, ms) { cerTimers.push(setTimeout(fn, ms)); }
+
+function doFate() {
+  if (!state.fate) return;
+  if (state.fate === 'burn' && !confirm('燃やした手紙は、どこにも残りません。燃やしますか？')) return;
+  clearCeremony();
+  const entry = { t: Date.now(), to: state.to, rel: state.rel, paper: state.paper, body: state.body, reply: state.reply, fate: state.fate, feel: '' };
+  const stage = document.getElementById('stage');
+  const next = document.getElementById('cer-next');
+  next.style.visibility = 'hidden';
+  stage.innerHTML = `<div class="letter-view" id="lv">${letterHTML(entry, false)}<div class="flame"></div></div>`;
+  const lv = document.getElementById('lv');
+  applyPaper(lv);
+  showScreen('screen-ceremony');
+  const R = reduced();
+  const data = load();
+
+  if (state.fate === 'keep') {
+    data.entries.unshift(entry);
+    data.entries = data.entries.slice(0, 200);
+    save(data);
+    state.entryIndex = 0; state.burnedNow = false;
+    later(() => lv.classList.add('keep-go'), R ? 200 : 1300);
+    later(() => {
+      stage.innerHTML = `<div class="end-art">${svgIcon(FATES[0].icon).replace('<svg', '<svg style="color:var(--accent)"')}
+        <p class="end-title">引き出しにしまいました</p>
+        <p class="end-sub">また読みたくなったら、「手紙の引き出し」から<br>いつでもひらけます。</p></div>`;
+      next.style.visibility = 'visible';
+    }, R ? 400 : 2600);
+  } else if (state.fate === 'seal') {
+    const sealed = Object.assign({}, entry, { body: mask(entry.body), reply: mask(entry.reply || '') });
+    data.entries.unshift(sealed);
+    data.entries = data.entries.slice(0, 200);
+    save(data);
+    state.entryIndex = 0; state.burnedNow = false;
+    later(() => lv.classList.add('blur'), R ? 100 : 1000);
+    later(() => {
+      lv.classList.remove('blur');
+      lv.innerHTML = letterHTML(entry, true);
+    }, R ? 300 : 2000);
+    later(() => {
+      stage.innerHTML = `<div class="end-art"><svg viewBox="0 0 120 100" fill="none" stroke="#8E6E8C" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+          <rect x="14" y="20" width="92" height="62" rx="5" fill="#F8F3F8"/><path d="M15 23l45 34 45-34" />
+          <g class="seal-pop"><circle cx="60" cy="58" r="11" fill="#8E6E8C" stroke="none"/><path d="M55 58c2-4 8-4 10 0-2 4-8 4-10 0z" stroke="#F8F3F8" stroke-width="1.5"/></g></svg>
+        <p class="end-title">封をしました</p>
+        <p class="end-sub">中身は伏せ字にして、引き出しにしまいました。<br>書いたという事実だけが、そっと残ります。</p></div>`;
+      next.style.visibility = 'visible';
+    }, R ? 600 : 3400);
+  } else {
+    data.burned = (data.burned || 0) + 1;
+    save(data);
+    state.entryIndex = -1; state.burnedNow = true;
+    state.body = ''; state.reply = '';
+    document.getElementById('body').value = '';
+    document.getElementById('reply').value = '';
+    const finishBurn = () => {
+      stage.innerHTML = `<div class="end-art"><svg viewBox="0 0 120 100" aria-hidden="true">
+          <ellipse cx="60" cy="84" rx="40" ry="6" fill="#E6E1DE"/>
+          <path d="M28 84c6-10 14-14 22-14 6-6 16-6 22 0 8 0 14 4 20 14z" fill="#A9A19C"/>
+          <circle cx="46" cy="74" r="2" fill="#8C8580"/><circle cx="66" cy="70" r="1.6" fill="#8C8580"/><circle cx="78" cy="77" r="1.8" fill="#8C8580"/>
+          <path d="M60 60c-3-8 4-12 0-22M70 58c-2-6 3-9 0-16" stroke="#C9C2BE" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+        <p class="end-title">灰になりました</p>
+        <p class="end-sub">手紙は燃えて、どこにも残っていません。<br>ことばにしたことは、ちゃんとあなたの中に届いています。</p></div>`;
+      next.style.visibility = 'visible';
+    };
+    if (R) { lv.style.transition = 'opacity 1s'; later(() => { lv.style.opacity = '0'; }, 200); later(finishBurn, 1300); return; }
+    later(() => {
+      lv.classList.add('burning');
+      const dur = 3600, t0 = performance.now();
+      const box = lv.getBoundingClientRect();
+      const tick = now => {
+        const p = Math.min(1, (now - t0) / dur);
+        const r = -8 + p * 125;
+        lv.style.setProperty('--r', r + '%');
+        if (Math.random() < 0.55) spawnAsh(lv, box, r);
+        if (p < 1) burnRaf = requestAnimationFrame(tick);
+        else { burnRaf = 0; later(finishBurn, 900); }
+      };
+      burnRaf = requestAnimationFrame(tick);
+    }, 900);
+  }
+}
+function spawnAsh(lv, box, r) {
+  const stage = document.getElementById('stage');
+  const sb = stage.getBoundingClientRect();
+  const a = document.createElement('span');
+  a.className = 'ash' + (Math.random() < 0.35 ? ' ember' : '');
+  // 燃えている円のふちあたりから舞い上がる
+  const diag = Math.hypot(box.width / 2, box.height * 1.08);
+  const rr = Math.max(0, r) / 100 * diag;
+  const ang = Math.PI + Math.random() * Math.PI;
+  let x = box.width / 2 + Math.cos(ang) * rr;
+  let y = box.height * 1.08 + Math.sin(ang) * rr;
+  x = Math.max(4, Math.min(box.width - 8, x));
+  y = Math.max(4, Math.min(box.height - 4, y));
+  a.style.left = (box.left - sb.left + x) + 'px';
+  a.style.top = (box.top - sb.top + y) + 'px';
+  a.style.setProperty('--dx', (Math.random() * 60 - 30) + 'px');
+  stage.appendChild(a);
+  setTimeout(() => a.remove(), 2500);
+}
+function afterCeremony() {
+  clearCeremony();
+  if (state.burnedNow) showResult(null, true);
+  else openEntry(state.entryIndex);
+}
+
+/* RESULT */
+function showResult(e, burned) {
+  const card = document.getElementById('r-letter-card');
+  const label = document.getElementById('r-letter-label');
+  const title = document.getElementById('r-letter-title');
+  const box = document.getElementById('r-letter');
+  if (burned) {
+    label.textContent = 'Burned';
+    title.textContent = '燃やした手紙';
+    box.innerHTML = `<p style="font-size:14px;line-height:1.9">手紙は灰になって、どこにも保存されていません。書いたことばを覚えていなくても大丈夫。手ばなすと決めたことも、あなたの大切な選択です。</p>`;
+  } else {
+    const masked = e.fate === 'seal';
+    label.textContent = masked ? 'Sealed' : 'Letter';
+    title.innerHTML = `${fmtDate(e.t)}　${esc(toName(e.to))}へ${e.rel ? '（' + esc(e.rel) + '）' : ''}<span class="fate-tag">${masked ? '封をした手紙' : 'とってある手紙'}</span>`;
+    box.innerHTML = `<div class="letter-view" id="r-lv">${letterHTML(e, false)}</div>`;
+    const lv = document.getElementById('r-lv');
+    PAPERS.forEach(p => lv.classList.remove('paper-' + p.k));
+    lv.classList.add('paper-' + (e.paper || 'kinari'));
+    if (masked) lv.querySelectorAll('.lv-body').forEach(b => b.classList.add('masked'));
+  }
+  card.hidden = false;
+  state.feel = burned ? state.feel : (e.feel || '');
+  renderFeels();
+  showMsg();
+  document.getElementById('saved').textContent = '';
+  document.getElementById('share-toast').textContent = '';
+  showScreen('screen-result');
+}
+function renderFeels() {
+  document.getElementById('feel-grid').innerHTML = FEELS.map(f =>
+    `<button type="button" class="feel${state.feel === f.k ? ' on' : ''}" aria-pressed="${state.feel === f.k}" onclick="pickFeel('${f.k}')"><i style="background:${f.color}"></i>${f.name}</button>`).join('');
+}
+function pickFeel(k) {
+  state.feel = k;
+  renderFeels();
+  showMsg(true);
+  if (state.entryIndex >= 0) {
+    const data = load();
+    const e = data.entries[state.entryIndex];
+    if (e) {
+      e.feel = k;
+      save(data);
+      document.getElementById('saved').textContent = '気持ちを記録に残しました';
+    }
+  } else {
+    document.getElementById('saved').textContent = '燃やした手紙なので、気持ちも保存しません';
+  }
+}
+function showMsg(scroll) {
+  const card = document.getElementById('msg-card');
+  const f = FEEL_BY[state.feel];
+  if (!f) { card.hidden = true; return; }
+  card.hidden = false;
+  card.style.animation = 'none'; void card.offsetWidth; card.style.animation = '';
+  document.getElementById('msg-title').textContent = `「${f.name}」いまのあなたへ`;
+  document.getElementById('r-message').textContent = f.msg;
+  if (scroll && !reduced()) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+function openEntry(index) {
+  clearCeremony();
+  const data = load();
+  const e = data.entries[index];
+  if (!e) return goHome();
+  state = newState();
+  state.entryIndex = index;
+  showResult(e, false);
+}
+
+/* JOURNAL */
+function showJournal() {
+  clearBreath();
+  clearCeremony();
+  const data = load();
+  const es = data.entries;
+  const kept = es.filter(e => e.fate === 'keep').length;
+  const sealed = es.filter(e => e.fate === 'seal').length;
+  document.getElementById('stats').innerHTML =
+    `<div class="stat"><b>${kept}</b><span>とってある</span></div>` +
+    `<div class="stat"><b>${sealed}</b><span>封をした</span></div>` +
+    `<div class="stat"><b>${data.burned || 0}</b><span>燃やした</span></div>`;
+  document.getElementById('journal').innerHTML = es.length
+    ? es.map((e, i) => {
+        const preview = e.fate === 'seal' ? '●●●●●●●●（封をした手紙）' : (e.body || '').replace(/\s+/g, ' ').slice(0, 40) + ((e.body || '').length > 40 ? '…' : '');
+        const feel = FEEL_BY[e.feel];
+        return `<div class="entry">
+          <div class="entry-head"><span class="entry-date">${fmtDate(e.t)}</span>
+          <a href="#" class="entry-name" onclick="openEntry(${i});return false;">${esc(toName(e.to))}へ</a>
+          <span class="fate-tag">${e.fate === 'seal' ? '封をした' : 'とってある'}</span></div>
+          <div class="entry-sub">${e.rel ? esc(e.rel) + '　' : ''}${feel ? '書いたあと：' + feel.name : ''}</div>
+          <div class="entry-sub" style="margin-top:2px">${esc(preview)}</div>
+        </div>`;
+      }).join('')
+    : `<p class="empty">${data.burned ? 'とってある手紙はありません。<br>燃やした手紙は、数だけを残しています。' : 'まだ手紙はありません。<br>言えなかったひとことから、はじめてみましょう。'}</p>`;
+  showScreen('screen-journal');
+}
+function clearJournal() {
+  const data = load();
+  if (!data.entries.length && !data.burned) return;
+  if (!confirm('引き出しの手紙と記録を、すべて消しますか？（消した手紙はもとに戻せません）')) return;
+  save({ entries: [], burned: 0 });
+  showJournal();
+}
+
+/* SHARE（本人が書いた内容は入れない） */
+function shareText() {
+  return '言えなかったあの人へ、出さないと決めて書く手紙。「KoKoRo 出さない手紙」✉️\n#KoKoRo出さない手紙 #KoKoRoBeing';
+}
+function shareTo(service) {
+  const text = encodeURIComponent(shareText());
+  const url = encodeURIComponent(SHARE_URL);
+  const links = {
+    x: `https://twitter.com/intent/tweet?text=${text}&url=${url}`,
+    line: `https://social-plugins.line.me/lineit/share?url=${url}&text=${text}`,
+    threads: `https://www.threads.net/intent/post?text=${text}%0A${url}`
+  };
+  window.open(links[service], '_blank', 'noopener');
+}
+function copyShare() {
+  const s = shareText() + '\n' + SHARE_URL;
+  const done = () => { document.getElementById('share-toast').textContent = 'コピーしました'; };
+  if (navigator.clipboard) navigator.clipboard.writeText(s).then(done, () => {});
+  else {
+    const t = document.createElement('textarea'); t.value = s; document.body.appendChild(t);
+    t.select(); document.execCommand('copy'); t.remove(); done();
+  }
+}
+
+(function init() {
+  const lb = document.getElementById('line-btn');
+  if (LINE_URL) lb.href = LINE_URL; else lb.style.display = 'none';
+  document.getElementById('body').addEventListener('input', () => updateCount('body'));
+  document.getElementById('reply').addEventListener('input', () => updateCount('reply'));
+  renderIntro();
+})();
+</script>
+<script src="games.js"></script>
+</body>
+</html>

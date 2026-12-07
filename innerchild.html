@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KoKoRo 小さなわたしとの対話</title>
+<meta name="description" content="心の奥にいる“小さなわたし”に、やさしく話しかけてみるセルフワーク。がまんしてきた気持ちを聴いて、これからの自分と約束をむすびます。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KoKoRo 小さなわたしとの対話｜内なる子に話しかける">
+<meta property="og:description" content="心の奥にいる“小さなわたし”に、やさしく話しかけてみるセルフワーク。がまんしてきた気持ちを聴いて、これからの自分と約束をむすびます。">
+<meta property="og:url" content="https://sakurajpau.github.io/thought-dump-game/innerchild.html">
+<meta property="og:image" content="https://sakurajpau.github.io/thought-dump-game/ogp-kokoro.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sakurajpau.github.io/thought-dump-game/innerchild.html">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@400;500&family=DM+Sans:wght@300;400;500&family=Klee+One:wght@400;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --bg: #F8F0EA;
+    --surface: #FFFFFF;
+    --ink: #2B2725;
+    --ink-soft: #6B6660;
+    --dim: #8E8983;
+    --line: #E6DDD6;
+    --accent: #B0765A;
+    --accent-bg: #F5E8E0;
+    --soft: #FBF5F1;
+    --deep: #6E4A3A;
+    --radius: 16px;
+    --hand: 'Klee One', 'Hiragino Maru Gothic ProN', 'Noto Sans JP', sans-serif;
+  }
+
+  body {
+    font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+    background: linear-gradient(180deg, #FAF0E8 0%, #F6EEF0 100%) fixed;
+    background-color: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 16px 60px;
+    line-height: 1.7;
+  }
+
+  button { font-family: inherit; color: inherit; cursor: pointer; }
+
+  header { text-align: center; margin-bottom: 28px; }
+  .eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; letter-spacing: 0.15em; color: var(--ink-soft);
+    text-transform: uppercase; margin-bottom: 10px;
+  }
+  h1 { font-size: 28px; font-weight: 300; letter-spacing: -0.01em; line-height: 1.3; }
+  h1 span { font-weight: 500; }
+  .subtitle { margin-top: 8px; font-size: 13px; color: var(--ink-soft); font-weight: 300; }
+
+  .screen { display: none; width: 100%; max-width: 480px; }
+  .screen.active { display: block; }
+
+  .card {
+    background: var(--surface); border-radius: var(--radius);
+    padding: 28px 24px; margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+
+  .rule-list { display: flex; flex-direction: column; gap: 12px; margin: 4px 0 22px; }
+  .rule-item { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.7; }
+  .rule-num {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--accent-bg); color: var(--accent);
+    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+  }
+
+  .safe {
+    background: var(--soft); border-left: 3px solid var(--accent); border-radius: 10px;
+    padding: 12px 14px; font-size: 13px; line-height: 1.9; color: var(--ink); margin-bottom: 22px;
+  }
+  .safe b { font-weight: 500; color: var(--deep); }
+
+  .btn {
+    display: block; width: 100%; padding: 15px;
+    background: var(--accent); color: white; border: none; border-radius: 12px;
+    font-size: 15px; font-weight: 500; letter-spacing: 0.05em; text-align: center; text-decoration: none;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .btn:active { transform: scale(0.98); opacity: 0.9; }
+  .btn:disabled { opacity: 0.4; cursor: default; }
+  .btn-ghost {
+    background: transparent; color: var(--ink-soft);
+    font-size: 13px; padding: 11px; margin-top: 8px; border: 1px solid #E0D6CF;
+  }
+  .btn-row { display: flex; gap: 8px; }
+  .btn-row .btn { margin-top: 8px; }
+
+  .last { margin-top: 14px; font-size: 12px; color: var(--ink-soft); text-align: center; }
+  .last a { color: var(--accent); }
+
+  /* stop bar */
+  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; min-height: 30px; }
+  .topbar .step-dots { display: flex; gap: 5px; }
+  .topbar .step-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); }
+  .topbar .step-dots i.on { background: var(--accent); }
+  .stop-btn {
+    border: 1px solid #E0D6CF; background: rgba(255,255,255,0.7); color: var(--ink-soft);
+    font-size: 12px; padding: 5px 14px; border-radius: 999px;
+  }
+
+  /* BREATH */
+  .breath-wrap { text-align: center; padding: 36px 24px 30px; }
+  .breath-circle {
+    width: 150px; height: 150px; margin: 6px auto 26px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, var(--accent-bg) 70%);
+    border: 2px solid var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent); font-size: 15px;
+    transform: scale(0.7);
+    transition: transform 4s ease-in-out;
+  }
+  .breath-circle.in { transform: scale(1.05); }
+  .breath-count { font-family: 'DM Sans', sans-serif; font-size: 12px; letter-spacing: 0.15em; color: var(--dim); margin-bottom: 8px; }
+  .breath-text { font-size: 14px; color: var(--ink-soft); min-height: 48px; }
+
+  /* AGE */
+  .label { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+  .hint { font-size: 12px; color: var(--ink-soft); margin-bottom: 14px; }
+  .age-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; }
+  .age-btn {
+    border: 1px solid var(--line); background: white; border-radius: 12px;
+    padding: 14px 10px; text-align: center; font-size: 15px;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .age-btn small { display: block; font-size: 11px; color: var(--ink-soft); margin-top: 2px; }
+  .age-btn.on { background: var(--accent-bg); border-color: var(--accent); color: var(--deep); }
+  .recall { background: var(--soft); border-radius: 12px; padding: 14px 16px; margin-bottom: 18px; font-size: 13px; line-height: 2; color: var(--ink); }
+  .recall p:first-child { font-size: 12px; color: var(--accent); margin-bottom: 4px; letter-spacing: 0.05em; }
+  .recall ul { list-style: none; }
+  .recall li::before { content: '・'; color: var(--accent); }
+
+  /* CHAT */
+  .chat-card { padding: 18px 16px 16px; }
+  .chat {
+    display: flex; flex-direction: column; gap: 12px;
+    min-height: 260px; max-height: 52vh; overflow-y: auto;
+    padding: 4px 2px 10px; scroll-behavior: smooth;
+  }
+  .row { display: flex; gap: 8px; align-items: flex-end; animation: pop 0.35s ease both; }
+  .row.child { flex-direction: row-reverse; }
+  .who {
+    width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; color: white; background: var(--deep);
+  }
+  .row.child .who { background: #E9B9A0; color: #6E4A3A; font-family: var(--hand); font-size: 12px; font-weight: 600; }
+  .bubble {
+    max-width: 78%; padding: 10px 14px; font-size: 14px; line-height: 1.85;
+    border-radius: 16px 16px 16px 4px; background: var(--soft); color: var(--ink);
+    white-space: pre-wrap; word-break: break-word;
+  }
+  .row.child .bubble {
+    background: #FFF7EF; border: 1.5px solid #EBC9B4;
+    border-radius: 22px 22px 6px 22px;
+    font-family: var(--hand); font-size: 15px; color: #5A3E30;
+  }
+  .row.child .bubble.blank { color: var(--dim); }
+  .typing { display: inline-flex; gap: 4px; padding: 4px 2px; }
+  .typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--dim); animation: blink 1s infinite; }
+  .typing i:nth-child(2) { animation-delay: 0.15s; }
+  .typing i:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes blink { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+  @keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  .composer { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 4px; }
+  .composer-label { font-size: 11px; color: var(--accent); margin-bottom: 6px; letter-spacing: 0.04em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .chips button {
+    font-size: 12px; padding: 6px 12px; border-radius: 999px;
+    border: 1px solid var(--line); background: white; color: var(--ink-soft);
+  }
+  .chips button:active { background: var(--accent-bg); }
+  .input-row { display: flex; gap: 8px; align-items: flex-end; }
+  textarea {
+    width: 100%; border: 1px solid var(--line); border-radius: 12px;
+    padding: 10px 12px; font-size: 15px; font-family: inherit; background: #FFFDFB;
+    resize: none; outline: none; line-height: 1.7;
+  }
+  textarea:focus { border-color: var(--accent); background: white; }
+  #answer { font-family: var(--hand); font-size: 16px; }
+  .send {
+    flex-shrink: 0; width: 52px; height: 46px; border: none; border-radius: 12px;
+    background: var(--accent); color: white; font-size: 14px;
+  }
+  .send:disabled { opacity: 0.4; }
+  .pass { margin-top: 8px; font-size: 12px; color: var(--ink-soft); background: none; border: none; text-decoration: underline; text-underline-offset: 3px; }
+
+  /* PROMISE */
+  .promise-lead { font-size: 14px; line-height: 1.9; margin-bottom: 14px; }
+  #promise { font-size: 15px; }
+
+  /* RESULT */
+  .letter {
+    background: #FFFCF8;
+    border-radius: var(--radius); padding: 26px 22px 22px; margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    position: relative;
+  }
+  .letter::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, #E9B9A0, var(--accent)); border-radius: var(--radius) var(--radius) 0 0;
+  }
+  .letter-head { font-family: 'Noto Serif JP', serif; font-size: 15px; margin-bottom: 4px; }
+  .letter-sub { font-size: 11px; color: var(--dim); margin-bottom: 16px; font-family: 'DM Sans', sans-serif; letter-spacing: 0.05em; }
+  .l-q { font-size: 12px; color: var(--ink-soft); line-height: 1.8; padding-top: 12px; border-top: 1px dashed #EADBD0; }
+  .l-q:first-child { border-top: none; padding-top: 0; }
+  .l-a { font-family: var(--hand); font-size: 16px; color: #5A3E30; line-height: 1.9; margin: 4px 0 12px; padding-left: 1em; white-space: pre-wrap; word-break: break-word; }
+  .l-a.blank { color: var(--dim); }
+
+  .promise-card {
+    background: linear-gradient(160deg, #C48A6C 0%, var(--deep) 100%);
+    color: white; border-radius: 20px; padding: 32px 26px 28px; margin-bottom: 16px;
+    text-align: center; position: relative; overflow: hidden;
+    box-shadow: 0 6px 22px rgba(110,74,58,0.25);
+  }
+  .promise-card::before {
+    content: ''; position: absolute; inset: 9px; border: 1px solid rgba(255,235,220,0.45); border-radius: 14px; pointer-events: none;
+  }
+  .promise-card .pc-eyebrow { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.2em; opacity: 0.8; margin-bottom: 4px; }
+  .promise-card .pc-sub { font-size: 11px; opacity: 0.8; margin-bottom: 16px; }
+  .promise-card svg { width: 40px; height: 40px; margin-bottom: 10px; opacity: 0.9; }
+  .promise-card .pc-text { font-family: var(--hand); font-size: 19px; line-height: 1.9; white-space: pre-wrap; word-break: break-word; }
+  .promise-card .pc-date { font-family: 'DM Sans', sans-serif; font-size: 11px; opacity: 0.7; margin-top: 14px; letter-spacing: 0.1em; }
+
+  .msg-card { border-top: 3px solid var(--accent); }
+  .sec-label {
+    font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .sec-title { font-size: 13px; color: var(--ink-soft); margin-bottom: 10px; }
+  .message { font-family: 'Noto Serif JP', serif; font-size: 15px; line-height: 2; }
+  .step { font-size: 14px; line-height: 1.9; background: var(--soft); border-radius: 10px; padding: 12px 14px; }
+  .saved { font-size: 12px; color: var(--accent); margin-top: 8px; min-height: 18px; }
+
+  /* STOPPED */
+  .ground { list-style: none; counter-reset: g; margin: 14px 0 20px; }
+  .ground li { counter-increment: g; font-size: 14px; line-height: 1.9; padding: 8px 0 8px 32px; position: relative; border-top: 1px solid var(--line); }
+  .ground li:first-child { border-top: none; }
+  .ground li::before {
+    content: counter(g); position: absolute; left: 0; top: 10px;
+    width: 22px; height: 22px; border-radius: 50%; background: var(--accent-bg); color: var(--accent);
+    font-family: 'DM Sans', sans-serif; font-size: 12px; display: flex; align-items: center; justify-content: center;
+  }
+
+  /* SESSION / SHARE */
+  .session-card {
+    background: var(--deep); color: white; border-radius: var(--radius);
+    padding: 26px 24px; margin-bottom: 16px;
+  }
+  .session-eyebrow { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; opacity: 0.7; margin-bottom: 6px; }
+  .session-title { font-size: 18px; font-weight: 500; margin-bottom: 10px; }
+  .session-lead { font-size: 13px; line-height: 1.9; opacity: 0.9; margin-bottom: 16px; }
+  .session-btn { background: #06C755; color: white; }
+  .session-contact { font-size: 12px; text-align: center; opacity: 0.85; margin-top: 10px; }
+
+  .share-title { font-size: 13px; color: var(--ink-soft); text-align: center; margin-bottom: 12px; }
+  .share-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .share-btn { border: none; border-radius: 10px; padding: 10px 4px; font-size: 12px; color: white; }
+  .share-x { background: #1C1C1C; }
+  .share-line { background: #06C755; }
+  .share-threads { background: #555; }
+  .share-copy { background: #F3EEEA; color: var(--ink); }
+  .share-toast { text-align: center; font-size: 12px; color: var(--accent); margin-top: 8px; min-height: 18px; }
+
+  /* JOURNAL */
+  .list-title { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .list-sub { font-size: 12px; color: var(--ink-soft); margin-bottom: 16px; }
+  .entry { border-top: 1px solid var(--line); padding: 14px 0; }
+  .entry:first-of-type { border-top: none; padding-top: 0; }
+  .entry-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; }
+  .entry-date { font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--dim); }
+  .entry-age { font-size: 12px; color: var(--accent); }
+  .entry-promise { font-family: var(--hand); font-size: 15px; color: #5A3E30; white-space: pre-wrap; word-break: break-word; }
+  .entry-note { font-size: 13px; color: var(--ink-soft); white-space: pre-wrap; margin-top: 4px; }
+  .entry-open { font-size: 12px; color: var(--accent); background: none; border: none; padding: 0; margin-top: 4px; text-decoration: underline; text-underline-offset: 3px; }
+  .empty { font-size: 13px; color: var(--ink-soft); text-align: center; padding: 20px 0; }
+  .stats { display: flex; gap: 8px; margin-bottom: 18px; }
+  .stat { flex: 1; background: var(--soft); border-radius: 10px; padding: 10px; text-align: center; }
+  .stat b { display: block; font-family: 'DM Sans', sans-serif; font-size: 20px; font-weight: 500; }
+  .stat span { font-size: 11px; color: var(--ink-soft); }
+
+  .more-games { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .more-games a {
+    display: block; text-decoration: none; color: var(--ink); font-size: 13px;
+    background: var(--soft); border-radius: 10px; padding: 10px 12px; line-height: 1.5;
+  }
+  .more-games a small { display: block; font-size: 11px; color: var(--ink-soft); }
+  .more-mini { margin-top: 14px; font-size: 12px; text-align: center; color: var(--ink-soft); line-height: 2; }
+  .more-mini a { color: var(--accent); margin: 0 4px; }
+
+  .note { font-size: 11px; color: var(--ink-soft); line-height: 1.8; margin: 4px 4px 18px; }
+
+  .fade-in { animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Inner child dialogue</div>
+  <h1>KoKoRo <span>小さなわたしとの対話</span></h1>
+  <p class="subtitle">心の奥で、ずっと待っていた“あの子”に<br>やさしく話しかけてみるセルフワーク</p>
+</header>
+
+<!-- INTRO -->
+<div class="screen active" id="screen-intro">
+  <div class="card fade-in">
+    <div class="rule-list">
+      <div class="rule-item"><div class="rule-num">1</div><div>3回ゆっくり呼吸をして、心を静かにします。</div></div>
+      <div class="rule-item"><div class="rule-num">2</div><div>会いにいく“小さなわたし”の年ごろを選んで、そのころの自分を少しだけ思い出します。</div></div>
+      <div class="rule-item"><div class="rule-num">3</div><div>いまの「大人のわたし」が問いかけます。<b style="font-weight:500">小さなわたしの気持ちになって</b>、思いうかんだことをそのまま書いてみましょう。</div></div>
+      <div class="rule-item"><div class="rule-num">4</div><div>さいごに、大人のわたしから小さなわたしへ、ひとつ約束をおくります。</div></div>
+    </div>
+    <div class="safe">
+      <b>はじめるまえに</b><br>
+      いま、あなたは安全な場所にいますか？　ひとりで落ちついて座れる場所で、時間に少しゆとりがあるときに。<br>
+      むかしの気持ちがよみがえって<b>つらくなったら、いつでもやめて大丈夫</b>です。画面の右上に、いつも「やめる」ボタンがあります。
+    </div>
+    <button class="btn" onclick="startBreath()">はじめる</button>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="showJournal()">対話の記録</button>
+    </div>
+    <p class="last" id="last"></p>
+    <p class="more-mini" id="more-mini"></p>
+  </div>
+</div>
+
+<!-- BREATH -->
+<div class="screen" id="screen-breath">
+  <div class="topbar"><span></span><button class="stop-btn" onclick="stopWork()">やめる</button></div>
+  <div class="card breath-wrap fade-in">
+    <div class="breath-count" id="breath-count">1 / 3</div>
+    <div class="breath-circle" id="breath-circle">吸って</div>
+    <p class="breath-text" id="breath-text">鼻からゆっくり吸って、<br>口から細く長く吐きます。</p>
+    <button class="btn btn-ghost" onclick="skipBreath()">呼吸をとばす</button>
+  </div>
+</div>
+
+<!-- AGE -->
+<div class="screen" id="screen-age">
+  <div class="topbar"><span></span><button class="stop-btn" onclick="stopWork()">やめる</button></div>
+  <div class="card fade-in">
+    <p class="label">今日は、いくつのころのわたしに会いにいく？</p>
+    <p class="hint">ふと浮かんだ年ごろで大丈夫。迷ったら、なんとなく気になるほうを。</p>
+    <div class="age-grid" id="age-grid"></div>
+    <div class="recall" id="recall" hidden></div>
+    <button class="btn" id="age-go" onclick="startChat()" disabled>会いにいく</button>
+  </div>
+</div>
+
+<!-- CHAT -->
+<div class="screen" id="screen-chat">
+  <div class="topbar"><div class="step-dots" id="dots"></div><button class="stop-btn" onclick="stopWork()">やめる</button></div>
+  <div class="card chat-card fade-in">
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <div class="composer" id="composer">
+      <p class="composer-label">小さなわたしになって、こたえてみる</p>
+      <div class="chips" id="chips"></div>
+      <div class="input-row">
+        <textarea id="answer" rows="2" maxlength="200" placeholder="思いうかんだことを、そのまま"></textarea>
+        <button class="send" id="send" onclick="sendAnswer()">送る</button>
+      </div>
+      <button class="pass" onclick="sendAnswer(true)">うまくことばにならない</button>
+    </div>
+  </div>
+</div>
+
+<!-- PROMISE -->
+<div class="screen" id="screen-promise">
+  <div class="topbar"><span></span><button class="stop-btn" onclick="stopWork()">やめる</button></div>
+  <div class="card fade-in">
+    <p class="label">小さなわたしへ、約束をひとつ</p>
+    <p class="promise-lead" id="promise-lead"></p>
+    <div class="chips" id="promise-chips"></div>
+    <textarea id="promise" rows="3" maxlength="120" placeholder="例：これからは、つかれたら休ませてあげるね"></textarea>
+    <button class="btn" style="margin-top:14px" onclick="finish()">約束をおくる</button>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div class="screen" id="screen-result">
+  <div class="promise-card fade-in">
+    <div class="pc-eyebrow">PROMISE</div>
+    <div class="pc-sub" id="pc-sub"></div>
+    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 40c-9-6-15-12-15-19a8 8 0 0 1 15-4 8 8 0 0 1 15 4c0 7-6 13-15 19z"/><path d="M19 23c1.5 2 3 3 5 3s3.5-1 5-3"/></svg>
+    <p class="pc-text" id="pc-text"></p>
+    <p class="pc-date" id="pc-date"></p>
+  </div>
+
+  <div class="letter fade-in">
+    <p class="letter-head">小さなわたしとの対話</p>
+    <p class="letter-sub" id="letter-sub"></p>
+    <div id="letter-body"></div>
+  </div>
+
+  <div class="card msg-card">
+    <div class="sec-label">Message</div>
+    <div class="sec-title">小さなわたしから、いまのあなたへ</div>
+    <p class="message" id="r-message"></p>
+  </div>
+
+  <div class="card">
+    <div class="sec-label">Small step</div>
+    <div class="sec-title">今日の小さな一歩</div>
+    <p class="step" id="r-step"></p>
+  </div>
+
+  <div class="card">
+    <div class="sec-label">Note</div>
+    <div class="sec-title">いま、からだと心に残っている感じ</div>
+    <textarea id="r-note" rows="3" placeholder="あたたかい、さみしい、ほっとした…。ことばにならなくても大丈夫です。"></textarea>
+    <p class="saved" id="saved"></p>
+  </div>
+
+  <div class="session-card">
+    <div class="session-eyebrow">KoKoRoBeing</div>
+    <div class="session-title">小さなわたしの声を、もう少し聴いてみませんか</div>
+    <p class="session-lead">人に振り回されてしまうクセの奥には、むかし「いい子」でいようとがんばった小さなわたしがいることがあります。セッションでは、その子の声を安心できる場所でゆっくり聴きながら、これからの関わり方を一緒に見つけていきます。</p>
+    <a class="btn session-btn" id="line-btn" target="_blank" rel="noopener">LINEで友だち追加する</a>
+    <p class="session-contact">セッションのご案内は <b>@KoKoRoBeing</b> まで</p>
+  </div>
+
+  <div class="card">
+    <p class="share-title">このワークをシェアする</p>
+    <div class="share-grid">
+      <button class="share-btn share-x" onclick="shareTo('x')">X</button>
+      <button class="share-btn share-line" onclick="shareTo('line')">LINE</button>
+      <button class="share-btn share-threads" onclick="shareTo('threads')">Threads</button>
+      <button class="share-btn share-copy" onclick="copyShare()">コピー</button>
+    </div>
+    <p class="share-toast" id="share-toast"></p>
+  </div>
+
+  <div class="card">
+    <p class="share-title">ほかの潜在意識ゲーム</p>
+    <div class="more-games" id="more-games"></div>
+  </div>
+
+  <p class="note">※このワークは、自分の気持ちをふり返るためのセルフワークです。占いや心理検査・診断、治療ではありません。書いた内容はこの端末の中だけに保存され、どこにも送られません。むかしのつらい記憶がよみがえって苦しさが続くときは、ひとりで抱えずに、専門家にも相談してください。</p>
+
+  <button class="btn" onclick="startBreath()">もう一度会いにいく</button>
+  <div class="btn-row">
+    <button class="btn btn-ghost" onclick="showJournal()">対話の記録</button>
+    <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+  </div>
+</div>
+
+<!-- STOPPED -->
+<div class="screen" id="screen-stopped">
+  <div class="card fade-in">
+    <p class="label">ここで、やめておきましょう</p>
+    <p class="hint" style="font-size:13px;line-height:1.9;color:var(--ink)">やめると決められたことは、自分を守る大切な力です。ここまで向きあったあなたは、もう十分よくがんばりました。少しだけ、いまに戻ってきましょう。</p>
+    <ol class="ground">
+      <li>足の裏が、床にふれている感じをたしかめる。</li>
+      <li>まわりに見えるものを、5つ心の中で名前を呼ぶ。</li>
+      <li>息を、ゆっくり長く吐く。これを3回。</li>
+      <li>いまのあなたは大人で、ここは安全な場所だと、自分に伝える。</li>
+    </ol>
+    <p class="note" style="margin:0 0 18px">つらさがおさまらないときは、信頼できる人や専門家に話してみてください。書いたことは保存していません。</p>
+    <button class="btn" onclick="goHome()">はじめに戻る</button>
+  </div>
+</div>
+
+<!-- JOURNAL -->
+<div class="screen" id="screen-journal">
+  <div class="card fade-in">
+    <p class="list-title">対話の記録</p>
+    <p class="list-sub">この端末の中だけに保存されています</p>
+    <div class="stats" id="stats"></div>
+    <div id="journal"></div>
+  </div>
+  <button class="btn" onclick="startBreath()">小さなわたしに会いにいく</button>
+  <div class="btn-row">
+    <button class="btn btn-ghost" onclick="clearJournal()">記録を消す</button>
+    <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+  </div>
+</div>
+
+<script>
+const LINE_URL = 'https://lin.ee/v6xlqGl';
+const SHARE_URL = 'https://sakurajpau.github.io/thought-dump-game/innerchild.html';
+const STORE = 'kokoro-innerchild-v1';
+const SELF = 'innerchild.html';
+
+const GAMES = [
+  ['subconscious.html', '潜在意識カード', '直感で1枚ひく'],
+  ['association.html', '連想ことばゲーム', 'ことばの連想から'],
+  ['color.html', 'こころの色えらび', '直感で選ぶ5つの色'],
+  ['forest.html', 'こころの森の散歩', 'イメージの旅'],
+  ['sentence.html', '「ほんとうは」文章完成', '書き出しの続きを書く'],
+  ['twoway.html', '直感ふたつの道', '3秒で選ぶ二択'],
+  ['dream.html', '夢のかけら日記', '夢のしるしを読む'],
+  ['inkblot.html', 'インクのしみ', 'なにに見える？'],
+  ['innerchild.html', '小さなわたしとの対話', '内なる子に話しかける'],
+  ['hakoniwa.html', 'こころの箱庭', 'ちいさな世界をつくる'],
+  ['bodymap.html', 'からだの声マップ', 'からだのサインを聴く']
+];
+
+const AGES = {
+  small: { label: '3〜5歳', sub: 'ちいさなころ', name: '3〜5歳のわたし', mark: 'ち',
+    recall: ['大好きだったぬいぐるみや、おもちゃ', 'よく遊んだ場所（おふとん、公園、すみっこ）', 'おうちの中のにおいや、音', 'だれかにだっこされた感じ'] },
+  mid:   { label: '6〜9歳', sub: '小学校のはじめ', name: '6〜9歳のわたし', mark: 'し',
+    recall: ['ランドセルの色や、通学路の景色', '夢中になった遊びやテレビ', '夕ごはんの食卓の様子', '学校からかえったときの、おうちの空気'] },
+  big:   { label: '10〜12歳', sub: '小学校の高学年', name: '10〜12歳のわたし', mark: 'わ',
+    recall: ['仲のよかった友だちの顔', 'ひとりで考えごとをした場所', '好きだった本や音楽', 'だれにも言えなかった気持ち'] },
+  teen:  { label: '思春期', sub: '中学・高校のころ', name: '思春期のわたし', mark: 'ぼ',
+    recall: ['自分の部屋や、居場所だったところ', 'よく聴いていた曲', 'がんばっていた部活や勉強', '大人にわかってほしかったこと'] }
+};
+
+/* 問いかけ：年齢ごとに少しずつ言い方を変える */
+const STEPS = [
+  { key: 'feel',
+    q: { small: 'こんにちは。あいにきたよ。\nいま、どんな きもち？',
+         mid: 'こんにちは、会いにきたよ。\nいま、どんな気もち？',
+         big: '久しぶり。会いにきたよ。\nいま、どんな気持ちでいる？',
+         teen: '久しぶり。いまのわたしだよ。\nいま、どんな気持ち？　正直でいいよ。' },
+    chips: ['うれしい', 'ちょっとこわい', 'さみしかった', 'よくわからない', 'もっとはやく来てほしかった'] },
+  { key: 'joy',
+    q: { small: 'そのころ、なにを してると たのしかった？',
+         mid: 'そのころ、どんなことをしているときが楽しかった？',
+         big: 'そのころ、夢中になれたことってあった？',
+         teen: 'そのころ、少しでも自分らしくいられたのはどんなとき？' },
+    chips: ['ひとりで絵をかくこと', '外で走りまわること', '本や空想の世界', '好きな人とおしゃべり', 'あんまり思い出せない'] },
+  { key: 'endure',
+    q: { small: 'ほんとうは いやだったのに、がまん してたこと ある？',
+         mid: '本当はいやだったのに、がまんしていたことはある？',
+         big: '本当は言いたかったのに、がまんしていたことはある？',
+         teen: 'まわりに合わせるために、ずっとがまんしていたことはある？' },
+    chips: ['泣くのをがまんした', 'いい子でいようとした', 'いそがしそうだから言えなかった', 'けんかを見ないふりした', 'ほしいものを言えなかった'] },
+  { key: 'wish',
+    q: { small: 'ほんとうは、だれに なにを してほしかった？',
+         mid: '本当は、だれに、なにをしてほしかった？',
+         big: '本当は、だれに、どうしてほしかった？',
+         teen: '本当は、だれに、どんなふうにわかってほしかった？' },
+    chips: ['ぎゅっとしてほしかった', 'ちゃんと話を聞いてほしかった', 'ほめてほしかった', 'そばにいてほしかった', 'くらべないでほしかった'] },
+  { key: 'unsaid',
+    q: { small: 'いま なら いえるよ。\nいいたかった ことば、ある？',
+         mid: 'いまなら言えるよ。\nあのとき言いたかったことば、ある？',
+         big: 'いまなら言っても大丈夫。\nあのとき飲みこんだことばは？',
+         teen: 'ここではだれも怒らないよ。\nあのとき、本当は言いたかったことは？' },
+    chips: ['さみしいよ', 'わたしを見て', 'もういやだ', 'たすけて', 'だいすきだよ'] },
+  { key: 'ask',
+    q: { small: 'いまの わたしに、して ほしいこと ある？',
+         mid: '大きくなったわたしに、してほしいことはある？',
+         big: 'いまのわたしに、お願いしたいことはある？',
+         teen: '大人になったわたしに、どうしていてほしい？' },
+    chips: ['むりしないで', 'あそぶ時間をつくって', 'わたしのこと、わすれないで', 'いやなことは いやって言って', 'わらっていてほしい'] }
+];
+
+/* 大人のわたしのあいづち */
+const ACK = {
+  feel:   ['そっか、{a}なんだね。教えてくれてありがとう。', 'そうなんだね。どんな気持ちでも、ここでは大丈夫だよ。'],
+  joy:    ['{a}、いいね。その時間が、あなたを守ってくれていたんだね。', '思い出してくれてありがとう。その気持ち、ちゃんとここにあるよ。'],
+  endure: ['{a}…。ずっと、ひとりでがんばってたんだね。', 'そうだったんだね。がまんして、えらかったね。もう、がんばらなくていいよ。'],
+  wish:   ['{a}。うん、そうしてほしかったよね。それは、わがままじゃないよ。', 'そう願うのは、あたりまえのことだよ。気づくのがおそくなって、ごめんね。'],
+  unsaid: ['「{a}」。ちゃんと聞こえたよ。言えたね。', 'ずっと胸にしまっていたんだね。言ってくれて、ありがとう。'],
+  ask:    ['{a}。うん、わかった。おぼえておくね。', 'わかったよ。これからは、わたしがそばにいるからね。']
+};
+const ACK_BLANK = 'ことばにならなくても、いいんだよ。ここにいてくれるだけで、うれしい。';
+
+const PROMISE_CHIPS = [
+  'これからは、つかれたら休ませてあげるね',
+  'いやなことは、いやって言っていいからね',
+  'あなたの気持ちを、いちばん先に聞くね',
+  '好きなことをする時間を、ちゃんとつくるね',
+  'もうひとりにしないよ。ずっとそばにいるね',
+  'がんばらなくても、大好きだよ'
+];
+
+const MESSAGES = {
+  small: 'きてくれて、ありがとう。わたし、ずっと まってたよ。おおきくなった あなたが、こうして はなしを きいてくれて、すごく うれしい。むりして いいこに ならなくても、あなたの ことが だいすきだよ。',
+  mid: '会いにきてくれて、ありがとう。あのころのわたしは、まわりの大人の顔を見ながら、いっしょうけんめいがんばってたんだ。いまのあなたが「よくがんばったね」って言ってくれたら、それだけで、ほっとするよ。',
+  big: '話を聞いてくれて、ありがとう。あのころのわたしは、ちゃんとしなきゃって、たくさんのことを飲みこんでた。でもね、本当はただ、わかってほしかっただけなんだ。いまのあなたが、それをわかってくれてうれしい。',
+  teen: '来てくれて、ありがとう。あのころのわたしは、だれにもわかってもらえない気がして、強がってた。人に合わせてばかりで、つかれてたんだ。いまのあなたは、もう自分の気持ちを大事にしていいんだよ。'
+};
+const STEPS_SMALL = {
+  feel: '今日いちど、胸に手を当てて「いま、どんな気持ち？」と小さなわたしに聞いてみる。',
+  joy: '小さなころ好きだったことを、今日ほんの5分だけやってみる。',
+  endure: '今日ひとつ、がまんしていることを「今回はやめておく」と手放してみる。',
+  wish: '小さなわたしがしてほしかったことを、今日、自分にしてあげる（あたたかい飲みもの、ほめことば、早めの就寝など）。',
+  unsaid: '言えなかったことばを、紙に書いて声に出してみる。それから、やさしく折りたたむ。',
+  ask: '小さなわたしのお願いをひとつ、今日の予定に書きこむ。'
+};
+
+let state = { age: '', turns: [], step: 0, busy: false, entryIndex: -1 };
+
+function load() {
+  try { return JSON.parse(localStorage.getItem(STORE)) || { entries: [] }; }
+  catch (e) { return { entries: [] }; }
+}
+function save(data) {
+  try { localStorage.setItem(STORE, JSON.stringify(data)); } catch (e) {}
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+function fmtDate(t) {
+  const d = new Date(t);
+  return `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`;
+}
+function randInt(n) {
+  if (window.crypto && crypto.getRandomValues) { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; }
+  return Math.floor(Math.random() * n);
+}
+function reduced() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* INTRO */
+function renderMore() {
+  const list = GAMES.filter(g => g[0] !== SELF);
+  document.getElementById('more-games').innerHTML = list.map(([h, t, d]) => `<a href="${h}">${t}<small>${d}</small></a>`).join('');
+  document.getElementById('more-mini').innerHTML = 'ほかのゲーム：' + list.map(([h, t]) => `<a href="${h}">${t}</a>`).join('');
+}
+function renderIntro() {
+  const last = load().entries[0];
+  document.getElementById('last').innerHTML = last
+    ? `前回：${fmtDate(last.t)}　${esc(AGES[last.age] ? AGES[last.age].name : '')}との約束　<a href="#" onclick="openEntry(0);return false;">読みかえす</a>`
+    : '';
+}
+function goHome() { clearBreath(); renderIntro(); showScreen('screen-intro'); }
+
+/* STOP */
+function stopWork() {
+  clearBreath();
+  state.busy = false;
+  state.turns = [];
+  showScreen('screen-stopped');
+}
+
+/* BREATH */
+let breathTimers = [];
+function clearBreath() { breathTimers.forEach(clearTimeout); breathTimers = []; }
+function startBreath() {
+  clearBreath();
+  showScreen('screen-breath');
+  const circle = document.getElementById('breath-circle');
+  const count = document.getElementById('breath-count');
+  const text = document.getElementById('breath-text');
+  circle.classList.remove('in');
+  const IN = reduced() ? 1500 : 4000, OUT = reduced() ? 1500 : 5000;
+  let t = 300;
+  for (let i = 0; i < 3; i++) {
+    breathTimers.push(setTimeout(() => {
+      count.textContent = `${i + 1} / 3`;
+      circle.textContent = '吸って';
+      circle.style.transitionDuration = IN + 'ms';
+      circle.classList.add('in');
+      text.innerHTML = i === 0 ? '鼻からゆっくり吸って、<br>口から細く長く吐きます。' : i === 1 ? 'いま座っている場所の、<br>やわらかさや重さを感じます。' : '心の奥のほうへ、<br>ゆっくり降りていきます。';
+    }, t));
+    t += IN;
+    breathTimers.push(setTimeout(() => {
+      circle.textContent = '吐いて';
+      circle.style.transitionDuration = OUT + 'ms';
+      circle.classList.remove('in');
+    }, t));
+    t += OUT;
+  }
+  breathTimers.push(setTimeout(goAge, t + 200));
+}
+function skipBreath() { clearBreath(); goAge(); }
+
+/* AGE */
+function goAge() {
+  clearBreath();
+  state.age = '';
+  document.getElementById('age-grid').innerHTML = Object.entries(AGES).map(([k, a]) =>
+    `<button type="button" class="age-btn" data-age="${k}" onclick="pickAge('${k}')">${a.label}<small>${a.sub}</small></button>`).join('');
+  document.getElementById('recall').hidden = true;
+  document.getElementById('age-go').disabled = true;
+  showScreen('screen-age');
+}
+function pickAge(k) {
+  state.age = k;
+  document.querySelectorAll('.age-btn').forEach(b => b.classList.toggle('on', b.dataset.age === k));
+  const r = document.getElementById('recall');
+  r.innerHTML = `<p>そのころを、少しだけ思い出してみる</p><ul>${AGES[k].recall.map(x => `<li>${x}</li>`).join('')}</ul>` +
+    `<p style="font-size:12px;color:var(--ink-soft);margin-top:6px">ひとつでも浮かんだら、その子がそこにいるのを感じてみてください。</p>`;
+  r.hidden = false;
+  document.getElementById('age-go').disabled = false;
+}
+
+/* CHAT */
+const chatEl = () => document.getElementById('chat');
+function scrollChat() { const c = chatEl(); c.scrollTop = c.scrollHeight; }
+function addBubble(who, text, blank) {
+  const row = document.createElement('div');
+  row.className = 'row ' + who;
+  const mark = who === 'adult' ? 'いま' : AGES[state.age].mark;
+  row.innerHTML = `<div class="who" aria-hidden="true">${mark}</div><div class="bubble${blank ? ' blank' : ''}"></div>`;
+  row.querySelector('.bubble').textContent = text;
+  row.setAttribute('aria-label', (who === 'adult' ? '大人のわたし：' : '小さなわたし：') + text);
+  chatEl().appendChild(row);
+  scrollChat();
+  return row;
+}
+function adultSay(text, cb) {
+  if (reduced()) { addBubble('adult', text); cb && cb(); return; }
+  const row = document.createElement('div');
+  row.className = 'row adult';
+  row.innerHTML = '<div class="who" aria-hidden="true">いま</div><div class="bubble"><span class="typing"><i></i><i></i><i></i></span></div>';
+  chatEl().appendChild(row);
+  scrollChat();
+  const wait = 700 + Math.min(text.length * 18, 900);
+  breathTimers.push(setTimeout(() => {
+    row.remove();
+    addBubble('adult', text);
+    cb && cb();
+  }, wait));
+}
+function renderDots() {
+  document.getElementById('dots').innerHTML = STEPS.map((_, i) => `<i class="${i <= state.step ? 'on' : ''}"></i>`).join('');
+}
+function setComposer(on) {
+  state.busy = !on;
+  document.getElementById('send').disabled = !on;
+  document.getElementById('answer').disabled = !on;
+  document.querySelectorAll('#chips button').forEach(b => b.disabled = !on);
+}
+function startChat() {
+  if (!state.age) return;
+  clearBreath();
+  state.turns = [];
+  state.step = 0;
+  chatEl().innerHTML = '';
+  document.getElementById('answer').value = '';
+  document.getElementById('composer').hidden = false;
+  showScreen('screen-chat');
+  askStep();
+}
+function askStep() {
+  const s = STEPS[state.step];
+  renderDots();
+  setComposer(false);
+  document.getElementById('chips').innerHTML = '';
+  adultSay(s.q[state.age], () => {
+    document.getElementById('chips').innerHTML = s.chips.map(c => `<button type="button">${esc(c)}</button>`).join('');
+    document.querySelectorAll('#chips button').forEach(b => b.addEventListener('click', () => {
+      const a = document.getElementById('answer');
+      a.value = a.value.trim() ? a.value.trim() + '、' + b.textContent : b.textContent;
+      a.focus();
+    }));
+    setComposer(true);
+  });
+}
+function shortOf(a) {
+  const one = a.replace(/\s+/g, ' ').trim();
+  return one.length <= 18 ? one : '';
+}
+function sendAnswer(pass) {
+  if (state.busy) return;
+  const input = document.getElementById('answer');
+  const a = pass ? '' : input.value.trim();
+  if (!pass && !a) { input.focus(); return; }
+  const s = STEPS[state.step];
+  state.turns.push({ k: s.key, q: s.q[state.age], a });
+  addBubble('child', a || '……', !a);
+  input.value = '';
+  setComposer(false);
+  document.getElementById('chips').innerHTML = '';
+
+  let ack;
+  if (!a) ack = ACK_BLANK;
+  else {
+    const short = shortOf(a);
+    const opts = ACK[s.key];
+    ack = short ? opts[0].replace('{a}', short) : opts[1];
+  }
+  adultSay(ack, () => {
+    state.step++;
+    if (state.step < STEPS.length) {
+      breathTimers.push(setTimeout(askStep, reduced() ? 0 : 400));
+    } else {
+      renderDots();
+      breathTimers.push(setTimeout(() => adultSay('たくさん話してくれて、ありがとう。\nさいごに、わたしから約束をおくるね。', () => {
+        breathTimers.push(setTimeout(goPromise, reduced() ? 300 : 1400));
+      }), reduced() ? 0 : 400));
+    }
+  });
+}
+document.getElementById('answer').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229) {
+    e.preventDefault();
+    sendAnswer();
+  }
+});
+
+/* PROMISE */
+function goPromise() {
+  const ask = state.turns.find(t => t.k === 'ask');
+  const wish = state.turns.find(t => t.k === 'wish');
+  let lead = `${AGES[state.age].name}は、`;
+  if (ask && ask.a) lead += `「${ask.a}」とお願いしてくれました。`;
+  else if (wish && wish.a) lead += `「${wish.a}」と願っていました。`;
+  else lead += 'ことばにならない気持ちを、そっと見せてくれました。';
+  lead += 'いまの大人のあなたから、その子にどんな約束ができそうですか？　小さくて、守れそうなものでいいのです。';
+  document.getElementById('promise-lead').textContent = lead;
+  document.getElementById('promise').value = '';
+  document.getElementById('promise-chips').innerHTML = PROMISE_CHIPS.map(c => `<button type="button">${esc(c)}</button>`).join('');
+  document.querySelectorAll('#promise-chips button').forEach(b => b.addEventListener('click', () => {
+    document.getElementById('promise').value = b.textContent;
+  }));
+  showScreen('screen-promise');
+}
+function finish() {
+  const p = document.getElementById('promise').value.trim() || PROMISE_CHIPS[0];
+  const data = load();
+  data.entries.unshift({ t: Date.now(), age: state.age, turns: state.turns, promise: p, note: '' });
+  data.entries = data.entries.slice(0, 100);
+  save(data);
+  openEntry(0);
+}
+
+/* RESULT */
+function openEntry(i) {
+  const data = load();
+  const e = data.entries[i];
+  if (!e) return goHome();
+  state.entryIndex = i;
+  state.age = e.age;
+  const age = AGES[e.age] || AGES.mid;
+
+  document.getElementById('pc-sub').textContent = `いまのわたしから、${age.name}へ`;
+  document.getElementById('pc-text').textContent = e.promise;
+  document.getElementById('pc-date').textContent = fmtDate(e.t);
+  document.getElementById('letter-sub').textContent = `${fmtDate(e.t)}　いまのわたし × ${age.name}`;
+  document.getElementById('letter-body').innerHTML = e.turns.map(t =>
+    `<p class="l-q">${esc(t.q.replace(/\n/g, ' '))}</p><p class="l-a${t.a ? '' : ' blank'}">${t.a ? esc(t.a) : '（ことばにならなかった気持ち）'}</p>`).join('');
+
+  document.getElementById('r-message').textContent = MESSAGES[e.age] || MESSAGES.mid;
+  // 一番ことばが多かった問い（＝心が動いたところ）に合わせた一歩
+  const focus = e.turns.filter(t => ['joy', 'endure', 'wish', 'unsaid', 'ask'].includes(t.k))
+    .sort((x, y) => y.a.length - x.a.length)[0];
+  document.getElementById('r-step').textContent = STEPS_SMALL[focus && focus.a ? focus.k : 'feel'];
+
+  const note = document.getElementById('r-note');
+  note.value = e.note || '';
+  document.getElementById('saved').textContent = '';
+  document.getElementById('share-toast').textContent = '';
+  showScreen('screen-result');
+}
+
+let noteTimer;
+document.getElementById('r-note').addEventListener('input', ev => {
+  clearTimeout(noteTimer);
+  noteTimer = setTimeout(() => {
+    const data = load();
+    const e = data.entries[state.entryIndex];
+    if (!e) return;
+    e.note = ev.target.value;
+    save(data);
+    document.getElementById('saved').textContent = '記録に保存しました';
+  }, 500);
+});
+
+/* JOURNAL */
+function showJournal() {
+  clearBreath();
+  const data = load();
+  const counts = {};
+  data.entries.forEach(e => { counts[e.age] = (counts[e.age] || 0) + 1; });
+  document.getElementById('stats').innerHTML =
+    `<div class="stat"><b>${data.entries.length}</b><span>会いにいった回数</span></div>` +
+    `<div class="stat"><b>${Object.keys(counts).length}<small style="font-size:12px;color:var(--dim)">/4</small></b><span>会えた年ごろ</span></div>`;
+  document.getElementById('journal').innerHTML = data.entries.length
+    ? data.entries.map((e, i) => `<div class="entry">
+        <div class="entry-head"><span class="entry-date">${fmtDate(e.t)}</span><span class="entry-age">${esc(AGES[e.age] ? AGES[e.age].name : '')}</span></div>
+        <div class="entry-promise">${esc(e.promise)}</div>
+        ${e.note ? `<div class="entry-note">${esc(e.note)}</div>` : ''}
+        <button class="entry-open" onclick="openEntry(${i})">対話を読みかえす</button>
+      </div>`).join('')
+    : '<p class="empty">まだ記録はありません。<br>小さなわたしに、会いにいってみましょう。</p>';
+  showScreen('screen-journal');
+}
+function clearJournal() {
+  if (!load().entries.length) return;
+  if (!confirm('これまでの対話と約束の記録を、すべて消しますか？')) return;
+  save({ entries: [] });
+  showJournal();
+}
+
+/* SHARE（書いた内容は入れない） */
+function shareText() {
+  return '心の奥の“小さなわたし”に会いにいって、約束をひとつむすびました🧸\n#KoKoRo小さなわたしとの対話 #KoKoRoBeing';
+}
+function shareTo(service) {
+  const text = encodeURIComponent(shareText());
+  const url = encodeURIComponent(SHARE_URL);
+  const links = {
+    x: `https://twitter.com/intent/tweet?text=${text}&url=${url}`,
+    line: `https://social-plugins.line.me/lineit/share?url=${url}&text=${text}`,
+    threads: `https://www.threads.net/intent/post?text=${text}%0A${url}`
+  };
+  window.open(links[service], '_blank', 'noopener');
+}
+function copyShare() {
+  const s = shareText() + '\n' + SHARE_URL;
+  const done = () => { document.getElementById('share-toast').textContent = 'コピーしました'; };
+  if (navigator.clipboard) navigator.clipboard.writeText(s).then(done, () => {});
+  else {
+    const t = document.createElement('textarea'); t.value = s; document.body.appendChild(t);
+    t.select(); document.execCommand('copy'); t.remove(); done();
+  }
+}
+
+(function init() {
+  const lb = document.getElementById('line-btn');
+  if (LINE_URL) lb.href = LINE_URL; else lb.style.display = 'none';
+  renderMore();
+  renderIntro();
+})();
+</script>
+<script src="games.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KoKoRo 潜在意識ゲーム</title>
+<meta name="description" content="直感で選ぶ、書く、置いてみる。心の奥の“本当の気持ち”に気づくための、KoKoRoBeing のセルフワークゲーム集。毎月2本ずつ入れかわります。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KoKoRo 潜在意識ゲーム｜心の奥の声に気づくセルフワーク集">
+<meta property="og:description" content="直感で選ぶ、書く、置いてみる。心の奥の“本当の気持ち”に気づくための、KoKoRoBeing のセルフワークゲーム集。毎月2本ずつ入れかわります。">
+<meta property="og:url" content="https://sakurajpau.github.io/thought-dump-game/games.html">
+<meta property="og:image" content="https://sakurajpau.github.io/thought-dump-game/ogp-kokoro.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sakurajpau.github.io/thought-dump-game/games.html">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  :root { --ink: #26292B; --ink-soft: #6B6660; --dim: #8E8983; --line: #E0DDD9; --accent: #3E6A5A; --accent-bg: #E4EEE7; --deep: #2F4A40; --radius: 16px; }
+  body {
+    font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+    background: linear-gradient(180deg, #EDF4EF 0%, #EEF3F6 100%) fixed; background-color: #EEF4F0;
+    color: var(--ink); min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+    padding: 32px 16px 60px; line-height: 1.7;
+  }
+  header { text-align: center; margin-bottom: 26px; }
+  .eyebrow { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; color: var(--ink-soft); text-transform: uppercase; margin-bottom: 10px; }
+  h1 { font-size: 28px; font-weight: 300; line-height: 1.3; }
+  h1 span { font-weight: 500; }
+  .subtitle { margin-top: 8px; font-size: 13px; color: var(--ink-soft); font-weight: 300; }
+  main { width: 100%; max-width: 480px; }
+  .card { background: white; border-radius: var(--radius); padding: 24px 20px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+  .sec { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; color: var(--accent); text-transform: uppercase; margin-bottom: 4px; }
+  .sec-title { font-size: 15px; font-weight: 500; margin-bottom: 14px; }
+  .month { text-align: center; font-size: 14px; color: var(--accent); font-weight: 500; letter-spacing: 0.08em; margin-bottom: 14px; }
+  .list { display: flex; flex-direction: column; gap: 14px; }
+  .game {
+    display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink);
+    background: white; border-radius: var(--radius); padding: 26px 22px;
+    box-shadow: 0 2px 10px rgba(47,74,64,0.10); transition: transform 0.1s;
+  }
+  .game:active { transform: scale(0.98); }
+  .game .txt { flex: 1; min-width: 0; }
+  .game b { display: block; font-weight: 500; font-size: 20px; letter-spacing: 0.04em; }
+  .game small { display: block; font-size: 13px; color: var(--ink-soft); margin-top: 2px; }
+  .game .arrow { color: var(--accent); font-size: 26px; }
+  .foot { text-align: center; font-size: 12px; color: var(--dim); margin-top: 18px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">KoKoRo subconscious games</div>
+  <h1>KoKoRo <span>潜在意識ゲーム</span></h1>
+  <p class="subtitle">心の奥の“本当の気持ち”に気づくセルフワーク</p>
+</header>
+<main>
+  <p class="month" id="month"></p>
+  <div class="list" id="now-list"></div>
+  <p class="foot">毎月1日に、2つのゲームが入れかわります</p>
+</main>
+
+<script src="games.js"></script>
+<script>
+(function () {
+  const K = window.KOKORO;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const [y, m] = K.month.split('-');
+  document.getElementById('month').textContent = K.preview ? 'すべてのゲーム（プレビュー）' : `${Number(m)}月の心のゲーム`;
+  const list = K.current();
+  document.getElementById('now-list').innerHTML = list.length
+    ? list.map(g => `<a class="game" href="${g.href}"><span class="txt"><b>${esc(g.name)}</b><small>${esc(g.sub)}</small></span><span class="arrow">›</span></a>`).join('')
+    : '<p class="foot">今月のゲームは、もうすぐとどきます</p>';
+})();
+</script>
+</body>
+</html>

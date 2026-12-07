@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KoKoRo こころの部屋の片づけ</title>
+<meta name="description" content="心を一軒の家に見立てて、6つの部屋をのぞいてみる。ちらかった部屋、閉めきった部屋、ほこりをかぶった部屋。いちばん気になる部屋を、ひとつだけ片づけてみましょう。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KoKoRo こころの部屋の片づけ｜しまいこんだ気持ちを、ひとつ片づける">
+<meta property="og:description" content="心を一軒の家に見立てて、6つの部屋をのぞいてみる。ちらかった部屋、閉めきった部屋、ほこりをかぶった部屋。いちばん気になる部屋を、ひとつだけ片づけてみましょう。">
+<meta property="og:url" content="https://sakurajpau.github.io/thought-dump-game/rooms.html">
+<meta property="og:image" content="https://sakurajpau.github.io/thought-dump-game/ogp-kokoro.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sakurajpau.github.io/thought-dump-game/rooms.html">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --bg: #EFF3EA;
+    --surface: #FFFFFF;
+    --ink: #262A24;
+    --ink-soft: #646B5F;
+    --dim: #8B9286;
+    --line: #DFE4D9;
+    --accent: #6F8A5A;
+    --accent-bg: #E9F0E2;
+    --deep: #455A38;
+    --soft: #F5F8F2;
+    --radius: 16px;
+  }
+
+  body {
+    font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+    background: linear-gradient(180deg, #ECF2E6 0%, #F2F1EA 100%) fixed;
+    background-color: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 16px 60px;
+    line-height: 1.7;
+  }
+
+  button { font-family: inherit; color: inherit; cursor: pointer; }
+
+  header { text-align: center; margin-bottom: 28px; }
+  .eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; letter-spacing: 0.15em; color: var(--ink-soft);
+    text-transform: uppercase; margin-bottom: 10px;
+  }
+  h1 { font-size: 28px; font-weight: 300; letter-spacing: -0.01em; line-height: 1.3; }
+  h1 span { font-weight: 500; display: inline-block; }
+  .subtitle { margin-top: 8px; font-size: 13px; color: var(--ink-soft); font-weight: 300; }
+
+  .screen { display: none; width: 100%; max-width: 480px; }
+  .screen.active { display: block; }
+
+  .card {
+    background: var(--surface); border-radius: var(--radius);
+    padding: 28px 24px; margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+
+  .rule-list { display: flex; flex-direction: column; gap: 12px; margin: 4px 0 22px; }
+  .rule-item { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.7; }
+  .rule-num {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--accent-bg); color: var(--accent);
+    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+  }
+
+  .btn {
+    display: block; width: 100%; padding: 15px;
+    background: var(--accent); color: white; border: none; border-radius: 12px;
+    font-size: 15px; font-weight: 500; letter-spacing: 0.05em; text-align: center; text-decoration: none;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .btn:active { transform: scale(0.98); opacity: 0.9; }
+  .btn-ghost {
+    background: transparent; color: var(--ink-soft);
+    font-size: 13px; padding: 11px; margin-top: 8px; border: 1px solid #D6DCD0;
+  }
+  .btn-row { display: flex; gap: 8px; }
+  .btn-row .btn { margin-top: 8px; }
+
+  .intro-house { display: flex; justify-content: center; margin-bottom: 18px; }
+  .intro-house svg { width: 200px; height: auto; }
+  .last { margin-top: 14px; font-size: 12px; color: var(--ink-soft); text-align: center; }
+  .last a { color: var(--accent); }
+
+  /* BREATH */
+  .breath-wrap { text-align: center; padding: 36px 24px 30px; }
+  .breath-circle {
+    width: 150px; height: 150px; margin: 6px auto 26px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, var(--accent-bg) 70%);
+    border: 2px solid var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent); font-size: 15px;
+    transform: scale(0.7);
+    transition: transform 4s ease-in-out;
+  }
+  .breath-circle.in { transform: scale(1.05); }
+  .breath-count { font-family: 'DM Sans', sans-serif; font-size: 12px; letter-spacing: 0.15em; color: var(--dim); margin-bottom: 8px; }
+  .breath-text { font-size: 14px; color: var(--ink-soft); min-height: 48px; }
+
+  /* HOUSE */
+  .step-eyebrow { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; color: var(--accent); text-transform: uppercase; margin-bottom: 4px; }
+  .step-title { font-size: 18px; font-weight: 500; margin-bottom: 6px; }
+  .step-lead { font-size: 13px; color: var(--ink-soft); margin-bottom: 14px; }
+  .house-wrap { margin: 0 -8px 10px; }
+  .house-wrap svg { width: 100%; height: auto; display: block; }
+  .room-hit { cursor: pointer; outline: none; }
+  .room-hit:focus-visible rect, .room-hit:focus-visible polygon { stroke: var(--accent); stroke-width: 3; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 12px; justify-content: center; font-size: 11px; color: var(--ink-soft); margin-bottom: 16px; }
+  .legend span { display: inline-flex; align-items: center; gap: 4px; }
+  .legend i { width: 12px; height: 12px; border-radius: 3px; border: 1px solid rgba(0,0,0,0.12); }
+  .room-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 4px; }
+  .room-btn {
+    border: 2px solid var(--line); background: white; border-radius: 12px;
+    padding: 8px 4px; font-size: 13px; min-height: 58px; line-height: 1.4;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  }
+  .room-btn small { font-size: 10px; color: var(--ink-soft); display: flex; align-items: center; gap: 3px; }
+  .room-btn small i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+  .room-btn.on { border-color: var(--accent); background: var(--accent-bg); }
+
+  .editor { background: var(--soft); border-radius: 14px; padding: 18px 16px; margin: 14px 0 4px; }
+  .editor-name { font-size: 16px; font-weight: 500; }
+  .editor-desc { font-size: 12px; color: var(--ink-soft); margin-bottom: 12px; }
+  .label { font-size: 13px; font-weight: 500; margin: 14px 0 6px; }
+  .label:first-child { margin-top: 0; }
+  .hint { font-size: 12px; color: var(--ink-soft); margin-bottom: 10px; }
+  input[type=text], textarea {
+    width: 100%; border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 14px; font-size: 15px; font-family: inherit; background: #FCFDFB;
+    resize: vertical; outline: none; line-height: 1.7;
+  }
+  input[type=text]:focus, textarea:focus { border-color: var(--accent); background: white; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips button {
+    font-size: 13px; padding: 9px 13px; border-radius: 999px; min-height: 40px;
+    border: 1px solid var(--line); background: white; color: var(--ink-soft);
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .chips button i { width: 10px; height: 10px; border-radius: 3px; border: 1px solid rgba(0,0,0,0.12); }
+  .chips button.on { background: var(--accent-bg); border-color: var(--accent); color: var(--deep); font-weight: 500; }
+  .err { font-size: 12px; color: #B0614A; min-height: 18px; margin: 10px 0 2px; text-align: center; }
+
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .action {
+    border: 2px solid var(--line); background: white; border-radius: 12px; padding: 12px 8px;
+    font-size: 15px; font-weight: 500; min-height: 64px;
+  }
+  .action small { display: block; font-size: 11px; color: var(--ink-soft); font-weight: 400; }
+  .action.on { border-color: var(--accent); background: var(--accent-bg); color: var(--deep); }
+  .meaning { font-size: 13px; line-height: 1.9; background: var(--soft); border-radius: 10px; padding: 12px 14px; margin-top: 12px; min-height: 20px; }
+  .meaning:empty { display: none; }
+
+  /* RESULT */
+  .msg-card { border-top: 3px solid var(--accent); }
+  .sec-label {
+    font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .sec-title { font-size: 13px; color: var(--ink-soft); margin-bottom: 10px; }
+  .message { font-family: 'Noto Serif JP', serif; font-size: 15px; line-height: 2; }
+  .message + .message { margin-top: 10px; }
+  .question { font-size: 16px; font-weight: 500; line-height: 1.9; margin-bottom: 14px; }
+  .step { font-size: 14px; line-height: 1.9; background: var(--soft); border-radius: 10px; padding: 12px 14px; margin-top: 12px; }
+  .summary { font-size: 13px; color: var(--ink-soft); text-align: center; margin-top: 4px; }
+  .rq { border-top: 1px solid var(--line); padding: 14px 0; }
+  .rq:first-child { border-top: none; padding-top: 0; }
+  .rq:last-child { padding-bottom: 0; }
+  .rq-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+  .rq-name { font-weight: 500; font-size: 14px; }
+  .rq-state { font-size: 11px; border-radius: 999px; padding: 2px 9px; color: var(--ink); }
+  .rq-tidy { font-size: 11px; color: var(--accent); }
+  .rq-item { font-size: 12px; color: var(--ink-soft); margin-bottom: 4px; overflow-wrap: anywhere; }
+  .rq-q { font-size: 14px; line-height: 1.8; }
+  .saved { font-size: 12px; color: var(--accent); margin-top: 8px; min-height: 18px; }
+
+  /* SESSION / SHARE */
+  .session-card {
+    background: var(--deep); color: white; border-radius: var(--radius);
+    padding: 26px 24px; margin-bottom: 16px;
+  }
+  .session-eyebrow { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; opacity: 0.7; margin-bottom: 6px; }
+  .session-title { font-size: 18px; font-weight: 500; margin-bottom: 10px; }
+  .session-lead { font-size: 13px; line-height: 1.9; opacity: 0.9; margin-bottom: 16px; }
+  .session-btn { background: #06C755; color: white; }
+  .session-contact { font-size: 12px; text-align: center; opacity: 0.85; margin-top: 10px; }
+
+  .share-title { font-size: 13px; color: var(--ink-soft); text-align: center; margin-bottom: 12px; }
+  .share-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .share-btn { border: none; border-radius: 10px; padding: 12px 4px; font-size: 12px; color: white; }
+  .share-x { background: #1C1C1C; }
+  .share-line { background: #06C755; }
+  .share-threads { background: #555; }
+  .share-copy { background: #EEF1EB; color: var(--ink); }
+  .share-toast { text-align: center; font-size: 12px; color: var(--accent); margin-top: 8px; min-height: 18px; }
+
+  /* JOURNAL */
+  .list-title { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .list-sub { font-size: 12px; color: var(--ink-soft); margin-bottom: 16px; }
+  .houses { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .house-item {
+    border: 1px solid var(--line); background: white; border-radius: 12px; padding: 8px 6px 10px;
+    text-align: center; min-width: 0;
+  }
+  .house-item svg { width: 100%; height: auto; display: block; }
+  .house-item .d { font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--dim); display: block; }
+  .house-item .t { font-size: 11px; color: var(--accent); display: block; overflow-wrap: anywhere; }
+  .empty { font-size: 13px; color: var(--ink-soft); text-align: center; padding: 20px 0; grid-column: 1 / -1; }
+
+  .more-games { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .more-games a {
+    display: block; text-decoration: none; color: var(--ink); font-size: 13px;
+    background: var(--soft); border-radius: 10px; padding: 10px 12px; line-height: 1.5;
+  }
+  .more-games a small { display: block; font-size: 11px; color: var(--ink-soft); }
+  .more-mini { margin-top: 14px; font-size: 12px; text-align: center; color: var(--ink-soft); line-height: 2; }
+  .more-mini a { color: var(--accent); margin: 0 4px; }
+
+  .note { font-size: 11px; color: var(--ink-soft); line-height: 1.8; margin: 4px 4px 18px; }
+
+  .fade-in { animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Inner rooms</div>
+  <h1>KoKoRo <span>こころの部屋の片づけ</span></h1>
+  <p class="subtitle">心を一軒の家に見立てて、部屋をのぞいてみる。<br>いちばん気になる部屋を、ひとつだけ片づけよう</p>
+</header>
+
+<!-- INTRO -->
+<div class="screen active" id="screen-intro">
+  <div class="card fade-in">
+    <div class="intro-house" id="intro-house"></div>
+    <div class="rule-list">
+      <div class="rule-item"><div class="rule-num">1</div><div>あなたの心は、6つの部屋がある一軒の家。玄関、リビング、キッチン、寝室、屋根裏の物置、子ども部屋があります。</div></div>
+      <div class="rule-item"><div class="rule-num">2</div><div>部屋をタップして、いまの様子と、そこにある「もの」を一言で書きます。考えこまず、ぱっと浮かんだままで。</div></div>
+      <div class="rule-item"><div class="rule-num">3</div><div>いちばん気になる部屋をひとつえらび、捨てる・しまう・飾る・わたす、のどれかで片づけます。</div></div>
+    </div>
+    <button class="btn" onclick="startBreath()">はじめる</button>
+    <button class="btn btn-ghost" onclick="showJournal()">これまでの家</button>
+    <p class="last" id="last"></p>
+    <p class="more-mini"></p>
+  </div>
+</div>
+
+<!-- BREATH -->
+<div class="screen" id="screen-breath">
+  <div class="card breath-wrap fade-in">
+    <div class="breath-count" id="breath-count">1 / 3</div>
+    <div class="breath-circle" id="breath-circle">吸って</div>
+    <p class="breath-text" id="breath-text">鼻からゆっくり吸って、<br>口から細く長く吐きます。</p>
+    <button class="btn btn-ghost" onclick="skipBreath()">呼吸をとばす</button>
+  </div>
+</div>
+
+<!-- HOUSE -->
+<div class="screen" id="screen-house">
+  <div class="card fade-in">
+    <div class="step-eyebrow">Step 1 · Look around</div>
+    <p class="step-title">部屋をのぞいてみる</p>
+    <p class="step-lead">気になる部屋から、いくつでも。ぜんぶ見なくても大丈夫です。</p>
+    <div class="house-wrap" id="house"></div>
+    <div class="legend" id="legend"></div>
+    <div class="room-grid" id="room-grid"></div>
+
+    <div class="editor" id="editor" hidden>
+      <p class="editor-name" id="ed-name"></p>
+      <p class="editor-desc" id="ed-desc"></p>
+      <p class="label">いまの様子は？</p>
+      <div class="chips" id="ed-states"></div>
+      <p class="label">そこにある「もの」を一言で</p>
+      <p class="hint" id="ed-hint"></p>
+      <input type="text" id="ed-item" maxlength="30" placeholder="">
+    </div>
+
+    <p class="err" id="h-err"></p>
+    <button class="btn" onclick="goTidy()">片づける部屋をえらぶ</button>
+    <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+  </div>
+</div>
+
+<!-- TIDY -->
+<div class="screen" id="screen-tidy">
+  <div class="card fade-in">
+    <div class="step-eyebrow">Step 2 · Tidy up</div>
+    <p class="step-title">いちばん気になる部屋は？</p>
+    <p class="step-lead">片づけるのは、ひとつだけで十分です。</p>
+    <div class="chips" id="t-rooms"></div>
+
+    <p class="label" style="margin-top:22px">どう片づける？</p>
+    <p class="hint" id="t-hint">その部屋にある「もの」を、どうしてあげたいですか。</p>
+    <div class="actions" id="t-actions"></div>
+    <p class="meaning" id="t-meaning"></p>
+
+    <p class="err" id="t-err"></p>
+    <button class="btn" onclick="finish()">片づけて、家を見わたす</button>
+    <button class="btn btn-ghost" onclick="openHouse(false)">部屋にもどる</button>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div class="screen" id="screen-result">
+  <div class="card fade-in">
+    <div class="house-wrap" id="r-house"></div>
+    <div class="legend" id="r-legend"></div>
+    <p class="summary" id="r-summary"></p>
+  </div>
+
+  <div class="card msg-card">
+    <div class="sec-label">Tidy room</div>
+    <div class="sec-title" id="r-tidy-title"></div>
+    <p class="message" id="r-tidy-msg"></p>
+    <p class="message" id="r-room-bless"></p>
+    <p class="step" id="r-step"></p>
+  </div>
+
+  <div class="card">
+    <div class="sec-label">Questions</div>
+    <div class="sec-title">部屋ごとの問いかけ</div>
+    <div id="r-questions"></div>
+  </div>
+
+  <div class="card">
+    <div class="sec-label">Note</div>
+    <div class="sec-title">家をひとまわりして、気づいたこと</div>
+    <textarea id="r-note" rows="4" placeholder="浮かんだことを、そのまま書いてみましょう。正解はありません。"></textarea>
+    <p class="saved" id="saved"></p>
+  </div>
+
+  <div class="session-card">
+    <div class="session-eyebrow">KoKoRoBeing</div>
+    <div class="session-title">閉めきった部屋は、ひとりで開けなくていい</div>
+    <p class="session-lead">長いあいだしまってきた気持ちは、急いで片づけなくて大丈夫です。どの部屋から、どのくらいの速さで開けていくか。セッションでは、あなたのペースに合わせて一緒に見ていきます。</p>
+    <a class="btn session-btn" id="line-btn" target="_blank" rel="noopener">LINEで友だち追加する</a>
+    <p class="session-contact">セッションのご案内は <b>@KoKoRoBeing</b> まで</p>
+  </div>
+
+  <div class="card">
+    <p class="share-title">このゲームをシェアする</p>
+    <div class="share-grid">
+      <button class="share-btn share-x" onclick="shareTo('x')">X</button>
+      <button class="share-btn share-line" onclick="shareTo('line')">LINE</button>
+      <button class="share-btn share-threads" onclick="shareTo('threads')">Threads</button>
+      <button class="share-btn share-copy" onclick="copyShare()">コピー</button>
+    </div>
+    <p class="share-toast" id="share-toast"></p>
+  </div>
+
+  <div class="card"><p class="share-title">ほかの潜在意識ゲーム</p><div class="more-games"></div></div>
+
+  <p class="note">※このゲームは、自分の気持ちをふり返るためのセルフワークです。占いや心理検査・診断ではありません。部屋の見立てや問いかけは「答え」ではなく、自分に問いかけるヒントとして使ってください。つらさが続くときは、ひとりで抱えこまず、専門家にも相談してください。</p>
+
+  <button class="btn" onclick="startBreath()">もう一度、家をまわる</button>
+  <div class="btn-row">
+    <button class="btn btn-ghost" onclick="showJournal()">これまでの家</button>
+    <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+  </div>
+</div>
+
+<!-- JOURNAL -->
+<div class="screen" id="screen-journal">
+  <div class="card fade-in">
+    <p class="list-title">これまでの家</p>
+    <p class="list-sub">この端末の中だけに保存されています。タップすると、そのときの家をもう一度見られます。</p>
+    <div class="houses" id="journal"></div>
+  </div>
+  <button class="btn" onclick="startBreath()">家をまわる</button>
+  <div class="btn-row">
+    <button class="btn btn-ghost" onclick="clearJournal()">記録を消す</button>
+    <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+  </div>
+</div>
+
+<script>
+const LINE_URL = 'https://lin.ee/v6xlqGl';
+const SHARE_URL = 'https://sakurajpau.github.io/thought-dump-game/rooms.html';
+const STORE = 'kokoro-rooms-v1';
+
+const STATES = [
+  { id: 'clean',  short: 'すっきり', name: 'すっきり',             c: '#B9D3A4' },
+  { id: 'messy',  short: 'ちらかり', name: 'ちらかっている',       c: '#EDD38A' },
+  { id: 'full',   short: 'あふれ', name: 'ものがあふれている',   c: '#E8A97E' },
+  { id: 'closed', short: '閉めきり', name: '閉めきっている',       c: '#9EA8BA' },
+  { id: 'dusty',  short: 'ほこり', name: 'ほこりをかぶっている', c: '#CFC4B3' }
+];
+const UNSET = '#FAF9F5';
+
+// x,y,w,h はSVG上の位置（物置は屋根裏の台形）
+const ROOMS = [
+  { id: 'storage', name: '物置', desc: 'しまいこんだ気持ち', poly: '112,62 228,62 286,106 54,106', lx: 170, ly: 84,
+    hint: '例：言えなかった「いやだ」、むかしの失恋', bless: '物置は、あなたの心がこわれないように、大事に気持ちをあずかってきてくれた場所です。',
+    q: { clean: 'しまいこんでいた気持ちと、もう仲直りできている？　そのとき、なにが助けになった？',
+         messy: 'しまいきれずにはみ出してきた気持ちは、いま、なにを伝えたがっている？',
+         full: 'ためこんだ気持ちのいちばん下には、どんなものがありそう？',
+         closed: 'その扉の向こうを少しだけのぞくとしたら、だれと一緒なら大丈夫そう？',
+         dusty: 'ずいぶん前にしまったまま、忘れたふりをしている気持ちはある？' } },
+  { id: 'bedroom', name: '寝室', desc: '休むこと', x: 30, y: 110, w: 140, h: 88, lx: 100, ly: 140,
+    hint: '例：寝る前のスマホ、明日の心配', bless: '寝室は、だれにも気をつかわずに、からっぽになっていい場所です。',
+    q: { clean: 'ちゃんと休めているあなたは、なにを大切にしている？',
+         messy: '休むときにまで、頭の中にいるのはだれ？　なに？',
+         full: '寝室にまで持ちこんでいる「やらなきゃ」は、ほんとうに今夜のもの？',
+         closed: '休むことに、うしろめたさを感じていない？　だれに「休んでいい」と言ってほしい？',
+         dusty: '最後に「よく眠れた」と思えたのはいつ？　そのとき、なにがちがった？' } },
+  { id: 'kids', name: '子ども部屋', desc: '小さいころの自分', x: 170, y: 110, w: 140, h: 88, lx: 240, ly: 140,
+    hint: '例：ほめてほしかった絵、ひとりの留守番', bless: '子ども部屋には、いまも小さなあなたがいて、あなたが来てくれるのを待っています。',
+    q: { clean: '小さいころのあなたが、いまのあなたを見たら、なんと言いそう？',
+         messy: '子ども部屋に、遊びかけのまま置いてあるものはなに？',
+         full: '小さいころに言われたことばで、いまも部屋をうめているものはある？',
+         closed: '小さいころのあなたは、ほんとうはだれに、なにを聞いてほしかった？',
+         dusty: '子どものころ大好きだったことを、最後にしたのはいつ？' } },
+  { id: 'genkan', name: '玄関', desc: '人との出入り', x: 30, y: 200, w: 70, h: 90, lx: 65, ly: 228,
+    hint: '例：断れなかった頼まれごと、あの人の一言', bless: '玄関は、だれを入れて、だれに帰ってもらうかを、あなたが決めていい場所です。',
+    q: { clean: 'いま玄関がすっきりしているのは、どんな線引きができているから？',
+         messy: 'あなたの玄関に、出入りの多い人はだれ？　その人は、ちゃんとくつをぬいで入ってきている？',
+         full: '玄関にあふれているもののうち、ほんとうはあなたが受けとらなくていいものは？',
+         closed: '玄関を閉めているのは、だれから自分を守るため？　かぎを開けてもいい相手はいる？',
+         dusty: 'しばらく玄関を通っていない人で、また会いたい人はいる？' } },
+  { id: 'living', name: 'リビング', desc: '毎日の気持ち', x: 100, y: 200, w: 120, h: 90, lx: 160, ly: 228,
+    hint: '例：もやもや、なんとなくの不安', bless: 'リビングは、毎日のあなたが、ほっと腰をおろしていい場所です。',
+    q: { clean: '毎日の気持ちが落ちついているとき、あなたを支えているものはなに？',
+         messy: 'リビングにちらかっている気持ちに、ひとつだけ名前をつけるとしたら？',
+         full: '毎日の中で、あなたの気持ちの場所をいちばんとっているのはなに？',
+         closed: '毎日の気持ちを、だれにも見せないようにしているのはなぜ？',
+         dusty: '最近、「たのしい」「うれしい」を感じたのはいつ？' } },
+  { id: 'kitchen', name: 'キッチン', desc: '自分を満たすこと', x: 220, y: 200, w: 90, h: 90, lx: 265, ly: 228,
+    hint: '例：好きなお茶、しばらく行けていない趣味', bless: 'キッチンは、だれかのためより先に、あなた自身をあたためていい場所です。',
+    q: { clean: 'あなたを満たしてくれる「いつもの一品」はなに？',
+         messy: '自分を満たすことが、あとまわしになっているのはなぜ？',
+         full: '人のためにつくっているものと、自分のためにつくっているもの、どちらが多い？',
+         closed: '「自分を満たしてはいけない」と、いつから思うようになった？',
+         dusty: 'むかし好きだったのに、しばらく味わっていないものはある？' } }
+];
+
+const ACTIONS = [
+  { id: 'throw', past: '捨てた', name: '捨てる', sub: 'ありがとうと手放す',
+    meaning: 'もう役目を終えたものに「ありがとう」を言って、手放すこと。持ちつづけなくていい、と自分にゆるしをあげる片づけです。',
+    word: item => `${item}を、そっと手放しました。ずっと持っていてくれて、ありがとう。空いたところには、新しい風が入ってきます。`,
+    step: '「もの」を紙に書いて、ゆっくりやぶって捨ててみる。手放したあとの部屋の広さを、少しだけ味わってみましょう。' },
+  { id: 'store', past: 'しまった', name: 'しまう', sub: 'ラベルをつけて箱へ',
+    meaning: 'いまは向き合わなくていいものを、ていねいに箱に入れてラベルをつけること。なかったことにするのではなく、「いつか開けてもいい」場所におく片づけです。',
+    word: item => `${item}を、ていねいに箱にしまいました。いまは開けなくても大丈夫。場所がわかっていれば、いつでも会いにいけます。`,
+    step: 'ノートの1ページに「もの」を書いて、日付とラベルをつけて閉じる。開けるのは、開けたくなった日で十分です。' },
+  { id: 'display', past: '飾った', name: '飾る', sub: '見えるところに置く',
+    meaning: 'あなたの一部として、見えるところに置くこと。はずかしい、かくしたいと思っていたものほど、あなたが歩んできたしるしかもしれません。',
+    word: item => `${item}を、部屋のいちばんいい場所に飾りました。それも、まぎれもないあなたの一部。光があたると、ちがう色に見えてきます。`,
+    step: '「もの」を思わせる小さなもの（写真・石・ことば）を、目につくところにひとつ置いてみる。' },
+  { id: 'give', past: 'わたした', name: 'わたす', sub: '持ち主に返す・たのむ',
+    meaning: 'あなたが背負わなくていいものを、本来の持ち主に返したり、手伝ってくれる人にあずけたりすること。ひとりで抱えなくていい、という片づけです。',
+    word: item => `${item}を、あなたの手からわたしました。それは、もともとあなたが一人で持つものではなかったのかもしれません。`,
+    step: '心の中で「これは、あなたの荷物です」と言って、そっと返す。または、だれかにひとつだけ「手伝って」とお願いしてみる。' }
+];
+
+let state = { rooms: {}, current: null, tidyRoom: null, action: null, entryIndex: -1 };
+
+function load() {
+  try { return JSON.parse(localStorage.getItem(STORE)) || { entries: [] }; }
+  catch (e) { return { entries: [] }; }
+}
+function save(data) {
+  try { localStorage.setItem(STORE, JSON.stringify(data)); } catch (e) {}
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+function fmtDate(t) {
+  const d = new Date(t);
+  return `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`;
+}
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+const stateOf = id => STATES.find(s => s.id === id);
+const roomOf = id => ROOMS.find(r => r.id === id);
+
+/* HOUSE SVG */
+let svgUid = 0;
+function houseSVG(rooms, opts) {
+  opts = opts || {};
+  const u = 'h' + (++svgUid);
+  const parts = [];
+  parts.push(`<defs>
+    <pattern id="${u}-closed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="${stateOf('closed').c}"/><line x1="0" y1="0" x2="0" y2="8" stroke="rgba(255,255,255,0.55)" stroke-width="2.4"/></pattern>
+    <pattern id="${u}-dusty" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="${stateOf('dusty').c}"/><circle cx="3" cy="3" r="1.1" fill="rgba(110,95,75,0.45)"/><circle cx="8" cy="7" r="0.9" fill="rgba(110,95,75,0.4)"/></pattern>
+  </defs>`);
+  // 地面・屋根・壁
+  parts.push(`<rect x="6" y="290" width="328" height="6" rx="3" fill="#C9D6BC"/>`);
+  parts.push(`<rect x="246" y="30" width="20" height="46" fill="#B9A58E"/>`);
+  parts.push(`<polygon points="14,112 170,18 326,112" fill="#B48C6E" stroke="#8D6B52" stroke-width="2" stroke-linejoin="round"/>`);
+  parts.push(`<polygon points="36,108 170,30 304,108" fill="#EFE6DA"/>`);
+  parts.push(`<rect x="28" y="108" width="284" height="184" fill="#EFE6DA" stroke="#8D6B52" stroke-width="2"/>`);
+
+  ROOMS.forEach(r => {
+    const d = rooms[r.id] || {};
+    const st = d.state ? stateOf(d.state) : null;
+    const fill = !st ? UNSET : st.id === 'closed' ? `url(#${u}-closed)` : st.id === 'dusty' ? `url(#${u}-dusty)` : st.c;
+    const sel = opts.selected === r.id;
+    const stroke = sel ? '#455A38' : 'rgba(80,70,55,0.35)';
+    const sw = sel ? 3 : 1.2;
+    const dash = st ? '' : ' stroke-dasharray="4 3"';
+    const shape = r.poly
+      ? `<polygon points="${r.poly}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"${dash} stroke-linejoin="round"/>`
+      : `<rect x="${r.x + 3}" y="${r.y + 3}" width="${r.w - 6}" height="${r.h - 6}" rx="4" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"${dash}/>`;
+    const deco = roomDeco(r.id);
+    const tidy = opts.tidy === r.id
+      ? `<g transform="translate(${r.poly ? 252 : r.x + r.w - 20},${r.poly ? 74 : r.y + 18})"><circle r="10" fill="#FFFFFF" stroke="#6F8A5A" stroke-width="1.5"/><path d="M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6 Z" fill="#6F8A5A"/></g>`
+      : '';
+    const label = `<text x="${r.lx}" y="${r.ly}" text-anchor="middle" font-size="12" font-weight="500" fill="#3A3A32" font-family="Noto Sans JP, sans-serif">${r.name}</text>`;
+    const sub = opts.small ? '' : `<text x="${r.lx}" y="${r.ly + 15}" text-anchor="middle" font-size="9" fill="#5E6256" font-family="Noto Sans JP, sans-serif">${st ? st.short : 'タップ'}</text>`;
+    const inner = shape + deco + label + sub + tidy;
+    parts.push(opts.interactive
+      ? `<g class="room-hit" role="button" tabindex="0" aria-label="${r.name}（${r.desc}）${st ? '：' + st.name : ''}" onclick="selectRoom('${r.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectRoom('${r.id}')}">${inner}</g>`
+      : `<g>${inner}</g>`);
+  });
+  return `<svg viewBox="0 0 340 300" role="img" aria-label="こころの家の断面図">${parts.join('')}</svg>`;
+}
+function roomDeco(id) {
+  const s = 'stroke="rgba(60,55,45,0.35)" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+  switch (id) {
+    case 'storage': return `<path d="M88 104 v-10 h16 v10 M236 104 v-14 h18 v14 M240 90 v-5 h10 v5" ${s}/>`;
+    case 'bedroom': return `<path d="M46 190 v-16 h76 v16 M46 180 h76 M52 174 v-6 h18 v6" ${s}/>`;
+    case 'kids': return `<path d="M188 190 v-12 h14 v12 M202 178 l6 -6 6 6 v12 M280 190 a8 8 0 1 1 0.1 0" ${s}/>`;
+    case 'genkan': return `<path d="M50 286 v-40 h26 v40 M70 266 h2" ${s}/>`;
+    case 'living': return `<path d="M118 284 v-14 h84 v14 M118 276 h84 M126 270 v-6 h68 v6" ${s}/>`;
+    case 'kitchen': return `<path d="M232 284 v-20 h66 v20 M232 272 h66 M252 258 h10 v6 h-10z M276 256 q6 -6 0 -10" ${s}/>`;
+  }
+  return '';
+}
+function legendHTML() {
+  return STATES.map(s => `<span><i style="background:${s.c}"></i>${s.name}</span>`).join('') +
+    `<span><i style="background:${UNSET};border-style:dashed"></i>まだ見ていない</span>`;
+}
+
+/* INTRO */
+function renderIntro() {
+  document.getElementById('intro-house').innerHTML = houseSVG({}, { small: true });
+  const data = load();
+  const last = data.entries[0];
+  document.getElementById('last').innerHTML = last
+    ? `前回：${fmtDate(last.t)}　<a href="#" onclick="openResult(0);return false;">そのときの家を見る</a>`
+    : '';
+}
+function goHome() { clearBreath(); renderIntro(); showScreen('screen-intro'); }
+
+/* BREATH */
+let breathTimers = [];
+function clearBreath() { breathTimers.forEach(clearTimeout); breathTimers = []; }
+function startBreath() {
+  clearBreath();
+  state = { rooms: {}, current: null, tidyRoom: null, action: null, entryIndex: -1 };
+  showScreen('screen-breath');
+  const circle = document.getElementById('breath-circle');
+  const count = document.getElementById('breath-count');
+  const text = document.getElementById('breath-text');
+  circle.classList.remove('in');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const IN = reduced ? 1500 : 4000, OUT = reduced ? 1500 : 5000;
+  let t = 300;
+  for (let i = 0; i < 3; i++) {
+    breathTimers.push(setTimeout(() => {
+      count.textContent = `${i + 1} / 3`;
+      circle.textContent = '吸って';
+      circle.style.transitionDuration = IN + 'ms';
+      circle.classList.add('in');
+      text.innerHTML = i === 0 ? '鼻からゆっくり吸って、<br>口から細く長く吐きます。' : i === 1 ? '目をとじて、心の中に<br>一軒の家を思いうかべます。' : '玄関の前に立って、<br>そっとドアに手をかけます。';
+    }, t));
+    t += IN;
+    breathTimers.push(setTimeout(() => {
+      circle.textContent = '吐いて';
+      circle.style.transitionDuration = OUT + 'ms';
+      circle.classList.remove('in');
+    }, t));
+    t += OUT;
+  }
+  breathTimers.push(setTimeout(() => openHouse(true), t + 200));
+}
+function skipBreath() { clearBreath(); openHouse(true); }
+
+/* HOUSE */
+function openHouse(fresh) {
+  clearBreath();
+  if (fresh) state.current = null;
+  document.getElementById('legend').innerHTML = legendHTML();
+  document.getElementById('h-err').textContent = '';
+  renderHouse();
+  showScreen('screen-house');
+}
+function renderHouse() {
+  document.getElementById('house').innerHTML = houseSVG(state.rooms, { interactive: true, selected: state.current });
+  const order = ['genkan', 'living', 'kitchen', 'bedroom', 'storage', 'kids'];
+  document.getElementById('room-grid').innerHTML = order.map(id => {
+    const r = roomOf(id), d = state.rooms[id], st = d && d.state ? stateOf(d.state) : null;
+    return `<button type="button" class="room-btn${state.current === id ? ' on' : ''}" onclick="selectRoom('${id}')">${r.name}
+      <small>${st ? `<i style="background:${st.c}"></i>${st.name}` : r.desc}</small></button>`;
+  }).join('');
+  const ed = document.getElementById('editor');
+  if (!state.current) { ed.hidden = true; return; }
+  const r = roomOf(state.current), d = state.rooms[r.id] || {};
+  ed.hidden = false;
+  document.getElementById('ed-name').textContent = r.name;
+  document.getElementById('ed-desc').textContent = `この家の「${r.desc}」の部屋`;
+  document.getElementById('ed-states').innerHTML = STATES.map(s =>
+    `<button type="button" class="${d.state === s.id ? 'on' : ''}" aria-pressed="${d.state === s.id}" onclick="setRoomState('${s.id}')"><i style="background:${s.c}"></i>${s.name}</button>`).join('');
+  document.getElementById('ed-hint').textContent = r.hint;
+  const input = document.getElementById('ed-item');
+  if (document.activeElement !== input) input.value = d.item || '';
+}
+function selectRoom(id) {
+  state.current = id;
+  document.getElementById('h-err').textContent = '';
+  renderHouse();
+  const ed = document.getElementById('editor');
+  if (ed.scrollIntoView) ed.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+function setRoomState(sid) {
+  const id = state.current;
+  const d = state.rooms[id] || (state.rooms[id] = { state: null, item: '' });
+  d.state = d.state === sid ? null : sid;
+  renderHouse();
+}
+document.addEventListener('input', ev => {
+  if (ev.target.id === 'ed-item' && state.current) {
+    const d = state.rooms[state.current] || (state.rooms[state.current] = { state: null, item: '' });
+    d.item = ev.target.value.trim();
+  }
+});
+function filledRooms() { return ROOMS.filter(r => state.rooms[r.id] && state.rooms[r.id].state); }
+function goTidy() {
+  const list = filledRooms();
+  if (!list.length) {
+    document.getElementById('h-err').textContent = '部屋をひとつ以上タップして、いまの様子をえらんでください。';
+    return;
+  }
+  if (!state.tidyRoom || !list.find(r => r.id === state.tidyRoom)) {
+    // ちらかり具合のいちばん気になりそうな部屋を、とりあえずえらんでおく
+    const weight = { full: 4, closed: 3, messy: 2, dusty: 2, clean: 0 };
+    state.tidyRoom = list.slice().sort((a, b) => weight[state.rooms[b.id].state] - weight[state.rooms[a.id].state])[0].id;
+  }
+  document.getElementById('t-err').textContent = '';
+  renderTidy();
+  showScreen('screen-tidy');
+}
+function renderTidy() {
+  document.getElementById('t-rooms').innerHTML = filledRooms().map(r => {
+    const st = stateOf(state.rooms[r.id].state);
+    return `<button type="button" class="${state.tidyRoom === r.id ? 'on' : ''}" aria-pressed="${state.tidyRoom === r.id}" onclick="pickTidyRoom('${r.id}')"><i style="background:${st.c}"></i>${r.name}</button>`;
+  }).join('');
+  const d = state.rooms[state.tidyRoom];
+  document.getElementById('t-hint').textContent = d && d.item
+    ? `${roomOf(state.tidyRoom).name}にある「${d.item}」を、どうしてあげたいですか。`
+    : `${roomOf(state.tidyRoom).name}にあるものを、どうしてあげたいですか。`;
+  document.getElementById('t-actions').innerHTML = ACTIONS.map(a =>
+    `<button type="button" class="action${state.action === a.id ? ' on' : ''}" aria-pressed="${state.action === a.id}" onclick="pickAction('${a.id}')">${a.name}<small>${a.sub}</small></button>`).join('');
+  const a = ACTIONS.find(x => x.id === state.action);
+  document.getElementById('t-meaning').textContent = a ? a.meaning : '';
+}
+function pickTidyRoom(id) { state.tidyRoom = id; renderTidy(); }
+function pickAction(id) { state.action = id; document.getElementById('t-err').textContent = ''; renderTidy(); }
+
+function finish() {
+  if (!state.action) {
+    document.getElementById('t-err').textContent = '片づけかたを、ひとつえらんでください。';
+    return;
+  }
+  const rooms = {};
+  filledRooms().forEach(r => { rooms[r.id] = { state: state.rooms[r.id].state, item: state.rooms[r.id].item || '' }; });
+  const data = load();
+  data.entries.unshift({ t: Date.now(), rooms, tidy: state.tidyRoom, action: state.action, note: '' });
+  data.entries = data.entries.slice(0, 100);
+  save(data);
+  openResult(0);
+}
+
+/* RESULT */
+function openResult(index) {
+  clearBreath();
+  const data = load();
+  const e = data.entries[index];
+  if (!e) { goHome(); return; }
+  state.entryIndex = index;
+  document.getElementById('r-house').innerHTML = houseSVG(e.rooms, { tidy: e.tidy });
+  document.getElementById('r-legend').innerHTML = legendHTML();
+
+  const ids = Object.keys(e.rooms);
+  const clean = ids.filter(id => e.rooms[id].state === 'clean').length;
+  const heavy = ids.filter(id => ['full', 'closed'].includes(e.rooms[id].state)).length;
+  document.getElementById('r-summary').textContent =
+    `のぞいた部屋 ${ids.length}つ ・ すっきり ${clean} ・ あふれている／閉めきっている ${heavy}` +
+    (heavy >= 3 ? '\nたくさんの部屋が、いっぱいになっているようです。それだけ、いろいろなものを抱えてきたのかもしれません。' : '');
+  document.getElementById('r-summary').style.whiteSpace = 'pre-line';
+
+  const room = roomOf(e.tidy), act = ACTIONS.find(a => a.id === e.action), d = e.rooms[e.tidy] || {};
+  const itemText = d.item ? `「${d.item}」` : `${room.name}にあったもの`;
+  document.getElementById('r-tidy-title').textContent = `片づけた部屋：${room.name}（${act.name}）`;
+  document.getElementById('r-tidy-msg').textContent = act.word(itemText);
+  document.getElementById('r-room-bless').textContent = room.bless;
+  document.getElementById('r-step').textContent = '今日の小さな一歩：' + act.step;
+
+  const order = ['genkan', 'living', 'kitchen', 'bedroom', 'storage', 'kids'];
+  document.getElementById('r-questions').innerHTML = order.filter(id => e.rooms[id]).map(id => {
+    const r = roomOf(id), rd = e.rooms[id], st = stateOf(rd.state);
+    return `<div class="rq"><div class="rq-head"><span class="rq-name">${r.name}</span>
+      <span class="rq-state" style="background:${st.c}">${st.name}</span>${id === e.tidy ? `<span class="rq-tidy">✦ ${act.name}</span>` : ''}</div>
+      ${rd.item ? `<p class="rq-item">あったもの：${esc(rd.item)}</p>` : ''}
+      <p class="rq-q">${esc(r.q[rd.state])}</p></div>`;
+  }).join('');
+
+  document.getElementById('r-note').value = e.note || '';
+  document.getElementById('saved').textContent = '';
+  document.getElementById('share-toast').textContent = '';
+  showScreen('screen-result');
+}
+
+let noteTimer;
+document.addEventListener('input', ev => {
+  if (ev.target.id !== 'r-note') return;
+  clearTimeout(noteTimer);
+  noteTimer = setTimeout(() => {
+    const data = load();
+    const entry = data.entries[state.entryIndex];
+    if (!entry) return;
+    entry.note = ev.target.value;
+    save(data);
+    document.getElementById('saved').textContent = '記録に保存しました';
+  }, 500);
+});
+
+/* JOURNAL */
+function showJournal() {
+  clearBreath();
+  const data = load();
+  document.getElementById('journal').innerHTML = data.entries.length
+    ? data.entries.map((e, i) => {
+        const r = roomOf(e.tidy), a = ACTIONS.find(x => x.id === e.action);
+        return `<button type="button" class="house-item" onclick="openResult(${i})">${houseSVG(e.rooms, { tidy: e.tidy, small: true })}
+          <span class="d">${fmtDate(e.t)}</span><span class="t">${r ? r.name : ''}を${a ? a.past : ''}</span></button>`;
+      }).join('')
+    : '<p class="empty">まだ記録はありません。<br>心の家を、ひとまわりしてみましょう。</p>';
+  showScreen('screen-journal');
+}
+function clearJournal() {
+  if (!load().entries.length) return;
+  if (!confirm('これまでの家の記録とメモを、すべて消しますか？')) return;
+  save({ entries: [] });
+  showJournal();
+}
+
+/* SHARE */
+function shareText() {
+  return '心を一軒の家に見立てて、6つの部屋をのぞいてみました🏠 いちばん気になる部屋を、ひとつだけ片づけるセルフワーク\n#KoKoRoこころの部屋の片づけ #KoKoRoBeing';
+}
+function shareTo(service) {
+  const text = encodeURIComponent(shareText());
+  const url = encodeURIComponent(SHARE_URL);
+  const links = {
+    x: `https://twitter.com/intent/tweet?text=${text}&url=${url}`,
+    line: `https://social-plugins.line.me/lineit/share?url=${url}&text=${text}`,
+    threads: `https://www.threads.net/intent/post?text=${text}%0A${url}`
+  };
+  window.open(links[service], '_blank', 'noopener');
+}
+function copyShare() {
+  const s = shareText() + '\n' + SHARE_URL;
+  const done = () => { document.getElementById('share-toast').textContent = 'コピーしました'; };
+  if (navigator.clipboard) navigator.clipboard.writeText(s).then(done, () => {});
+  else {
+    const t = document.createElement('textarea'); t.value = s; document.body.appendChild(t);
+    t.select(); document.execCommand('copy'); t.remove(); done();
+  }
+}
+
+(function init() {
+  const lb = document.getElementById('line-btn');
+  if (LINE_URL) lb.href = LINE_URL; else lb.style.display = 'none';
+  renderIntro();
+})();
+</script>
+<script src="games.js"></script>
+</body>
+</html>

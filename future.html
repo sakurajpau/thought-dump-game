@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KoKoRo 未来のわたしからの手紙</title>
+<meta name="description" content="1年後の、ほっとしている自分になりきって、いまの自分へ手紙を書くセルフワーク。未来のわたしからの「ひとつだけのアドバイス」を受けとってみませんか。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KoKoRo 未来のわたしからの手紙｜1年後の自分から、いまの自分へ">
+<meta property="og:description" content="1年後の、ほっとしている自分になりきって、いまの自分へ手紙を書くセルフワーク。未来のわたしからの「ひとつだけのアドバイス」を受けとってみませんか。">
+<meta property="og:url" content="https://sakurajpau.github.io/thought-dump-game/future.html">
+<meta property="og:image" content="https://sakurajpau.github.io/thought-dump-game/ogp-kokoro.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sakurajpau.github.io/thought-dump-game/future.html">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --bg: #EAF0F5;
+    --surface: #FFFFFF;
+    --ink: #252A30;
+    --ink-soft: #626A73;
+    --dim: #8A929A;
+    --line: #DBE3EA;
+    --accent: #5C7FA0;
+    --accent-bg: #E3ECF4;
+    --deep: #34506B;
+    --soft: #F3F7FA;
+    --paper: #FFFDF7;
+    --rule: #DCE5EE;
+    --radius: 16px;
+  }
+
+  body {
+    font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+    background: linear-gradient(180deg, #E1EAF3 0%, #EEF0F2 60%, #F5EFE8 100%) fixed;
+    background-color: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 16px 60px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  button { font-family: inherit; color: inherit; cursor: pointer; }
+
+  header { text-align: center; margin-bottom: 28px; }
+  .eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; letter-spacing: 0.15em; color: var(--ink-soft);
+    text-transform: uppercase; margin-bottom: 10px;
+  }
+  h1 { font-size: 28px; font-weight: 300; letter-spacing: -0.01em; line-height: 1.3; }
+  h1 span { font-weight: 500; }
+  .subtitle { margin-top: 8px; font-size: 13px; color: var(--ink-soft); font-weight: 300; }
+
+  .screen { display: none; width: 100%; max-width: 480px; }
+  .screen.active { display: block; }
+
+  .card {
+    background: var(--surface); border-radius: var(--radius);
+    padding: 28px 24px; margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+
+  .rule-list { display: flex; flex-direction: column; gap: 12px; margin: 4px 0 26px; }
+  .rule-item { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.7; }
+  .rule-num {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--accent-bg); color: var(--accent);
+    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+  }
+
+  .btn {
+    display: block; width: 100%; padding: 15px;
+    background: var(--accent); color: white; border: none; border-radius: 12px;
+    font-size: 15px; font-weight: 500; letter-spacing: 0.05em; text-align: center; text-decoration: none;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .btn:active { transform: scale(0.98); opacity: 0.9; }
+  .btn:disabled { opacity: 0.4; cursor: default; }
+  .btn-ghost {
+    background: transparent; color: var(--ink-soft);
+    font-size: 13px; padding: 12px; margin-top: 8px; border: 1px solid #CED8E0;
+  }
+  .btn-row { display: flex; gap: 8px; }
+  .btn-row .btn { margin-top: 8px; }
+
+  .last { margin-top: 14px; font-size: 12px; color: var(--ink-soft); text-align: center; }
+  .last a { color: var(--accent); }
+  .due-notice {
+    display: block; width: 100%; text-align: left; border: 1px solid var(--accent); background: var(--accent-bg);
+    border-radius: 12px; padding: 12px 14px; font-size: 13px; color: var(--deep); margin-bottom: 14px; line-height: 1.7;
+  }
+  .due-notice:empty { display: none; }
+
+  .envelope { width: 72px; height: 72px; margin: 0 auto 18px; display: block; color: var(--accent); }
+
+  /* BREATH */
+  .breath-wrap { text-align: center; padding: 36px 24px 30px; }
+  .breath-circle {
+    width: 150px; height: 150px; margin: 6px auto 26px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, var(--accent-bg) 70%);
+    border: 2px solid var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent); font-size: 15px;
+    transform: scale(0.7);
+    transition: transform 4s ease-in-out;
+  }
+  .breath-circle.in { transform: scale(1.05); }
+  .breath-count { font-family: 'DM Sans', sans-serif; font-size: 12px; letter-spacing: 0.15em; color: var(--dim); margin-bottom: 8px; }
+  .breath-text { font-size: 14px; color: var(--ink-soft); min-height: 48px; }
+
+  /* STEPS */
+  .steps { display: flex; gap: 5px; justify-content: center; margin-bottom: 16px; }
+  .steps i { width: 22px; height: 4px; border-radius: 2px; background: #D3DCE4; }
+  .steps i.on { background: var(--accent); }
+  .step-no { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; color: var(--accent); text-transform: uppercase; margin-bottom: 4px; }
+  .label { font-size: 17px; font-weight: 500; margin-bottom: 4px; }
+  .hint { font-size: 12px; color: var(--ink-soft); margin-bottom: 14px; }
+  .imagine { font-size: 13px; color: var(--deep); background: var(--soft); border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; line-height: 1.8; }
+  textarea, input[type=text] {
+    width: 100%; border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 14px; font-size: 16px; font-family: inherit; background: #FBFCFD;
+    resize: vertical; outline: none; line-height: 1.7; color: var(--ink);
+  }
+  textarea:focus, input[type=text]:focus { border-color: var(--accent); background: white; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .chips button {
+    font-size: 13px; padding: 8px 14px; min-height: 38px; border-radius: 999px;
+    border: 1px solid var(--line); background: white; color: var(--ink-soft); text-align: left;
+  }
+  .chips button.on { background: var(--accent-bg); border-color: var(--accent); color: var(--ink); }
+  .sub-label { font-size: 13px; font-weight: 500; margin: 4px 0 6px; }
+  .sub-label small { font-weight: 400; color: var(--dim); }
+  .next-btn { margin-top: 20px; }
+
+  .draft-area {
+    font-family: 'Noto Serif JP', serif; font-size: 15px; line-height: 2;
+    background: var(--paper); min-height: 320px;
+  }
+  .regen { display: inline-block; margin-top: 4px; font-size: 13px; color: var(--accent); background: none; border: none; padding: 10px 0; text-decoration: underline; }
+
+  /* RESULT: LETTER */
+  .letter {
+    position: relative; background: var(--paper); border-radius: 6px;
+    padding: 30px 24px 26px; margin-bottom: 16px;
+    box-shadow: 0 8px 26px rgba(52,80,107,0.16), 0 1px 2px rgba(0,0,0,0.05);
+    animation: rise 0.9s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .letter::before {
+    content: ''; position: absolute; left: 0; right: 0; top: 0; height: 6px; border-radius: 6px 6px 0 0;
+    background: repeating-linear-gradient(90deg, #5C7FA0 0 14px, #FFFDF7 14px 20px, #C9746B 20px 34px, #FFFDF7 34px 40px);
+    opacity: 0.75;
+  }
+  .lt-date { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; color: var(--dim); text-align: right; margin-bottom: 14px; }
+  .lt-body {
+    font-family: 'Noto Serif JP', serif; font-size: 15px; line-height: 32px; color: #2C3540;
+    white-space: pre-wrap; word-break: break-word;
+    background-image: repeating-linear-gradient(180deg, transparent 0 31px, var(--rule) 31px 32px);
+    padding-bottom: 2px;
+  }
+  .lt-advice {
+    margin: 22px 0 6px; border: 1px solid #C9D7E4; border-radius: 10px; padding: 14px 16px; background: #F5F8FB;
+  }
+  .lt-advice-label { font-family: 'DM Sans', sans-serif; font-size: 10px; letter-spacing: 0.18em; color: var(--accent); text-transform: uppercase; margin-bottom: 4px; }
+  .lt-advice-text { font-family: 'Noto Serif JP', serif; font-size: 16px; line-height: 1.9; color: var(--deep); white-space: pre-wrap; word-break: break-word; }
+  .lt-sign { font-family: 'Noto Serif JP', serif; font-size: 14px; text-align: right; margin-top: 18px; color: var(--ink-soft); }
+  .lt-reread {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    margin-top: 20px; padding-top: 14px; border-top: 1px dashed #CBD6E0; font-size: 13px;
+  }
+  .lt-reread b { font-family: 'DM Sans', sans-serif; font-weight: 500; color: var(--accent); font-size: 15px; }
+  .badge { display: inline-block; font-size: 11px; color: white; background: var(--accent); border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
+  .badge.wait { background: var(--accent-bg); color: var(--accent); }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+  .due-card { border-top: 3px solid var(--accent); }
+  .msg-card { border-top: 3px solid var(--accent); }
+  .sec-label {
+    font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .sec-title { font-size: 13px; color: var(--ink-soft); margin-bottom: 10px; }
+  .message { font-family: 'Noto Serif JP', serif; font-size: 16px; line-height: 2; }
+  .step-text { font-family: 'Noto Serif JP', serif; font-size: 17px; line-height: 1.9; color: var(--deep); margin-bottom: 14px; }
+  .saved { font-size: 12px; color: var(--accent); margin-top: 8px; min-height: 18px; }
+
+  .reveal-rest { opacity: 0; transform: translateY(10px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal-rest.show { opacity: 1; transform: none; }
+
+  /* SESSION / SHARE */
+  .session-card {
+    background: var(--deep); color: white; border-radius: var(--radius);
+    padding: 26px 24px; margin-bottom: 16px;
+  }
+  .session-eyebrow { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; opacity: 0.7; margin-bottom: 6px; }
+  .session-title { font-size: 18px; font-weight: 500; margin-bottom: 10px; }
+  .session-lead { font-size: 13px; line-height: 1.9; opacity: 0.9; margin-bottom: 16px; }
+  .session-btn { background: #06C755; color: white; }
+  .session-contact { font-size: 12px; text-align: center; opacity: 0.85; margin-top: 10px; }
+
+  .share-title { font-size: 13px; color: var(--ink-soft); text-align: center; margin-bottom: 12px; }
+  .share-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .share-btn { border: none; border-radius: 10px; padding: 12px 4px; font-size: 12px; color: white; }
+  .share-x { background: #1C1C1C; }
+  .share-line { background: #06C755; }
+  .share-threads { background: #555; }
+  .share-copy { background: #EEF2F5; color: var(--ink); }
+  .share-toast { text-align: center; font-size: 12px; color: var(--accent); margin-top: 8px; min-height: 18px; }
+
+  /* JOURNAL */
+  .list-title { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .list-sub { font-size: 12px; color: var(--ink-soft); margin-bottom: 16px; }
+  .stats { display: flex; gap: 8px; margin-bottom: 18px; }
+  .stat { flex: 1; background: var(--soft); border-radius: 10px; padding: 10px; text-align: center; }
+  .stat b { display: block; font-family: 'DM Sans', sans-serif; font-size: 20px; font-weight: 500; }
+  .stat span { font-size: 11px; color: var(--ink-soft); }
+  .entry { border-top: 1px solid var(--line); padding: 14px 0; }
+  .entry:first-child { border-top: none; padding-top: 0; }
+  .entry.is-due { background: var(--accent-bg); border-radius: 12px; padding: 12px; margin: 4px -8px 8px; border-top: none; }
+  .entry-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+  .entry-date { font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--dim); }
+  .entry-name { display: block; font-weight: 500; font-size: 15px; color: var(--accent); text-decoration: none; line-height: 1.6; word-break: break-word; }
+  .entry-sub { font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
+  .empty { font-size: 13px; color: var(--ink-soft); text-align: center; padding: 20px 0; }
+
+  /* MORE GAMES */
+  .more-games { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .more-games a {
+    display: block; text-decoration: none; color: var(--ink); font-size: 13px;
+    background: var(--soft); border-radius: 10px; padding: 10px 12px; line-height: 1.5;
+  }
+  .more-games a small { display: block; font-size: 11px; color: var(--ink-soft); }
+  .more-mini { margin-top: 14px; font-size: 12px; text-align: center; color: var(--ink-soft); line-height: 2; }
+  .more-mini a { color: var(--accent); margin: 0 4px; }
+
+  .note { font-size: 11px; color: var(--ink-soft); line-height: 1.8; margin: 4px 4px 18px; }
+
+  .fade-in { animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Letter from future me</div>
+  <h1>KoKoRo <span>未来のわたしからの手紙</span></h1>
+  <p class="subtitle">1年後の、ほっとしているわたしから。<br>いまのわたしへ、手紙をとどけましょう</p>
+</header>
+
+<!-- INTRO -->
+<div class="screen active" id="screen-intro">
+  <div class="card fade-in">
+    <svg class="envelope" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="13" width="36" height="24" rx="2.5"/><path d="M6.5 14.5L24 27l17.5-12.5"/><path d="M33 6l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/></svg>
+    <button class="due-notice" id="due-notice" onclick="showJournal()"></button>
+    <div class="rule-list">
+      <div class="rule-item"><div class="rule-num">1</div><div>3回ゆっくり呼吸をして、<b style="font-weight:500">1年後の、ほっとしている自分</b>を思いうかべます。</div></div>
+      <div class="rule-item"><div class="rule-num">2</div><div>未来のわたしは、どこで、だれと、どんな顔をしている？　5つの問いに、えらぶだけ＋ひとことで答えます。</div></div>
+      <div class="rule-item"><div class="rule-num">3</div><div>答えから手紙の下書きが自動でできます。未来のわたしになりきって、自由に書きなおしてください。</div></div>
+      <div class="rule-item"><div class="rule-num">4</div><div>最後に、未来のわたしから「ひとつだけのアドバイス」を。手紙には、1年後に読み返す日がつきます。</div></div>
+    </div>
+    <button class="btn" onclick="startFlow()">手紙を書きはじめる</button>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="showJournal()">手紙の記録</button>
+    </div>
+    <p class="last" id="last"></p>
+    <p class="more-mini"></p>
+  </div>
+</div>
+
+<!-- BREATH -->
+<div class="screen" id="screen-breath">
+  <div class="card breath-wrap fade-in">
+    <div class="breath-count" id="breath-count">1 / 3</div>
+    <div class="breath-circle" id="breath-circle">吸って</div>
+    <p class="breath-text" id="breath-text">鼻からゆっくり吸って、<br>口から細く長く吐きます。</p>
+    <button class="btn btn-ghost" onclick="skipBreath()">呼吸をとばす</button>
+  </div>
+</div>
+
+<!-- QUESTIONS -->
+<div class="screen" id="screen-q">
+  <div class="steps" id="steps-q"></div>
+  <div class="card fade-in" id="q-card">
+    <div class="step-no" id="q-no">Imagine 1</div>
+    <p class="label" id="q-label"></p>
+    <p class="imagine" id="q-imagine"></p>
+    <p class="hint">ぴんとくるものを、ひとつ。ぴったりがなければ、ひとことだけでも。</p>
+    <div class="chips" id="q-chips"></div>
+    <p class="sub-label">ひとこと <small>（書かなくても大丈夫）</small></p>
+    <input type="text" id="q-note" maxlength="60">
+    <button class="btn next-btn" onclick="nextQ()">つぎへ</button>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="prevQ()">もどる</button>
+      <button class="btn btn-ghost" onclick="goHome()">やめる</button>
+    </div>
+  </div>
+</div>
+
+<!-- LETTER DRAFT -->
+<div class="screen" id="screen-letter">
+  <div class="steps" id="steps-l"></div>
+  <div class="card fade-in">
+    <div class="step-no">Letter</div>
+    <p class="label">未来のわたしから、いまのわたしへ</p>
+    <p class="hint">さっきの答えから、下書きをつくりました。未来のわたしになりきって、ことばを足したり、けずったり、自由に書きなおしてください。</p>
+    <textarea id="letter-text" class="draft-area" rows="12" maxlength="1500"></textarea>
+    <button type="button" class="regen" onclick="regenDraft()">答えから下書きをつくりなおす</button>
+    <button class="btn next-btn" onclick="goAdvice()">つぎへ</button>
+    <button class="btn btn-ghost" onclick="openQ(QUESTIONS.length - 1)">もどる</button>
+  </div>
+</div>
+
+<!-- ADVICE -->
+<div class="screen" id="screen-advice">
+  <div class="steps" id="steps-a"></div>
+  <div class="card fade-in">
+    <div class="step-no">One advice</div>
+    <p class="label">未来のわたしから、ひとつだけアドバイスするなら？</p>
+    <p class="hint">1年後のわたしは、いまのあなたのがんばりも、しんどさも知っています。そのわたしが、そっと耳もとで言うとしたら。</p>
+    <textarea id="advice-text" rows="3" maxlength="140" placeholder="例：その人の機嫌は、あなたの仕事じゃないよ"></textarea>
+    <p class="hint" style="margin:12px 0 8px">思いつかないときは、こちらから：</p>
+    <div class="chips" id="advice-chips"></div>
+    <button class="btn next-btn" onclick="finish()">手紙をとじる</button>
+    <button class="btn btn-ghost" onclick="showLetter(false)">もどる</button>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div class="screen" id="screen-result">
+  <div class="letter" id="letter-card">
+    <div class="lt-date" id="lt-date"></div>
+    <div class="lt-body" id="lt-body"></div>
+    <div class="lt-advice">
+      <div class="lt-advice-label">One advice from future me</div>
+      <div class="lt-advice-text" id="lt-advice"></div>
+    </div>
+    <div class="lt-sign">── 1年後のわたしより</div>
+    <div class="lt-reread"><span>1年後に読み返す日　<b id="lt-reread"></b></span><span class="badge" id="lt-badge"></span></div>
+  </div>
+
+  <div class="reveal-rest" id="reveal-rest">
+    <div class="card due-card" id="due-card" hidden>
+      <div class="sec-label">One year later</div>
+      <div class="sec-title">読み返す日がきました</div>
+      <p class="message">1年前のあなたが、この手紙を書きました。いまのあなたは、どんな場所で、だれといて、どんな表情をしていますか。手紙のとおりでも、ちがっていても大丈夫。あの日のあなたが、ここまで歩いてきてくれたことを、まずはねぎらってあげてください。</p>
+    </div>
+
+    <div class="card msg-card">
+      <div class="sec-label">Message</div>
+      <div class="sec-title">手紙を書きおえたあなたへ</div>
+      <p class="message" id="r-message"></p>
+    </div>
+
+    <div class="card">
+      <div class="sec-label">Small step</div>
+      <div class="sec-title">1年後のわたしに近づく、今日の小さな一歩</div>
+      <p class="step-text" id="r-step"></p>
+      <textarea id="r-note" rows="3" placeholder="自分なりの一歩があれば、ここに書いておきましょう。（例：今日は、ひとつだけ「あとでね」と言ってみる）"></textarea>
+      <p class="saved" id="saved"></p>
+    </div>
+
+    <div class="session-card">
+      <div class="session-eyebrow">KoKoRoBeing</div>
+      <div class="session-title">1年後のあなたへの道を、いっしょに描きませんか</div>
+      <p class="session-lead">人に振り回される毎日のなかでは、自分がどうなりたいかが、見えにくくなりがちです。手紙に書いた「ほっとしている自分」に近づくために、いまなにを手ばなし、なにを大切にするか。セッションでは、あなたの声をじっくり聴きながら一緒に考えていきます。</p>
+      <a class="btn session-btn" id="line-btn" target="_blank" rel="noopener">LINEで友だち追加する</a>
+      <p class="session-contact">セッションのご案内は <b>@KoKoRoBeing</b> まで</p>
+    </div>
+
+    <div class="card">
+      <p class="share-title">未来のわたしからの手紙をシェアする</p>
+      <div class="share-grid">
+        <button class="share-btn share-x" onclick="shareTo('x')">X</button>
+        <button class="share-btn share-line" onclick="shareTo('line')">LINE</button>
+        <button class="share-btn share-threads" onclick="shareTo('threads')">Threads</button>
+        <button class="share-btn share-copy" onclick="copyShare()">コピー</button>
+      </div>
+      <p class="share-toast" id="share-toast"></p>
+    </div>
+
+    <div class="card"><p class="share-title">ほかの潜在意識ゲーム</p><div class="more-games"></div></div>
+
+    <p class="note">※これは、自分の気持ちをふり返るためのセルフワークです。占いや心理検査・診断ではなく、未来を予言するものでもありません。手紙のことばは、いまのあなたの心の奥にある願いのヒントです。つらい気持ちが続くときは、無理をせず専門家にも相談してください。</p>
+
+    <button class="btn" onclick="startFlow()">もう一通書く</button>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="showJournal()">手紙の記録</button>
+      <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+    </div>
+  </div>
+</div>
+
+<!-- JOURNAL -->
+<div class="screen" id="screen-journal">
+  <div class="card fade-in">
+    <p class="list-title">手紙の記録</p>
+    <p class="list-sub">この端末の中だけに保存されています。「読み返す日」がきた手紙には、印がつきます。</p>
+    <div class="stats" id="stats"></div>
+    <div id="journal"></div>
+  </div>
+  <button class="btn" onclick="startFlow()">手紙を書く</button>
+  <div class="btn-row">
+    <button class="btn btn-ghost" onclick="clearJournal()">記録を消す</button>
+    <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+  </div>
+</div>
+
+<script>
+const LINE_URL = 'https://lin.ee/v6xlqGl';
+const SHARE_URL = 'https://sakurajpau.github.io/thought-dump-game/future.html';
+const STORE = 'kokoro-future-v1';
+
+/* 問い：chips の s は手紙の一文（{x} はなし）。only は「ひとことだけ」のときの文 */
+const QUESTIONS = [
+  { k: 'where', q: '1年後のわたしは、どこにいる？',
+    img: 'ほっとしている1年後のわたし。まわりを見わたすと、どんな景色が広がっていますか。',
+    ph: '例：窓から木が見える部屋',
+    chips: [
+      ['朝の光が入る部屋', '1年後のわたしは、朝の光が入る部屋にいます。'],
+      ['お気に入りのカフェ', '1年後のわたしは、お気に入りのカフェにいます。'],
+      ['海の見える町', '1年後のわたしは、海の見える町にいます。'],
+      ['緑の多い場所', '1年後のわたしは、緑の多い、静かな場所にいます。'],
+      ['新しい街', '1年後のわたしは、新しい街で暮らしています。'],
+      ['住みなれた家', '1年後のわたしは、住みなれた家で、のんびりしています。'],
+      ['旅の途中', '1年後のわたしは、旅の途中にいます。']
+    ],
+    only: x => `1年後のわたしは、${x}にいます。`, none: '1年後のわたしは、ほっとできる場所にいます。' },
+  { k: 'who', q: 'だれといる？',
+    img: 'そのとなりには、だれかいますか。それとも、ひとりの時間を楽しんでいますか。',
+    ph: '例：笑い声のよく似た友だち',
+    chips: [
+      ['大切な人と', '大切な人といっしょに、おだやかに過ごしています。'],
+      ['気の合う友だちと', '気の合う友だちと、くだらない話で笑っています。'],
+      ['家族と', '家族と、ちょうどいい距離で過ごしています。'],
+      ['動物と', 'そばには、あたたかい小さな動物がいます。'],
+      ['ひとりで心地よく', 'ひとりの時間を、心地よく楽しんでいます。'],
+      ['新しい仲間と', '新しく出会った仲間と、いっしょに過ごしています。']
+    ],
+    only: x => `そばには、${x}がいます。`, none: 'そばには、安心できる人たちがいます。' },
+  { k: 'face', q: 'どんな表情をしている？',
+    img: '鏡や窓にうつった、1年後のわたしの顔。どんなふうに見えますか。',
+    ph: '例：目じりがゆるんでいる',
+    chips: [
+      ['やわらかく笑っている', '鏡にうつるわたしは、やわらかく笑っています。'],
+      ['肩の力がぬけている', '肩の力がぬけて、表情もゆるんでいます。'],
+      ['すっきりしている', 'すっきりした顔をしています。'],
+      ['落ち着いている', '落ち着いた、静かな顔をしています。'],
+      ['わくわくしている', 'これからのことに、わくわくした顔をしています。'],
+      ['目を細めて穏やか', '目を細めて、穏やかな顔をしています。']
+    ],
+    only: x => `わたしの顔は、${x}。`, none: 'わたしの顔は、いまより少しやわらかくなっています。' },
+  { k: 'quit', q: '何をやめた？',
+    img: '1年後のわたしが、もう「やらなくなった」こと。手ばなして楽になったことは何でしょう。',
+    ph: '例：休日まで仕事の連絡を見ること',
+    chips: [
+      ['人の顔色を気にしすぎること', 'それから、人の顔色を気にしすぎることは、もうやめました。'],
+      ['無理に「いいよ」と言うこと', 'それから、無理に「いいよ」と言うことは、もうやめました。'],
+      ['全部ひとりで抱えること', 'それから、全部ひとりで抱えこむことは、もうやめました。'],
+      ['自分を責めること', 'それから、なにかあるたびに自分を責めることは、もうやめました。'],
+      ['人と比べること', 'それから、人と比べて落ちこむことは、もうやめました。'],
+      ['夜おそくまで考えこむこと', 'それから、夜おそくまでひとりで考えこむことは、もうやめました。']
+    ],
+    only: x => `それから、${x}は、もうやめました。`, none: 'それから、がまんしすぎることは、少しずつやめていきました。' },
+  { k: 'value', q: '何を大切にしている？',
+    img: 'いまの1年後のわたしが、毎日いちばん大切にしているものは何でしょう。',
+    ph: '例：朝のコーヒーを、ゆっくり飲む時間',
+    chips: [
+      ['自分のペース', 'いまは、自分のペースを、いちばん大切にしています。'],
+      ['ほっとする時間', 'いまは、ほっとする時間を、いちばん大切にしています。'],
+      ['正直な気持ち', 'いまは、自分の正直な気持ちを、いちばん大切にしています。'],
+      ['からだの声', 'いまは、からだの声を、いちばん大切にしています。'],
+      ['好きなこと', 'いまは、好きなことをする時間を、いちばん大切にしています。'],
+      ['安心できるつながり', 'いまは、安心できる人とのつながりを、いちばん大切にしています。']
+    ],
+    only: x => `いまは、${x}を、いちばん大切にしています。`, none: 'いまは、自分の気持ちを、いちばん大切にしています。' }
+];
+const Q_BY = Object.fromEntries(QUESTIONS.map(q => [q.k, q]));
+
+const STEPS_BY_VALUE = [
+  '今日ひとつだけ「急がなくていいこと」を決めて、ゆっくりやってみる',
+  '寝る前の5分、なにもしない時間をつくってみる',
+  '今日感じた気持ちを、ひとことだけメモに書いてみる',
+  'つかれたら座る、のどがかわいたら飲む。今日はそれを、すぐにやってみる',
+  '好きなことに、10分だけ時間をつかってみる',
+  '安心できる人に、短いメッセージをひとつ送ってみる'
+];
+const STEPS_BY_QUIT = [
+  '今日ひとつだけ、人の反応を想像する前に「わたしはどうしたい？」と自分に聞いてみる',
+  '今日ひとつだけ、「少し考えさせてね」と返事を保留してみる',
+  '今日ひとつだけ、だれかに小さなことをお願いしてみる',
+  '今日うまくいかないことがあったら、「よくやってるよ」と自分に言ってみる',
+  '今日はSNSを見る時間を、少しだけ短くしてみる',
+  '今夜は、考えごとを紙に書きだしてから眠ってみる'
+];
+const STEP_DEFAULT = '1年後のわたしがしていそうなことを、ひとつだけ、今日まねしてみる';
+
+const ADVICES = [
+  'そんなにがんばらなくても、大丈夫だよ',
+  'いやなときは、いやと言っていいよ',
+  'その人の機嫌は、あなたの仕事じゃないよ',
+  '休むのも、ちゃんと前に進むことだよ',
+  'あなたの気持ちを、先にしてあげてね',
+  'ぜんぶ、ちゃんとつながっていくからね'
+];
+
+const MESSAGES = [
+  '未来のわたしになりきって書いたことばは、じつは、いまのあなたの心の奥にある願いそのものです。1年後のわたしは、どこか遠くの別人ではなく、いまのあなたが毎日少しずつ育てていく人。今日はこの手紙を、お守りのように持っていてください。',
+  '「ほっとしている自分」を思いえがけたこと。それだけで、心はもう、そちらの方向を向きはじめています。うまくいかない日があっても大丈夫。1年後のわたしは、そんな日も知ったうえで、あなたに手紙を書いてくれました。',
+  '人に振り回されていると、「自分はどうなりたいか」は後回しになりがちです。でも今日、あなたはちゃんと自分の未来に耳をすませました。手紙のなかのひとつのアドバイスを、今週のどこかで、そっと思い出してみてください。'
+];
+
+let state = { qi: 0, ans: {}, draft: '', draftEdited: false, entryIndex: -1 };
+
+function load() {
+  try { const d = JSON.parse(localStorage.getItem(STORE)); return d && d.entries ? d : { entries: [] }; }
+  catch (e) { return { entries: [] }; }
+}
+function save(data) {
+  try { localStorage.setItem(STORE, JSON.stringify(data)); } catch (e) {}
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+function fmtDate(t) {
+  const d = new Date(t);
+  return `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`;
+}
+function oneYearLater(t) {
+  const d = new Date(t);
+  const r = new Date(d.getFullYear() + 1, d.getMonth(), d.getDate());
+  if (r.getMonth() !== d.getMonth()) r.setDate(0); // 2/29 → 2/28
+  return r.getTime();
+}
+function isDue(e) { return Date.now() >= e.readOn; }
+function daysLeft(e) {
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  return Math.max(0, Math.round((e.readOn - today.getTime()) / 86400000));
+}
+function hash(s) { let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+const TOTAL_STEPS = QUESTIONS.length + 2;
+function stepsHTML(n) {
+  return Array.from({ length: TOTAL_STEPS }, (_, i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('');
+}
+
+/* INTRO */
+function renderIntro() {
+  const data = load();
+  const due = data.entries.filter(e => isDue(e) && !e.readAt).length;
+  document.getElementById('due-notice').textContent = due
+    ? `読み返す日がきた手紙が ${due}通 あります。1年前のあなたからの手紙を、ひらいてみませんか →`
+    : '';
+  const last = data.entries[0];
+  document.getElementById('last').innerHTML = last
+    ? `前回の手紙：${fmtDate(last.t)}（読み返す日 ${fmtDate(last.readOn)}）　<a href="#" onclick="openEntry(0);return false;">もう一度読む</a>`
+    : '';
+}
+function goHome() { clearBreath(); renderIntro(); showScreen('screen-intro'); }
+
+/* BREATH */
+let breathTimers = [];
+function clearBreath() { breathTimers.forEach(clearTimeout); breathTimers = []; }
+function startFlow() {
+  state = { qi: 0, ans: {}, draft: '', draftEdited: false, entryIndex: -1 };
+  QUESTIONS.forEach(q => { state.ans[q.k] = { chip: -1, note: '' }; });
+  document.getElementById('advice-text').value = '';
+  startBreath();
+}
+function startBreath() {
+  clearBreath();
+  showScreen('screen-breath');
+  const circle = document.getElementById('breath-circle');
+  const count = document.getElementById('breath-count');
+  const text = document.getElementById('breath-text');
+  circle.classList.remove('in');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const IN = reduced ? 1500 : 4000, OUT = reduced ? 1500 : 5000;
+  let t = 300;
+  for (let i = 0; i < 3; i++) {
+    breathTimers.push(setTimeout(() => {
+      count.textContent = `${i + 1} / 3`;
+      circle.textContent = '吸って';
+      circle.style.transitionDuration = IN + 'ms';
+      circle.classList.add('in');
+      text.innerHTML = i === 0 ? '鼻からゆっくり吸って、<br>口から細く長く吐きます。' : i === 1 ? '季節がひとめぐりした、<br>1年後の朝を思いうかべます。' : 'そこには、ほっとした顔の<br>あなたがいます。';
+    }, t));
+    t += IN;
+    breathTimers.push(setTimeout(() => {
+      circle.textContent = '吐いて';
+      circle.style.transitionDuration = OUT + 'ms';
+      circle.classList.remove('in');
+    }, t));
+    t += OUT;
+  }
+  breathTimers.push(setTimeout(() => openQ(0), t + 200));
+}
+function skipBreath() { clearBreath(); openQ(0); }
+
+/* QUESTIONS */
+function openQ(i) {
+  clearBreath();
+  state.qi = i;
+  const q = QUESTIONS[i];
+  const a = state.ans[q.k];
+  document.getElementById('steps-q').innerHTML = stepsHTML(i);
+  document.getElementById('q-no').textContent = `Imagine ${i + 1} / ${QUESTIONS.length}`;
+  document.getElementById('q-label').textContent = q.q;
+  document.getElementById('q-imagine').textContent = q.img;
+  document.getElementById('q-chips').innerHTML = q.chips.map((c, n) =>
+    `<button type="button" class="${a.chip === n ? 'on' : ''}" aria-pressed="${a.chip === n}" onclick="pickChip(${n})">${esc(c[0])}</button>`).join('');
+  const note = document.getElementById('q-note');
+  note.value = a.note;
+  note.placeholder = q.ph;
+  const card = document.getElementById('q-card');
+  card.classList.remove('fade-in'); void card.offsetWidth; card.classList.add('fade-in');
+  showScreen('screen-q');
+}
+function pickChip(n) {
+  const a = state.ans[QUESTIONS[state.qi].k];
+  a.chip = a.chip === n ? -1 : n;
+  document.querySelectorAll('#q-chips button').forEach((b, i) => {
+    b.classList.toggle('on', i === a.chip);
+    b.setAttribute('aria-pressed', String(i === a.chip));
+  });
+}
+function storeNote() {
+  state.ans[QUESTIONS[state.qi].k].note = document.getElementById('q-note').value.trim();
+}
+function nextQ() {
+  storeNote();
+  if (state.qi < QUESTIONS.length - 1) openQ(state.qi + 1);
+  else showLetter(true);
+}
+function prevQ() {
+  storeNote();
+  if (state.qi > 0) openQ(state.qi - 1);
+  else goHome();
+}
+
+/* LETTER */
+function endDot(s) { return /[。．.!！?？」』）)〜ー…]$/.test(s) ? s : s + '。'; }
+function sentenceFor(q) {
+  const a = state.ans[q.k];
+  if (a.chip >= 0) return q.chips[a.chip][1] + (a.note ? endDot(a.note) : '');
+  if (a.note) return endDot(q.only(a.note.replace(/[。．.]$/, '')));
+  return q.none;
+}
+function buildDraft() {
+  const s = k => sentenceFor(Q_BY[k]);
+  return `いまのわたしへ。\n\n${s('where')}${s('who')}\n${s('face')}\n\n${s('quit')}\n${s('value')}\n\nいまのあなたは、まわりのことでいっぱいで、つかれているかもしれないね。でも大丈夫。あなたが迷いながらも一歩ずつ進んでくれたから、いまのわたしがここにいます。\n\nほんとうに、ありがとう。`;
+}
+function showLetter(fromQuestions) {
+  const ta = document.getElementById('letter-text');
+  if (fromQuestions) {
+    const draft = buildDraft();
+    if (!state.draftEdited || !ta.value.trim()) { ta.value = draft; state.draftEdited = false; }
+    state.draft = draft;
+  }
+  document.getElementById('steps-l').innerHTML = stepsHTML(QUESTIONS.length);
+  showScreen('screen-letter');
+}
+function regenDraft() {
+  const ta = document.getElementById('letter-text');
+  if (state.draftEdited && !confirm('書きなおした内容が消えて、答えからの下書きにもどります。よろしいですか？')) return;
+  ta.value = buildDraft();
+  state.draftEdited = false;
+}
+document.addEventListener('input', ev => {
+  if (ev.target.id === 'letter-text') state.draftEdited = true;
+});
+
+/* ADVICE */
+function goAdvice() {
+  document.getElementById('advice-chips').innerHTML = ADVICES.map(t =>
+    `<button type="button" onclick="document.getElementById('advice-text').value=this.textContent">${esc(t)}</button>`).join('');
+  document.getElementById('steps-a').innerHTML = stepsHTML(QUESTIONS.length + 1);
+  showScreen('screen-advice');
+}
+
+function finish() {
+  const letter = document.getElementById('letter-text').value.trim() || buildDraft();
+  const advice = document.getElementById('advice-text').value.trim() || ADVICES[0];
+  const t = Date.now();
+  const answers = {};
+  QUESTIONS.forEach(q => {
+    const a = state.ans[q.k];
+    answers[q.k] = { chip: a.chip, label: a.chip >= 0 ? q.chips[a.chip][0] : '', note: a.note };
+  });
+  let step = STEP_DEFAULT;
+  if (answers.value.chip >= 0) step = STEPS_BY_VALUE[answers.value.chip];
+  else if (answers.quit.chip >= 0) step = STEPS_BY_QUIT[answers.quit.chip];
+  const data = load();
+  data.entries.unshift({ t, readOn: oneYearLater(t), letter, advice, answers, step, note: '' });
+  data.entries = data.entries.slice(0, 200);
+  save(data);
+  openEntry(0, true);
+}
+
+/* RESULT */
+function openEntry(index, animate) {
+  const data = load();
+  const e = data.entries[index];
+  if (!e) return goHome();
+  state.entryIndex = index;
+  const due = isDue(e);
+  if (due && !e.readAt) { e.readAt = Date.now(); save(data); }
+
+  document.getElementById('lt-date').textContent = fmtDate(e.t) + ' に書いた手紙';
+  document.getElementById('lt-body').textContent = e.letter;
+  document.getElementById('lt-advice').textContent = e.advice;
+  document.getElementById('lt-reread').textContent = fmtDate(e.readOn);
+  const badge = document.getElementById('lt-badge');
+  badge.textContent = due ? '読み返す日です' : `あと${daysLeft(e)}日`;
+  badge.className = 'badge' + (due ? '' : ' wait');
+  document.getElementById('due-card').hidden = !due;
+  document.getElementById('r-message').textContent = MESSAGES[hash(String(e.t)) % MESSAGES.length];
+  document.getElementById('r-step').textContent = e.step || STEP_DEFAULT;
+  document.getElementById('r-note').value = e.note || '';
+  document.getElementById('saved').textContent = '';
+  document.getElementById('share-toast').textContent = '';
+
+  const card = document.getElementById('letter-card');
+  card.style.animation = 'none'; void card.offsetWidth; card.style.animation = '';
+  const rest = document.getElementById('reveal-rest');
+  rest.classList.remove('show');
+  showScreen('screen-result');
+  setTimeout(() => rest.classList.add('show'), animate ? 700 : 80);
+}
+
+let noteTimer;
+document.addEventListener('input', ev => {
+  if (ev.target.id !== 'r-note') return;
+  clearTimeout(noteTimer);
+  noteTimer = setTimeout(() => {
+    const data = load();
+    const entry = data.entries[state.entryIndex];
+    if (!entry) return;
+    entry.note = ev.target.value;
+    save(data);
+    document.getElementById('saved').textContent = '記録に保存しました';
+  }, 500);
+});
+
+/* JOURNAL */
+function showJournal() {
+  const data = load();
+  const dueN = data.entries.filter(isDue).length;
+  document.getElementById('stats').innerHTML =
+    `<div class="stat"><b>${data.entries.length}</b><span>書いた手紙</span></div>` +
+    `<div class="stat"><b>${dueN}</b><span>読み返す日がきた手紙</span></div>`;
+  document.getElementById('journal').innerHTML = data.entries.length
+    ? data.entries.map((e, i) => {
+        const due = isDue(e);
+        const mark = due
+          ? `<span class="badge">${e.readAt ? '読み返しました' : '読み返す日です'}</span>`
+          : `<span class="badge wait">あと${daysLeft(e)}日</span>`;
+        return `<div class="entry${due && !e.readAt ? ' is-due' : ''}">
+          <div class="entry-head"><span class="entry-date">${fmtDate(e.t)} に書いた手紙</span>${mark}</div>
+          <a href="#" class="entry-name" onclick="openEntry(${i});return false;">「${esc(e.advice)}」</a>
+          <div class="entry-sub">読み返す日：${fmtDate(e.readOn)}${e.answers && e.answers.value && (e.answers.value.label || e.answers.value.note) ? '　／　大切にしているもの：' + esc(e.answers.value.label || e.answers.value.note) : ''}</div>
+        </div>`;
+      }).join('')
+    : '<p class="empty">まだ手紙はありません。<br>1年後のわたしから、最初の手紙を受けとってみましょう。</p>';
+  showScreen('screen-journal');
+}
+function clearJournal() {
+  if (!load().entries.length) return;
+  if (!confirm('これまでの手紙とメモを、すべて消しますか？')) return;
+  save({ entries: [] });
+  showJournal();
+}
+
+/* SHARE（本人が書いた内容は入れない） */
+function shareText() {
+  return '1年後の、ほっとしている自分から手紙をもらう「KoKoRo 未来のわたしからの手紙」✉️\n#KoKoRo未来のわたしからの手紙 #KoKoRoBeing';
+}
+function shareTo(service) {
+  const text = encodeURIComponent(shareText());
+  const url = encodeURIComponent(SHARE_URL);
+  const links = {
+    x: `https://twitter.com/intent/tweet?text=${text}&url=${url}`,
+    line: `https://social-plugins.line.me/lineit/share?url=${url}&text=${text}`,
+    threads: `https://www.threads.net/intent/post?text=${text}%0A${url}`
+  };
+  window.open(links[service], '_blank', 'noopener');
+}
+function copyShare() {
+  const s = shareText() + '\n' + SHARE_URL;
+  const done = () => { document.getElementById('share-toast').textContent = 'コピーしました'; };
+  if (navigator.clipboard) navigator.clipboard.writeText(s).then(done, () => {});
+  else {
+    const t = document.createElement('textarea'); t.value = s; document.body.appendChild(t);
+    t.select(); document.execCommand('copy'); t.remove(); done();
+  }
+}
+
+(function init() {
+  const lb = document.getElementById('line-btn');
+  if (LINE_URL) lb.href = LINE_URL; else lb.style.display = 'none';
+  renderIntro();
+})();
+</script>
+<script src="games.js"></script>
+</body>
+</html>

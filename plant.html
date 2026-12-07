@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KoKoRo こころの植物を育てる</title>
+<meta name="description" content="1日1回、その日の問いにひとこと答えると、こころの植物に水やりができます。30日かけて、芽から花へ。休んでも枯れない、自分をふり返る小さな習慣です。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KoKoRo こころの植物を育てる｜30日のひとこと水やり">
+<meta property="og:description" content="1日1回、その日の問いにひとこと答えると、こころの植物に水やりができます。30日かけて、芽から花へ。休んでも枯れない、自分をふり返る小さな習慣です。">
+<meta property="og:url" content="https://sakurajpau.github.io/thought-dump-game/plant.html">
+<meta property="og:image" content="https://sakurajpau.github.io/thought-dump-game/ogp-kokoro.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sakurajpau.github.io/thought-dump-game/plant.html">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --bg: #EFF3EA;
+    --surface: #FFFFFF;
+    --ink: #26292B;
+    --ink-soft: #66695F;
+    --dim: #8C8F86;
+    --line: #DFE3D8;
+    --accent: #5E8B4E;
+    --accent-bg: #E6EFE0;
+    --soft: #F4F7F1;
+    --deep: #3C5A32;
+    --radius: 16px;
+  }
+
+  body {
+    font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+    background: linear-gradient(180deg, #EEF4E8 0%, #F4F2EA 100%) fixed;
+    background-color: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 16px 60px;
+    line-height: 1.7;
+  }
+
+  button { font-family: inherit; color: inherit; cursor: pointer; }
+  button:disabled { cursor: default; }
+
+  header { text-align: center; margin-bottom: 28px; }
+  .eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; letter-spacing: 0.15em; color: var(--ink-soft);
+    text-transform: uppercase; margin-bottom: 10px;
+  }
+  h1 { font-size: 28px; font-weight: 300; letter-spacing: -0.01em; line-height: 1.3; }
+  h1 span { font-weight: 500; display: inline-block; }
+  .subtitle { margin-top: 8px; font-size: 13px; color: var(--ink-soft); font-weight: 300; }
+
+  .screen { display: none; width: 100%; max-width: 480px; }
+  .screen.active { display: block; }
+
+  .card {
+    background: var(--surface); border-radius: var(--radius);
+    padding: 28px 24px; margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+
+  .rule-list { display: flex; flex-direction: column; gap: 12px; margin: 4px 0 26px; }
+  .rule-item { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.7; }
+  .rule-num {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--accent-bg); color: var(--accent);
+    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+  }
+
+  .btn {
+    display: block; width: 100%; padding: 15px;
+    background: var(--accent); color: white; border: none; border-radius: 12px;
+    font-size: 15px; font-weight: 500; letter-spacing: 0.05em; text-align: center; text-decoration: none;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .btn:active { transform: scale(0.98); opacity: 0.9; }
+  .btn:disabled { opacity: 0.4; transform: none; }
+  .btn-ghost {
+    background: transparent; color: var(--ink-soft);
+    font-size: 13px; padding: 11px; margin-top: 8px; border: 1px solid #D4DACD;
+  }
+  .btn-row { display: flex; gap: 8px; }
+  .btn-row .btn { margin-top: 8px; }
+
+  /* PLANT */
+  .pot-stage {
+    position: relative; width: 100%; max-width: 260px; margin: 0 auto 8px; aspect-ratio: 200 / 250;
+  }
+  .pot-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .pot-stage .glow {
+    position: absolute; left: 10%; right: 10%; top: 6%; bottom: 20%; border-radius: 50%;
+    background: radial-gradient(circle, #FFFDF2 0%, rgba(255,253,242,0) 70%);
+  }
+  .plant-svg.grow { animation: grow 1s ease; transform-origin: 50% 78%; }
+  @keyframes grow { from { opacity: 0.4; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+  .drops circle, .drops path { fill: #8EC1D9; }
+  .drops .d { opacity: 0; animation: drop 1s ease-in forwards; }
+  .drops .d:nth-child(2) { animation-delay: 0.18s; }
+  .drops .d:nth-child(3) { animation-delay: 0.36s; }
+  .drops .d:nth-child(4) { animation-delay: 0.5s; }
+  @keyframes drop { 0% { opacity: 0; transform: translateY(-30px); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(50px); } }
+
+  .day-big { text-align: center; font-family: 'DM Sans', sans-serif; font-size: 13px; letter-spacing: 0.12em; color: var(--accent); }
+  .day-big b { font-size: 26px; font-weight: 500; letter-spacing: 0; margin: 0 2px; }
+  .status { text-align: center; font-size: 13px; color: var(--ink-soft); margin: 6px 0 16px; line-height: 1.8; }
+  .rest-note { background: var(--accent-bg); color: var(--deep); border-radius: 12px; padding: 12px 14px; font-size: 13px; line-height: 1.8; margin-bottom: 16px; }
+  .days-grid { display: grid; grid-template-columns: repeat(15, 1fr); gap: 4px; max-width: 300px; margin: 0 auto 20px; }
+  .days-grid i { aspect-ratio: 1; border-radius: 50%; border: 1px solid #C9D6C1; }
+  .days-grid i.on { background: var(--accent); border-color: var(--accent); }
+  .days-grid i.mile { border-color: #D8A85E; }
+  .days-grid i.on.mile { background: #D8A85E; border-color: #D8A85E; }
+
+  /* WATER */
+  .q-day { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; color: var(--accent); text-transform: uppercase; margin-bottom: 6px; }
+  .q-text { font-family: 'Noto Serif JP', serif; font-size: 19px; line-height: 1.8; margin-bottom: 6px; }
+  .hint { font-size: 12px; color: var(--ink-soft); margin-bottom: 14px; }
+  .mini-plant { width: 90px; margin: 0 auto 10px; display: block; aspect-ratio: 200 / 250; }
+  textarea {
+    width: 100%; border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 14px; font-size: 16px; font-family: inherit; background: #FBFCFA;
+    resize: vertical; outline: none; line-height: 1.7;
+  }
+  textarea:focus { border-color: var(--accent); background: white; }
+  .count { font-size: 11px; color: var(--dim); text-align: right; margin: 4px 0 14px; font-family: 'DM Sans', sans-serif; }
+
+  /* RESULT */
+  .sec-label {
+    font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .sec-title { font-size: 13px; color: var(--ink-soft); margin-bottom: 12px; }
+  .grow-msg { text-align: center; font-family: 'Noto Serif JP', serif; font-size: 16px; line-height: 2; margin-top: 4px; }
+  .qa-q { font-size: 13px; color: var(--ink-soft); margin-bottom: 4px; }
+  .qa-a { font-size: 15px; line-height: 1.9; white-space: pre-wrap; word-break: break-word; background: var(--soft); border-radius: 10px; padding: 12px 14px; }
+  .msg-card { border-top: 3px solid #D8A85E; }
+  .reflect-list { list-style: none; display: flex; flex-direction: column; gap: 0; margin: 4px 0 14px; }
+  .reflect-list li { border-top: 1px solid var(--line); padding: 10px 0; }
+  .reflect-list li:first-child { border-top: none; }
+  .reflect-list .d { font-family: 'DM Sans', sans-serif; font-size: 11px; color: var(--dim); }
+  .reflect-list .q { font-size: 12px; color: var(--ink-soft); }
+  .reflect-list .a { font-size: 14px; white-space: pre-wrap; word-break: break-word; }
+  .question { font-size: 14px; line-height: 1.9; background: #FBF6EC; border-radius: 10px; padding: 12px 14px; }
+  .bloom-card { text-align: center; background: linear-gradient(180deg, #FFFFFF 0%, #FBF4F1 100%); }
+  .bloom-card .message { font-family: 'Noto Serif JP', serif; font-size: 16px; line-height: 2; margin-bottom: 18px; text-align: left; }
+
+  /* SESSION / SHARE */
+  .session-card {
+    background: var(--deep); color: white; border-radius: var(--radius);
+    padding: 26px 24px; margin-bottom: 16px;
+  }
+  .session-eyebrow { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; opacity: 0.7; margin-bottom: 6px; }
+  .session-title { font-size: 18px; font-weight: 500; margin-bottom: 10px; }
+  .session-lead { font-size: 13px; line-height: 1.9; opacity: 0.9; margin-bottom: 16px; }
+  .session-btn { background: #06C755; color: white; }
+  .session-contact { font-size: 12px; text-align: center; opacity: 0.85; margin-top: 10px; }
+
+  .share-title { font-size: 13px; color: var(--ink-soft); text-align: center; margin-bottom: 12px; }
+  .share-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .share-btn { border: none; border-radius: 10px; padding: 10px 4px; font-size: 12px; color: white; }
+  .share-x { background: #1C1C1C; }
+  .share-line { background: #06C755; }
+  .share-threads { background: #555; }
+  .share-copy { background: #F0F2EE; color: var(--ink); }
+  .share-toast { text-align: center; font-size: 12px; color: var(--accent); margin-top: 8px; min-height: 18px; }
+
+  /* JOURNAL */
+  .list-title { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .list-sub { font-size: 12px; color: var(--ink-soft); margin-bottom: 16px; }
+  .stats { display: flex; gap: 8px; margin-bottom: 18px; }
+  .stat { flex: 1; background: var(--soft); border-radius: 10px; padding: 10px 4px; text-align: center; }
+  .stat b { display: block; font-family: 'DM Sans', sans-serif; font-size: 20px; font-weight: 500; }
+  .stat span { font-size: 11px; color: var(--ink-soft); }
+  .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .cal-head b { font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 15px; }
+  .cal-head button { border: 1px solid var(--line); background: white; border-radius: 10px; width: 44px; height: 36px; font-size: 14px; color: var(--accent); }
+  .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+  .cal .wd { font-size: 10px; color: var(--dim); text-align: center; padding-bottom: 2px; }
+  .cal button, .cal span.blank {
+    aspect-ratio: 1; border: none; background: transparent; border-radius: 10px;
+    font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--ink-soft); position: relative;
+    display: flex; align-items: center; justify-content: center; min-height: 36px;
+  }
+  .cal button.has { background: var(--accent-bg); color: var(--deep); font-weight: 500; }
+  .cal button.has::after {
+    content: ''; position: absolute; bottom: 5px; left: 50%; width: 5px; height: 5px; margin-left: -2.5px;
+    border-radius: 50%; background: var(--accent);
+  }
+  .cal button.today { box-shadow: inset 0 0 0 1.5px var(--accent); }
+  .cal button.sel { background: var(--accent); color: white; }
+  .cal button.sel::after { background: white; }
+  .cal-detail { margin-top: 12px; min-height: 20px; font-size: 13px; color: var(--ink-soft); }
+  .cal-detail .qa-a { color: var(--ink); margin-top: 4px; font-size: 14px; }
+
+  details.cycle { border-top: 1px solid var(--line); padding: 12px 0; }
+  details.cycle:first-of-type { border-top: none; }
+  details.cycle summary { cursor: pointer; font-size: 14px; font-weight: 500; list-style: none; display: flex; align-items: center; gap: 10px; min-height: 44px; }
+  details.cycle summary::-webkit-details-marker { display: none; }
+  details.cycle summary svg { width: 34px; height: 42px; flex-shrink: 0; }
+  details.cycle summary small { display: block; font-size: 11px; color: var(--dim); font-weight: 400; }
+  .mile-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; }
+  .mile-row button { font-size: 12px; padding: 7px 12px; border-radius: 999px; border: 1px solid #D8A85E; background: #FBF6EC; color: #8A6326; }
+  .entry { border-top: 1px solid var(--line); padding: 10px 0; }
+  .entry:first-child { border-top: none; }
+  .entry-head { display: flex; gap: 10px; align-items: baseline; }
+  .entry-date { font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--dim); }
+  .entry-day { font-family: 'DM Sans', sans-serif; font-size: 11px; color: var(--accent); }
+  .entry-q { font-size: 12px; color: var(--ink-soft); }
+  .entry-a { font-size: 14px; white-space: pre-wrap; word-break: break-word; }
+  .empty { font-size: 13px; color: var(--ink-soft); text-align: center; padding: 20px 0; }
+
+  .more-games { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .more-games a {
+    display: block; text-decoration: none; color: var(--ink); font-size: 13px;
+    background: var(--soft); border-radius: 10px; padding: 10px 12px; line-height: 1.5;
+  }
+  .more-games a small { display: block; font-size: 11px; color: var(--ink-soft); }
+  .more-mini { margin-top: 14px; font-size: 12px; text-align: center; color: var(--ink-soft); line-height: 2; }
+  .more-mini a { color: var(--accent); margin: 0 4px; }
+
+  .note { font-size: 11px; color: var(--ink-soft); line-height: 1.8; margin: 4px 4px 18px; }
+
+  .fade-in { animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .drops { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">30-day plant</div>
+  <h1>KoKoRo <span>こころの植物を育てる</span></h1>
+  <p class="subtitle">1日1回、ひとことの水やり。<br>30日かけて、あなたのこころに花をさかせる</p>
+</header>
+
+<!-- INTRO / HOME -->
+<div class="screen active" id="screen-intro">
+  <div class="card fade-in">
+    <div class="pot-stage"><div class="glow"></div><svg class="plant-svg" id="home-plant" viewBox="0 0 200 250" aria-hidden="true"></svg></div>
+    <p class="day-big" id="home-day"></p>
+    <p class="status" id="home-status"></p>
+    <div class="rest-note" id="rest-note" hidden></div>
+    <div class="days-grid" id="days-grid" aria-hidden="true"></div>
+    <button class="btn" id="home-main" onclick="goWater()">今日の水やりをする</button>
+    <button class="btn btn-ghost" onclick="showJournal()">カレンダーと記録</button>
+  </div>
+  <div class="card">
+    <div class="rule-list" style="margin-bottom:0">
+      <div class="rule-item"><div class="rule-num">1</div><div>1日に1回、その日の問いが出てきます。ひとことで答えると、それが水やりになります。</div></div>
+      <div class="rule-item"><div class="rule-num">2</div><div>答えるたびに、植物が少しずつ育ちます。芽、双葉、葉、つぼみ……30回目で花がさきます。</div></div>
+      <div class="rule-item"><div class="rule-num">3</div><div><b style="font-weight:500">休んでも大丈夫。</b>何日あいても、植物は枯れずに待っています。思い出したときに、またどうぞ。</div></div>
+      <div class="rule-item"><div class="rule-num">4</div><div>7日・14日・21日・30日には、それまでの答えを並べて読む、ふり返りの日があります。</div></div>
+    </div>
+    <p class="more-mini"></p>
+  </div>
+</div>
+
+<!-- WATER -->
+<div class="screen" id="screen-water">
+  <div class="card fade-in">
+    <svg class="mini-plant" id="water-plant" viewBox="0 0 200 250" aria-hidden="true"></svg>
+    <p class="q-day" id="q-day"></p>
+    <p class="q-text" id="q-text"></p>
+    <p class="hint">ひとことで大丈夫。うまく書こうとしなくていいです。書きたくないことは、書かなくていい。</p>
+    <textarea id="answer" rows="3" maxlength="140" placeholder="思いついたことを、そのまま"></textarea>
+    <p class="count" id="count">0 / 140</p>
+    <button class="btn" id="water-btn" onclick="water()" disabled>水やりをする</button>
+    <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div class="screen" id="screen-result">
+  <div class="card fade-in">
+    <div class="pot-stage"><div class="glow"></div><svg class="plant-svg" id="result-plant" viewBox="0 0 200 250" aria-hidden="true"></svg></div>
+    <p class="day-big" id="r-day"></p>
+    <p class="grow-msg" id="r-grow"></p>
+  </div>
+
+  <div class="card">
+    <div class="sec-label">Today</div>
+    <div class="sec-title" id="r-date"></div>
+    <p class="qa-q" id="r-q"></p>
+    <p class="qa-a" id="r-a"></p>
+  </div>
+
+  <div id="r-reflect"></div>
+  <div id="r-bloom"></div>
+
+  <div class="session-card">
+    <div class="session-eyebrow">KoKoRoBeing</div>
+    <div class="session-title">ひとことの奥にある気持ちを、一緒に</div>
+    <p class="session-lead">毎日のひとことには、ふだんは流してしまう気持ちが、ちいさく顔を出しています。セッションでは、あなたの声をじっくり聴きながら、その奥にある願いを一緒にほどいていきます。</p>
+    <a class="btn session-btn" id="line-btn" target="_blank" rel="noopener">LINEで友だち追加する</a>
+    <p class="session-contact">セッションのご案内は <b>@KoKoRoBeing</b> まで</p>
+  </div>
+
+  <div class="card">
+    <p class="share-title">このゲームをシェアする</p>
+    <div class="share-grid">
+      <button class="share-btn share-x" onclick="shareTo('x')">X</button>
+      <button class="share-btn share-line" onclick="shareTo('line')">LINE</button>
+      <button class="share-btn share-threads" onclick="shareTo('threads')">Threads</button>
+      <button class="share-btn share-copy" onclick="copyShare()">コピー</button>
+    </div>
+    <p class="share-toast" id="share-toast"></p>
+  </div>
+
+  <div class="card"><p class="share-title">ほかの潜在意識ゲーム</p><div class="more-games"></div></div>
+
+  <p class="note">※このワークは、自分の気持ちをふり返るためのセルフワークです。占いや心理検査・診断ではありません。答えに正解はなく、植物の育ち方もあなたを評価するものではありません。つらさが続くときは、専門家にも相談してください。</p>
+
+  <div class="btn-row">
+    <button class="btn btn-ghost" onclick="showJournal()">カレンダーと記録</button>
+    <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+  </div>
+</div>
+
+<!-- REFLECT (from journal) -->
+<div class="screen" id="screen-reflect">
+  <div id="reflect-body"></div>
+  <button class="btn btn-ghost" onclick="showJournal()">記録に戻る</button>
+</div>
+
+<!-- JOURNAL -->
+<div class="screen" id="screen-journal">
+  <div class="card fade-in">
+    <p class="list-title">カレンダー</p>
+    <p class="list-sub">この端末の中だけに保存されています。水やりした日をタップすると、その日の答えが読めます。</p>
+    <div class="stats" id="stats"></div>
+    <div class="cal-head">
+      <button type="button" onclick="calMove(-1)" aria-label="前の月">‹</button>
+      <b id="cal-title"></b>
+      <button type="button" onclick="calMove(1)" aria-label="次の月">›</button>
+    </div>
+    <div class="cal" id="cal"></div>
+    <div class="cal-detail" id="cal-detail"></div>
+  </div>
+  <div class="card">
+    <p class="list-title">すべての答え</p>
+    <p class="list-sub">育てた植物ごとに並んでいます。</p>
+    <div id="all-answers"></div>
+  </div>
+  <button class="btn" onclick="goHome()">はじめに戻る</button>
+  <button class="btn btn-ghost" onclick="clearJournal()">記録を消す</button>
+</div>
+
+<script>
+const LINE_URL = 'https://lin.ee/v6xlqGl';
+const SHARE_URL = 'https://sakurajpau.github.io/thought-dump-game/plant.html';
+const STORE = 'kokoro-plant-v1';
+const DAYS = 30;
+
+const QUESTIONS = [
+  '今日のからだは、どんな感じ？',
+  '今日、うれしかったことは？',
+  '今日、がまんしたことは？',
+  'いま、ほしいものは？',
+  '今日、ほっとした瞬間は？',
+  'いまの気分を、天気にたとえると？',
+  '今日の自分に、ひとことかけるとしたら？',
+  '最近、ちゃんと眠れている？',
+  '今日、だれかに言えなかったことは？',
+  'いま食べたいものは？',
+  '今日、「いやだな」と感じたことは？',
+  'いま、心にひっかかっていることは？',
+  '今日の自分を、ひとつほめるとしたら？',
+  'この2週間で、少し変わったことは？',
+  '今日、いちばん時間を使ったことは？',
+  'いま、だれに会いたい？',
+  '今日、「ありがとう」と思ったことは？',
+  'いま、手放したいものは？',
+  '今日、自分のためにしたことは？',
+  '今日のことで、ほんとうはどうしたかった？',
+  'この3週間で、気づいたことは？',
+  'いま、からだのどこが疲れている？',
+  '今日、心が動いた景色や音は？',
+  '「〜しなきゃ」をひとつやめるとしたら？',
+  '今日、笑ったのはどんなとき？',
+  'いまの自分に、もう足りているものは？',
+  'これから、大事にしたいことは？',
+  '最近の自分の、いいところは？',
+  '明日の自分に、なにを渡したい？',
+  '30日前の自分に、声をかけるとしたら？'
+];
+const MILESTONES = {
+  7:  { title: '1週間のふり返り', lead: '7つの答えが集まりました。上から順に、ゆっくり読んでみましょう。', q: '並べて読んでみて、何度も出てくることばや、気になる答えはありますか？' },
+  14: { title: '2週間のふり返り', lead: '14の答えが集まりました。最初のころの答えから、読みかえしてみましょう。', q: '最初の週と、この週とで、答えの調子は変わってきましたか？' },
+  21: { title: '3週間のふり返り', lead: '21の答えが集まりました。ここまで、自分の声をちゃんと聴いてきましたね。', q: 'この3週間で、あなたを支えてくれたもの・人・ことは何でしたか？' },
+  30: { title: '30日のふり返り', lead: '30の答えがそろいました。これは、あなたが自分に耳をすませてきた記録です。', q: '30の答えをながめて、いまの自分にどんなことばをかけたいですか？' }
+};
+const FLOWER = ['#E99AAE', '#F2C45A', '#B79BD9', '#F29A7A', '#8FB8E0', '#F4F0E6'];
+
+/* STORAGE */
+function load() {
+  try {
+    const d = JSON.parse(localStorage.getItem(STORE));
+    if (d && Array.isArray(d.cycles)) return d;
+  } catch (e) {}
+  return { cycles: [] };
+}
+function save(data) {
+  try { localStorage.setItem(STORE, JSON.stringify(data)); return true; } catch (e) { return false; }
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function reduced() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+
+/* DATES（端末のローカル日付） */
+function dstr(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+function today() { return dstr(new Date()); }
+function parseD(s) { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); }
+function daysBetween(a, b) { return Math.round((parseD(b) - parseD(a)) / 86400000); }
+function fmtD(s) { const d = parseD(s); return `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`; }
+function fmtJa(s) { const d = parseD(s); return `${d.getMonth() + 1}月${d.getDate()}日（${'日月火水木金土'[d.getDay()]}）`; }
+
+function current(data) {
+  if (!data.cycles.length) data.cycles.push({ start: Date.now(), answers: [] });
+  return data.cycles[data.cycles.length - 1];
+}
+function allAnswers(data) {
+  const out = [];
+  data.cycles.forEach((c, ci) => c.answers.forEach(a => out.push(Object.assign({ ci }, a))));
+  return out;
+}
+function todayAnswer(data) {
+  const t = today();
+  return allAnswers(data).find(a => a.d === t) || null;
+}
+function lastAnswer(data) {
+  const all = allAnswers(data);
+  return all.length ? all.reduce((m, a) => (a.t > m.t ? a : m)) : null;
+}
+
+/* PLANT SVG（0〜30段階） */
+function stemH(n) {
+  if (n <= 0) return 0;
+  if (n <= 5) return [0, 10, 18, 26, 32, 38][n];
+  return 38 + (n - 5) * 4.6;
+}
+function leafPath(len, wid) {
+  return `M0 0 Q${(len * 0.45).toFixed(1)} ${(-wid).toFixed(1)} ${len.toFixed(1)} 0 Q${(len * 0.5).toFixed(1)} ${(wid * 0.75).toFixed(1)} 0 0Z`;
+}
+function plantSVG(n, ci) {
+  n = Math.max(0, Math.min(DAYS, n));
+  const petal = FLOWER[(ci || 0) % FLOWER.length];
+  const H = stemH(n);
+  const sway = H / 150;
+  const pt = h => [100 + 5 * Math.sin((h / Math.max(H, 1)) * Math.PI * 1.3) * sway, 190 - h];
+  let s = '';
+  // pot back + soil
+  s += '<ellipse cx="100" cy="246" rx="52" ry="5" fill="#000" opacity="0.06"/>';
+  s += '<path d="M64 198 L136 198 L127 244 Q100 249 73 244 Z" fill="#C99A78"/>';
+  s += '<path d="M64 198 L136 198 L134 208 Q100 212 66 208 Z" fill="#000" opacity="0.06"/>';
+  s += '<rect x="56" y="184" width="88" height="16" rx="6" fill="#D6A985"/>';
+  s += '<ellipse cx="100" cy="187" rx="40" ry="5" fill="#6E5443"/>';
+  if (n === 0) {
+    s += '<path d="M88 187 Q100 178 112 187 Z" fill="#7C604D"/>';
+    s += '<ellipse cx="100" cy="183.5" rx="4" ry="2.6" fill="#B08455" transform="rotate(-15 100 183.5)"/>';
+    return s;
+  }
+  // stem
+  const steps = 14;
+  let d = '';
+  for (let i = 0; i <= steps; i++) {
+    const [x, y] = pt(H * i / steps);
+    d += (i ? ' L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+  }
+  const sw = (2 + n * 0.07).toFixed(2);
+  s += `<path d="${d}" fill="none" stroke="#5E8B4E" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const [tx, ty] = pt(H);
+  if (n <= 2) {
+    // 芽：閉じた双葉の小さな頭
+    const k = n === 1 ? 0.7 : 1;
+    s += `<ellipse cx="${(tx + 2).toFixed(1)}" cy="${(ty - 1).toFixed(1)}" rx="${(5 * k).toFixed(1)}" ry="${(3 * k).toFixed(1)}" fill="#9CCB7C" transform="rotate(-30 ${tx} ${ty})"/>`;
+    return s;
+  }
+  // 双葉
+  const cs = Math.min(1, 0.55 + (n - 3) * 0.2);
+  const ch = Math.min(H, 36);
+  const [cx, cy] = pt(ch);
+  [1, -1].forEach(side => {
+    s += `<path d="${leafPath(17, 8)}" fill="#9CCB7C" transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)}) scale(${(side * cs).toFixed(2)} ${cs.toFixed(2)}) rotate(-18)"/>`;
+  });
+  // 本葉：stage 6, 8, ... 26 に1枚ずつ。出たときの高さにとどまって、少しずつ大きくなる
+  for (let k = 0; k <= 10; k++) {
+    const appear = 6 + 2 * k;
+    if (n < appear) break;
+    const size = Math.min(1, (n - appear + 1) / 3);
+    const h = stemH(appear) - 4;
+    const [lx, ly] = pt(h);
+    const side = k % 2 ? -1 : 1;
+    const len = 30 - k * 1.3;
+    const col = k % 3 === 0 ? '#6E9E58' : k % 3 === 1 ? '#78A862' : '#699A54';
+    s += `<g transform="translate(${lx.toFixed(1)} ${ly.toFixed(1)}) scale(${(side * size).toFixed(2)} ${size.toFixed(2)}) rotate(-28)">` +
+      `<path d="${leafPath(len, len * 0.42)}" fill="${col}"/>` +
+      `<path d="M2 0 L${(len * 0.8).toFixed(1)} -1" stroke="#4F7A41" stroke-width="0.8" fill="none" opacity="0.6"/></g>`;
+  }
+  // つぼみ・花
+  if (n >= 23) {
+    const fx = tx, fy = ty - 3;
+    if (n <= 26) {
+      const b = [0.5, 0.65, 0.8, 0.95][n - 23];
+      s += `<g transform="translate(${fx.toFixed(1)} ${fy.toFixed(1)}) scale(${(b * 1.4).toFixed(2)})">`;
+      s += '<ellipse cx="0" cy="-9" rx="6.5" ry="10" fill="#7FAF62"/>';
+      if (n >= 25) s += `<path d="M-3.5 -15 Q0 -${n === 26 ? 23 : 20} 3.5 -15 Q0 -12 -3.5 -15Z" fill="${petal}"/>`;
+      s += '<path d="M-6.5 -6 Q-8 -14 0 -19 M6.5 -6 Q8 -14 0 -19" stroke="#5E8B4E" stroke-width="1.2" fill="none"/></g>';
+    } else {
+      const p = n === 30 ? 1 : [0.45, 0.62, 0.8][n - 27];
+      const cnt = 6;
+      s += `<g transform="translate(${fx.toFixed(1)} ${(fy - 16 * p).toFixed(1)}) scale(1.35)">`;
+      for (let i = 0; i < cnt; i++) {
+        const a = i * 360 / cnt - 90;
+        s += `<ellipse cx="0" cy="${(-13 * p).toFixed(1)}" rx="${(8.5 * p).toFixed(1)}" ry="${(14 * p).toFixed(1)}" fill="${petal}" opacity="${n === 30 ? 0.95 : 0.88}" transform="rotate(${a + 90})"/>`;
+      }
+      for (let i = 0; i < cnt; i++) {
+        s += `<ellipse cx="0" cy="${(-9 * p).toFixed(1)}" rx="${(3 * p).toFixed(1)}" ry="${(7 * p).toFixed(1)}" fill="#fff" opacity="0.28" transform="rotate(${i * 60 + 30})"/>`;
+      }
+      s += `<circle r="${(7 * p).toFixed(1)}" fill="#F5D98B"/><circle r="${(3.2 * p).toFixed(1)}" fill="#E0B562"/></g>`;
+      if (n === 30) {
+        [[52, 40], [150, 52], [140, 18], [60, 86]].forEach(([x, y], i) => {
+          s += `<path d="M${x} ${y - 5} L${x + 1.3} ${y - 1.3} L${x + 5} ${y} L${x + 1.3} ${y + 1.3} L${x} ${y + 5} L${x - 1.3} ${y + 1.3} L${x - 5} ${y} L${x - 1.3} ${y - 1.3}Z" fill="#E7C46F" opacity="${0.5 + i * 0.1}"/>`;
+        });
+      }
+    }
+  }
+  return s;
+}
+function dropsSVG() {
+  return '<g class="drops">' + [[84, 60], [104, 48], [118, 66], [94, 74]].map(([x, y]) =>
+    `<path class="d" d="M${x} ${y} q-4 7 0 9 q4 -2 0 -9z"/>`).join('') + '</g>';
+}
+
+function growthMsg(n) {
+  if (n === 1) return '種から、小さな芽が動きだしました。';
+  if (n === 2) return '芽が、そっと土から顔を出しました。';
+  if (n === 3) return '双葉が、ひらきました。';
+  if (n <= 5) return '双葉が、少しずつ大きくなっています。';
+  if (n <= 22) return n % 2 === 0 ? '新しい葉が、1枚ふえました。' : '茎がまた少し、空のほうへのびました。';
+  if (n <= 24) return '茎の先に、ちいさなつぼみがつきました。';
+  if (n <= 26) return 'つぼみがふくらんで、花の色がのぞいています。';
+  if (n <= 29) return '花びらが、ゆっくりひらきはじめました。';
+  return '30日目。あなたの植物に、花がさきました。';
+}
+
+/* HOME */
+function renderHome() {
+  const data = load();
+  const cyc = data.cycles.length ? data.cycles[data.cycles.length - 1] : null;
+  const ci = Math.max(0, data.cycles.length - 1);
+  const n = cyc ? cyc.answers.length : 0;
+  const done = n >= DAYS;
+  const ta = todayAnswer(data);
+  document.getElementById('home-plant').innerHTML = plantSVG(n, ci);
+  document.getElementById('home-day').innerHTML = data.cycles.length > 1 || done
+    ? `${ci + 1}周目　<b>${n}</b> / ${DAYS}` : `<b>${n}</b> / ${DAYS}`;
+  const st = document.getElementById('home-status');
+  const btn = document.getElementById('home-main');
+  if (done) {
+    st.textContent = ta ? '今日、花がさきました。新しい種は、明日からまけます。' : '花がさきました。新しい種から、2周目を始められます。';
+    btn.textContent = ta ? '今日のページを見る' : '新しい種をまく';
+    btn.onclick = ta ? () => openAnswer(ta.ci, ta.day - 1) : newSeed;
+  } else if (ta) {
+    st.textContent = '今日の水やりは、もうおわりました。また明日。';
+    btn.textContent = '今日のページを見る';
+    btn.onclick = () => openAnswer(ta.ci, ta.day - 1);
+  } else {
+    st.textContent = n === 0 ? '種をまいたところです。最初の水やりをしてみましょう。' : `今日は ${n + 1} 日目の水やりです。`;
+    btn.textContent = '今日の水やりをする';
+    btn.onclick = goWater;
+  }
+  const rest = document.getElementById('rest-note');
+  const la = lastAnswer(data);
+  const gap = la && !ta ? daysBetween(la.d, today()) : 0;
+  rest.hidden = !(gap >= 2 && !done);
+  if (!rest.hidden) rest.textContent = `${gap}日ぶりですね。おかえりなさい。休んでも大丈夫。植物は枯れずに、ちゃんと待っていました。`;
+  document.getElementById('days-grid').innerHTML = Array.from({ length: DAYS }, (_, i) =>
+    `<i class="${i < n ? 'on' : ''}${MILESTONES[i + 1] ? ' mile' : ''}"></i>`).join('');
+}
+function goHome() { renderHome(); showScreen('screen-intro'); }
+function newSeed() {
+  const data = load();
+  if (todayAnswer(data)) return;
+  data.cycles.push({ start: Date.now(), answers: [] });
+  save(data);
+  goHome();
+}
+
+/* WATER */
+function goWater() {
+  const data = load();
+  const ta = todayAnswer(data);
+  if (ta) { openAnswer(ta.ci, ta.day - 1); return; }
+  const cyc = current(data);
+  if (cyc.answers.length >= DAYS) { goHome(); return; }
+  const n = cyc.answers.length;
+  const ci = data.cycles.length - 1;
+  document.getElementById('water-plant').innerHTML = plantSVG(n, ci);
+  document.getElementById('q-day').textContent = `Day ${n + 1} / ${DAYS}　・　${fmtJa(today())}`;
+  document.getElementById('q-text').textContent = QUESTIONS[n];
+  const a = document.getElementById('answer');
+  a.value = '';
+  updateCount();
+  showScreen('screen-water');
+}
+function updateCount() {
+  const a = document.getElementById('answer');
+  document.getElementById('count').textContent = `${a.value.length} / 140`;
+  document.getElementById('water-btn').disabled = !a.value.trim();
+}
+document.addEventListener('input', e => { if (e.target.id === 'answer') updateCount(); });
+function water() {
+  const text = document.getElementById('answer').value.trim();
+  if (!text) return;
+  const data = load();
+  if (todayAnswer(data)) { goHome(); return; }
+  const cyc = current(data);
+  if (cyc.answers.length >= DAYS) { goHome(); return; }
+  const n = cyc.answers.length;
+  cyc.answers.push({ d: today(), day: n + 1, q: QUESTIONS[n], a: text, t: Date.now() });
+  if (n + 1 === DAYS) cyc.bloom = today();
+  save(data);
+  openAnswer(data.cycles.length - 1, n, true);
+}
+
+/* RESULT */
+function reflectHTML(cyc, day) {
+  const m = MILESTONES[day];
+  if (!m) return '';
+  return `<div class="card msg-card">
+    <div class="sec-label">Look back · Day ${day}</div>
+    <div class="sec-title">${m.title}</div>
+    <p style="font-size:14px;margin-bottom:10px">${m.lead}</p>
+    <ul class="reflect-list">${cyc.answers.slice(0, day).map(a =>
+      `<li><span class="d">Day ${a.day}　${fmtD(a.d)}</span><div class="q">${esc(a.q)}</div><div class="a">${esc(a.a)}</div></li>`).join('')}</ul>
+    <p class="question">${m.q}</p>
+  </div>`;
+}
+function openAnswer(ci, idx, animate) {
+  const data = load();
+  const cyc = data.cycles[ci];
+  if (!cyc || !cyc.answers[idx]) { goHome(); return; }
+  const a = cyc.answers[idx];
+  const n = a.day;
+  const svg = document.getElementById('result-plant');
+  document.getElementById('r-day').innerHTML = `${data.cycles.length > 1 ? (ci + 1) + '周目　' : ''}Day <b>${n}</b> / ${DAYS}`;
+  document.getElementById('r-grow').textContent = animate ? '水やりをしました。' + growthMsg(n) : growthMsg(n);
+  document.getElementById('r-date').textContent = fmtJa(a.d) + 'の問い';
+  document.getElementById('r-q').textContent = a.q;
+  document.getElementById('r-a').textContent = a.a;
+  document.getElementById('r-reflect').innerHTML = reflectHTML(cyc, n);
+  const isLatest = ci === data.cycles.length - 1 && n === DAYS;
+  document.getElementById('r-bloom').innerHTML = n === DAYS ? `<div class="card bloom-card">
+      <div class="sec-label">Bloom</div>
+      <p class="message">30日間、自分の声に水をあげつづけてきましたね。毎日じゃなくても、休みながらでも、ここまで来たのはあなた自身です。この花は、あなたが自分を大切にしてきた時間の形です。</p>
+      ${isLatest ? (todayAnswer(data) && todayAnswer(data).d === a.d && a.d === today()
+        ? '<p class="hint" style="margin:0">新しい種は、明日からまけます。2周目も、ゆっくりどうぞ。</p>'
+        : '<button class="btn" onclick="newSeed()">新しい種から2周目を始める</button>') : ''}
+    </div>` : '';
+  document.getElementById('share-toast').textContent = '';
+  state.day = n;
+  showScreen('screen-result');
+  if (animate && !reduced()) {
+    svg.classList.remove('grow');
+    svg.innerHTML = plantSVG(n - 1, ci) + dropsSVG();
+    setTimeout(() => {
+      svg.innerHTML = plantSVG(n, ci);
+      void svg.getBoundingClientRect();
+      svg.classList.add('grow');
+    }, 1100);
+  } else {
+    svg.classList.remove('grow');
+    svg.innerHTML = plantSVG(n, ci);
+  }
+}
+const state = { day: 0, calY: 0, calM: 0, calSel: '' };
+
+/* REFLECT（記録から） */
+function openReflect(ci, day) {
+  const cyc = load().cycles[ci];
+  if (!cyc) return;
+  document.getElementById('reflect-body').innerHTML = reflectHTML(cyc, day);
+  showScreen('screen-reflect');
+}
+
+/* JOURNAL */
+function showJournal() {
+  const now = new Date();
+  state.calY = now.getFullYear(); state.calM = now.getMonth(); state.calSel = '';
+  renderJournal();
+  showScreen('screen-journal');
+}
+function calMove(dir) {
+  state.calM += dir;
+  if (state.calM < 0) { state.calM = 11; state.calY--; }
+  if (state.calM > 11) { state.calM = 0; state.calY++; }
+  state.calSel = '';
+  renderCal();
+}
+function calPick(d) { state.calSel = state.calSel === d ? '' : d; renderCal(); }
+function renderCal() {
+  const data = load();
+  const map = {};
+  allAnswers(data).forEach(a => { map[a.d] = a; });
+  const y = state.calY, m = state.calM;
+  document.getElementById('cal-title').textContent = `${y}.${m + 1}`;
+  const first = new Date(y, m, 1).getDay();
+  const last = new Date(y, m + 1, 0).getDate();
+  const td = today();
+  let html = '日月火水木金土'.split('').map(w => `<span class="wd">${w}</span>`).join('');
+  for (let i = 0; i < first; i++) html += '<span class="blank"></span>';
+  for (let d = 1; d <= last; d++) {
+    const ds = dstr(new Date(y, m, d));
+    const has = !!map[ds];
+    const cls = [has ? 'has' : '', ds === td ? 'today' : '', ds === state.calSel ? 'sel' : ''].join(' ').trim();
+    html += has
+      ? `<button type="button" class="${cls}" onclick="calPick('${ds}')" aria-label="${m + 1}月${d}日 水やりした日">${d}</button>`
+      : `<button type="button" class="${cls}" disabled aria-label="${m + 1}月${d}日">${d}</button>`;
+  }
+  document.getElementById('cal').innerHTML = html;
+  const det = document.getElementById('cal-detail');
+  const a = map[state.calSel];
+  const cnt = Object.keys(map).filter(k => k.startsWith(`${y}-${String(m + 1).padStart(2, '0')}`)).length;
+  det.innerHTML = a
+    ? `<span class="entry-day">${data.cycles.length > 1 ? (a.ci + 1) + '周目 ' : ''}Day ${a.day}</span>　${fmtJa(a.d)}<div class="entry-q">${esc(a.q)}</div><p class="qa-a">${esc(a.a)}</p>`
+    : (cnt ? `この月は ${cnt} 回、水やりをしました。` : 'この月の水やりは、まだありません。');
+}
+function renderJournal() {
+  const data = load();
+  const all = allAnswers(data);
+  const blooms = data.cycles.filter(c => c.answers.length >= DAYS).length;
+  document.getElementById('stats').innerHTML =
+    `<div class="stat"><b>${all.length}</b><span>水やりした日</span></div>` +
+    `<div class="stat"><b>${blooms}</b><span>さいた花</span></div>` +
+    `<div class="stat"><b>${data.cycles.length ? data.cycles[data.cycles.length - 1].answers.length : 0}</b><span>いまの日数</span></div>`;
+  renderCal();
+  const box = document.getElementById('all-answers');
+  if (!all.length) { box.innerHTML = '<p class="empty">まだ答えはありません。<br>最初の水やりをしてみましょう。</p>'; return; }
+  box.innerHTML = data.cycles.map((c, ci) => ({ c, ci })).filter(o => o.c.answers.length).reverse().map(({ c, ci }, k) => {
+    const n = c.answers.length;
+    const miles = Object.keys(MILESTONES).map(Number).filter(d => d <= n);
+    return `<details class="cycle"${k === 0 ? ' open' : ''}>
+      <summary><svg viewBox="0 0 200 250" aria-hidden="true">${plantSVG(n, ci)}</svg>
+        <span>${ci + 1}周目の植物<small>${fmtD(c.answers[0].d)} 〜 ・ ${n} / ${DAYS}${n >= DAYS ? ' ・ 花がさきました' : ''}</small></span></summary>
+      ${miles.length ? `<div class="mile-row">${miles.map(d => `<button type="button" onclick="openReflect(${ci}, ${d})">${d}日目のふり返り</button>`).join('')}</div>` : ''}
+      ${c.answers.slice().reverse().map((a, j) => `<div class="entry">
+        <div class="entry-head"><span class="entry-date">${fmtD(a.d)}</span><span class="entry-day">Day ${a.day}</span>
+        <a href="#" style="margin-left:auto;font-size:12px;color:var(--accent)" onclick="openAnswer(${ci}, ${a.day - 1});return false;">開く</a></div>
+        <div class="entry-q">${esc(a.q)}</div><div class="entry-a">${esc(a.a)}</div></div>`).join('')}
+    </details>`;
+  }).join('');
+}
+function clearJournal() {
+  if (!load().cycles.length) return;
+  if (!confirm('これまでの水やりの記録と答えを、すべて消しますか？　植物も種にもどります。')) return;
+  save({ cycles: [] });
+  showJournal();
+}
+
+/* SHARE */
+function shareText() {
+  const n = state.day;
+  return n
+    ? `こころの植物に水やりをしました🌱 今日で${n}日目。\n1日ひとこと、30日で花をさかせる「KoKoRo こころの植物を育てる」\n#KoKoRoこころの植物 #KoKoRoBeing`
+    : '1日ひとこと、30日で花をさかせる「KoKoRo こころの植物を育てる」🌱\n#KoKoRoこころの植物 #KoKoRoBeing';
+}
+function shareTo(service) {
+  const text = encodeURIComponent(shareText());
+  const url = encodeURIComponent(SHARE_URL);
+  const links = {
+    x: `https://twitter.com/intent/tweet?text=${text}&url=${url}`,
+    line: `https://social-plugins.line.me/lineit/share?url=${url}&text=${text}`,
+    threads: `https://www.threads.net/intent/post?text=${text}%0A${url}`
+  };
+  window.open(links[service], '_blank', 'noopener');
+}
+function copyShare() {
+  const s = shareText() + '\n' + SHARE_URL;
+  const done = () => { document.getElementById('share-toast').textContent = 'コピーしました'; };
+  if (navigator.clipboard) navigator.clipboard.writeText(s).then(done, () => {});
+  else {
+    const t = document.createElement('textarea'); t.value = s; document.body.appendChild(t);
+    t.select(); document.execCommand('copy'); t.remove(); done();
+  }
+}
+
+(function init() {
+  const lb = document.getElementById('line-btn');
+  if (LINE_URL) lb.href = LINE_URL; else lb.style.display = 'none';
+  renderHome();
+})();
+</script>
+<script src="games.js"></script>
+</body>
+</html>

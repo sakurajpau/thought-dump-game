@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KoKoRo 口ぐせの書きかえ</title>
+<meta name="description" content="つい言ってしまう、心の中でくり返してしまう口ぐせ。その口ぐせが守ってくれていたものに気づいて、新しいことばに書きかえるセルフワークです。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KoKoRo 口ぐせの書きかえ｜いつものことばを、やさしく見直す">
+<meta property="og:description" content="つい言ってしまう、心の中でくり返してしまう口ぐせ。その口ぐせが守ってくれていたものに気づいて、新しいことばに書きかえるセルフワークです。">
+<meta property="og:url" content="https://sakurajpau.github.io/thought-dump-game/kuchiguse.html">
+<meta property="og:image" content="https://sakurajpau.github.io/thought-dump-game/ogp-kokoro.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sakurajpau.github.io/thought-dump-game/kuchiguse.html">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --bg: #F5EEEF;
+    --surface: #FFFFFF;
+    --ink: #2C2628;
+    --ink-soft: #6B6264;
+    --dim: #958B8D;
+    --line: #E8DDDF;
+    --accent: #9A5E6A;
+    --accent-bg: #F4E7E9;
+    --deep: #64394A;
+    --soft: #FAF5F6;
+    --radius: 16px;
+  }
+
+  body {
+    font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+    background: linear-gradient(180deg, #F5E9EC 0%, #F3EFEB 100%) fixed;
+    background-color: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 16px 60px;
+    line-height: 1.7;
+  }
+
+  button { font-family: inherit; color: inherit; cursor: pointer; }
+
+  header { text-align: center; margin-bottom: 28px; }
+  .eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; letter-spacing: 0.15em; color: var(--ink-soft);
+    text-transform: uppercase; margin-bottom: 10px;
+  }
+  h1 { font-size: 28px; font-weight: 300; letter-spacing: -0.01em; line-height: 1.3; }
+  h1 span { font-weight: 500; }
+  .subtitle { margin-top: 8px; font-size: 13px; color: var(--ink-soft); font-weight: 300; }
+
+  .screen { display: none; width: 100%; max-width: 480px; }
+  .screen.active { display: block; }
+
+  .card {
+    background: var(--surface); border-radius: var(--radius);
+    padding: 28px 24px; margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+
+  .rule-list { display: flex; flex-direction: column; gap: 12px; margin: 4px 0 26px; }
+  .rule-item { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.7; }
+  .rule-num {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--accent-bg); color: var(--accent);
+    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+  }
+
+  .btn {
+    display: block; width: 100%; padding: 15px;
+    background: var(--accent); color: white; border: none; border-radius: 12px;
+    font-size: 15px; font-weight: 500; letter-spacing: 0.05em; text-align: center; text-decoration: none;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .btn:active { transform: scale(0.98); opacity: 0.9; }
+  .btn:disabled { opacity: 0.4; cursor: default; }
+  .btn-ghost {
+    background: transparent; color: var(--ink-soft);
+    font-size: 13px; padding: 11px; margin-top: 8px; border: 1px solid #DED2D4;
+  }
+  .btn-row { display: flex; gap: 8px; }
+  .btn-row .btn { margin-top: 8px; }
+
+  .last { margin-top: 14px; font-size: 12px; color: var(--ink-soft); text-align: center; }
+  .last a { color: var(--accent); }
+
+  .intro-icon { width: 64px; height: 64px; margin: 0 auto 18px; color: var(--accent); display: block; }
+
+  /* BREATH */
+  .breath-wrap { text-align: center; padding: 36px 24px 30px; }
+  .breath-circle {
+    width: 150px; height: 150px; margin: 6px auto 26px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, var(--accent-bg) 70%);
+    border: 2px solid var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent); font-size: 15px;
+    transform: scale(0.7);
+    transition: transform 4s ease-in-out;
+  }
+  .breath-circle.in { transform: scale(1.05); }
+  .breath-count { font-family: 'DM Sans', sans-serif; font-size: 12px; letter-spacing: 0.15em; color: var(--dim); margin-bottom: 8px; }
+  .breath-text { font-size: 14px; color: var(--ink-soft); min-height: 48px; }
+
+  /* STEPS */
+  .steps { display: flex; gap: 6px; justify-content: center; margin-bottom: 16px; }
+  .steps i { width: 26px; height: 4px; border-radius: 2px; background: #E2D3D6; }
+  .steps i.on { background: var(--accent); }
+  .step-no { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; color: var(--accent); text-transform: uppercase; margin-bottom: 4px; }
+  .label { font-size: 16px; font-weight: 500; margin-bottom: 4px; }
+  .sub-label { font-size: 14px; font-weight: 500; margin: 20px 0 4px; }
+  .hint { font-size: 12px; color: var(--ink-soft); margin-bottom: 14px; }
+  textarea, input[type=text] {
+    width: 100%; border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 14px; font-size: 16px; font-family: inherit; background: #FCFAFA;
+    resize: vertical; outline: none; line-height: 1.7;
+  }
+  textarea:focus, input[type=text]:focus { border-color: var(--accent); background: white; }
+
+  .habit-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .habit {
+    border: 1px solid var(--line); background: white; border-radius: 999px;
+    padding: 9px 14px; font-size: 14px; color: var(--ink);
+    min-height: 42px;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .habit.on { background: var(--accent-bg); border-color: var(--accent); color: var(--deep); font-weight: 500; }
+  .add-row { display: flex; gap: 8px; margin-bottom: 6px; }
+  .add-row input { flex: 1; min-width: 0; }
+  .add-row button {
+    flex-shrink: 0; border: 1px solid var(--accent); background: white; color: var(--accent);
+    border-radius: 12px; padding: 0 16px; font-size: 14px;
+  }
+  .pick-count { text-align: center; font-size: 12px; color: var(--accent); margin: 6px 0 14px; min-height: 18px; }
+
+  .freq-row { border-top: 1px solid var(--line); padding: 14px 0; }
+  .freq-row:first-child { border-top: none; padding-top: 4px; }
+  .freq-word { font-family: 'Noto Serif JP', serif; font-size: 17px; margin-bottom: 8px; }
+  .freq-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .freq-opts button {
+    border: 1px solid var(--line); background: white; border-radius: 10px;
+    padding: 10px 2px; font-size: 13px; color: var(--ink-soft); min-height: 44px;
+  }
+  .freq-opts button.on { background: var(--accent); border-color: var(--accent); color: white; }
+  .freq-opts button i { display: block; font-style: normal; font-size: 10px; letter-spacing: 2px; opacity: 0.8; }
+
+  .target {
+    text-align: center; background: var(--soft); border-radius: 12px; padding: 16px 12px; margin: 4px 0 6px;
+  }
+  .target small { display: block; font-size: 11px; color: var(--ink-soft); }
+  .target b { font-family: 'Noto Serif JP', serif; font-weight: 500; font-size: 22px; color: var(--deep); }
+  .switch { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 8px 0 4px; font-size: 12px; color: var(--ink-soft); align-items: center; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
+  .chips button, .switch button {
+    font-size: 13px; padding: 7px 13px; border-radius: 999px; min-height: 36px;
+    border: 1px solid var(--line); background: white; color: var(--ink-soft);
+  }
+  .chips button.on, .switch button.on { background: var(--accent-bg); border-color: var(--accent); color: var(--deep); }
+  .guard-hint { font-size: 13px; line-height: 1.9; background: var(--soft); border-radius: 10px; padding: 10px 12px; margin: 8px 0 10px; }
+
+  .alt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 14px; }
+  .alt-grid button {
+    border: 1px solid var(--line); background: white; border-radius: 12px; padding: 12px 8px;
+    font-family: 'Noto Serif JP', serif; font-size: 15px; color: var(--ink); min-height: 48px;
+  }
+  .alt-grid button.on { background: var(--accent-bg); border-color: var(--accent); color: var(--deep); }
+  .preview { text-align: center; font-size: 14px; color: var(--ink-soft); margin: 14px 0 18px; min-height: 24px; }
+  .preview b { color: var(--accent); font-weight: 500; }
+
+  /* RESULT */
+  .word-card {
+    position: relative; overflow: hidden; color: white;
+    background: linear-gradient(160deg, #64394A 0%, #9A5E6A 55%, #C9A1A8 100%);
+    border-radius: 18px; padding: 30px 24px 26px; margin-bottom: 16px; text-align: center;
+    box-shadow: 0 6px 24px rgba(100,57,74,0.25);
+    animation: rise 0.9s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .word-card::before {
+    content: ''; position: absolute; inset: 10px; border: 1px solid rgba(255,255,255,0.25); border-radius: 12px; pointer-events: none;
+  }
+  .wc-date { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.18em; opacity: 0.8; margin-bottom: 14px; position: relative; }
+  .wc-lab { font-size: 11px; letter-spacing: 0.1em; opacity: 0.8; position: relative; }
+  .wc-old { font-family: 'Noto Serif JP', serif; font-size: 20px; position: relative; opacity: 0.85; text-decoration: line-through; text-decoration-thickness: 1px; margin-bottom: 4px; word-break: break-word; }
+  .wc-arrow { position: relative; font-size: 20px; opacity: 0.8; margin: 2px 0 6px; }
+  .wc-new { font-family: 'Noto Serif JP', serif; font-size: 28px; font-weight: 500; letter-spacing: 0.06em; line-height: 1.5; position: relative; word-break: break-word; }
+  .wc-meta { position: relative; margin-top: 16px; font-size: 12px; line-height: 1.9; opacity: 0.92; border-top: 1px solid rgba(255,255,255,0.25); padding-top: 12px; text-align: left; white-space: pre-wrap; word-break: break-word; }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+  .msg-card { border-top: 3px solid var(--accent); }
+  .sec-label {
+    font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .sec-title { font-size: 13px; color: var(--ink-soft); margin-bottom: 10px; }
+  .message { font-family: 'Noto Serif JP', serif; font-size: 15px; line-height: 2; }
+  .tips { list-style: none; font-size: 14px; line-height: 1.9; }
+  .tips li { padding-left: 1.2em; position: relative; margin-bottom: 6px; }
+  .tips li::before { content: '・'; position: absolute; left: 0; color: var(--accent); }
+
+  /* TRACKER */
+  .tracker { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 6px; }
+  .tracker button {
+    border: 1px solid var(--line); background: white; border-radius: 10px;
+    padding: 6px 0 5px; font-size: 10px; color: var(--ink-soft); min-height: 52px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  }
+  .tracker button b { font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 12px; color: var(--ink); }
+  .tracker button .dot {
+    width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid #D9C6CA;
+    display: flex; align-items: center; justify-content: center; font-size: 10px; color: white;
+  }
+  .tracker button.on { background: var(--accent-bg); border-color: var(--accent); }
+  .tracker button.on .dot { background: var(--accent); border-color: var(--accent); }
+  .tracker button.today { border-width: 2px; }
+  .tracker button:disabled { opacity: 0.4; cursor: default; }
+  .track-sum { font-size: 12px; color: var(--accent); margin-top: 8px; min-height: 18px; }
+  .saved { font-size: 12px; color: var(--accent); margin-top: 8px; min-height: 18px; }
+
+  .reveal-rest { opacity: 0; transform: translateY(10px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal-rest.show { opacity: 1; transform: none; }
+
+  /* SESSION / SHARE */
+  .session-card {
+    background: var(--deep); color: white; border-radius: var(--radius);
+    padding: 26px 24px; margin-bottom: 16px;
+  }
+  .session-eyebrow { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; opacity: 0.7; margin-bottom: 6px; }
+  .session-title { font-size: 18px; font-weight: 500; margin-bottom: 10px; }
+  .session-lead { font-size: 13px; line-height: 1.9; opacity: 0.9; margin-bottom: 16px; }
+  .session-btn { background: #06C755; color: white; }
+  .session-contact { font-size: 12px; text-align: center; opacity: 0.85; margin-top: 10px; }
+
+  .share-title { font-size: 13px; color: var(--ink-soft); text-align: center; margin-bottom: 12px; }
+  .share-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .share-btn { border: none; border-radius: 10px; padding: 10px 4px; font-size: 12px; color: white; min-height: 42px; }
+  .share-x { background: #1C1C1C; }
+  .share-line { background: #06C755; }
+  .share-threads { background: #555; }
+  .share-copy { background: #F2ECED; color: var(--ink); }
+  .share-toast { text-align: center; font-size: 12px; color: var(--accent); margin-top: 8px; min-height: 18px; }
+
+  /* JOURNAL */
+  .list-title { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .list-sub { font-size: 12px; color: var(--ink-soft); margin-bottom: 16px; }
+  .entry { border-top: 1px solid var(--line); padding: 16px 0; }
+  .entry:first-of-type { border-top: none; padding-top: 0; }
+  .entry-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; flex-wrap: wrap; }
+  .entry-date { font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--dim); flex-shrink: 0; }
+  .entry-name { font-weight: 500; font-size: 15px; color: var(--accent); text-decoration: none; word-break: break-word; }
+  .entry-sub { font-size: 12px; color: var(--ink-soft); }
+  .empty { font-size: 13px; color: var(--ink-soft); text-align: center; padding: 20px 0; }
+  .stats { display: flex; gap: 8px; margin-bottom: 18px; }
+  .stat { flex: 1; background: var(--soft); border-radius: 10px; padding: 10px; text-align: center; }
+  .stat b { display: block; font-family: 'DM Sans', sans-serif; font-size: 20px; font-weight: 500; }
+  .stat span { font-size: 11px; color: var(--ink-soft); }
+
+  /* MORE GAMES */
+  .more-games { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .more-games a {
+    display: block; text-decoration: none; color: var(--ink); font-size: 13px;
+    background: var(--soft); border-radius: 10px; padding: 10px 12px; line-height: 1.5;
+  }
+  .more-games a small { display: block; font-size: 11px; color: var(--ink-soft); }
+  .more-mini { margin-top: 14px; font-size: 12px; text-align: center; color: var(--ink-soft); line-height: 2; }
+  .more-mini a { color: var(--accent); margin: 0 4px; }
+
+  .note { font-size: 11px; color: var(--ink-soft); line-height: 1.8; margin: 4px 4px 18px; }
+
+  .fade-in { animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Word habits</div>
+  <h1>KoKoRo <span>口ぐせの書きかえ</span></h1>
+  <p class="subtitle">いつものことばは、心の中のくせの入口。<br>やさしく見直して、新しいことばに書きかえる</p>
+</header>
+
+<!-- INTRO -->
+<div class="screen active" id="screen-intro">
+  <div class="card fade-in">
+    <svg class="intro-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12h22a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H18l-7 6v-6H8a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4z"/><path d="M12 21h14" opacity=".5"/><path d="M37 8l6 6-14 14-7 1 1-7z"/></svg>
+    <div class="rule-list">
+      <div class="rule-item"><div class="rule-num">1</div><div>3回ゆっくり呼吸をしてから、よく言う・心の中でつぶやく口ぐせをえらびます。</div></div>
+      <div class="rule-item"><div class="rule-num">2</div><div>それぞれ、どのくらい出てくるかをえらびます。</div></div>
+      <div class="rule-item"><div class="rule-num">3</div><div>いちばん多い口ぐせが、どんな場面で出て、何を守ってくれていたのかを見つめます。</div></div>
+      <div class="rule-item"><div class="rule-num">4</div><div>かわりに使う「新しい口ぐせ」を決めて、7日間、言えた日にチェックしていきます。</div></div>
+    </div>
+    <button class="btn" onclick="startGame()">はじめる</button>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="showJournal()">書きかえの記録</button>
+    </div>
+    <p class="last" id="last"></p>
+    <p class="more-mini"></p>
+  </div>
+</div>
+
+<!-- BREATH -->
+<div class="screen" id="screen-breath">
+  <div class="card breath-wrap fade-in">
+    <div class="breath-count" id="breath-count">1 / 3</div>
+    <div class="breath-circle" id="breath-circle">吸って</div>
+    <p class="breath-text" id="breath-text">鼻からゆっくり吸って、<br>口から細く長く吐きます。</p>
+    <button class="btn btn-ghost" onclick="skipBreath()">呼吸をとばす</button>
+  </div>
+</div>
+
+<!-- STEP 1: PICK -->
+<div class="screen" id="screen-pick">
+  <div class="steps" id="steps-1"></div>
+  <div class="card fade-in">
+    <div class="step-no">Step 1</div>
+    <p class="label">よく言う口ぐせは？</p>
+    <p class="hint">声に出すことばも、心の中でつぶやくことばも。「あ、言ってるかも」と思ったものを、いくつでもえらびます。</p>
+    <div class="habit-grid" id="habit-grid"></div>
+    <p class="hint" style="margin:10px 0 6px">ここにないものは、自分で書いて足せます。</p>
+    <div class="add-row">
+      <input type="text" id="custom-habit" maxlength="20" placeholder="例：どうせ無理だし" enterkeyhint="done">
+      <button type="button" onclick="addCustom()">足す</button>
+    </div>
+    <p class="pick-count" id="pick-count"></p>
+    <button class="btn" id="pick-next" onclick="goFreq()" disabled>つぎへ</button>
+    <button class="btn btn-ghost" onclick="goHome()">やめる</button>
+  </div>
+</div>
+
+<!-- STEP 2: FREQUENCY -->
+<div class="screen" id="screen-freq">
+  <div class="steps" id="steps-2"></div>
+  <div class="card fade-in">
+    <div class="step-no">Step 2</div>
+    <p class="label">どのくらい出てきますか？</p>
+    <p class="hint">ぴったりでなくて大丈夫。だいたいの感じでえらびます。</p>
+    <div id="freq-list"></div>
+    <button class="btn" id="freq-next" onclick="goScene()" disabled style="margin-top:14px">つぎへ</button>
+    <button class="btn btn-ghost" onclick="showScreen('screen-pick')">もどる</button>
+  </div>
+</div>
+
+<!-- STEP 3: SCENE & GUARD -->
+<div class="screen" id="screen-scene">
+  <div class="steps" id="steps-3"></div>
+  <div class="card fade-in">
+    <div class="step-no">Step 3</div>
+    <p class="label">いちばん多い口ぐせを見つめる</p>
+    <div class="target"><small>いちばん多い口ぐせ</small><b id="target-word"></b></div>
+    <div class="switch" id="switch"></div>
+
+    <p class="sub-label">どんな場面で出てきますか？</p>
+    <p class="hint">あてはまるものをえらんで、思いうかぶ場面があれば書いてみます。</p>
+    <div class="chips" id="scene-chips"></div>
+    <textarea id="scene-text" rows="2" maxlength="200" placeholder="例：上司に話しかけるとき、まず「すみません」から入っている"></textarea>
+
+    <p class="sub-label">その口ぐせが、守ってくれていたものは？</p>
+    <p class="guard-hint" id="guard-hint"></p>
+    <div class="chips" id="guard-chips"></div>
+    <textarea id="guard-text" rows="2" maxlength="200" placeholder="例：きらわれないように、先にあやまっていた"></textarea>
+
+    <button class="btn" onclick="goAlt()" style="margin-top:20px">つぎへ</button>
+    <button class="btn btn-ghost" onclick="showScreen('screen-freq')">もどる</button>
+  </div>
+</div>
+
+<!-- STEP 4: NEW WORD -->
+<div class="screen" id="screen-alt">
+  <div class="steps" id="steps-4"></div>
+  <div class="card fade-in">
+    <div class="step-no">Step 4</div>
+    <p class="label">新しい口ぐせを決める</p>
+    <p class="hint">守ってくれていた気持ちは大切にしたまま、もう少し自分にやさしいことばへ。しっくりくるものをえらぶか、自分で書きます。</p>
+    <div class="alt-grid" id="alt-grid"></div>
+    <input type="text" id="alt-input" maxlength="24" placeholder="自分のことばで書く">
+    <p class="preview" id="alt-preview"></p>
+    <button class="btn" id="alt-next" onclick="finish()" disabled>書きかえカードをつくる</button>
+    <button class="btn btn-ghost" onclick="showScreen('screen-scene')">もどる</button>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div class="screen" id="screen-result">
+  <div class="word-card" id="word-card">
+    <div class="wc-date" id="wc-date"></div>
+    <div class="wc-lab">卒業する口ぐせ</div>
+    <div class="wc-old" id="wc-old"></div>
+    <div class="wc-arrow" aria-hidden="true">↓</div>
+    <div class="wc-lab">新しい口ぐせ</div>
+    <div class="wc-new" id="wc-new"></div>
+    <div class="wc-meta" id="wc-meta" hidden></div>
+  </div>
+
+  <div class="reveal-rest" id="reveal-rest">
+    <div class="card msg-card">
+      <div class="sec-label">Message</div>
+      <div class="sec-title">卒業する口ぐせへ</div>
+      <p class="message" id="r-message"></p>
+    </div>
+
+    <div class="card">
+      <div class="sec-label">7 days</div>
+      <div class="sec-title">新しい口ぐせを言えた日に、チェックを入れましょう</div>
+      <div class="tracker" id="r-tracker"></div>
+      <p class="track-sum" id="r-track-sum"></p>
+      <p class="hint" style="margin:6px 0 0">声に出せなくても、心の中で言いかえられたらチェックしてOK。つい前の口ぐせが出ても、「あ、出た」と気づけたらそれで十分です。</p>
+    </div>
+
+    <div class="card">
+      <div class="sec-label">Tips</div>
+      <div class="sec-title">新しい口ぐせが、なじむまで</div>
+      <ul class="tips">
+        <li>前の口ぐせが出たら、そのあとに新しいことばを「言いなおす」だけでも大丈夫。</li>
+        <li>スマホの待ち受けや手帳に、新しい口ぐせを小さく書いておく。</li>
+        <li>まずは、いちばん安心できる相手や、ひとりのときから試してみる。</li>
+        <li>ことばが変わると、少しずつ心の中の景色も変わっていきます。</li>
+      </ul>
+    </div>
+
+    <div class="session-card">
+      <div class="session-eyebrow">KoKoRoBeing</div>
+      <div class="session-title">口ぐせの奥にある気持ちを、ほどいてみませんか</div>
+      <p class="session-lead">口ぐせは、むかしのあなたが、自分を守るために身につけた大切な知恵です。どんな経験がそのことばを生んだのか、いまのあなたにはどんなことばが似合うのか。セッションでは、あなたの声をじっくり聴きながら一緒に見つけていきます。</p>
+      <a class="btn session-btn" id="line-btn" target="_blank" rel="noopener">LINEで友だち追加する</a>
+      <p class="session-contact">セッションのご案内は <b>@KoKoRoBeing</b> まで</p>
+    </div>
+
+    <div class="card">
+      <p class="share-title">口ぐせの書きかえをシェアする</p>
+      <div class="share-grid">
+        <button class="share-btn share-x" onclick="shareTo('x')">X</button>
+        <button class="share-btn share-line" onclick="shareTo('line')">LINE</button>
+        <button class="share-btn share-threads" onclick="shareTo('threads')">Threads</button>
+        <button class="share-btn share-copy" onclick="copyShare()">コピー</button>
+      </div>
+      <p class="share-toast" id="share-toast"></p>
+    </div>
+
+    <div class="card"><p class="share-title">ほかの潜在意識ゲーム</p><div class="more-games"></div></div>
+
+    <p class="note">※このワークは、自分の気持ちをふり返るためのセルフワークです。占いや心理検査・診断ではありません。ことばの候補やヒントは「こんな見方もあるかも」という問いかけのひとつで、どのことばが合うかを決めるのはあなた自身です。つらい気持ちが続くときは、無理をせず専門家にも相談してください。</p>
+
+    <button class="btn" onclick="startGame()">べつの口ぐせも書きかえる</button>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="showJournal()">書きかえの記録</button>
+      <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+    </div>
+  </div>
+</div>
+
+<!-- JOURNAL -->
+<div class="screen" id="screen-journal">
+  <div class="card fade-in">
+    <p class="list-title">書きかえの記録</p>
+    <p class="list-sub">この端末の中だけに保存されています。新しい口ぐせを言えた日は、ここからもチェックできます。</p>
+    <div class="stats" id="stats"></div>
+    <div id="journal"></div>
+  </div>
+  <button class="btn" onclick="startGame()">口ぐせを書きかえる</button>
+  <div class="btn-row">
+    <button class="btn btn-ghost" onclick="clearJournal()">記録を消す</button>
+    <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+  </div>
+</div>
+
+<script>
+const LINE_URL = 'https://lin.ee/v6xlqGl';
+const SHARE_URL = 'https://sakurajpau.github.io/thought-dump-game/kuchiguse.html';
+const STORE = 'kokoro-kuchiguse-v1';
+const DAY = 86400000;
+
+/* 口ぐせ：alt は言いかえの候補、guard は「守ってくれていたかもしれないもの」のヒント */
+const HABITS = [
+  { w: 'すみません', alt: ['ありがとう', '待っててくれてありがとう'], guard: '先にあやまることで、相手とぶつからないように、場をまるくおさめてくれていたのかもしれません。' },
+  { w: 'どうせ', alt: ['もしかしたら', 'ひょっとすると'], guard: 'はじめから期待しないことで、がっかりして傷つくのを防いでくれていたのかもしれません。' },
+  { w: 'でも', alt: ['そして', 'それもあるね'], guard: '急な変化や、よくわからないことから、あなたを慎重に守ってくれていたのかもしれません。' },
+  { w: 'わたしなんか', alt: ['わたしだって', 'わたしも'], guard: '自分を先に小さくしておくことで、人からの評価で傷つかないようにしてくれていたのかもしれません。' },
+  { w: 'ちゃんとしなきゃ', alt: ['できるところから', 'いまのわたしで十分'], guard: '失敗して責められないように、いつも気を張って、あなたを守ってくれていたのかもしれません。' },
+  { w: 'べつにいい', alt: ['わたしは〜がいい', 'ほんとうはね'], guard: '自分の希望を言って断られる悲しさから、あなたを守ってくれていたのかもしれません。' },
+  { w: '疲れた', alt: ['よくがんばった', 'ひと休みしよう'], guard: '限界が近いことを知らせて、これ以上むりをしないように守ってくれていたのかもしれません。' },
+  { w: 'まあいいか', alt: ['わたしはこうしたい', 'いったん保留にしよう'], guard: 'もめごとや、気持ちをぶつけあう疲れから、あなたを守ってくれていたのかもしれません。' },
+  { w: '〜のせいで', alt: ['〜のおかげで気づけた', 'わたしは〜をえらべる'], guard: '自分ばかりを責めて、つぶれてしまわないように守ってくれていたのかもしれません。' },
+  { w: 'どうしよう', alt: ['どうしたらいいかな', 'まずひとつ'], guard: '危ないことに早めに気づけるよう、あなたの警報になってくれていたのかもしれません。' },
+  { w: '無理', alt: ['少しならできる', 'まだやり方を知らないだけ'], guard: '自分の力をこえることを引き受けすぎないように、ブレーキになってくれていたのかもしれません。' },
+  { w: 'めんどくさい', alt: ['小さくやってみる', 'あとでいい'], guard: 'エネルギーが減っているときに、むりやり動かないよう守ってくれていたのかもしれません。' },
+  { w: 'だって', alt: ['わたしはこう感じた', 'じつはね'], guard: 'わかってもらえない悲しさのなかで、自分の気持ちを守ろうとしてくれていたのかもしれません。' },
+  { w: 'もういいや', alt: ['いまは休もう', 'また今度にしよう'], guard: 'これ以上がんばって傷つかないよう、いったん引き上げさせてくれていたのかもしれません。' },
+  { w: 'わたしが悪い', alt: ['わたしの分はここまで', 'お互いさま'], guard: '自分が悪いことにすれば、場がおさまる。そうやって関係を守ってくれていたのかもしれません。' },
+  { w: 'ごめんね', alt: ['ありがとう', 'うれしい'], guard: '相手に負担をかけていないか、いつも気づかうやさしさから生まれていたのかもしれません。' },
+  { w: '大丈夫です', alt: ['少し手伝ってほしい', '正直にいうとね'], guard: '弱いところを見せて迷惑をかけないように、ひとりでがんばらせてくれていたのかもしれません。' },
+  { w: 'なんでもいい', alt: ['わたしは〜がいい', 'どっちも好き、でも今日は〜'], guard: '相手に合わせることで、えらぶ責任や気まずさから守ってくれていたのかもしれません。' },
+  { w: 'しかたない', alt: ['次はこうしてみる', 'できることもある'], guard: '変えられないことに心をすり減らさないよう、あきらめる力をくれていたのかもしれません。' },
+  { w: 'いいなあ', alt: ['わたしもそうなりたい', 'ヒントをもらおう'], guard: 'ほしいものがあることを、そっと教えてくれていたのかもしれません。' },
+  { w: '失敗したらどうしよう', alt: ['やってみたらわかる', '失敗しても大丈夫'], guard: '恥ずかしい思いや、がっかりされることから、あなたを守ってくれていたのかもしれません。' },
+  { w: '〜すべき', alt: ['〜できたらいいな', '〜したいかどうか'], guard: 'ルールを守っていれば責められない。そうやって安心をくれていたのかもしれません。' },
+  { w: 'がんばらなきゃ', alt: ['もうがんばってるね', 'いまのペースで'], guard: '置いていかれないように、あなたの背中をずっと押してくれていたのかもしれません。' },
+  { w: '忙しい', alt: ['いまはこれを大事にしてる', 'ひとつずつ'], guard: '頼まれごとを増やしすぎないよう、境界線を引いてくれていたのかもしれません。' },
+  { w: 'いつもこうなる', alt: ['今回は', 'こんなときもある'], guard: '同じことで傷つかないよう、先に心の準備をさせてくれていたのかもしれません。' },
+  { w: '自信がない', alt: ['いま練習中', 'やりながら育てる'], guard: '人の前で失敗しないよう、慎重に一歩ずつ進ませてくれていたのかもしれません。' },
+  { w: 'きらわれたかも', alt: ['たしかめてみよう', 'わたしはわたし'], guard: '人とのつながりを大事にしたくて、いつも気持ちに敏感でいてくれたのかもしれません。' },
+  { w: 'わからない', alt: ['知りたい', 'いまは考え中'], guard: 'まちがった答えを言って恥をかかないよう、守ってくれていたのかもしれません。' },
+  { w: '最悪', alt: ['いい経験になった', '次はこうする'], guard: 'いやな気持ちをためこまず、外に出させてくれていたのかもしれません。' },
+  { w: 'はやくしなきゃ', alt: ['ひとつずつ', 'ゆっくりで大丈夫'], guard: '人を待たせて迷惑をかけないよう、あなたをせかして守ってくれていたのかもしれません。' }
+];
+const HABIT_BY = Object.fromEntries(HABITS.map(h => [h.w, h]));
+const GENERIC_ALT = ['ありがとう', 'そして', 'もしかしたら', 'わたしはこう思う', 'いまはこれでいい', 'だいじょうぶ、ひとつずつ'];
+const GENERIC_GUARD = 'そのことばが出てくるとき、あなたは何かを守ろうとしていたのかもしれません。それは、だれとの関係？　どんな気持ち？';
+
+const FREQS = [
+  { v: 1, name: 'ときどき', dots: '●' },
+  { v: 2, name: 'よく', dots: '●●' },
+  { v: 3, name: '口ぐせ', dots: '●●●' }
+];
+const FREQ_NAME = { 1: 'ときどき', 2: 'よく', 3: '口ぐせ' };
+
+const SCENES = ['職場で', '家族といるとき', '友だちと', 'ひとりのとき', '頼まれごとをされたとき', '失敗したとき', '疲れているとき', '人に何か言われたとき', 'SNSを見ているとき'];
+const GUARDS = ['きらわれないように', '責められないように', 'がっかりしないように', '場の空気を守るため', '傷つかないように', 'むりをしすぎないように', '自分をふるいたたせるため', '迷惑をかけないように'];
+
+let state = { picks: [], freq: {}, target: '', scenes: [], guards: [], alt: '', entryIndex: -1 };
+let customHabits = [];
+
+function load() {
+  try { return JSON.parse(localStorage.getItem(STORE)) || { entries: [] }; }
+  catch (e) { return { entries: [] }; }
+}
+function save(data) {
+  try { localStorage.setItem(STORE, JSON.stringify(data)); } catch (e) {}
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+function fmtDate(t) {
+  const d = new Date(t);
+  return `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`;
+}
+function dayStart(t) { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); }
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function renderSteps(n) {
+  document.getElementById('steps-' + n).innerHTML = [1, 2, 3, 4].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('');
+}
+
+/* INTRO */
+function renderIntro() {
+  const last = load().entries[0];
+  document.getElementById('last').innerHTML = last
+    ? `前回の書きかえ：「${esc(last.newWord)}」　<a href="#" onclick="openEntry(0);return false;">ひらく</a>`
+    : '';
+}
+function goHome() { clearBreath(); renderIntro(); showScreen('screen-intro'); }
+
+/* BREATH */
+let breathTimers = [];
+function clearBreath() { breathTimers.forEach(clearTimeout); breathTimers = []; }
+function startGame() {
+  state = { picks: [], freq: {}, target: '', scenes: [], guards: [], alt: '', entryIndex: -1 };
+  customHabits = [];
+  ['custom-habit', 'scene-text', 'guard-text', 'alt-input'].forEach(id => { document.getElementById(id).value = ''; });
+  startBreath();
+}
+function startBreath() {
+  clearBreath();
+  showScreen('screen-breath');
+  const circle = document.getElementById('breath-circle');
+  const count = document.getElementById('breath-count');
+  const text = document.getElementById('breath-text');
+  circle.classList.remove('in');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const IN = reduced ? 1500 : 4000, OUT = reduced ? 1500 : 5000;
+  let t = 300;
+  for (let i = 0; i < 3; i++) {
+    breathTimers.push(setTimeout(() => {
+      count.textContent = `${i + 1} / 3`;
+      circle.textContent = '吸って';
+      circle.style.transitionDuration = IN + 'ms';
+      circle.classList.add('in');
+      text.innerHTML = i === 0 ? '鼻からゆっくり吸って、<br>口から細く長く吐きます。' : i === 1 ? '今日、口にしたことばを、<br>ぼんやり思い出してみます。' : '頭の中でくり返していることばにも、<br>そっと耳をすませます。';
+    }, t));
+    t += IN;
+    breathTimers.push(setTimeout(() => {
+      circle.textContent = '吐いて';
+      circle.style.transitionDuration = OUT + 'ms';
+      circle.classList.remove('in');
+    }, t));
+    t += OUT;
+  }
+  breathTimers.push(setTimeout(goPick, t + 200));
+}
+function skipBreath() { clearBreath(); goPick(); }
+
+/* STEP 1 */
+function goPick() {
+  renderHabitGrid();
+  renderSteps(1);
+  showScreen('screen-pick');
+}
+function allHabits() { return HABITS.map(h => h.w).concat(customHabits); }
+function renderHabitGrid() {
+  document.getElementById('habit-grid').innerHTML = allHabits().map((w, i) =>
+    `<button type="button" class="habit${state.picks.includes(w) ? ' on' : ''}" aria-pressed="${state.picks.includes(w)}" onclick="toggleHabit(${i}, this)">${esc(w)}</button>`).join('');
+  updatePickCount();
+}
+function toggleHabit(i, btn) {
+  const w = allHabits()[i];
+  const at = state.picks.indexOf(w);
+  if (at >= 0) { state.picks.splice(at, 1); delete state.freq[w]; }
+  else state.picks.push(w);
+  btn.classList.toggle('on', at < 0);
+  btn.setAttribute('aria-pressed', String(at < 0));
+  updatePickCount();
+}
+function addCustom() {
+  const input = document.getElementById('custom-habit');
+  const w = input.value.trim().replace(/^[「『]|[」』]$/g, '');
+  if (!w) return;
+  if (!allHabits().includes(w)) customHabits.push(w);
+  if (!state.picks.includes(w)) state.picks.push(w);
+  input.value = '';
+  renderHabitGrid();
+}
+document.getElementById('custom-habit').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); addCustom(); }
+});
+function updatePickCount() {
+  document.getElementById('pick-count').textContent = state.picks.length
+    ? `${state.picks.length}つえらびました` : 'ひとつ以上えらぶと、つぎへ進めます';
+  document.getElementById('pick-next').disabled = !state.picks.length;
+}
+
+/* STEP 2 */
+function goFreq() {
+  if (!state.picks.length) return;
+  document.getElementById('freq-list').innerHTML = state.picks.map((w, i) =>
+    `<div class="freq-row"><div class="freq-word">「${esc(w)}」</div><div class="freq-opts">` +
+    FREQS.map(f => `<button type="button" class="${state.freq[w] === f.v ? 'on' : ''}" onclick="setFreq(${i}, ${f.v}, this)"><i>${f.dots}</i>${f.name}</button>`).join('') +
+    `</div></div>`).join('');
+  updateFreqNext();
+  renderSteps(2);
+  showScreen('screen-freq');
+}
+function setFreq(i, v, btn) {
+  state.freq[state.picks[i]] = v;
+  btn.parentNode.querySelectorAll('button').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  updateFreqNext();
+}
+function updateFreqNext() {
+  document.getElementById('freq-next').disabled = !state.picks.every(w => state.freq[w]);
+}
+
+/* STEP 3 */
+function topHabits() {
+  const max = Math.max(...state.picks.map(w => state.freq[w] || 0));
+  return state.picks.filter(w => (state.freq[w] || 0) === max);
+}
+function goScene() {
+  if (!state.picks.every(w => state.freq[w])) return;
+  if (!state.picks.includes(state.target)) state.target = topHabits()[0];
+  renderTarget();
+  document.getElementById('scene-chips').innerHTML = SCENES.map((s, i) =>
+    `<button type="button" class="${state.scenes.includes(s) ? 'on' : ''}" onclick="toggleChip('scenes', ${i}, this)">${s}</button>`).join('');
+  document.getElementById('guard-chips').innerHTML = GUARDS.map((s, i) =>
+    `<button type="button" class="${state.guards.includes(s) ? 'on' : ''}" onclick="toggleChip('guards', ${i}, this)">${s}</button>`).join('');
+  renderSteps(3);
+  showScreen('screen-scene');
+}
+function renderTarget() {
+  document.getElementById('target-word').textContent = `「${state.target}」`;
+  const others = state.picks.filter(w => w !== state.target);
+  document.getElementById('switch').innerHTML = others.length
+    ? '<span>ほかの口ぐせにする：</span>' + others.map(w =>
+        `<button type="button" onclick="switchTarget(${state.picks.indexOf(w)})">${esc(w)}</button>`).join('')
+    : '';
+  const h = HABIT_BY[state.target];
+  document.getElementById('guard-hint').textContent = h ? `「${state.target}」は、${h.guard}` : GENERIC_GUARD;
+}
+function switchTarget(i) {
+  state.target = state.picks[i];
+  state.alt = '';
+  renderTarget();
+}
+function toggleChip(kind, i, btn) {
+  const list = kind === 'scenes' ? SCENES : GUARDS;
+  const v = list[i];
+  const arr = state[kind];
+  const at = arr.indexOf(v);
+  if (at >= 0) arr.splice(at, 1); else arr.push(v);
+  btn.classList.toggle('on', at < 0);
+}
+
+/* STEP 4 */
+function goAlt() {
+  const h = HABIT_BY[state.target];
+  const alts = (h ? h.alt : []).concat(GENERIC_ALT.filter(a => !(h && h.alt.includes(a)))).slice(0, 6);
+  document.getElementById('alt-grid').innerHTML = alts.map(a =>
+    `<button type="button" class="${state.alt === a ? 'on' : ''}" onclick="pickAlt(this)">${esc(a)}</button>`).join('');
+  updateAltPreview();
+  renderSteps(4);
+  showScreen('screen-alt');
+}
+function pickAlt(btn) {
+  state.alt = btn.textContent;
+  document.getElementById('alt-input').value = '';
+  document.querySelectorAll('#alt-grid button').forEach(b => b.classList.toggle('on', b === btn));
+  updateAltPreview();
+}
+document.getElementById('alt-input').addEventListener('input', e => {
+  const v = e.target.value.trim();
+  if (v) {
+    state.alt = v;
+    document.querySelectorAll('#alt-grid button').forEach(b => b.classList.remove('on'));
+  } else {
+    state.alt = '';
+  }
+  updateAltPreview();
+});
+function updateAltPreview() {
+  document.getElementById('alt-preview').innerHTML = state.alt
+    ? `「${esc(state.target)}」 → <b>「${esc(state.alt)}」</b>`
+    : '新しいことばをえらぶと、ここに出てきます';
+  document.getElementById('alt-next').disabled = !state.alt;
+}
+
+function finish() {
+  if (!state.alt) return;
+  const data = load();
+  data.entries.unshift({
+    t: Date.now(),
+    picks: state.picks.map(w => ({ w, f: state.freq[w] })),
+    oldWord: state.target,
+    newWord: state.alt,
+    scenes: state.scenes.slice(),
+    sceneText: document.getElementById('scene-text').value.trim(),
+    guards: state.guards.slice(),
+    guardText: document.getElementById('guard-text').value.trim(),
+    checks: [false, false, false, false, false, false, false]
+  });
+  data.entries = data.entries.slice(0, 200);
+  save(data);
+  openEntry(0, true);
+}
+
+/* RESULT */
+function guardPhrase(e) {
+  if (e.guardText) return e.guardText;
+  if (e.guards && e.guards.length) return e.guards.join('、');
+  return '';
+}
+function openEntry(index, animate) {
+  const data = load();
+  const e = data.entries[index];
+  if (!e) return goHome();
+  state.entryIndex = index;
+
+  document.getElementById('wc-date').textContent = 'WORD HABIT · ' + fmtDate(e.t);
+  document.getElementById('wc-old').textContent = `「${e.oldWord}」`;
+  document.getElementById('wc-new').textContent = `「${e.newWord}」`;
+  const meta = [];
+  const scene = [(e.scenes || []).join('・'), e.sceneText].filter(Boolean).join('\n');
+  if (scene) meta.push('出てくる場面：' + scene);
+  const g = guardPhrase(e);
+  if (g) meta.push('守ってくれていたもの：' + g);
+  const metaEl = document.getElementById('wc-meta');
+  metaEl.hidden = !meta.length;
+  metaEl.textContent = meta.join('\n');
+
+  const p = document.getElementById('r-message');
+  p.textContent = g
+    ? `「${e.oldWord}」は、これまで「${g}」と、あなたを守ってくれていたことばです。悪いくせではなく、むかしのあなたが一生けんめい身につけた知恵。だから、責めずに「いままでありがとう」と声をかけてから、そっと卒業しましょう。これからは「${e.newWord}」が、あなたのとなりにいてくれます。`
+    : `「${e.oldWord}」は、むかしのあなたが一生けんめい身につけた、自分を守るための知恵だったのかもしれません。責めずに「いままでありがとう」と声をかけてから、そっと卒業しましょう。これからは「${e.newWord}」が、あなたのとなりにいてくれます。`;
+
+  renderTracker(document.getElementById('r-tracker'), index);
+  document.getElementById('share-toast').textContent = '';
+
+  const card = document.getElementById('word-card');
+  card.style.animation = 'none'; void card.offsetWidth; card.style.animation = '';
+  const rest = document.getElementById('reveal-rest');
+  rest.classList.remove('show');
+  showScreen('screen-result');
+  setTimeout(() => rest.classList.add('show'), animate ? 700 : 80);
+}
+
+/* TRACKER（はじめた日から7日分） */
+const WD = ['日', '月', '火', '水', '木', '金', '土'];
+function trackerHtml(e, index) {
+  const start = dayStart(e.t);
+  const todayIdx = Math.round((dayStart(Date.now()) - start) / DAY);
+  return (e.checks || []).map((on, i) => {
+    const d = new Date(start + i * DAY + 3 * 3600000);
+    const future = i > todayIdx;
+    return `<button type="button" class="${on ? 'on' : ''}${i === todayIdx ? ' today' : ''}" ${future ? 'disabled' : ''}
+      aria-pressed="${on}" aria-label="${d.getMonth() + 1}月${d.getDate()}日" onclick="toggleCheck(${index}, ${i})">
+      <span>${d.getMonth() + 1}/${d.getDate()}</span><b>${WD[d.getDay()]}</b><span class="dot">${on ? '✓' : ''}</span></button>`;
+  }).join('');
+}
+function trackSum(e) {
+  const n = (e.checks || []).filter(Boolean).length;
+  const todayIdx = Math.round((dayStart(Date.now()) - dayStart(e.t)) / DAY);
+  if (n === 7) return '7日ぜんぶ言えました。新しい口ぐせが、あなたのことばになってきています。';
+  if (todayIdx >= 7) return n ? `7日間のうち ${n}日、言えました。気づけた日がある、それが変化のはじまりです。` : '7日間がおわりました。また書きかえたくなったら、いつでもどうぞ。';
+  return n ? `いま ${n}日、言えました` : '言えた日をタップしてチェック';
+}
+function renderTracker(el, index) {
+  const e = load().entries[index];
+  if (!e) return;
+  el.innerHTML = trackerHtml(e, index);
+  const sum = el.id === 'r-tracker' ? document.getElementById('r-track-sum') : document.getElementById('jsum-' + index);
+  if (sum) sum.textContent = trackSum(e);
+}
+function toggleCheck(index, i) {
+  const data = load();
+  const e = data.entries[index];
+  if (!e) return;
+  e.checks = e.checks || [false, false, false, false, false, false, false];
+  e.checks[i] = !e.checks[i];
+  save(data);
+  const r = document.getElementById('r-tracker');
+  if (document.getElementById('screen-result').classList.contains('active')) renderTracker(r, index);
+  const j = document.getElementById('jtrack-' + index);
+  if (j) renderTracker(j, index);
+  if (document.getElementById('screen-journal').classList.contains('active')) renderStats();
+}
+
+/* JOURNAL */
+function renderStats() {
+  const data = load();
+  const days = data.entries.reduce((n, e) => n + (e.checks || []).filter(Boolean).length, 0);
+  document.getElementById('stats').innerHTML =
+    `<div class="stat"><b>${data.entries.length}</b><span>書きかえた口ぐせ</span></div>` +
+    `<div class="stat"><b>${days}</b><span>新しい口ぐせを言えた日</span></div>`;
+}
+function showJournal() {
+  clearBreath();
+  const data = load();
+  renderStats();
+  document.getElementById('journal').innerHTML = data.entries.length
+    ? data.entries.map((e, i) => `<div class="entry">
+        <div class="entry-head"><span class="entry-date">${fmtDate(e.t)}</span>
+        <a href="#" class="entry-name" onclick="openEntry(${i});return false;">「${esc(e.oldWord)}」→「${esc(e.newWord)}」</a></div>
+        <div class="entry-sub">${(e.picks || []).map(p => esc(p.w) + '（' + (FREQ_NAME[p.f] || '') + '）').join('・')}</div>
+        <div class="tracker" id="jtrack-${i}">${trackerHtml(e, i)}</div>
+        <p class="track-sum" id="jsum-${i}">${trackSum(e)}</p>
+      </div>`).join('')
+    : '<p class="empty">まだ記録はありません。<br>いつもの口ぐせから、はじめてみましょう。</p>';
+  showScreen('screen-journal');
+}
+function clearJournal() {
+  if (!load().entries.length) return;
+  if (!confirm('これまでの書きかえの記録とチェックを、すべて消しますか？')) return;
+  save({ entries: [] });
+  showJournal();
+}
+
+/* SHARE（本人が書いた内容は入れない） */
+function shareText() {
+  return 'いつもの口ぐせを、やさしいことばに書きかえる「KoKoRo 口ぐせの書きかえ」💬\n#KoKoRo口ぐせの書きかえ #KoKoRoBeing';
+}
+function shareTo(service) {
+  const text = encodeURIComponent(shareText());
+  const url = encodeURIComponent(SHARE_URL);
+  const links = {
+    x: `https://twitter.com/intent/tweet?text=${text}&url=${url}`,
+    line: `https://social-plugins.line.me/lineit/share?url=${url}&text=${text}`,
+    threads: `https://www.threads.net/intent/post?text=${text}%0A${url}`
+  };
+  window.open(links[service], '_blank', 'noopener');
+}
+function copyShare() {
+  const s = shareText() + '\n' + SHARE_URL;
+  const done = () => { document.getElementById('share-toast').textContent = 'コピーしました'; };
+  if (navigator.clipboard) navigator.clipboard.writeText(s).then(done, () => {});
+  else {
+    const t = document.createElement('textarea'); t.value = s; document.body.appendChild(t);
+    t.select(); document.execCommand('copy'); t.remove(); done();
+  }
+}
+
+(function init() {
+  const lb = document.getElementById('line-btn');
+  if (LINE_URL) lb.href = LINE_URL; else lb.style.display = 'none';
+  renderIntro();
+})();
+</script>
+<script src="games.js"></script>
+</body>
+</html>

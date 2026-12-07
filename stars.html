@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KoKoRo わたしの星座</title>
+<meta name="description" content="自分のいいところ、乗りこえたこと、やさしくしたこと、好きなこと。ひとつ書くたびに夜空に星が灯ります。星をつないで、あなただけの星座に名前をつけるセルフワークです。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KoKoRo わたしの星座｜わたしのいいところを、星座にする">
+<meta property="og:description" content="自分のいいところ、乗りこえたこと、やさしくしたこと、好きなこと。ひとつ書くたびに夜空に星が灯ります。星をつないで、あなただけの星座に名前をつけるセルフワークです。">
+<meta property="og:url" content="https://sakurajpau.github.io/thought-dump-game/stars.html">
+<meta property="og:image" content="https://sakurajpau.github.io/thought-dump-game/ogp-kokoro.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sakurajpau.github.io/thought-dump-game/stars.html">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --bg: #ECEEF5;
+    --surface: #FFFFFF;
+    --ink: #26292B;
+    --ink-soft: #66676F;
+    --dim: #8C8D95;
+    --line: #DFE0E8;
+    --accent: #3E4F7A;
+    --accent-bg: #E6E9F2;
+    --gold: #C9A55A;
+    --deep: #232D4B;
+    --night: #141B36;
+    --radius: 16px;
+  }
+
+  body {
+    font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+    background: linear-gradient(180deg, #E8EBF4 0%, #EFEDF5 100%) fixed;
+    background-color: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 16px 60px;
+    line-height: 1.7;
+  }
+
+  button { font-family: inherit; color: inherit; cursor: pointer; }
+  button:disabled { cursor: default; }
+
+  header { text-align: center; margin-bottom: 28px; }
+  .eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; letter-spacing: 0.15em; color: var(--ink-soft);
+    text-transform: uppercase; margin-bottom: 10px;
+  }
+  h1 { font-size: 28px; font-weight: 300; letter-spacing: -0.01em; line-height: 1.3; }
+  h1 span { font-weight: 500; }
+  .subtitle { margin-top: 8px; font-size: 13px; color: var(--ink-soft); font-weight: 300; }
+
+  .screen { display: none; width: 100%; max-width: 480px; }
+  .screen.active { display: block; }
+
+  .card {
+    background: var(--surface); border-radius: var(--radius);
+    padding: 28px 24px; margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+
+  .rule-list { display: flex; flex-direction: column; gap: 12px; margin: 4px 0 26px; }
+  .rule-item { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.7; }
+  .rule-num {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--accent-bg); color: var(--accent);
+    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+  }
+
+  .btn {
+    display: block; width: 100%; padding: 15px;
+    background: var(--accent); color: white; border: none; border-radius: 12px;
+    font-size: 15px; font-weight: 500; letter-spacing: 0.05em; text-align: center; text-decoration: none;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .btn:active { transform: scale(0.98); opacity: 0.9; }
+  .btn:disabled { opacity: 0.4; transform: none; }
+  .btn-ghost {
+    background: transparent; color: var(--ink-soft);
+    font-size: 13px; padding: 11px; margin-top: 8px; border: 1px solid #D3D6E0;
+  }
+  .btn-row { display: flex; gap: 8px; }
+  .btn-row .btn { margin-top: 8px; }
+
+  .last { margin-top: 14px; font-size: 12px; color: var(--ink-soft); text-align: center; }
+  .last a { color: var(--accent); }
+
+  /* INTRO SKY */
+  .intro-sky { width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; margin-bottom: 22px; display: block; }
+
+  /* BREATH */
+  .breath-wrap { text-align: center; padding: 36px 24px 30px; }
+  .breath-circle {
+    width: 150px; height: 150px; margin: 6px auto 26px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, var(--accent-bg) 70%);
+    border: 2px solid var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent); font-size: 15px;
+    transform: scale(0.7);
+    transition: transform 4s ease-in-out;
+  }
+  .breath-circle.in { transform: scale(1.05); }
+  .breath-count { font-family: 'DM Sans', sans-serif; font-size: 12px; letter-spacing: 0.15em; color: var(--dim); margin-bottom: 8px; }
+  .breath-text { font-size: 14px; color: var(--ink-soft); min-height: 48px; }
+
+  /* SKY */
+  .sky-wrap { background: var(--night); border-radius: var(--radius); padding: 10px; margin-bottom: 16px; box-shadow: 0 6px 20px rgba(20,27,54,0.25); }
+  .sky {
+    position: relative; width: 100%; aspect-ratio: 1 / 1; border-radius: 10px; overflow: hidden;
+    background: radial-gradient(ellipse at 30% 18%, #2D3C6B 0%, #1A2347 55%, #10162F 100%);
+    user-select: none; -webkit-user-select: none;
+  }
+  .sky svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .sky-empty {
+    position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%);
+    text-align: center; color: rgba(255,255,255,0.55); font-size: 13px; line-height: 1.9; padding: 0 20px;
+  }
+  .star {
+    position: absolute; width: 46px; height: 46px; margin: -23px 0 0 -23px;
+    border: none; background: transparent; padding: 0; touch-action: none;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .star i {
+    display: block; width: 13px; height: 13px; border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 6px 2px var(--c), 0 0 18px 6px var(--c);
+    animation: twinkle 3.2s ease-in-out infinite;
+    animation-delay: var(--d, 0s);
+  }
+  .star b {
+    position: absolute; left: 31px; top: 2px; font-family: 'DM Sans', sans-serif; font-weight: 500;
+    font-size: 10px; color: rgba(255,255,255,0.7); pointer-events: none;
+  }
+  .star.new i { animation: starIn 0.9s ease, twinkle 3.2s ease-in-out 0.9s infinite; }
+  .star.sel::after {
+    content: ''; position: absolute; inset: 8px; border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,0.8);
+  }
+  .star.used::after {
+    content: ''; position: absolute; inset: 11px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.45);
+  }
+  .star.dragging { z-index: 2; }
+  .star.dragging i { transform: scale(1.4); }
+  @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+  @keyframes starIn {
+    0% { transform: scale(0); opacity: 0; }
+    60% { transform: scale(1.8); opacity: 1; }
+    100% { transform: scale(1); }
+  }
+  .sky-caption {
+    color: #E7E9F3; font-size: 13px; line-height: 1.7; padding: 10px 6px 2px; min-height: 40px;
+    display: flex; align-items: flex-start; gap: 10px;
+  }
+  .sky-caption span { flex: 1; }
+  .sky-caption small { color: rgba(255,255,255,0.55); font-size: 11px; display: block; }
+  .sky-caption button {
+    flex-shrink: 0; background: transparent; border: 1px solid rgba(255,255,255,0.35); color: #E7E9F3;
+    border-radius: 999px; font-size: 11px; padding: 6px 12px;
+  }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 8px 6px 0; }
+  .legend span { font-size: 11px; color: rgba(255,255,255,0.65); display: flex; align-items: center; gap: 5px; }
+  .legend i { width: 7px; height: 7px; border-radius: 50%; background: #fff; box-shadow: 0 0 4px 2px var(--c); }
+
+  /* WRITE */
+  .progress { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .progress-dots { display: flex; gap: 5px; }
+  .progress-dots i { width: 9px; height: 9px; border-radius: 50%; border: 1px solid var(--accent); opacity: 0.5; }
+  .progress-dots i.on { background: var(--accent); opacity: 1; }
+  .progress-dots i.min { border-style: dashed; }
+  .progress-txt { font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--dim); }
+
+  .cat-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-bottom: 16px; }
+  .cat-tabs button {
+    font-size: 11px; padding: 8px 2px; border-radius: 10px; line-height: 1.4;
+    border: 1px solid var(--line); background: white; color: var(--ink-soft);
+  }
+  .cat-tabs button i { display: block; width: 8px; height: 8px; border-radius: 50%; margin: 0 auto 3px; background: var(--c); }
+  .cat-tabs button.on { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); font-weight: 500; }
+
+  .label { font-size: 13px; font-weight: 500; margin-bottom: 4px; }
+  .q-text { font-family: 'Noto Serif JP', serif; font-size: 17px; line-height: 1.8; margin-bottom: 8px; }
+  .hint { font-size: 12px; color: var(--ink-soft); margin-bottom: 12px; }
+  .q-tools { display: flex; gap: 8px; margin-bottom: 12px; }
+  .q-tools button {
+    font-size: 12px; padding: 7px 12px; border-radius: 999px;
+    border: 1px solid var(--line); background: white; color: var(--accent);
+  }
+  .hint-box { background: #F4F5F9; border-radius: 10px; padding: 12px 14px; font-size: 13px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.9; }
+  .hint-box b { font-weight: 500; color: var(--ink); display: block; font-size: 12px; margin-bottom: 2px; }
+  textarea, input[type=text] {
+    width: 100%; border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 14px; font-size: 16px; font-family: inherit; background: #FBFBFD;
+    resize: vertical; outline: none; line-height: 1.7;
+  }
+  textarea:focus, input[type=text]:focus { border-color: var(--accent); background: white; }
+  .chips-label { font-size: 12px; color: var(--ink-soft); margin: 16px 0 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+  .chips button {
+    font-size: 12px; padding: 7px 12px; border-radius: 999px;
+    border: 1px solid var(--line); background: white; color: var(--ink-soft);
+  }
+  .chips button:active, .chips button.on { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); }
+  .add-row { margin-top: 12px; }
+  .toast { font-size: 12px; color: var(--accent); margin-top: 8px; min-height: 18px; text-align: center; }
+
+  /* CONNECT / NAME */
+  .lead { text-align: center; font-size: 14px; color: var(--ink-soft); margin-bottom: 14px; line-height: 1.9; }
+  .tool-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 4px; }
+  .tool-row .btn { margin-top: 0; padding: 11px 4px; font-size: 12px; }
+
+  /* RESULT */
+  .figure { background: var(--night); border-radius: var(--radius); overflow: hidden; margin-bottom: 12px; box-shadow: 0 8px 26px rgba(20,27,54,0.3); }
+  .figure img { display: block; width: 100%; height: auto; }
+  .save-hint { font-size: 11px; color: var(--ink-soft); text-align: center; margin: 6px 0 18px; }
+  .sec-label {
+    font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .sec-title { font-size: 13px; color: var(--ink-soft); margin-bottom: 12px; }
+  .word-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .word-list li { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 1.8; }
+  .word-list .n {
+    flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; margin-top: 1px;
+    background: var(--night); color: white; font-family: 'DM Sans', sans-serif; font-size: 11px;
+    display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 2px var(--c);
+  }
+  .word-list small { display: block; font-size: 11px; color: var(--dim); }
+  .msg-card { border-top: 3px solid var(--accent); }
+  .message { font-family: 'Noto Serif JP', serif; font-size: 16px; line-height: 2; }
+  .question { font-size: 14px; line-height: 1.9; background: #F4F5F9; border-radius: 10px; padding: 12px 14px; margin-top: 14px; }
+
+  /* SESSION / SHARE */
+  .session-card {
+    background: var(--deep); color: white; border-radius: var(--radius);
+    padding: 26px 24px; margin-bottom: 16px;
+  }
+  .session-eyebrow { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; opacity: 0.7; margin-bottom: 6px; }
+  .session-title { font-size: 18px; font-weight: 500; margin-bottom: 10px; }
+  .session-lead { font-size: 13px; line-height: 1.9; opacity: 0.9; margin-bottom: 16px; }
+  .session-btn { background: #06C755; color: white; }
+  .session-contact { font-size: 12px; text-align: center; opacity: 0.85; margin-top: 10px; }
+
+  .share-title { font-size: 13px; color: var(--ink-soft); text-align: center; margin-bottom: 12px; }
+  .share-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .share-btn { border: none; border-radius: 10px; padding: 10px 4px; font-size: 12px; color: white; }
+  .share-x { background: #1C1C1C; }
+  .share-line { background: #06C755; }
+  .share-threads { background: #555; }
+  .share-copy { background: #EFF0F4; color: var(--ink); }
+  .share-toast { text-align: center; font-size: 12px; color: var(--accent); margin-top: 8px; min-height: 18px; }
+
+  /* JOURNAL */
+  .list-title { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .list-sub { font-size: 12px; color: var(--ink-soft); margin-bottom: 16px; }
+  .entry {
+    display: flex; gap: 14px; align-items: center; width: 100%; text-align: left;
+    border: none; background: transparent; border-top: 1px solid var(--line); padding: 14px 0;
+  }
+  .entry:first-child { border-top: none; padding-top: 0; }
+  .entry svg { width: 76px; height: 76px; border-radius: 10px; flex-shrink: 0; }
+  .entry-date { font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--dim); }
+  .entry-name { font-weight: 500; font-size: 15px; color: var(--accent); display: block; line-height: 1.5; word-break: break-all; }
+  .entry-sub { font-size: 12px; color: var(--ink-soft); }
+  .empty { font-size: 13px; color: var(--ink-soft); text-align: center; padding: 20px 0; }
+
+  .more-games { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .more-games a {
+    display: block; text-decoration: none; color: var(--ink); font-size: 13px;
+    background: #F4F5F9; border-radius: 10px; padding: 10px 12px; line-height: 1.5;
+  }
+  .more-games a small { display: block; font-size: 11px; color: var(--ink-soft); }
+  .more-mini { margin-top: 14px; font-size: 12px; text-align: center; color: var(--ink-soft); line-height: 2; }
+  .more-mini a { color: var(--accent); margin: 0 4px; }
+
+  .note { font-size: 11px; color: var(--ink-soft); line-height: 1.8; margin: 4px 4px 18px; }
+
+  .fade-in { animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">My constellation</div>
+  <h1>KoKoRo <span>わたしの星座</span></h1>
+  <p class="subtitle">あなたのいいところを、ひとつずつ夜空に灯して。<br>つないで、名前をつける、あなただけの星座</p>
+</header>
+
+<!-- INTRO -->
+<div class="screen active" id="screen-intro">
+  <div class="card fade-in">
+    <svg class="intro-sky" id="intro-sky" viewBox="0 0 160 90" aria-hidden="true"></svg>
+    <div class="rule-list">
+      <div class="rule-item"><div class="rule-num">1</div><div>3回、ゆっくり呼吸をして、夜空を見上げるような気持ちになります。</div></div>
+      <div class="rule-item"><div class="rule-num">2</div><div>問いに答えながら、自分の<b style="font-weight:500">いいところ・乗りこえたこと・やさしくしたこと・好きなこと</b>を5〜9個書きます。ひとつ書くたびに、星がひとつ灯ります。</div></div>
+      <div class="rule-item"><div class="rule-num">3</div><div>星を好きな順にタップして線でつなぎ、星座の形にします。星はドラッグで動かせます。</div></div>
+      <div class="rule-item"><div class="rule-num">4</div><div>星座に名前をつけたら完成。画像にして保存しておけます。</div></div>
+    </div>
+    <button class="btn" onclick="startBreath()">はじめる</button>
+    <button class="btn btn-ghost" onclick="showJournal()">これまでの星座</button>
+    <p class="last" id="last"></p>
+    <p class="more-mini"></p>
+  </div>
+</div>
+
+<!-- BREATH -->
+<div class="screen" id="screen-breath">
+  <div class="card breath-wrap fade-in">
+    <div class="breath-count" id="breath-count">1 / 3</div>
+    <div class="breath-circle" id="breath-circle">吸って</div>
+    <p class="breath-text" id="breath-text">鼻からゆっくり吸って、<br>口から細く長く吐きます。</p>
+    <button class="btn btn-ghost" onclick="skipBreath()">呼吸をとばす</button>
+  </div>
+</div>
+
+<!-- WRITE -->
+<div class="screen" id="screen-write">
+  <div class="sky-wrap fade-in">
+    <div class="sky" id="sky-write"></div>
+    <div class="legend" id="legend"></div>
+    <div class="sky-caption" id="cap-write"></div>
+  </div>
+  <div class="card">
+    <div class="progress">
+      <div class="progress-dots" id="dots"></div>
+      <div class="progress-txt" id="progress-txt"></div>
+    </div>
+    <div class="cat-tabs" id="cat-tabs"></div>
+    <p class="q-text" id="q-text"></p>
+    <div class="q-tools">
+      <button type="button" onclick="nextQuestion()">べつの問いにする</button>
+      <button type="button" onclick="toggleHint()" id="hint-btn">思いつかないときは</button>
+    </div>
+    <div class="hint-box" id="hint-box" hidden></div>
+    <textarea id="star-input" rows="2" maxlength="60" placeholder="ひとこと、短くてだいじょうぶです"></textarea>
+    <div class="add-row"><button class="btn" id="add-btn" onclick="addStar()" disabled>星を灯す</button></div>
+    <p class="toast" id="write-toast"></p>
+    <p class="chips-label">人からよく言われること（タップで書きこめます）</p>
+    <div class="chips" id="said-chips"></div>
+    <button class="btn" id="to-connect" onclick="goConnect()" disabled>星をつなぎにいく</button>
+    <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+  </div>
+</div>
+
+<!-- CONNECT -->
+<div class="screen" id="screen-connect">
+  <p class="lead fade-in">好きな順に星をタップして、線でつないでいきます。<br>ぜんぶつながなくても大丈夫。</p>
+  <div class="sky-wrap">
+    <div class="sky" id="sky-connect"></div>
+    <div class="sky-caption" id="cap-connect"></div>
+  </div>
+  <div class="tool-row">
+    <button class="btn btn-ghost" onclick="undoLine()">ひとつ戻す</button>
+    <button class="btn btn-ghost" onclick="clearLines()">はじめから</button>
+    <button class="btn btn-ghost" onclick="autoLines()">おまかせ</button>
+  </div>
+  <p class="toast" id="connect-toast"></p>
+  <button class="btn" id="to-name" onclick="goName()" disabled>この形で名前をつける</button>
+  <button class="btn btn-ghost" onclick="backToWrite()">星をふやす・動かす</button>
+</div>
+
+<!-- NAME -->
+<div class="screen" id="screen-name">
+  <div class="sky-wrap fade-in">
+    <div class="sky" id="sky-name"></div>
+  </div>
+  <div class="card">
+    <p class="label">この星座に、名前をつけてください</p>
+    <p class="hint">星たちを見ていて浮かんだ形や、いまの自分にぴったりのことばで。「〜座」とつけると星座らしくなります。</p>
+    <input type="text" id="name-input" maxlength="24" placeholder="例：ねばりづよい灯台座">
+    <p class="chips-label">名前のヒント</p>
+    <div class="chips" id="name-chips"></div>
+    <button class="btn btn-ghost" style="margin:-8px 0 16px" onclick="renderNameChips()">ほかのヒント</button>
+    <button class="btn" onclick="finish()">星座を完成させる</button>
+    <button class="btn btn-ghost" onclick="showScreen('screen-connect')">線をつなぎなおす</button>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div class="screen" id="screen-result">
+  <div class="figure fade-in"><img id="r-img" alt=""></div>
+  <button class="btn" onclick="savePng()">画像を保存する</button>
+  <p class="save-hint">うまく保存できないときは、上の画像を長押しして保存してください。</p>
+
+  <div class="card">
+    <div class="sec-label">Stars</div>
+    <div class="sec-title">星ごとのことば</div>
+    <ol class="word-list" id="r-words"></ol>
+  </div>
+
+  <div class="card msg-card">
+    <div class="sec-label">Message</div>
+    <div class="sec-title">あなたの星座から</div>
+    <p class="message" id="r-message"></p>
+    <p class="question">ひとつ、問いかけ：<br>この星たちの中で、いちばん「わたしらしい」と思う星はどれですか？　その星に、ひとことお礼を言うとしたら？</p>
+  </div>
+
+  <div class="session-card">
+    <div class="session-eyebrow">KoKoRoBeing</div>
+    <div class="session-title">自分の光を、もっと信じられるように</div>
+    <p class="session-lead">人に振り回されて疲れているときほど、自分のいいところは見えにくくなります。セッションでは、あなたの声をじっくり聴きながら、あなたの中にもともとある光を一緒に見つけていきます。</p>
+    <a class="btn session-btn" id="line-btn" target="_blank" rel="noopener">LINEで友だち追加する</a>
+    <p class="session-contact">セッションのご案内は <b>@KoKoRoBeing</b> まで</p>
+  </div>
+
+  <div class="card">
+    <p class="share-title">このゲームをシェアする</p>
+    <div class="share-grid">
+      <button class="share-btn share-x" onclick="shareTo('x')">X</button>
+      <button class="share-btn share-line" onclick="shareTo('line')">LINE</button>
+      <button class="share-btn share-threads" onclick="shareTo('threads')">Threads</button>
+      <button class="share-btn share-copy" onclick="copyShare()">コピー</button>
+    </div>
+    <p class="share-toast" id="share-toast"></p>
+  </div>
+
+  <div class="card"><p class="share-title">ほかの潜在意識ゲーム</p><div class="more-games"></div></div>
+
+  <p class="note">※このワークは、自分の気持ちをふり返るためのセルフワークです。占いや心理検査・診断ではありません。書いたことばに正解はなく、星座の形や名前にも決まった意味はありません。つらさが続くときは、専門家にも相談してください。</p>
+
+  <button class="btn" onclick="startBreath()">あたらしい星座をつくる</button>
+  <div class="btn-row">
+    <button class="btn btn-ghost" onclick="showJournal()">これまでの星座</button>
+    <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+  </div>
+</div>
+
+<!-- JOURNAL -->
+<div class="screen" id="screen-journal">
+  <div class="card fade-in">
+    <p class="list-title">これまでの星座</p>
+    <p class="list-sub">この端末の中だけに保存されています。タップで開きなおせます。</p>
+    <div id="journal"></div>
+  </div>
+  <button class="btn" onclick="startBreath()">あたらしい星座をつくる</button>
+  <div class="btn-row">
+    <button class="btn btn-ghost" onclick="clearJournal()">記録を消す</button>
+    <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+  </div>
+</div>
+
+<script>
+const LINE_URL = 'https://lin.ee/v6xlqGl';
+const SHARE_URL = 'https://sakurajpau.github.io/thought-dump-game/stars.html';
+const STORE = 'kokoro-stars-v1';
+const MIN_STARS = 5, MAX_STARS = 9;
+
+const CATS = {
+  good: {
+    ja: 'いいところ', color: '#F3D47E', adj: ['まっすぐな', 'あたたかい', 'しなやかな', 'ていねいな', 'まじめな'],
+    qs: ['あなたのいいところを、ひとつ教えてください。小さなことで大丈夫です。',
+         '自分では当たり前すぎて、気づいていない「できること」は？',
+         '昔の自分よりも、いまの自分のほうが上手になったことは？'],
+    hints: ['朝ちゃんと起きている、約束の時間を守る', '人の話を最後まで聞ける', 'こまかいところに気がつく', 'すぐにあやまれる、ありがとうが言える']
+  },
+  over: {
+    ja: '乗りこえたこと', color: '#F2A98C', adj: ['ねばりづよい', 'くじけない', 'たくましい', 'しずかに強い', 'あきらめない'],
+    qs: ['これまでに乗りこえてきたことを、ひとつ思い出してみましょう。',
+         '「あのときは本当にしんどかった。でも、いまここにいる」と思えることは？',
+         'こわかったけれど、やってみたことは？'],
+    hints: ['苦手な人との時間を、なんとかやりすごした', '体調をくずしたけれど、回復した', '慣れない場所で、新しいことをはじめた', 'しんどい毎日でも、今日まで生きてきた']
+  },
+  kind: {
+    ja: 'やさしくしたこと', color: '#F4B8D0', adj: ['やさしい', 'そっと寄りそう', 'ひだまりの', 'あたたかい', '見まもる'],
+    qs: ['だれかにやさしくしたこと、ありますか？　ほんの小さなことで十分です。',
+         'あなたがいてくれて、だれかが少し助かったことは？',
+         '自分自身に、やさしくできたことは？'],
+    hints: ['落ちこんでいる友だちの話を聞いた', '道をゆずった、ドアをおさえた', '家族のごはんを用意した', 'つかれた日に、自分を早く寝かせてあげた']
+  },
+  like: {
+    ja: '好きなこと', color: '#A9C8F5', adj: ['わくわくする', 'のびやかな', '好奇心の', '自由な', 'きらめく'],
+    qs: ['好きなこと・好きなものを、ひとつ書いてみましょう。',
+         '時間を忘れて夢中になれるのは、どんなとき？',
+         'これがあると、ちょっと元気になれるものは？'],
+    hints: ['あたたかい飲みもの、雨の音', '本、音楽、映画、推し', '散歩、料理、手を動かすこと', '空を見ること、季節の花']
+  }
+};
+const CAT_KEYS = Object.keys(CATS);
+const SAID = ['聞き上手', 'やさしい', 'まじめ', '気がきく', '笑顔がいい', 'ていねい', 'がんばり屋', '話しやすい', '落ちついている', 'おもしろい', '責任感がある', '面倒見がいい'];
+const NOUNS = ['灯台', '小舟', '渡り鳥', '大樹', 'ランプ', 'くじら', '羅針盤', '竪琴', '白い猫', '花束', '扉', '灯り', '風見鶏', 'ふくろう'];
+
+let state = { stars: [], path: [], cat: 'good', qi: 0, sel: -1, entry: null, newIdx: -1 };
+
+function load() {
+  try { return JSON.parse(localStorage.getItem(STORE)) || { entries: [] }; }
+  catch (e) { return { entries: [] }; }
+}
+function save(data) {
+  try { localStorage.setItem(STORE, JSON.stringify(data)); return true; } catch (e) { return false; }
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+function fmtDate(t) {
+  const d = new Date(t);
+  return `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`;
+}
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function reduced() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+function rand(seed) {
+  let s = seed >>> 0 || 1;
+  return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+}
+function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+/* INTRO */
+function renderIntro() {
+  const r = rand(7);
+  let svg = '<defs><radialGradient id="ig" cx="30%" cy="10%" r="100%"><stop offset="0" stop-color="#2D3C6B"/><stop offset="1" stop-color="#10162F"/></radialGradient></defs><rect width="160" height="90" fill="url(#ig)"/>';
+  for (let i = 0; i < 50; i++) svg += `<circle cx="${(r() * 160).toFixed(1)}" cy="${(r() * 90).toFixed(1)}" r="${(r() * 0.5 + 0.2).toFixed(2)}" fill="#fff" opacity="${(r() * 0.5 + 0.2).toFixed(2)}"/>`;
+  const pts = [[30, 60], [52, 38], [78, 46], [98, 24], [122, 40], [136, 64]];
+  svg += `<polyline points="${pts.map(p => p.join(',')).join(' ')}" fill="none" stroke="#fff" stroke-opacity="0.55" stroke-width="0.6"/>`;
+  const cols = ['#F3D47E', '#F2A98C', '#F4B8D0', '#A9C8F5', '#F3D47E', '#A9C8F5'];
+  pts.forEach((p, i) => { svg += `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${cols[i]}" opacity="0.3"/><circle cx="${p[0]}" cy="${p[1]}" r="1.6" fill="#fff"/>`; });
+  document.getElementById('intro-sky').innerHTML = svg;
+  const last = load().entries[0];
+  document.getElementById('last').innerHTML = last
+    ? `前回の星座：${fmtDate(last.t)}「${esc(last.name)}」　<a href="#" onclick="openEntry(0);return false;">もう一度見る</a>`
+    : '';
+}
+function goHome() { clearBreath(); renderIntro(); showScreen('screen-intro'); }
+
+/* BREATH */
+let breathTimers = [];
+function clearBreath() { breathTimers.forEach(clearTimeout); breathTimers = []; }
+function startBreath() {
+  clearBreath();
+  showScreen('screen-breath');
+  const circle = document.getElementById('breath-circle');
+  const count = document.getElementById('breath-count');
+  const text = document.getElementById('breath-text');
+  circle.classList.remove('in');
+  const IN = reduced() ? 1500 : 4000, OUT = reduced() ? 1500 : 5000;
+  let t = 300;
+  for (let i = 0; i < 3; i++) {
+    breathTimers.push(setTimeout(() => {
+      count.textContent = `${i + 1} / 3`;
+      circle.textContent = '吸って';
+      circle.style.transitionDuration = IN + 'ms';
+      circle.classList.add('in');
+      text.innerHTML = i === 0 ? '鼻からゆっくり吸って、<br>口から細く長く吐きます。' : i === 1 ? '人のことは、いったん横に置いて。<br>いまは、あなたの時間です。' : '夜空を見上げるように、<br>自分のほうへ目を向けます。';
+    }, t));
+    t += IN;
+    breathTimers.push(setTimeout(() => {
+      circle.textContent = '吐いて';
+      circle.style.transitionDuration = OUT + 'ms';
+      circle.classList.remove('in');
+    }, t));
+    t += OUT;
+  }
+  breathTimers.push(setTimeout(startWrite, t + 200));
+}
+function skipBreath() { clearBreath(); startWrite(); }
+
+/* SKY RENDER */
+function bgDots(seed, n) {
+  const r = rand(seed);
+  let s = '';
+  for (let i = 0; i < n; i++) s += `<circle cx="${(r() * 100).toFixed(1)}" cy="${(r() * 100).toFixed(1)}" r="${(r() * 0.25 + 0.12).toFixed(2)}" fill="#fff" opacity="${(r() * 0.45 + 0.15).toFixed(2)}"/>`;
+  return s;
+}
+function linesSvg(stars, path, color, width) {
+  let s = '';
+  for (let i = 1; i < path.length; i++) {
+    const a = stars[path[i - 1]], b = stars[path[i]];
+    if (!a || !b) continue;
+    s += `<line x1="${(a.x * 100).toFixed(2)}" y1="${(a.y * 100).toFixed(2)}" x2="${(b.x * 100).toFixed(2)}" y2="${(b.y * 100).toFixed(2)}" stroke="${color}" stroke-width="${width}" stroke-linecap="round"/>`;
+  }
+  return s;
+}
+function renderSky(id, mode) {
+  const el = document.getElementById(id);
+  const used = new Set(state.path);
+  let html = `<svg viewBox="0 0 100 100" aria-hidden="true">${bgDots(11, 70)}<g>${linesSvg(state.stars, state.path, 'rgba(255,255,255,0.75)', 0.5)}</g></svg>`;
+  if (!state.stars.length) html += '<p class="sky-empty">まだ星はありません。<br>ひとつ書くと、ここに星が灯ります。</p>';
+  state.stars.forEach((s, i) => {
+    const cls = ['star'];
+    if (mode === 'write' && i === state.newIdx) cls.push('new');
+    if (i === state.sel) cls.push('sel');
+    if (mode === 'connect' && used.has(i)) cls.push('used');
+    html += `<button type="button" class="${cls.join(' ')}" data-i="${i}" style="left:${s.x * 100}%;top:${s.y * 100}%;--c:${CATS[s.cat].color};--d:${(i * 0.37) % 3}s" aria-label="${i + 1}番目の星：${esc(s.text)}"><i></i><b>${i + 1}</b></button>`;
+  });
+  el.innerHTML = html;
+  el.dataset.mode = mode;
+}
+function refreshLines(id) {
+  const g = document.querySelector('#' + id + ' svg g');
+  if (g) g.innerHTML = linesSvg(state.stars, state.path, 'rgba(255,255,255,0.75)', 0.5);
+}
+
+/* DRAG / TAP */
+let drag = null;
+document.addEventListener('pointerdown', e => {
+  const btn = e.target.closest('.sky .star');
+  if (!btn) return;
+  const sky = btn.closest('.sky');
+  if (sky.dataset.mode === 'view') return;
+  e.preventDefault();
+  try { btn.setPointerCapture(e.pointerId); } catch (err) {}
+  drag = { btn, sky, i: +btn.dataset.i, x0: e.clientX, y0: e.clientY, moved: false, id: e.pointerId };
+});
+document.addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+  if (!drag.moved && Math.hypot(dx, dy) < 6) return;
+  if (!drag.moved) { drag.moved = true; drag.btn.classList.add('dragging'); }
+  const rect = drag.sky.getBoundingClientRect();
+  const x = Math.min(0.95, Math.max(0.05, (e.clientX - rect.left) / rect.width));
+  const y = Math.min(0.95, Math.max(0.05, (e.clientY - rect.top) / rect.height));
+  const s = state.stars[drag.i];
+  s.x = x; s.y = y;
+  drag.btn.style.left = x * 100 + '%';
+  drag.btn.style.top = y * 100 + '%';
+  refreshLines(drag.sky.id);
+});
+function endDrag(e) {
+  if (!drag || e.pointerId !== drag.id) return;
+  const d = drag;
+  drag = null;
+  d.btn.classList.remove('dragging');
+  if (!d.moved && e.type === 'pointerup') tapStar(d.sky.dataset.mode, d.i);
+}
+document.addEventListener('pointerup', endDrag);
+document.addEventListener('pointercancel', endDrag);
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const btn = e.target.closest && e.target.closest('.sky .star');
+  if (!btn) return;
+  e.preventDefault();
+  tapStar(btn.closest('.sky').dataset.mode, +btn.dataset.i);
+});
+function tapStar(mode, i) {
+  if (mode === 'write') {
+    state.sel = state.sel === i ? -1 : i;
+    state.newIdx = -1;
+    renderSky('sky-write', 'write');
+    renderCaption();
+  } else if (mode === 'connect') {
+    if (state.path[state.path.length - 1] === i) { toastC('おなじ星が続いています。ほかの星をタップしてください。'); return; }
+    state.path.push(i);
+    state.sel = i;
+    renderSky('sky-connect', 'connect');
+    renderConnectInfo();
+  }
+}
+
+/* WRITE */
+function startWrite() {
+  clearBreath();
+  state = { stars: [], path: [], cat: 'good', qi: 0, sel: -1, entry: null, newIdx: -1 };
+  document.getElementById('star-input').value = '';
+  document.getElementById('write-toast').textContent = '';
+  document.getElementById('legend').innerHTML = CAT_KEYS.map(k => `<span style="--c:${CATS[k].color}"><i></i>${CATS[k].ja}</span>`).join('');
+  document.getElementById('said-chips').innerHTML = SAID.map(w => `<button type="button" onclick="useSaid('${w}')">${w}</button>`).join('');
+  renderWrite();
+  showScreen('screen-write');
+}
+function backToWrite() { state.sel = -1; state.newIdx = -1; renderWrite(); showScreen('screen-write'); }
+function renderWrite() {
+  renderSky('sky-write', 'write');
+  renderCaption();
+  const n = state.stars.length;
+  document.getElementById('dots').innerHTML = Array.from({ length: MAX_STARS }, (_, i) =>
+    `<i class="${i < n ? 'on' : ''}${i < MIN_STARS ? ' min' : ''}"></i>`).join('');
+  document.getElementById('progress-txt').textContent = n < MIN_STARS ? `${n} / ${MAX_STARS}　あと${MIN_STARS - n}つで星座がつくれます` : `${n} / ${MAX_STARS}`;
+  document.getElementById('cat-tabs').innerHTML = CAT_KEYS.map(k =>
+    `<button type="button" class="${k === state.cat ? 'on' : ''}" style="--c:${CATS[k].color}" onclick="setCat('${k}')"><i></i>${CATS[k].ja}</button>`).join('');
+  document.getElementById('q-text').textContent = CATS[state.cat].qs[state.qi % CATS[state.cat].qs.length];
+  const hb = document.getElementById('hint-box');
+  hb.innerHTML = '<b>たとえば、こんなことも</b>' + CATS[state.cat].hints.map(h => '・' + esc(h)).join('<br>');
+  const full = n >= MAX_STARS;
+  const input = document.getElementById('star-input');
+  input.disabled = full;
+  input.placeholder = full ? '夜空がいっぱいになりました。星をつなぎにいきましょう。' : 'ひとこと、短くてだいじょうぶです';
+  updateAddBtn();
+  document.getElementById('to-connect').disabled = n < MIN_STARS;
+}
+function renderCaption() {
+  const cap = document.getElementById('cap-write');
+  const s = state.stars[state.sel];
+  cap.innerHTML = s
+    ? `<span><small>${state.sel + 1}番目の星・${CATS[s.cat].ja}</small>${esc(s.text)}</span><button type="button" onclick="removeStar(${state.sel})">この星を消す</button>`
+    : `<span><small>${state.stars.length ? '星をタップすると、ことばが読めます。ドラッグで動かせます。' : ''}</small></span>`;
+}
+function setCat(k) { state.cat = k; state.qi = 0; renderWrite(); }
+function nextQuestion() { state.qi++; renderWrite(); }
+function toggleHint() {
+  const hb = document.getElementById('hint-box');
+  hb.hidden = !hb.hidden;
+}
+function useSaid(w) {
+  const input = document.getElementById('star-input');
+  if (input.disabled) return;
+  state.cat = 'good';
+  renderWrite();
+  input.value = `人から「${w}」と言われる`;
+  updateAddBtn();
+  input.focus();
+}
+function updateAddBtn() {
+  const input = document.getElementById('star-input');
+  document.getElementById('add-btn').disabled = input.disabled || !input.value.trim();
+}
+document.addEventListener('input', e => { if (e.target.id === 'star-input') updateAddBtn(); });
+document.addEventListener('keydown', e => {
+  if (e.target.id === 'star-input' && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); addStar(); }
+  if (e.target.id === 'name-input' && e.key === 'Enter' && !e.isComposing) { e.preventDefault(); finish(); }
+});
+function placeStar() {
+  let best = null, bestD = -1;
+  for (let k = 0; k < 40; k++) {
+    const p = { x: 0.1 + Math.random() * 0.8, y: 0.1 + Math.random() * 0.8 };
+    const d = state.stars.reduce((m, s) => Math.min(m, Math.hypot(s.x - p.x, s.y - p.y)), 9);
+    if (d > 0.2) return p;
+    if (d > bestD) { bestD = d; best = p; }
+  }
+  return best;
+}
+function addStar() {
+  const input = document.getElementById('star-input');
+  const text = input.value.trim().replace(/\s+/g, ' ');
+  if (!text || state.stars.length >= MAX_STARS) return;
+  const p = placeStar();
+  state.stars.push({ x: p.x, y: p.y, text, cat: state.cat });
+  state.newIdx = state.stars.length - 1;
+  state.sel = -1;
+  input.value = '';
+  document.getElementById('hint-box').hidden = true;
+  const n = state.stars.length;
+  const msgs = ['ひとつめの星が灯りました。', 'ふたつめ。夜空が少しにぎやかになりました。', 'みっつめ。ちゃんと光っています。', 'よっつめ。あとひとつで星座がつくれます。', 'いつつめ。もう星座がつくれます。まだ書きたければ、どうぞ。'];
+  document.getElementById('write-toast').textContent = n <= 5 ? msgs[n - 1] : n === MAX_STARS ? '夜空がいっぱいになりました。' : `${n}つめの星が灯りました。`;
+  // 次の問いは、となりのカテゴリへ
+  state.cat = CAT_KEYS[(CAT_KEYS.indexOf(state.cat) + 1) % CAT_KEYS.length];
+  state.qi = Math.floor(Math.random() * 3);
+  renderWrite();
+  document.getElementById('sky-write').scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'center' });
+}
+function removeStar(i) {
+  state.stars.splice(i, 1);
+  state.path = state.path.filter(p => p !== i).map(p => p > i ? p - 1 : p).filter((p, k, a) => k === 0 || p !== a[k - 1]);
+  state.sel = -1; state.newIdx = -1;
+  renderWrite();
+}
+
+/* CONNECT */
+function goConnect() {
+  if (state.stars.length < MIN_STARS) return;
+  state.sel = -1;
+  state.path = state.path.filter(p => p < state.stars.length);
+  renderSky('sky-connect', 'connect');
+  renderConnectInfo();
+  document.getElementById('connect-toast').textContent = '';
+  showScreen('screen-connect');
+}
+function toastC(t) { document.getElementById('connect-toast').textContent = t; }
+function renderConnectInfo() {
+  const cap = document.getElementById('cap-connect');
+  const s = state.stars[state.sel];
+  cap.innerHTML = s
+    ? `<span><small>${state.sel + 1}番目の星・${CATS[s.cat].ja}</small>${esc(s.text)}</span>`
+    : '<span><small>どの星からはじめてもかまいません。もどったり、交差したりしても大丈夫です。</small></span>';
+  const lines = Math.max(0, state.path.length - 1);
+  document.getElementById('to-name').disabled = lines < 1;
+  toastC(lines ? `いま ${lines} 本の線でつながっています` : '');
+}
+function undoLine() { state.path.pop(); state.sel = state.path.length ? state.path[state.path.length - 1] : -1; renderSky('sky-connect', 'connect'); renderConnectInfo(); }
+function clearLines() { state.path = []; state.sel = -1; renderSky('sky-connect', 'connect'); renderConnectInfo(); }
+function autoLines() {
+  // いちばん左の星から、近い星へ順につなぐ
+  const n = state.stars.length;
+  let cur = state.stars.reduce((b, s, i) => s.x < state.stars[b].x ? i : b, 0);
+  const left = new Set(Array.from({ length: n }, (_, i) => i));
+  const path = [cur]; left.delete(cur);
+  while (left.size) {
+    let nx = -1, nd = 9;
+    left.forEach(i => { const d = Math.hypot(state.stars[i].x - state.stars[cur].x, state.stars[i].y - state.stars[cur].y); if (d < nd) { nd = d; nx = i; } });
+    path.push(nx); left.delete(nx); cur = nx;
+  }
+  state.path = path; state.sel = -1;
+  renderSky('sky-connect', 'connect');
+  renderConnectInfo();
+}
+
+/* NAME */
+function goName() {
+  if (state.path.length < 2) return;
+  state.sel = -1;
+  renderSky('sky-name', 'view');
+  document.getElementById('name-input').value = '';
+  renderNameChips();
+  showScreen('screen-name');
+}
+function topCat() {
+  const c = {};
+  state.stars.forEach(s => { c[s.cat] = (c[s.cat] || 0) + 1; });
+  const keys = Object.keys(c).sort((a, b) => c[b] - c[a]);
+  return keys;
+}
+function renderNameChips() {
+  const keys = topCat();
+  const names = new Set();
+  let guard = 0;
+  while (names.size < 4 && guard++ < 50) {
+    const k = names.size < 2 ? keys[0] : pick(keys);
+    names.add(pick(CATS[k].adj) + pick(NOUNS) + '座');
+  }
+  document.getElementById('name-chips').innerHTML = [...names].map(n => `<button type="button" onclick="document.getElementById('name-input').value='${n}'">${n}</button>`).join('');
+}
+function finish() {
+  let name = document.getElementById('name-input').value.trim().replace(/\s+/g, ' ');
+  if (!name) {
+    const k = topCat()[0];
+    name = pick(CATS[k].adj) + pick(NOUNS) + '座';
+  }
+  const entry = { t: Date.now(), name, stars: state.stars.map(s => ({ x: +s.x.toFixed(4), y: +s.y.toFixed(4), text: s.text, cat: s.cat })), path: state.path.slice() };
+  const data = load();
+  data.entries.unshift(entry);
+  data.entries = data.entries.slice(0, 60);
+  save(data);
+  showResult(entry);
+}
+
+/* RESULT */
+function messageFor(entry) {
+  return `「${entry.name}」は、あなたがこれまで生きてきた中で灯してきた、${entry.stars.length}つの光でできています。だれかに振り回されて、自分がわからなくなりそうなときも、この星たちは消えずにそこにあります。この星座が、あなたが自分を見失いそうな夜の目印になりますように。`;
+}
+async function showResult(entry) {
+  state.entry = entry;
+  document.getElementById('r-words').innerHTML = entry.stars.map((s, i) =>
+    `<li><span class="n" style="--c:${CATS[s.cat].color}">${i + 1}</span><span><small>${CATS[s.cat].ja}</small>${esc(s.text)}</span></li>`).join('');
+  document.getElementById('r-message').textContent = messageFor(entry);
+  document.getElementById('share-toast').textContent = '';
+  const img = document.getElementById('r-img');
+  img.alt = `星座「${entry.name}」の図`;
+  img.removeAttribute('src');
+  showScreen('screen-result');
+  if (document.fonts && document.fonts.ready) {
+    await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1200))]);
+  }
+  if (state.entry !== entry) return;
+  try { img.src = drawCard(entry).toDataURL('image/png'); } catch (e) {}
+}
+function openEntry(i) {
+  const e = load().entries[i];
+  if (e) showResult(e);
+}
+
+const SANS = '"Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif';
+const SERIF = '"Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif';
+function wrapText(ctx, text, maxW) {
+  const lines = [];
+  let cur = '';
+  const noStart = '、。，．」』）)!！?？ーぁぃぅぇぉっゃゅょ';
+  for (const ch of String(text)) {
+    if (ctx.measureText(cur + ch).width > maxW && cur && !noStart.includes(ch)) { lines.push(cur); cur = ch; }
+    else cur += ch;
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+function drawCard(entry) {
+  const W = 1080, pad = 72, S = W - pad * 2;
+  const m = document.createElement('canvas').getContext('2d');
+  m.font = `500 60px ${SERIF}`;
+  const nameLines = wrapText(m, entry.name, S);
+  m.font = `34px ${SANS}`;
+  const words = entry.stars.map(s => wrapText(m, s.text, S - 70));
+  m.font = `34px ${SERIF}`;
+  const msgLines = ['この星座が、あなたが自分を見失いそうな', '夜の目印になりますように。'].flatMap(t => wrapText(m, t, S));
+
+  let y = 120;
+  const nameY = y + 30; y = nameY + nameLines.length * 78;
+  const dateY = y; y += 50;
+  const skyY = y; y += S + 70;
+  const wordsY = y; y += words.reduce((a, l) => a + l.length * 52 + 22, 0) + 30;
+  const msgY = y; y += msgLines.length * 60 + 40;
+  const footY = y + 20; const H = footY + 70;
+
+  const c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const ctx = c.getContext('2d');
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#1C2648'); bg.addColorStop(1, '#0D1229');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  const r = rand(entry.t % 100000 + 3);
+  for (let i = 0; i < 160; i++) {
+    ctx.globalAlpha = r() * 0.35 + 0.08;
+    ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.arc(r() * W, r() * H, r() * 1.4 + 0.4, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = 'rgba(255,255,255,0.6)';
+  ctx.font = `500 24px "DM Sans", ${SANS}`;
+  ctx.fillText('M Y   C O N S T E L L A T I O N', W / 2, 110);
+  ctx.fillStyle = '#F6EED8';
+  ctx.font = `500 60px ${SERIF}`;
+  nameLines.forEach((l, i) => ctx.fillText(l, W / 2, nameY + 52 + i * 78));
+  ctx.fillStyle = 'rgba(255,255,255,0.55)';
+  ctx.font = `26px ${SANS}`;
+  ctx.fillText(fmtDate(entry.t) + '　わたしの星座', W / 2, dateY + 30);
+
+  // sky
+  ctx.save();
+  roundRect(ctx, pad, skyY, S, S, 36);
+  const sg = ctx.createRadialGradient(pad + S * 0.3, skyY + S * 0.18, 10, pad + S * 0.5, skyY + S * 0.5, S * 0.85);
+  sg.addColorStop(0, '#2F3F70'); sg.addColorStop(0.6, '#19224A'); sg.addColorStop(1, '#10162F');
+  ctx.fillStyle = sg; ctx.fill();
+  ctx.clip();
+  const r2 = rand(11);
+  for (let i = 0; i < 90; i++) {
+    ctx.globalAlpha = r2() * 0.45 + 0.15;
+    ctx.fillStyle = '#fff';
+    const x = pad + r2() * S, yy = skyY + r2() * S, rr = (r2() * 0.25 + 0.12) * S / 100;
+    ctx.beginPath(); ctx.arc(x, yy, rr, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  const P = s => [pad + s.x * S, skyY + s.y * S];
+  ctx.strokeStyle = 'rgba(255,255,255,0.75)'; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (let i = 1; i < entry.path.length; i++) {
+    const a = entry.stars[entry.path[i - 1]], b = entry.stars[entry.path[i]];
+    if (!a || !b) continue;
+    ctx.beginPath(); ctx.moveTo(...P(a)); ctx.lineTo(...P(b)); ctx.stroke();
+  }
+  entry.stars.forEach((s, i) => {
+    const [x, yy] = P(s);
+    const col = CATS[s.cat] ? CATS[s.cat].color : '#fff';
+    const g = ctx.createRadialGradient(x, yy, 0, x, yy, 46);
+    g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.globalAlpha = 0.7; ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(x, yy, 46, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = 1; ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.arc(x, yy, 10, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.8)';
+    ctx.font = `500 26px "DM Sans", ${SANS}`;
+    ctx.textAlign = 'left';
+    ctx.fillText(String(i + 1), x + 22, yy - 14);
+  });
+  ctx.restore();
+
+  // words
+  ctx.textAlign = 'left';
+  let wy = wordsY;
+  words.forEach((lines, i) => {
+    const col = CATS[entry.stars[i].cat] ? CATS[entry.stars[i].cat].color : '#fff';
+    ctx.fillStyle = '#0D1229';
+    ctx.beginPath(); ctx.arc(pad + 20, wy + 18, 20, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.font = `500 22px "DM Sans", ${SANS}`; ctx.textAlign = 'center';
+    ctx.fillText(String(i + 1), pad + 20, wy + 26);
+    ctx.textAlign = 'left'; ctx.fillStyle = '#E9EBF5'; ctx.font = `34px ${SANS}`;
+    lines.forEach((l, k) => ctx.fillText(l, pad + 70, wy + 30 + k * 52));
+    wy += lines.length * 52 + 22;
+  });
+
+  ctx.fillStyle = 'rgba(255,255,255,0.18)';
+  ctx.fillRect(pad, msgY - 20, S, 1);
+  ctx.textAlign = 'center'; ctx.fillStyle = '#F6EED8'; ctx.font = `34px ${SERIF}`;
+  msgLines.forEach((l, i) => ctx.fillText(l, W / 2, msgY + 44 + i * 60));
+  ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.font = `24px ${SANS}`;
+  ctx.fillText('KoKoRo わたしの星座', W / 2, footY + 20);
+  return c;
+}
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+function savePng() {
+  const entry = state.entry;
+  if (!entry) return;
+  const d = new Date(entry.t);
+  const fname = `kokoro-constellation-${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}.png`;
+  const go = href => {
+    const a = document.createElement('a');
+    a.href = href; a.download = fname;
+    document.body.appendChild(a); a.click(); a.remove();
+  };
+  // 結果画面で描いた画像をそのまま使う（タップ直後に保存できるように）
+  const img = document.getElementById('r-img');
+  go(img.src && img.src.startsWith('data:') ? img.src : drawCard(entry).toDataURL('image/png'));
+}
+
+/* JOURNAL */
+function thumbSvg(e) {
+  let s = `<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#141B36"/>${bgDots(e.t % 1000 + 5, 25)}${linesSvg(e.stars, e.path, 'rgba(255,255,255,0.7)', 1)}`;
+  e.stars.forEach(st => {
+    const col = CATS[st.cat] ? CATS[st.cat].color : '#fff';
+    s += `<circle cx="${st.x * 100}" cy="${st.y * 100}" r="5" fill="${col}" opacity="0.35"/><circle cx="${st.x * 100}" cy="${st.y * 100}" r="2.2" fill="#fff"/>`;
+  });
+  return s + '</svg>';
+}
+function showJournal() {
+  clearBreath();
+  const data = load();
+  document.getElementById('journal').innerHTML = data.entries.length
+    ? data.entries.map((e, i) => `<button type="button" class="entry" onclick="openEntry(${i})">${thumbSvg(e)}
+        <span><span class="entry-date">${fmtDate(e.t)}</span><span class="entry-name">${esc(e.name)}</span>
+        <span class="entry-sub">${e.stars.length}つの星</span></span></button>`).join('')
+    : '<p class="empty">まだ星座はありません。<br>最初の星を灯してみましょう。</p>';
+  showScreen('screen-journal');
+}
+function clearJournal() {
+  if (!load().entries.length) return;
+  if (!confirm('これまでの星座と、星に書いたことばを、すべて消しますか？')) return;
+  save({ entries: [] });
+  showJournal();
+}
+
+/* SHARE */
+function shareText() {
+  return '自分のいいところを、ひとつずつ夜空に灯して星座にする「KoKoRo わたしの星座」✨\n#KoKoRoわたしの星座 #KoKoRoBeing';
+}
+function shareTo(service) {
+  const text = encodeURIComponent(shareText());
+  const url = encodeURIComponent(SHARE_URL);
+  const links = {
+    x: `https://twitter.com/intent/tweet?text=${text}&url=${url}`,
+    line: `https://social-plugins.line.me/lineit/share?url=${url}&text=${text}`,
+    threads: `https://www.threads.net/intent/post?text=${text}%0A${url}`
+  };
+  window.open(links[service], '_blank', 'noopener');
+}
+function copyShare() {
+  const s = shareText() + '\n' + SHARE_URL;
+  const done = () => { document.getElementById('share-toast').textContent = 'コピーしました'; };
+  if (navigator.clipboard) navigator.clipboard.writeText(s).then(done, () => {});
+  else {
+    const t = document.createElement('textarea'); t.value = s; document.body.appendChild(t);
+    t.select(); document.execCommand('copy'); t.remove(); done();
+  }
+}
+
+(function init() {
+  const lb = document.getElementById('line-btn');
+  if (LINE_URL) lb.href = LINE_URL; else lb.style.display = 'none';
+  renderIntro();
+})();
+</script>
+<script src="games.js"></script>
+</body>
+</html>

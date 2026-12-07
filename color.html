@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KoKoRo こころの色えらび</title>
+<meta name="description" content="5つの問いに、考えずに色を1つずつえらぶだけ。えらんだ色が、ことばになる前の気持ちに気づくヒントをくれます。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KoKoRo こころの色えらび｜直感でえらぶ5つの色">
+<meta property="og:description" content="5つの問いに、考えずに色を1つずつえらぶだけ。えらんだ色が、ことばになる前の気持ちに気づくヒントをくれます。">
+<meta property="og:url" content="https://sakurajpau.github.io/thought-dump-game/color.html">
+<meta property="og:image" content="https://sakurajpau.github.io/thought-dump-game/ogp-kokoro.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sakurajpau.github.io/thought-dump-game/color.html">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --bg: #F6EFF0;
+    --surface: #FFFFFF;
+    --ink: #2B2627;
+    --ink-soft: #6B6660;
+    --dim: #8E8983;
+    --line: #E6DDDE;
+    --accent: #A0626E;
+    --accent-bg: #F3E6E8;
+    --deep: #5E3A42;
+    --radius: 16px;
+    --pick: #A0626E;
+  }
+
+  body {
+    font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+    background: linear-gradient(180deg, #F7EEEF 0%, #F2EEF5 100%) fixed;
+    background-color: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 32px 16px 60px;
+    line-height: 1.7;
+  }
+
+  button { font-family: inherit; color: inherit; cursor: pointer; }
+
+  header { text-align: center; margin-bottom: 28px; }
+  .eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; letter-spacing: 0.15em; color: var(--ink-soft);
+    text-transform: uppercase; margin-bottom: 10px;
+  }
+  h1 { font-size: 28px; font-weight: 300; letter-spacing: -0.01em; line-height: 1.3; }
+  h1 span { font-weight: 500; }
+  .subtitle { margin-top: 8px; font-size: 13px; color: var(--ink-soft); font-weight: 300; }
+
+  .screen { display: none; width: 100%; max-width: 480px; }
+  .screen.active { display: block; }
+
+  .card {
+    background: var(--surface); border-radius: var(--radius);
+    padding: 28px 24px; margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+
+  .rule-list { display: flex; flex-direction: column; gap: 12px; margin: 4px 0 26px; }
+  .rule-item { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.7; }
+  .rule-num {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--accent-bg); color: var(--accent);
+    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+  }
+
+  .btn {
+    display: block; width: 100%; padding: 15px;
+    background: var(--accent); color: white; border: none; border-radius: 12px;
+    font-size: 15px; font-weight: 500; letter-spacing: 0.05em; text-align: center; text-decoration: none;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .btn:active { transform: scale(0.98); opacity: 0.9; }
+  .btn-ghost {
+    background: transparent; color: var(--ink-soft);
+    font-size: 13px; padding: 11px; margin-top: 8px; border: 1px solid #DDD3D5;
+  }
+  .btn-row { display: flex; gap: 8px; }
+  .btn-row .btn { margin-top: 8px; }
+
+  .palette-preview { display: flex; gap: 4px; margin: 0 0 22px; }
+  .palette-preview i { flex: 1; height: 10px; border-radius: 5px; }
+
+  .last { margin-top: 14px; font-size: 12px; color: var(--ink-soft); text-align: center; }
+  .last a { color: var(--accent); }
+
+  /* BREATH */
+  .breath-wrap { text-align: center; padding: 36px 24px 30px; }
+  .breath-circle {
+    width: 150px; height: 150px; margin: 6px auto 26px; border-radius: 50%;
+    background: conic-gradient(from 0deg, #E8A3A3, #EFC48E, #EBDD94, #A9CDA8, #9CC6DA, #A7A6D6, #D2A6CF, #E8A3A3);
+    border: 2px solid white; box-shadow: 0 0 0 2px var(--accent-bg);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--deep); font-size: 15px; font-weight: 500;
+    transform: scale(0.7);
+    transition: transform 4s ease-in-out;
+    position: relative;
+  }
+  .breath-circle span { background: rgba(255,255,255,0.85); border-radius: 999px; padding: 4px 14px; }
+  .breath-circle.in { transform: scale(1.05); }
+  .breath-count { font-family: 'DM Sans', sans-serif; font-size: 12px; letter-spacing: 0.15em; color: var(--dim); margin-bottom: 8px; }
+  .breath-text { font-size: 14px; color: var(--ink-soft); min-height: 48px; }
+
+  /* PICK */
+  .q-step { font-family: 'DM Sans', sans-serif; font-size: 12px; letter-spacing: 0.15em; color: var(--dim); text-align: center; margin-bottom: 6px; }
+  .q-dots { display: flex; justify-content: center; gap: 6px; margin-bottom: 14px; }
+  .q-dots i { width: 18px; height: 18px; border-radius: 50%; background: #EEE8E9; border: 2px solid white; box-shadow: 0 0 0 1px var(--line); }
+  .q-dots i.cur { box-shadow: 0 0 0 2px var(--accent); }
+  .q-text { font-family: 'Noto Serif JP', serif; text-align: center; font-size: 19px; font-weight: 500; line-height: 1.7; margin-bottom: 6px; }
+  .q-sub { text-align: center; font-size: 13px; color: var(--ink-soft); margin-bottom: 22px; }
+  .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 12px; margin-bottom: 18px; }
+  .sw {
+    aspect-ratio: 1; border-radius: 50%; border: none; padding: 0;
+    box-shadow: inset 0 -6px 12px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.12);
+    animation: popIn 0.45s ease both;
+    transition: transform 0.25s, box-shadow 0.25s, opacity 0.3s;
+  }
+  .sw.light { box-shadow: inset 0 -6px 12px rgba(0,0,0,0.06), 0 0 0 1px #E3DCDD, 0 2px 6px rgba(0,0,0,0.08); }
+  .sw:hover { transform: scale(1.08); }
+  .sw.chosen { transform: scale(1.16); box-shadow: 0 0 0 3px white, 0 0 0 5px var(--accent), 0 8px 18px rgba(0,0,0,0.2); }
+  .swatches.done .sw:not(.chosen) { opacity: 0.2; pointer-events: none; }
+  @keyframes popIn { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+  .pick-tip { text-align: center; font-size: 12px; color: var(--dim); }
+
+  /* RESULT */
+  .band-wrap { text-align: center; padding: 26px 20px 22px; }
+  .band { height: 120px; border-radius: 14px; margin-bottom: 12px; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.05); }
+  .band-dots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+  .band-dots div { font-size: 11px; color: var(--ink-soft); line-height: 1.5; }
+  .band-dots b { display: block; font-weight: 500; color: var(--ink); font-size: 12px; }
+  .band-title { font-family: 'Noto Serif JP', serif; font-size: 17px; margin-bottom: 14px; }
+
+  .sec-label {
+    font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .sec-title { font-size: 13px; color: var(--ink-soft); margin-bottom: 10px; }
+  .message { font-family: 'Noto Serif JP', serif; font-size: 16px; line-height: 2; }
+  .bridge-colors { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .bridge-colors i { width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0; box-shadow: 0 0 0 1px rgba(0,0,0,0.06); }
+  .bridge-colors .arrow { flex: 1; height: 4px; border-radius: 2px; }
+  .step { font-size: 14px; line-height: 1.9; background: #FAF5F6; border-radius: 10px; padding: 12px 14px; margin-top: 12px; }
+
+  .ans { border-top: 1px solid var(--line); padding: 16px 0; display: flex; gap: 14px; }
+  .ans:first-of-type { border-top: none; padding-top: 4px; }
+  .ans-dot { width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0; margin-top: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,0.06); }
+  .ans-q { font-size: 12px; color: var(--dim); }
+  .ans-name { font-weight: 500; font-size: 15px; }
+  .ans-key { font-size: 12px; color: var(--ink-soft); margin-bottom: 6px; }
+  .ans-msg { font-size: 14px; line-height: 1.9; }
+  .ans-ask { font-size: 13px; color: var(--deep); margin-top: 6px; padding-left: 10px; border-left: 2px solid var(--accent-bg); }
+
+  textarea {
+    width: 100%; border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 14px; font-size: 15px; font-family: inherit; background: #FCFAFA;
+    resize: vertical; outline: none; line-height: 1.7;
+  }
+  textarea:focus { border-color: var(--accent); background: white; }
+  .saved { font-size: 12px; color: var(--accent); margin-top: 8px; min-height: 18px; }
+
+  .reveal-rest { opacity: 0; transform: translateY(10px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal-rest.show { opacity: 1; transform: none; }
+
+  /* SESSION / SHARE */
+  .session-card {
+    background: var(--deep); color: white; border-radius: var(--radius);
+    padding: 26px 24px; margin-bottom: 16px;
+  }
+  .session-eyebrow { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; opacity: 0.7; margin-bottom: 6px; }
+  .session-title { font-size: 18px; font-weight: 500; margin-bottom: 10px; }
+  .session-lead { font-size: 13px; line-height: 1.9; opacity: 0.9; margin-bottom: 16px; }
+  .session-btn { background: #06C755; color: white; }
+  .session-contact { font-size: 12px; text-align: center; opacity: 0.85; margin-top: 10px; }
+
+  .share-title { font-size: 13px; color: var(--ink-soft); text-align: center; margin-bottom: 12px; }
+  .share-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .share-btn { border: none; border-radius: 10px; padding: 10px 4px; font-size: 12px; color: white; }
+  .share-x { background: #1C1C1C; }
+  .share-line { background: #06C755; }
+  .share-threads { background: #555; }
+  .share-copy { background: #F2EEEF; color: var(--ink); }
+  .share-toast { text-align: center; font-size: 12px; color: var(--accent); margin-top: 8px; min-height: 18px; }
+
+  /* OTHER GAMES */
+  .games-title { font-size: 13px; font-weight: 500; margin-bottom: 10px; }
+  .games { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .games a {
+    display: block; text-decoration: none; color: var(--ink);
+    background: #FAF5F6; border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.5;
+  }
+  .games a small { display: block; font-size: 11px; color: var(--ink-soft); }
+  .games-mini { text-align: center; font-size: 12px; color: var(--ink-soft); line-height: 2; margin: 6px 4px 0; }
+  .games-mini a { color: var(--accent); text-decoration: none; margin: 0 4px; white-space: nowrap; }
+
+  /* JOURNAL */
+  .list-title { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .list-sub { font-size: 12px; color: var(--ink-soft); margin-bottom: 16px; }
+  .entry { border-top: 1px solid var(--line); padding: 14px 0; }
+  .entry:first-of-type { border-top: none; padding-top: 0; }
+  .entry-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+  .entry-date { font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--dim); }
+  .entry-open { font-size: 12px; color: var(--accent); text-decoration: none; }
+  .entry-band { height: 26px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.05); }
+  .entry-names { font-size: 11px; color: var(--ink-soft); margin-top: 4px; }
+  .entry-note { font-size: 13px; color: var(--ink); margin-top: 4px; white-space: pre-wrap; }
+  .empty { font-size: 13px; color: var(--ink-soft); text-align: center; padding: 20px 0; }
+  .stats { display: flex; gap: 8px; margin-bottom: 18px; }
+  .stat { flex: 1; background: #FAF5F6; border-radius: 10px; padding: 10px; text-align: center; }
+  .stat b { display: block; font-family: 'DM Sans', sans-serif; font-size: 20px; font-weight: 500; }
+  .stat span { font-size: 11px; color: var(--ink-soft); }
+  .stat i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -2px; margin-right: 4px; box-shadow: 0 0 0 1px rgba(0,0,0,0.08); }
+
+  .note { font-size: 11px; color: var(--ink-soft); line-height: 1.8; margin: 4px 4px 18px; }
+
+  .fade-in { animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Color of heart</div>
+  <h1>KoKoRo <span>こころの色えらび</span></h1>
+  <p class="subtitle">ことばになる前の気持ちは、色が知っている。<br>考えずに、5つの色をえらんでみましょう</p>
+</header>
+
+<!-- INTRO -->
+<div class="screen active" id="screen-intro">
+  <div class="card fade-in">
+    <div class="rule-list">
+      <div class="rule-item"><div class="rule-num">1</div><div>2回だけ、ゆっくり呼吸をして、頭のおしゃべりを静かにします。</div></div>
+      <div class="rule-item"><div class="rule-num">2</div><div>5つの問いが出てきます。それぞれ、<b style="font-weight:500">理由を考えずに</b>「これ」と感じた色を1つタップします。</div></div>
+      <div class="rule-item"><div class="rule-num">3</div><div>好きな色かどうかは関係ありません。目にとまった色、なんとなく気になる色でだいじょうぶ。</div></div>
+      <div class="rule-item"><div class="rule-num">4</div><div>最後に、えらんだ5色が1本の帯になります。色がくれるヒントを読んで、心が動いたところをメモしましょう。</div></div>
+    </div>
+    <div class="palette-preview" id="palette-preview"></div>
+    <button class="btn" onclick="startBreath()">はじめる</button>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="showJournal()">色の記録</button>
+    </div>
+    <p class="last" id="last"></p>
+  </div>
+  <p class="games-mini" id="games-mini"></p>
+</div>
+
+<!-- BREATH -->
+<div class="screen" id="screen-breath">
+  <div class="card breath-wrap fade-in">
+    <div class="breath-count" id="breath-count">1 / 2</div>
+    <div class="breath-circle" id="breath-circle"><span id="breath-word">吸って</span></div>
+    <p class="breath-text" id="breath-text">鼻からゆっくり吸って、<br>口から細く長く吐きます。</p>
+    <button class="btn btn-ghost" onclick="skipBreath()">呼吸をとばす</button>
+  </div>
+</div>
+
+<!-- PICK -->
+<div class="screen" id="screen-pick">
+  <div class="card fade-in" id="pick-card">
+    <div class="q-step" id="q-step">1 / 5</div>
+    <div class="q-dots" id="q-dots"></div>
+    <p class="q-text" id="q-text"></p>
+    <p class="q-sub" id="q-sub"></p>
+    <div class="swatches" id="swatches"></div>
+    <p class="pick-tip">迷ったら、いちばん最初に目がいった色を。</p>
+  </div>
+  <button class="btn btn-ghost" onclick="backStep()" id="back-btn">ひとつ前にもどる</button>
+</div>
+
+<!-- RESULT -->
+<div class="screen" id="screen-result">
+  <div class="card band-wrap fade-in">
+    <div class="sec-label">Your colors</div>
+    <p class="band-title" id="band-title">今日のあなたの色</p>
+    <div class="band" id="band"></div>
+    <div class="band-dots" id="band-dots"></div>
+  </div>
+
+  <div class="reveal-rest" id="reveal-rest">
+    <div class="card" style="border-top:3px solid var(--accent)">
+      <div class="sec-label">Bridge</div>
+      <div class="sec-title">いまの気持ち → 本当に求めているもの</div>
+      <div class="bridge-colors" id="bridge-colors"></div>
+      <p class="message" id="bridge-msg"></p>
+      <p class="step" id="bridge-step"></p>
+    </div>
+
+    <div class="card">
+      <div class="sec-label">Hints</div>
+      <div class="sec-title">5つの色がくれるヒント</div>
+      <div id="answers"></div>
+    </div>
+
+    <div class="card">
+      <div class="sec-label">Memo</div>
+      <div class="sec-title">気づいたことを、そのまま</div>
+      <textarea id="r-note" rows="4" placeholder="どの色の、どのことばに心が動きましたか。正解はありません。"></textarea>
+      <p class="saved" id="saved"></p>
+    </div>
+
+    <div class="session-card">
+      <div class="session-eyebrow">KoKoRoBeing</div>
+      <div class="session-title">えらんだ色の奥にある気持ちを、ことばにしてみませんか</div>
+      <p class="session-lead">色は、ことばになる前の気持ちに気づく“入口”です。なぜその色にひかれたのか、その奥にどんな願いがあるのか。セッションでは、あなたの声をじっくり聴きながら一緒にほどいていきます。</p>
+      <a class="btn session-btn" id="line-btn" target="_blank" rel="noopener">LINEで友だち追加する</a>
+      <p class="session-contact">セッションのご案内は <b>@KoKoRoBeing</b> まで</p>
+    </div>
+
+    <div class="card">
+      <p class="share-title">今日の色をシェアする</p>
+      <div class="share-grid">
+        <button class="share-btn share-x" onclick="shareTo('x')">X</button>
+        <button class="share-btn share-line" onclick="shareTo('line')">LINE</button>
+        <button class="share-btn share-threads" onclick="shareTo('threads')">Threads</button>
+        <button class="share-btn share-copy" onclick="copyShare()">コピー</button>
+      </div>
+      <p class="share-toast" id="share-toast"></p>
+    </div>
+
+    <div class="card">
+      <p class="games-title">ほかの潜在意識ゲーム</p>
+      <div class="games" id="games"></div>
+    </div>
+
+    <p class="note">※このワークは、自分の気持ちをふり返るためのセルフワークです。占いや心理検査・診断ではありません。色のことばは、色彩心理などをヒントにした「問いかけのきっかけ」で、あなたの心を決めつけるものではありません。つらさが続くときは、専門家にも相談してください。</p>
+
+    <button class="btn" onclick="startBreath()">もう一度えらぶ</button>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="showJournal()">色の記録</button>
+      <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+    </div>
+  </div>
+</div>
+
+<!-- JOURNAL -->
+<div class="screen" id="screen-journal">
+  <div class="card fade-in">
+    <p class="list-title">色の記録</p>
+    <p class="list-sub">この端末の中だけに保存されています。帯をタップすると、そのときのヒントをもう一度読めます。</p>
+    <div class="stats" id="stats"></div>
+    <div id="journal"></div>
+  </div>
+  <button class="btn" onclick="startBreath()">色をえらぶ</button>
+  <div class="btn-row">
+    <button class="btn btn-ghost" onclick="clearJournal()">記録を消す</button>
+    <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+  </div>
+</div>
+
+<script>
+const LINE_URL = 'https://lin.ee/v6xlqGl';
+const SHARE_URL = 'https://sakurajpau.github.io/thought-dump-game/color.html';
+const STORE = 'kokoro-color-v1';
+const SELF = 'color.html';
+
+const GAMES = [
+  { href: 'subconscious.html', name: '潜在意識カード', sub: '直感で1枚ひく' },
+  { href: 'association.html', name: '連想ことばゲーム', sub: 'ことばの連想から' },
+  { href: 'color.html', name: 'こころの色えらび', sub: '直感で選ぶ5つの色' },
+  { href: 'forest.html', name: 'こころの森の散歩', sub: 'イメージの旅' },
+  { href: 'sentence.html', name: '「ほんとうは」文章完成', sub: '書き出しの続きを書く' },
+  { href: 'twoway.html', name: '直感ふたつの道', sub: '3秒で選ぶ二択' },
+  { href: 'dream.html', name: '夢のかけら日記', sub: '夢のしるしを読む' },
+  { href: 'inkblot.html', name: 'インクのしみ', sub: 'なにに見える？' },
+  { href: 'innerchild.html', name: '小さなわたしとの対話', sub: '内なる子に話しかける' },
+  { href: 'hakoniwa.html', name: 'こころの箱庭', sub: 'ちいさな世界をつくる' },
+  { href: 'bodymap.html', name: 'からだの声マップ', sub: 'からだのサインを聴く' }
+];
+
+const QUESTIONS = [
+  { key: 'now',   label: 'いま',     text: 'いまの気持ちは、何色？',            sub: 'きれいな色でなくてだいじょうぶ。いまの心に近い色を。' },
+  { key: 'tired', label: '疲れ',     text: 'あなたを疲れさせているものは、何色？', sub: '人でも、できごとでも。思い浮かべたら、その色を。' },
+  { key: 'want',  label: '求めるもの', text: '本当は求めているものは、何色？',      sub: '「どうせ」を外して、心がほしがっている色を。' },
+  { key: 'child', label: '子どものころ', text: '子どものころのあなたは、何色？',     sub: '小さかったころの自分を、ぼんやり思い出して。' },
+  { key: 'gift',  label: '明日へ',   text: '明日のわたしに、何色を贈りたい？',    sub: 'プレゼントを選ぶような気持ちで。' }
+];
+
+const COLORS = [
+  { id: 'red', name: 'あか', hex: '#D9534F', key: '情熱・怒り・生きる力',
+    now: 'あかは、エネルギーが高まっているときの色。前に進みたい力かもしれないし、がまんしてきた怒りかもしれません。どちらも、あなたが本気で生きているしるしです。',
+    tired: 'あかの疲れは、ぶつかりあいや、急かされる感じ。だれかの強さや怒りを、ずっと受けとめてきたのかもしれません。',
+    want: 'あかを求めるのは、「もっと自分の気持ちを出したい」「生きている実感がほしい」という声かも。遠慮して小さくなるのに、少し疲れたのかもしれません。',
+    child: '子どものころのあなたは、元気いっぱいで、思ったことをまっすぐ出せる子だったのかもしれません。その火は、いまも消えていません。',
+    gift: '明日のあなたに、あかの勇気を。言いたいことをひとつ、言っていい日にしましょう。',
+    ask: 'もし怒ってもいいとしたら、何に怒りたい？', step: '「本当はこうしたい」を、ひとつだけ声に出して言ってみる。' },
+  { id: 'orange', name: 'だいだい', hex: '#EE9A4D', key: 'あたたかさ・楽しさ・人とのつながり',
+    now: 'だいだいは、ぬくもりと楽しさの色。人とつながりたい気持ちや、ほっとしたい気持ちが動いているのかもしれません。',
+    tired: 'だいだいの疲れは、「明るくいなきゃ」「場を楽しくしなきゃ」という役目。みんなのために笑顔でいることに、少しくたびれているのかも。',
+    want: 'だいだいを求めるのは、気をつかわずに笑いあえる時間がほしい、という声かもしれません。',
+    child: '子どものころのあなたは、人なつっこくて、まわりを明るくする子だったのかもしれません。',
+    gift: '明日のあなたに、だいだいのぬくもりを。おいしいものを、だれかとゆっくり。',
+    ask: 'だれといるとき、気をつかわずに笑える？', step: '気楽に話せる人に、ひとこと連絡してみる。' },
+  { id: 'yellow', name: 'きいろ', hex: '#F2CF4A', key: '光・好奇心・わかってほしい気持ち',
+    now: 'きいろは、光と好奇心の色。わくわくしたい気持ちと同時に、「わかってほしい」「見てほしい」という声もかくれているかもしれません。',
+    tired: 'きいろの疲れは、気をはりつづけること。まわりの反応を読もうとして、頭がずっと働きっぱなしなのかもしれません。',
+    want: 'きいろを求めるのは、「もっと軽やかに、楽しく生きたい」という声かも。心が光のほうへ向かおうとしています。',
+    child: '子どものころのあなたは、知りたがりで、「見て見て」と目をかがやかせる子だったのかもしれません。',
+    gift: '明日のあなたに、きいろの光を。小さな「たのしい」を、ひとつ見つける日に。',
+    ask: 'いま、だれに、何をわかってほしい？', step: '気になっていた小さなこと（お店・本・場所）を、ひとつ試してみる。' },
+  { id: 'green', name: 'みどり', hex: '#6FA77A', key: 'やすらぎ・バランス・回復',
+    now: 'みどりは、やすらぎと回復の色。心が「ちょっと休ませて」「バランスをとりもどしたい」と言っているのかもしれません。',
+    tired: 'みどりの疲れは、まわりとの調和を保とうとすること。波風を立てないように、自分を後回しにしてきたのかもしれません。',
+    want: 'みどりを求めるのは、静かに深呼吸できる場所がほしい、という声。からだも心も、回復を待っています。',
+    child: '子どものころのあなたは、おだやかで、だれとでも仲よくしようとする子だったのかもしれません。',
+    gift: '明日のあなたに、みどりのやすらぎを。少しだけ、自然の中に身をおいてみましょう。',
+    ask: 'あなたが心からほっとできる場所は、どこ？', step: '植物や空を、1分だけ何もせずに眺める。' },
+  { id: 'aqua', name: 'みずいろ', hex: '#7EC3D6', key: '自由・さわやかさ・ひとりになりたい',
+    now: 'みずいろは、自由とさわやかさの色。息苦しさから少し離れて、のびのびしたい気持ちがあるのかもしれません。',
+    tired: 'みずいろの疲れは、気をつかう人間関係や、自由に動けない窮屈さ。「わたしの時間」が足りていないのかも。',
+    want: 'みずいろを求めるのは、だれにも合わせなくていい時間、身軽になれる場所がほしい、という声かもしれません。',
+    child: '子どものころのあなたは、空想が好きで、自分の世界を大切にする子だったのかもしれません。',
+    gift: '明日のあなたに、みずいろの自由を。予定をひとつ減らして、余白をつくってあげて。',
+    ask: '何から自由になれたら、心がいちばん軽くなる？', step: 'カレンダーに、何もしない「ひとり時間」を30分つくる。' },
+  { id: 'blue', name: 'あお', hex: '#4D74B3', key: '冷静・誠実・がまん・さみしさ',
+    now: 'あおは、落ちつきと誠実さの色。同時に、ことばにしていないさみしさや、ぐっとこらえている気持ちを映すこともあります。',
+    tired: 'あおの疲れは、「ちゃんとしなきゃ」「感情的になっちゃいけない」というがまん。気持ちを冷やしつづけて、心がひえているのかもしれません。',
+    want: 'あおを求めるのは、落ちついて考えられる静けさや、信頼できる関係がほしい、という声かもしれません。',
+    child: '子どものころのあなたは、まじめで、聞きわけのいい子だったのかもしれません。本当はもっと甘えたかったのかも。',
+    gift: '明日のあなたに、あおの静けさを。あわてず、自分のペースで進んでいい日に。',
+    ask: 'ぐっとこらえてきた気持ちは、ありませんか？', step: '「本当はさみしかった」「本当はつらかった」を、紙に1行だけ書く。' },
+  { id: 'purple', name: 'むらさき', hex: '#8E6BAE', key: '直感・いやし・ゆれる心',
+    now: 'むらさきは、直感といやしの色。心と頭が別々の方向に引っぱられて、ゆれているときに目がいくこともあります。',
+    tired: 'むらさきの疲れは、こたえの出ないことを、ずっと考えつづけること。「どっちが正しい？」の迷路の中にいるのかもしれません。',
+    want: 'むらさきを求めるのは、深くいやされたい、自分の感覚を信じたい、という声かもしれません。',
+    child: '子どものころのあなたは、感受性がゆたかで、人の気持ちを敏感に感じとる子だったのかもしれません。',
+    gift: '明日のあなたに、むらさきのいやしを。理屈より「なんとなく」を信じてみる日に。',
+    ask: '頭で考えるのをやめたら、心はどっちを向いている？', step: '今日の小さな選択を、ひとつ直感だけで決めてみる。' },
+  { id: 'pink', name: 'ももいろ', hex: '#E7A3B6', key: 'やさしさ・愛されたい・自分をいたわる',
+    now: 'ももいろは、やさしさと愛情の色。だれかにやさしくされたい、ちゃんと大切にされたい、という気持ちが動いているのかもしれません。',
+    tired: 'ももいろの疲れは、人にやさしくしつづけること。あげてばかりで、自分の分が残っていないのかもしれません。',
+    want: 'ももいろを求めるのは、「わたしも大切にされたい」という、とても自然でまっすぐな願い。まずは、あなた自身から。',
+    child: '子どものころのあなたは、やさしくて、だれかを喜ばせるのが好きな子だったのかもしれません。',
+    gift: '明日のあなたに、ももいろのやさしさを。人にするのと同じくらい、自分をいたわって。',
+    ask: '人にしているやさしさを、自分にもしてあげられている？', step: '自分のためだけに、心地いいもの（お茶・香り・音楽）をひとつ用意する。' },
+  { id: 'brown', name: 'ちゃいろ', hex: '#9A7351', key: '安心・地に足・まじめさ',
+    now: 'ちゃいろは、大地と安心の色。しっかりした足場がほしい、安定したい、という気持ちがあるのかもしれません。',
+    tired: 'ちゃいろの疲れは、責任や義務。「わたしがしっかりしなきゃ」と、ずっと支える側にいたのかもしれません。',
+    want: 'ちゃいろを求めるのは、ゆらがない安心感、帰ってこられる場所がほしい、という声かもしれません。',
+    child: '子どものころのあなたは、しっかり者で、まわりから頼りにされる子だったのかもしれません。',
+    gift: '明日のあなたに、ちゃいろの安心を。決まったリズムで、ていねいに暮らす一日を。',
+    ask: 'あなたが「ここなら安心」と思えるのは、どんな場所？だれのそば？', step: 'あたたかい飲みものを、座ってゆっくり味わう。' },
+  { id: 'white', name: 'しろ', hex: '#F7F5F2', light: true, key: 'リセット・はじまり・からっぽ',
+    now: 'しろは、リセットとはじまりの色。ぜんぶ一度まっさらにしたい、という気持ちがあるのかもしれません。',
+    tired: 'しろの疲れは、「ちゃんと」「完璧に」という目に見えない基準。汚れひとつ許さないように、自分にきびしくしてきたのかも。',
+    want: 'しろを求めるのは、からっぽになって、新しくやりなおしたい、という声。何かを手放す準備ができているのかもしれません。',
+    child: '子どものころのあなたは、すなおで、まっさらな気持ちで世界を見ていた子だったのかもしれません。',
+    gift: '明日のあなたに、しろの余白を。「こうあるべき」をひとつ手放して、まっさらな一日に。',
+    ask: 'いま、手放してもいいものは何？', step: '使っていないものを1つ手放して、空いた場所を眺める。' },
+  { id: 'gray', name: 'はいいろ', hex: '#A3A2A6', key: 'あいまい・おやすみ・気持ちを隠す',
+    now: 'はいいろは、白でも黒でもない色。「よくわからない」「何も感じたくない」——そんな、ひと休みしたい心を映すことがあります。',
+    tired: 'はいいろの疲れは、はっきりしない関係や、言いたいことを飲みこむ毎日。気持ちを目立たせないようにしてきたのかもしれません。',
+    want: 'はいいろを求めるのは、だれからも何も求められない、静かな時間がほしい、という声かもしれません。',
+    child: '子どものころのあなたは、空気を読んで、目立たないようにしていた子だったのかもしれません。',
+    gift: '明日のあなたに、はいいろのおやすみを。何も決めなくていい、ぼんやりしていい日に。',
+    ask: '本当は、どんな色の気持ちを隠している？', step: '今日は「決めなくていいこと」をひとつ、そのままにしておく。' },
+  { id: 'black', name: 'くろ', hex: '#3A3537', key: '守り・強さ・こらえる力',
+    now: 'くろは、自分を守る色。傷つかないように、心にしっかり鎧を着ているのかもしれません。それだけ、がんばってきたということです。',
+    tired: 'くろの疲れは、重たい空気や、強い圧。だれかのコントロールや否定に、ずっと耐えてきたのかもしれません。',
+    want: 'くろを求めるのは、ゆるがない強さや、自分の境界線を守る力がほしい、という声かもしれません。',
+    child: '子どものころのあなたは、弱音をはかずに、ひとりでがまんする子だったのかもしれません。',
+    gift: '明日のあなたに、くろの守りを。いやなことには、ちゃんと「いや」と言っていい日に。',
+    ask: 'その鎧は、何からあなたを守ってくれている？', step: 'ひとつだけ、「今回はやめておきます」と断ってみる。' }
+];
+const BY_ID = Object.fromEntries(COLORS.map(c => [c.id, c]));
+
+let state = { picks: [], step: 0, order: [], entryIndex: -1 };
+
+function load() {
+  try { return JSON.parse(localStorage.getItem(STORE)) || { entries: [] }; }
+  catch (e) { return { entries: [] }; }
+}
+function save(data) {
+  try { localStorage.setItem(STORE, JSON.stringify(data)); } catch (e) {}
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+function fmtDate(t) {
+  const d = new Date(t);
+  return `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`;
+}
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function randInt(n) {
+  if (window.crypto && crypto.getRandomValues) {
+    const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n;
+  }
+  return Math.floor(Math.random() * n);
+}
+function shuffled(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = randInt(i + 1); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function bandCss(ids) {
+  const hexes = ids.map(id => BY_ID[id].hex);
+  return `linear-gradient(90deg, ${hexes.map((h, i) => `${h} ${Math.round(i * 100 / (hexes.length - 1 || 1))}%`).join(', ')})`;
+}
+
+/* INTRO */
+function renderGames() {
+  const others = GAMES.filter(g => g.href !== SELF);
+  document.getElementById('games').innerHTML = others.map(g =>
+    `<a href="${g.href}">${esc(g.name)}<small>${esc(g.sub)}</small></a>`).join('');
+  document.getElementById('games-mini').innerHTML = 'ほかの潜在意識ゲーム<br>' +
+    others.map(g => `<a href="${g.href}">${esc(g.name)}</a>`).join('');
+}
+function renderIntro() {
+  document.getElementById('palette-preview').innerHTML = COLORS.map(c =>
+    `<i style="background:${c.hex}${c.light ? ';box-shadow:inset 0 0 0 1px #E3DCDD' : ''}"></i>`).join('');
+  const last = load().entries[0];
+  document.getElementById('last').innerHTML = last
+    ? `前回の色：${fmtDate(last.t)}　<span style="display:inline-block;width:70px;height:10px;border-radius:5px;vertical-align:middle;background:${bandCss(last.picks)}"></span>　<a href="#" onclick="openResult(0, false);return false;">もう一度読む</a>`
+    : '';
+}
+function goHome() { clearBreath(); renderIntro(); showScreen('screen-intro'); }
+
+/* BREATH */
+let breathTimers = [];
+function clearBreath() { breathTimers.forEach(clearTimeout); breathTimers = []; }
+function startBreath() {
+  clearBreath();
+  showScreen('screen-breath');
+  const circle = document.getElementById('breath-circle');
+  const word = document.getElementById('breath-word');
+  const count = document.getElementById('breath-count');
+  const text = document.getElementById('breath-text');
+  circle.classList.remove('in');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const IN = reduced ? 1500 : 4000, OUT = reduced ? 1500 : 5000;
+  let t = 300;
+  for (let i = 0; i < 2; i++) {
+    breathTimers.push(setTimeout(() => {
+      count.textContent = `${i + 1} / 2`;
+      word.textContent = '吸って';
+      circle.style.transitionDuration = IN + 'ms';
+      circle.classList.add('in');
+      text.innerHTML = i === 0 ? '鼻からゆっくり吸って、<br>口から細く長く吐きます。' : '頭で選ぶのをやめて、<br>目と心にまかせてみましょう。';
+    }, t));
+    t += IN;
+    breathTimers.push(setTimeout(() => {
+      word.textContent = '吐いて';
+      circle.style.transitionDuration = OUT + 'ms';
+      circle.classList.remove('in');
+    }, t));
+    t += OUT;
+  }
+  breathTimers.push(setTimeout(beginPick, t + 200));
+}
+function skipBreath() { clearBreath(); beginPick(); }
+
+/* PICK */
+function beginPick() {
+  clearBreath();
+  state.picks = [];
+  state.step = 0;
+  renderStep();
+  showScreen('screen-pick');
+}
+function renderStep() {
+  const q = QUESTIONS[state.step];
+  document.getElementById('q-step').textContent = `${state.step + 1} / ${QUESTIONS.length}`;
+  document.getElementById('q-dots').innerHTML = QUESTIONS.map((_, i) => {
+    const p = state.picks[i];
+    const bg = p ? `background:${BY_ID[p].hex}` : '';
+    return `<i class="${i === state.step ? 'cur' : ''}" style="${bg}"></i>`;
+  }).join('');
+  document.getElementById('q-text').textContent = q.text;
+  document.getElementById('q-sub').textContent = q.sub;
+  state.order = shuffled(COLORS.map(c => c.id));
+  const el = document.getElementById('swatches');
+  el.classList.remove('done');
+  el.innerHTML = state.order.map((id, i) => {
+    const c = BY_ID[id];
+    return `<button class="sw${c.light ? ' light' : ''}" style="background:${c.hex};animation-delay:${i * 35}ms" aria-label="${c.name}" onclick="pickColor(this, '${id}')"></button>`;
+  }).join('');
+  document.getElementById('back-btn').style.visibility = state.step > 0 ? 'visible' : 'hidden';
+  const card = document.getElementById('pick-card');
+  card.classList.remove('fade-in'); void card.offsetWidth; card.classList.add('fade-in');
+}
+function pickColor(btn, id) {
+  const el = document.getElementById('swatches');
+  if (el.classList.contains('done')) return;
+  btn.classList.add('chosen');
+  el.classList.add('done');
+  state.picks[state.step] = id;
+  setTimeout(() => {
+    if (state.step < QUESTIONS.length - 1) {
+      state.step++;
+      renderStep();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      finish();
+    }
+  }, 550);
+}
+function backStep() {
+  if (state.step === 0) return;
+  state.step--;
+  state.picks.length = state.step;
+  renderStep();
+}
+function finish() {
+  const data = load();
+  data.entries.unshift({ picks: state.picks.slice(0, 5), t: Date.now(), note: '' });
+  data.entries = data.entries.slice(0, 200);
+  save(data);
+  openResult(0, true);
+}
+
+/* RESULT */
+function bridgeText(a, b) {
+  if (a.id === b.id) {
+    return `いまの気持ちと、本当に求めているものが、同じ「${a.name}」でした。あなたはもう、求めているものの近くにいるのかもしれません。いまの自分を信じて、その感覚をもう少し大切にしてみてください。`;
+  }
+  const aw = a.key.split('・')[0], bw = b.key.split('・')[0];
+  return `いまのあなたは「${a.name}」——${aw}の中にいます。そして心の奥は「${b.name}」——${bw}を求めています。いまの気持ちを否定しなくてだいじょうぶ。${a.name}のままで、${b.name}を少しだけ足してあげる。そのくらいの小さな橋で、心はちゃんと動きはじめます。`;
+}
+function openResult(entryIndex, animate) {
+  const data = load();
+  const entry = data.entries[entryIndex];
+  if (!entry) return;
+  state.entryIndex = entryIndex;
+  state.picks = entry.picks.slice();
+  const cs = entry.picks.map(id => BY_ID[id]);
+
+  document.getElementById('band-title').textContent = entryIndex === 0 && animate ? '今日のあなたの色' : `${fmtDate(entry.t)} のあなたの色`;
+  document.getElementById('band').style.background = bandCss(entry.picks);
+  document.getElementById('band-dots').innerHTML = cs.map((c, i) =>
+    `<div><b>${esc(c.name)}</b>${QUESTIONS[i].label}</div>`).join('');
+
+  const [now, , want] = cs;
+  document.getElementById('bridge-colors').innerHTML =
+    `<i style="background:${now.hex}"></i><span class="arrow" style="background:linear-gradient(90deg, ${now.hex}, ${want.hex})"></span><i style="background:${want.hex}"></i>`;
+  document.getElementById('bridge-msg').textContent = bridgeText(now, want);
+  document.getElementById('bridge-step').textContent = '小さな一歩：' + want.step;
+
+  document.getElementById('answers').innerHTML = cs.map((c, i) => {
+    const q = QUESTIONS[i];
+    return `<div class="ans"><span class="ans-dot" style="background:${c.hex}"></span><div>
+      <div class="ans-q">${esc(q.text)}</div>
+      <div class="ans-name">${esc(c.name)}</div>
+      <div class="ans-key">${esc(c.key)}</div>
+      <p class="ans-msg">${esc(c[q.key])}</p>
+      ${i === 0 || i === 1 ? `<p class="ans-ask">${esc(c.ask)}</p>` : ''}
+    </div></div>`;
+  }).join('');
+
+  document.getElementById('r-note').value = entry.note || '';
+  document.getElementById('saved').textContent = '';
+  document.getElementById('share-toast').textContent = '';
+
+  const rest = document.getElementById('reveal-rest');
+  rest.classList.remove('show');
+  showScreen('screen-result');
+  setTimeout(() => rest.classList.add('show'), animate ? 700 : 60);
+}
+
+let noteTimer;
+document.addEventListener('input', e => {
+  if (e.target.id !== 'r-note') return;
+  clearTimeout(noteTimer);
+  noteTimer = setTimeout(() => {
+    const data = load();
+    const entry = data.entries[state.entryIndex];
+    if (!entry) return;
+    entry.note = e.target.value;
+    save(data);
+    document.getElementById('saved').textContent = '記録に保存しました';
+  }, 500);
+});
+
+/* JOURNAL */
+function showJournal() {
+  const data = load();
+  const freq = {};
+  data.entries.forEach(e => e.picks.forEach(id => { freq[id] = (freq[id] || 0) + 1; }));
+  const top = Object.entries(freq).sort((a, b) => b[1] - a[1])[0];
+  document.getElementById('stats').innerHTML =
+    `<div class="stat"><b>${data.entries.length}</b><span>えらんだ回数</span></div>` +
+    (top ? `<div class="stat"><b style="font-size:15px;padding:4px 0"><i style="background:${BY_ID[top[0]].hex}"></i>${esc(BY_ID[top[0]].name)}</b><span>よくえらぶ色</span></div>` : '');
+  document.getElementById('journal').innerHTML = data.entries.length
+    ? data.entries.map((e, i) => `<div class="entry">
+        <div class="entry-head"><span class="entry-date">${fmtDate(e.t)}</span>
+        <a href="#" class="entry-open" onclick="openResult(${i}, false);return false;">ヒントを読む</a></div>
+        <a href="#" onclick="openResult(${i}, false);return false;" aria-label="${fmtDate(e.t)}の色"><div class="entry-band" style="background:${bandCss(e.picks)}"></div></a>
+        <div class="entry-names">${e.picks.map(id => esc(BY_ID[id].name)).join(' → ')}</div>
+        ${e.note ? `<div class="entry-note">${esc(e.note)}</div>` : ''}
+      </div>`).join('')
+    : '<p class="empty">まだ記録はありません。<br>最初の5色をえらんでみましょう。</p>';
+  showScreen('screen-journal');
+}
+function clearJournal() {
+  if (!load().entries.length) return;
+  if (!confirm('これまでの色の記録とメモを、すべて消しますか？')) return;
+  save({ entries: [] });
+  showJournal();
+}
+
+/* SHARE */
+function shareText() {
+  const p = state.picks;
+  return p && p.length === 5
+    ? `今日のこころの色は「${BY_ID[p[0]].name}」、本当に求めている色は「${BY_ID[p[2]].name}」でした🎨\n#KoKoRoこころの色えらび #KoKoRoBeing`
+    : '考えずに5つの色をえらぶだけ。ことばになる前の気持ちに気づく「KoKoRo こころの色えらび」🎨\n#KoKoRoこころの色えらび #KoKoRoBeing';
+}
+function shareTo(service) {
+  const text = encodeURIComponent(shareText());
+  const url = encodeURIComponent(SHARE_URL);
+  const links = {
+    x: `https://twitter.com/intent/tweet?text=${text}&url=${url}`,
+    line: `https://social-plugins.line.me/lineit/share?url=${url}&text=${text}`,
+    threads: `https://www.threads.net/intent/post?text=${text}%0A${url}`
+  };
+  window.open(links[service], '_blank', 'noopener');
+}
+function copyShare() {
+  const s = shareText() + '\n' + SHARE_URL;
+  const done = () => { document.getElementById('share-toast').textContent = 'コピーしました'; };
+  if (navigator.clipboard) navigator.clipboard.writeText(s).then(done, () => {});
+  else {
+    const t = document.createElement('textarea'); t.value = s; document.body.appendChild(t);
+    t.select(); document.execCommand('copy'); t.remove(); done();
+  }
+}
+
+(function init() {
+  const lb = document.getElementById('line-btn');
+  if (LINE_URL) lb.href = LINE_URL; else lb.style.display = 'none';
+  renderGames();
+  renderIntro();
+})();
+</script>
+<script src="games.js"></script>
+</body>
+</html>

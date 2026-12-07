@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KoKoRo からだの声マップ</title>
+<meta name="description" content="肩の重さ、のどのつまり、みぞおちのざわざわ。からだのサインをタップして、その奥でがまんしていた気持ちに気づくセルフワークです。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KoKoRo からだの声マップ｜からだのサインから、心の奥の声をきく">
+<meta property="og:description" content="肩の重さ、のどのつまり、みぞおちのざわざわ。からだのサインをタップして、その奥でがまんしていた気持ちに気づくセルフワークです。">
+<meta property="og:url" content="https://sakurajpau.github.io/thought-dump-game/bodymap.html">
+<meta property="og:image" content="https://sakurajpau.github.io/thought-dump-game/ogp-kokoro.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sakurajpau.github.io/thought-dump-game/bodymap.html">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --bg: #EDF3F2;
+    --surface: #FFFFFF;
+    --ink: #26292B;
+    --ink-soft: #6B6660;
+    --dim: #8E8983;
+    --line: #DDE3E2;
+    --accent: #4F7F7C;
+    --accent-bg: #E2EEED;
+    --soft: #F4F8F7;
+    --deep: #36585A;
+    --radius: 16px;
+  }
+
+  body {
+    font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+    background: linear-gradient(180deg, #ECF3F2 0%, #EEF1F5 100%) fixed;
+    background-color: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 16px 60px;
+    line-height: 1.7;
+  }
+
+  button { font-family: inherit; color: inherit; cursor: pointer; }
+
+  header { text-align: center; margin-bottom: 28px; }
+  .eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; letter-spacing: 0.15em; color: var(--ink-soft);
+    text-transform: uppercase; margin-bottom: 10px;
+  }
+  h1 { font-size: 28px; font-weight: 300; letter-spacing: -0.01em; line-height: 1.3; }
+  h1 span { font-weight: 500; }
+  .subtitle { margin-top: 8px; font-size: 13px; color: var(--ink-soft); font-weight: 300; }
+
+  .screen { display: none; width: 100%; max-width: 480px; }
+  .screen.active { display: block; }
+
+  .card {
+    background: var(--surface); border-radius: var(--radius);
+    padding: 28px 24px; margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+
+  .rule-list { display: flex; flex-direction: column; gap: 12px; margin: 4px 0 26px; }
+  .rule-item { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.7; }
+  .rule-num {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--accent-bg); color: var(--accent);
+    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+  }
+
+  .btn {
+    display: block; width: 100%; padding: 15px;
+    background: var(--accent); color: white; border: none; border-radius: 12px;
+    font-size: 15px; font-weight: 500; letter-spacing: 0.05em; text-align: center; text-decoration: none;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .btn:active { transform: scale(0.98); opacity: 0.9; }
+  .btn:disabled { opacity: 0.4; cursor: default; }
+  .btn-ghost {
+    background: transparent; color: var(--ink-soft);
+    font-size: 13px; padding: 11px; margin-top: 8px; border: 1px solid #D3DBDA;
+  }
+  .btn-row { display: flex; gap: 8px; }
+  .btn-row .btn { margin-top: 8px; }
+
+  .last { margin-top: 14px; font-size: 12px; color: var(--ink-soft); text-align: center; }
+  .last a { color: var(--accent); }
+
+  /* BREATH */
+  .breath-wrap { text-align: center; padding: 36px 24px 30px; }
+  .breath-circle {
+    width: 150px; height: 150px; margin: 6px auto 26px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, var(--accent-bg) 70%);
+    border: 2px solid var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent); font-size: 15px;
+    transform: scale(0.7);
+    transition: transform 4s ease-in-out;
+  }
+  .breath-circle.in { transform: scale(1.05); }
+  .breath-count { font-family: 'DM Sans', sans-serif; font-size: 12px; letter-spacing: 0.15em; color: var(--dim); margin-bottom: 8px; }
+  .breath-text { font-size: 14px; color: var(--ink-soft); min-height: 48px; }
+
+  /* MAP */
+  .scan-lead { text-align: center; font-size: 14px; color: var(--ink-soft); margin-bottom: 4px; }
+  .scan-sub { text-align: center; font-size: 12px; color: var(--dim); margin-bottom: 10px; }
+  .figure-wrap { display: flex; justify-content: center; margin: 4px 0 10px; }
+  .figure { width: 100%; max-width: 270px; height: auto; display: block; overflow: visible; }
+  .figure .body-shape { fill: #E3ECEB; }
+  .figure .body-line { stroke: #E3ECEB; fill: none; stroke-linecap: round; }
+  .figure .hit { fill: transparent; cursor: pointer; }
+  .figure .hit:focus { outline: none; }
+  .figure .hit-ring { fill: none; stroke: var(--accent); stroke-width: 1.4; stroke-dasharray: 3 3; opacity: 0; transition: opacity 0.2s; pointer-events: none; }
+  .figure .hit-ring.on { opacity: 0.9; }
+  .figure .dot { fill: #C9D8D6; pointer-events: none; transition: fill 0.2s; }
+  .figure .dot.marked { fill: transparent; }
+  .glow circle { transition: opacity 0.6s ease, r 0.6s ease; }
+
+  .part-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 16px; }
+  .part-chips button {
+    font-size: 12px; padding: 7px 11px; border-radius: 999px;
+    border: 1px solid var(--line); background: white; color: var(--ink-soft);
+  }
+  .part-chips button.marked { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); }
+  .part-chips button.current { box-shadow: 0 0 0 2px var(--accent); }
+
+  .panel { border-top: 3px solid var(--accent); }
+  .panel-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 4px; }
+  .panel-name { font-size: 17px; font-weight: 500; }
+  .panel-clear { font-size: 12px; color: var(--dim); background: none; border: none; text-decoration: underline; }
+  .panel-hint { font-size: 12px; color: var(--ink-soft); margin-bottom: 12px; }
+  .sense-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 16px; }
+  .sense-grid button {
+    font-size: 12px; padding: 9px 2px; border-radius: 10px;
+    border: 1px solid var(--line); background: white; color: var(--ink);
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+  }
+  .sense-grid button i { width: 10px; height: 10px; border-radius: 50%; }
+  .sense-grid button.on { border-color: currentColor; box-shadow: inset 0 0 0 1px currentColor; font-weight: 500; }
+  .lv-label { font-size: 12px; color: var(--ink-soft); margin-bottom: 6px; }
+  .lv-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .lv-row button {
+    font-size: 12px; padding: 9px 4px; border-radius: 10px;
+    border: 1px solid var(--line); background: white; color: var(--ink-soft);
+  }
+  .lv-row button.on { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); font-weight: 500; }
+  .panel-empty { font-size: 13px; color: var(--ink-soft); text-align: center; padding: 6px 0; }
+
+  /* VOICE */
+  .label { font-size: 13px; font-weight: 500; margin-bottom: 4px; }
+  .hint { font-size: 12px; color: var(--ink-soft); margin-bottom: 14px; }
+  textarea, input[type=text] {
+    width: 100%; border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 14px; font-size: 15px; font-family: inherit; background: #FBFCFC;
+    resize: vertical; outline: none; line-height: 1.7;
+  }
+  textarea:focus, input[type=text]:focus { border-color: var(--accent); background: white; }
+  .voice-item { margin-bottom: 16px; }
+  .voice-item:last-child { margin-bottom: 0; }
+  .voice-head { display: flex; align-items: center; gap: 8px; font-size: 14px; margin-bottom: 6px; }
+  .voice-head i { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .voice-head small { font-size: 12px; color: var(--ink-soft); }
+
+  /* RESULT */
+  .result-intro { text-align: center; margin-bottom: 18px; }
+  .result-intro h2 { font-size: 20px; font-weight: 400; margin-bottom: 4px; }
+  .result-intro p { font-size: 13px; color: var(--ink-soft); }
+  .map-card { text-align: center; padding: 22px 18px; }
+  .map-card .figure { max-width: 220px; margin: 0 auto; }
+  .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 12px; margin-top: 12px; font-size: 11px; color: var(--ink-soft); }
+  .legend span { display: inline-flex; align-items: center; gap: 4px; }
+  .legend i { width: 8px; height: 8px; border-radius: 50%; }
+
+  .sec-label {
+    font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .sec-title { font-size: 13px; color: var(--ink-soft); margin-bottom: 10px; }
+  .message { font-family: 'Noto Serif JP', serif; font-size: 16px; line-height: 2; }
+  .overall { border-top: 3px solid var(--accent); }
+
+  .part-card { border-left: 4px solid var(--c, var(--accent)); }
+  .pc-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin-bottom: 10px; }
+  .pc-name { font-size: 18px; font-weight: 500; }
+  .pc-sense { font-size: 12px; color: var(--c, var(--accent)); }
+  .pc-lv { font-size: 11px; color: var(--dim); letter-spacing: 0.1em; }
+  .pc-voice { font-family: 'Noto Serif JP', serif; font-size: 15px; background: var(--soft); border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; }
+  .pc-voice::before { content: '「'; } .pc-voice::after { content: '」'; }
+  .pc-phrase { font-size: 12px; color: var(--ink-soft); margin-bottom: 6px; }
+  .pc-hint { font-size: 14px; line-height: 1.95; margin-bottom: 8px; }
+  .pc-sense-note { font-size: 13px; color: var(--ink-soft); line-height: 1.9; margin-bottom: 12px; }
+  .pc-q { font-size: 15px; font-weight: 500; line-height: 1.9; margin-bottom: 12px; }
+  .pc-care { font-size: 13px; line-height: 1.9; background: var(--soft); border-radius: 10px; padding: 12px 14px; }
+  .pc-care b { display: block; font-size: 11px; font-weight: 500; color: var(--accent); letter-spacing: 0.1em; margin-bottom: 2px; }
+  .saved { font-size: 12px; color: var(--accent); margin-top: 8px; min-height: 18px; }
+
+  /* SESSION / SHARE */
+  .session-card {
+    background: var(--deep); color: white; border-radius: var(--radius);
+    padding: 26px 24px; margin-bottom: 16px;
+  }
+  .session-eyebrow { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; opacity: 0.7; margin-bottom: 6px; }
+  .session-title { font-size: 18px; font-weight: 500; margin-bottom: 10px; }
+  .session-lead { font-size: 13px; line-height: 1.9; opacity: 0.9; margin-bottom: 16px; }
+  .session-btn { background: #06C755; color: white; }
+  .session-contact { font-size: 12px; text-align: center; opacity: 0.85; margin-top: 10px; }
+
+  .share-title { font-size: 13px; color: var(--ink-soft); text-align: center; margin-bottom: 12px; }
+  .share-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .share-btn { border: none; border-radius: 10px; padding: 10px 4px; font-size: 12px; color: white; }
+  .share-x { background: #1C1C1C; }
+  .share-line { background: #06C755; }
+  .share-threads { background: #555; }
+  .share-copy { background: #EFF3F2; color: var(--ink); }
+  .share-toast { text-align: center; font-size: 12px; color: var(--accent); margin-top: 8px; min-height: 18px; }
+
+  /* JOURNAL */
+  .list-title { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .list-sub { font-size: 12px; color: var(--ink-soft); margin-bottom: 16px; }
+  .entry { border-top: 1px solid var(--line); padding: 14px 0; }
+  .entry:first-of-type { border-top: none; padding-top: 0; }
+  .entry-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+  .entry-date { font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--dim); }
+  .entry-open { font-size: 12px; color: var(--accent); margin-left: auto; }
+  .entry-parts { display: flex; flex-wrap: wrap; gap: 4px; }
+  .entry-parts span { font-size: 12px; padding: 2px 9px; border-radius: 999px; background: var(--soft); display: inline-flex; align-items: center; gap: 4px; }
+  .entry-parts i { width: 7px; height: 7px; border-radius: 50%; }
+  .entry-note { font-size: 13px; color: var(--ink); margin-top: 6px; white-space: pre-wrap; }
+  .empty { font-size: 13px; color: var(--ink-soft); text-align: center; padding: 20px 0; }
+  .stats { display: flex; gap: 8px; margin-bottom: 18px; }
+  .stat { flex: 1; background: var(--soft); border-radius: 10px; padding: 10px; text-align: center; }
+  .stat b { display: block; font-family: 'DM Sans', sans-serif; font-size: 20px; font-weight: 500; }
+  .stat span { font-size: 11px; color: var(--ink-soft); }
+  .often { margin-bottom: 18px; }
+  .often-row { display: flex; align-items: center; gap: 10px; font-size: 13px; margin-bottom: 6px; }
+  .often-row b { width: 64px; font-weight: 500; flex-shrink: 0; }
+  .often-bar { flex: 1; height: 6px; border-radius: 3px; background: #EEF2F1; overflow: hidden; }
+  .often-bar div { height: 100%; background: var(--accent); border-radius: 3px; }
+  .often-row small { width: 32px; text-align: right; font-family: 'DM Sans', sans-serif; color: var(--dim); }
+
+  .more-games { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .more-games a {
+    display: block; text-decoration: none; color: var(--ink); font-size: 13px;
+    background: #F6F8F6; border-radius: 10px; padding: 10px 12px; line-height: 1.5;
+  }
+  .more-games a small { display: block; font-size: 11px; color: var(--ink-soft); }
+  .more-mini { margin-top: 14px; font-size: 12px; text-align: center; color: var(--ink-soft); line-height: 2; }
+  .more-mini a { color: var(--accent); margin: 0 4px; }
+
+  .note { font-size: 11px; color: var(--ink-soft); line-height: 1.8; margin: 4px 4px 18px; }
+
+  .fade-in { animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Body map</div>
+  <h1>KoKoRo <span>からだの声マップ</span></h1>
+  <p class="subtitle">頭より先に、からだは気づいている。<br>からだのサインから、心の奥の声をきくワーク</p>
+</header>
+
+<!-- INTRO -->
+<div class="screen active" id="screen-intro">
+  <div class="card fade-in">
+    <div class="rule-list">
+      <div class="rule-item"><div class="rule-num">1</div><div>3回ゆっくり呼吸をして、意識を頭から、からだの内側へおろします。</div></div>
+      <div class="rule-item"><div class="rule-num">2</div><div>人のかたちの中で、<b style="font-weight:500">なんとなく気になる場所</b>をタップ。重い・かたい・ざわざわ…など、いちばん近い感覚と強さを選びます。いくつ選んでも大丈夫。</div></div>
+      <div class="rule-item"><div class="rule-num">3</div><div>「その場所に声があったら、何て言ってる？」をひとことで。浮かばなければ、とばしてかまいません。</div></div>
+      <div class="rule-item"><div class="rule-num">4</div><div>からだのことばに隠れた気持ちのヒントと、その場所へのやさしいケアをお届けします。</div></div>
+    </div>
+    <button class="btn" onclick="startBreath()">はじめる</button>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="showJournal()">マップの記録</button>
+    </div>
+    <p class="last" id="last"></p>
+    <p class="more-mini" id="more-mini"></p>
+  </div>
+</div>
+
+<!-- BREATH -->
+<div class="screen" id="screen-breath">
+  <div class="card breath-wrap fade-in">
+    <div class="breath-count" id="breath-count">1 / 3</div>
+    <div class="breath-circle" id="breath-circle">吸って</div>
+    <p class="breath-text" id="breath-text">鼻からゆっくり吸って、<br>口から細く長く吐きます。</p>
+    <button class="btn btn-ghost" onclick="skipBreath()">呼吸をとばす</button>
+  </div>
+</div>
+
+<!-- SCAN -->
+<div class="screen" id="screen-scan">
+  <p class="scan-lead fade-in">気になる場所を、タップしてみましょう</p>
+  <p class="scan-sub">頭のてっぺんから足の裏まで、ゆっくり意識を通してみて</p>
+  <div class="figure-wrap"><svg class="figure" id="scan-figure" viewBox="0 0 200 420" role="group" aria-label="からだのマップ"></svg></div>
+  <div class="part-chips" id="part-chips"></div>
+
+  <div class="card panel" id="panel"></div>
+
+  <button class="btn" id="to-voice" onclick="goVoice()" disabled>つぎへ</button>
+  <button class="btn btn-ghost" onclick="resetMarks()">はじめから選びなおす</button>
+</div>
+
+<!-- VOICE -->
+<div class="screen" id="screen-voice">
+  <div class="card fade-in">
+    <p class="label">その感覚に声があったら、何て言ってる？</p>
+    <p class="hint">考えずに、最初に浮かんだことばで。「もういやだ」「つかれた」「ここにいるよ」…どんなことばでも正解です。空らんのままでも大丈夫。</p>
+    <div id="voice-list"></div>
+  </div>
+  <button class="btn" onclick="finish()">マップを見る</button>
+  <button class="btn btn-ghost" onclick="showScreen('screen-scan')">場所を選びなおす</button>
+</div>
+
+<!-- RESULT -->
+<div class="screen" id="screen-result">
+  <div class="result-intro fade-in">
+    <h2 id="r-title">あなたのからだの声マップ</h2>
+    <p id="r-date"></p>
+  </div>
+
+  <div class="card map-card fade-in">
+    <svg class="figure" id="result-figure" viewBox="0 0 200 420" aria-hidden="true"></svg>
+    <div class="legend" id="r-legend"></div>
+  </div>
+
+  <div class="card overall fade-in">
+    <div class="sec-label">Message</div>
+    <div class="sec-title">からだからのメッセージ</div>
+    <p class="message" id="r-message"></p>
+  </div>
+
+  <div id="r-parts"></div>
+
+  <div class="card">
+    <div class="sec-label">Note</div>
+    <div class="sec-title">気づいたことを、書きとめておく</div>
+    <textarea id="r-note" rows="4" placeholder="からだの声をきいて、心に浮かんだこと。正解はありません。"></textarea>
+    <p class="saved" id="saved"></p>
+  </div>
+
+  <div class="session-card">
+    <div class="session-eyebrow">KoKoRoBeing</div>
+    <div class="session-title">からだが教えてくれた気持ちを、ことばにしてみませんか</div>
+    <p class="session-lead">肩の重さも、のどのつまりも、あなたががんばってきた証です。その奥にどんな気持ちや願いがあるのか。セッションでは、あなたの声をじっくり聴きながら一緒にほどいていきます。</p>
+    <a class="btn session-btn" id="line-btn" target="_blank" rel="noopener">LINEで友だち追加する</a>
+    <p class="session-contact">セッションのご案内は <b>@KoKoRoBeing</b> まで</p>
+  </div>
+
+  <div class="card">
+    <p class="share-title">このワークをシェアする</p>
+    <div class="share-grid">
+      <button class="share-btn share-x" onclick="shareTo('x')">X</button>
+      <button class="share-btn share-line" onclick="shareTo('line')">LINE</button>
+      <button class="share-btn share-threads" onclick="shareTo('threads')">Threads</button>
+      <button class="share-btn share-copy" onclick="copyShare()">コピー</button>
+    </div>
+    <p class="share-toast" id="share-toast"></p>
+  </div>
+
+  <div class="card">
+    <p class="share-title">ほかの潜在意識ゲーム</p>
+    <div class="more-games" id="more-games"></div>
+  </div>
+
+  <p class="note">※このワークは、からだの感覚から自分の気持ちをふり返るためのセルフワークです。占いや心理検査・診断ではなく、医療的な判断をするものでもありません。痛みや不調が続くときは、がまんせず医療機関を受診してください。つらさが続くときは、専門家にも相談してください。</p>
+
+  <button class="btn" onclick="startBreath()">もう一度マップをつくる</button>
+  <div class="btn-row">
+    <button class="btn btn-ghost" onclick="showJournal()">マップの記録</button>
+    <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+  </div>
+</div>
+
+<!-- JOURNAL -->
+<div class="screen" id="screen-journal">
+  <div class="card fade-in">
+    <p class="list-title">マップの記録</p>
+    <p class="list-sub">この端末の中だけに保存されています</p>
+    <div class="stats" id="stats"></div>
+    <div id="overlay-wrap"></div>
+    <div id="journal"></div>
+  </div>
+  <button class="btn" onclick="startBreath()">マップをつくる</button>
+  <div class="btn-row">
+    <button class="btn btn-ghost" onclick="clearJournal()">記録を消す</button>
+    <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+  </div>
+</div>
+
+<script>
+const LINE_URL = 'https://lin.ee/v6xlqGl';
+const SHARE_URL = 'https://sakurajpau.github.io/thought-dump-game/bodymap.html';
+const STORE = 'kokoro-bodymap-v1';
+const SELF = 'bodymap.html';
+
+const GAMES = [
+  ['subconscious.html', '潜在意識カード', '直感で1枚ひく'],
+  ['association.html', '連想ことばゲーム', 'ことばの連想から'],
+  ['color.html', 'こころの色えらび', '直感で選ぶ5つの色'],
+  ['forest.html', 'こころの森の散歩', 'イメージの旅'],
+  ['sentence.html', '「ほんとうは」文章完成', '書き出しの続きを書く'],
+  ['twoway.html', '直感ふたつの道', '3秒で選ぶ二択'],
+  ['dream.html', '夢のかけら日記', '夢のしるしを読む'],
+  ['inkblot.html', 'インクのしみ', 'なにに見える？'],
+  ['innerchild.html', '小さなわたしとの対話', '内なる子に話しかける'],
+  ['hakoniwa.html', 'こころの箱庭', 'ちいさな世界をつくる'],
+  ['bodymap.html', 'からだの声マップ', 'からだのサインを聴く']
+].filter(g => g[0] !== SELF);
+
+/* 感覚 */
+const SENSES = {
+  heavy:  { ja: '重い',       color: '#7C8597', note: '「重い」は、ひとりで抱えているものの重さかもしれません。持ちつづける力があるからこそ、下ろしかたを忘れてしまうことがあります。' },
+  stiff:  { ja: 'かたい',     color: '#8C7A64', note: '「かたい」は、ずっと身がまえてきたしるし。ゆるめても大丈夫な場所が、まだ少ないのかもしれません。' },
+  stuck:  { ja: 'つまる',     color: '#9A7FA6', note: '「つまる」は、流れたいものが止まっている感じ。ことばや涙や本音が、出口を待っているのかもしれません。' },
+  buzz:   { ja: 'ざわざわ',   color: '#C2A04A', note: '「ざわざわ」は、まだ名前のついていない不安や予感。心が何かを知らせようとしているサインかもしれません。' },
+  cold:   { ja: '冷たい',     color: '#6F96B5', note: '「冷たい」は、気持ちを感じないように、少し遠ざけているときに出やすい感覚。守るために閉じている場所かもしれません。' },
+  hot:    { ja: '熱い',       color: '#C9705A', note: '「熱い」は、まだ外に出ていないエネルギー。怒りや情熱、言いたいことが、内側で燃えているのかもしれません。' },
+  ache:   { ja: '痛い',       color: '#B5615F', note: '「痛い」は、からだがいちばんはっきり出すサイン。心のことも、からだのことも、まずはいたわってあげる時期かもしれません。' },
+  empty:  { ja: 'からっぽ',   color: '#A3A8A6', note: '「からっぽ」は、エネルギーを人に注ぎすぎたあとの感覚。満たされる順番が、自分にまわってきていないのかもしれません。' },
+  warm:   { ja: 'あたたかい', color: '#D39A5B', note: '「あたたかい」は、安心やうれしさのしるし。ここには、あなたを支えてくれている何かがあります。' },
+  loose:  { ja: 'ゆるんでいる', color: '#6FA58C', note: '「ゆるんでいる」は、からだが安心しているしるし。いまのあなたは、少し力を抜けているようです。' }
+};
+const SENSE_KEYS = Object.keys(SENSES);
+const POSITIVE = ['warm', 'loose'];
+const LV_TEXT = ['', 'かすかに', 'はっきり', 'とても強く'];
+
+/* 部位：spots = グロー位置、hits = タップ領域 [cx, cy, rx, ry] */
+const PARTS = {
+  head:   { ja: '頭', spots: [[100, 34]], hits: [[100, 33, 30, 15]],
+            phrase: '「頭がいっぱい」「頭を抱える」「頭が上がらない」',
+            hint: '頭は、考えごとやしなければいけないことが集まる場所。人の気持ちを先回りして考えつづけていると、頭だけがずっと働きつづけてしまいます。',
+            q: 'いま頭の中を占めているのは、誰のこと？　それは、本当にあなたが考えなければいけないこと？',
+            care: '両手の指先で、頭皮を小さな円をかくように1分ほぐす。考えごとは紙に書き出して、頭の外に置いておく。' },
+  eyes:   { ja: '目', spots: [[100, 54]], hits: [[100, 54, 30, 9]],
+            phrase: '「目をそらす」「見て見ぬふり」「目がまわる」',
+            hint: '目は、外の世界と人の顔色を見つづける場所。見たくないものから目をそらしているときや、まわりを見張りすぎているときに、疲れが出やすくなります。',
+            q: 'ほんとうは見たくないもの、あるいは、もっと見たいものは何？',
+            care: '手のひらをこすってあたため、目の上にそっとのせて30秒。光をさえぎって、目を休ませる。' },
+  jaw:    { ja: 'あご・奥歯', spots: [[100, 74]], hits: [[100, 74, 26, 10]],
+            phrase: '「歯をくいしばる」「奥歯をかみしめる」',
+            hint: 'あごや奥歯は、がまんがたまりやすい場所。言いたいことをのみこんで、ぐっとこらえてきた時間が、ここに残っていることがあります。',
+            q: 'あなたが「歯をくいしばって」がまんしていることは何？',
+            care: '上と下の歯のあいだに、すきまをつくる。口を軽くあけて「あー」と小さく声を出しながら、ほおをなでおろす。' },
+  throat: { ja: 'のど', spots: [[100, 94]], hits: [[100, 94, 18, 10]],
+            phrase: '「のどまで出かかる」「ことばをのみこむ」「のどがつまる」',
+            hint: 'のどは、ことばの通り道。言えずにのみこんでいることば、「本当はこう言いたかった」が、ここでつかえているのかもしれません。',
+            q: 'のどまで出かかって、のみこんだことばは何？　誰に言いたかった？',
+            care: 'あたたかい飲みものを、ゆっくりひとくち。ひとりのときに、言えなかったことばを小さな声で口に出してみる。' },
+  shoulder: { ja: '肩', spots: [[64, 117], [136, 117]], hits: [[64, 117, 18, 11], [136, 117, 18, 11]],
+            phrase: '「肩の荷が重い」「肩に力が入る」「肩身がせまい」',
+            hint: '肩は、背負っているものがのる場所。責任や期待、人の問題まで、いつのまにか自分の肩にのせていませんか。',
+            q: 'いまあなたの肩にのっているもののうち、本当はあなたの荷物ではないものは？',
+            care: '肩を耳まで上げて、5秒止めて、ストンと落とす。これを3回。落とすときに「ふう」と息を吐く。' },
+  chest:  { ja: '胸', spots: [[100, 142]], hits: [[100, 142, 36, 18]],
+            phrase: '「胸がいっぱい」「胸がしめつけられる」「胸にしまう」',
+            hint: '胸は、悲しさやさみしさ、愛しさを感じる場所。胸にしまったままの気持ちが、まだそこで「わかってほしい」と言っているのかもしれません。',
+            q: '胸にしまったままになっている気持ちは？　それを、誰にわかってほしかった？',
+            care: '片手を胸の真ん中にあてて、手のあたたかさを感じながら3回呼吸する。「ここにいるね」と心の中で声をかける。' },
+  solar:  { ja: 'みぞおち', spots: [[100, 178]], hits: [[100, 178, 30, 14]],
+            phrase: '「胃が痛い」「腹の虫がおさまらない」「みぞおちが冷える」',
+            hint: 'みぞおちは、不安や緊張がたまりやすい場所。人に会う前、何かを言われそうなとき、ここがきゅっとなることはありませんか。',
+            q: 'みぞおちがきゅっとなるのは、どんな場面？　誰の前？',
+            care: 'みぞおちに手をあてて、そこに息を送るつもりで吸う。吐く息を長くして、手の下がゆるむのを待つ。' },
+  belly:  { ja: 'おなか', spots: [[100, 210]], hits: [[100, 210, 34, 16]],
+            phrase: '「腹が立つ」「腹をくくる」「腹におさめる」',
+            hint: 'おなかは、本音や怒り、覚悟がしずむ場所。「腹におさめて」きたものが、たまっていないでしょうか。',
+            q: 'あなたが腹におさめてきたこと、本当はどう感じていた？',
+            care: 'おなかに両手をあてて、吸うときにふくらませ、吐くときにへこませる。時計まわりに、ゆっくりなでる。' },
+  waist:  { ja: '腰', spots: [[74, 244], [126, 244]], hits: [[100, 244, 46, 13]],
+            phrase: '「腰が重い」「腰をすえる」「腰がひける」',
+            hint: '腰は、からだの要（かなめ）。自分を支えつづけてきた場所です。「動きたくない」「もう少し支えてほしい」という声が、ここに出ることがあります。',
+            q: 'あなたを支えてくれているものは何？　あなたが支えつづけているものは何？',
+            care: '仰向けになって両ひざを胸にかかえ、ゆらゆらと小さくゆれる。腰のうしろにあたたかいタオルをあてるのもおすすめ。' },
+  hands:  { ja: '手', spots: [[34, 262], [166, 262]], hits: [[34, 262, 18, 18], [166, 262, 18, 18]],
+            phrase: '「手がいっぱい」「手放す」「手につかない」',
+            hint: '手は、何かをつかんだり、さし出したりする場所。にぎりしめて離せないもの、手いっぱいで受けとれないものはありませんか。',
+            q: 'いま、手放したいものは？　空いた手で、何を受けとりたい？',
+            care: '手をぎゅっとにぎって5秒、ぱっと開く。これを3回。最後に、手のひらどうしをあわせて、ぬくもりを感じる。' },
+  legs:   { ja: '脚', spots: [[80, 322], [120, 322]], hits: [[80, 322, 16, 52], [120, 322, 16, 52]],
+            phrase: '「足がすくむ」「足が重い」「二の足をふむ」',
+            hint: '脚は、前に進んだり、その場から離れたりする力。行きたいのに足がすくむ、行きたくないのに進みつづけている…そんな迷いが出ることがあります。',
+            q: 'あなたが本当は向かいたい場所は？　離れたい場所は？',
+            care: 'ふくらはぎを、足首からひざに向かって下から上へさする。ゆっくり10歩、足の動きを感じながら歩いてみる。' },
+  feet:   { ja: '足の裏', spots: [[78, 398], [122, 398]], hits: [[78, 398, 22, 13], [122, 398, 22, 13]],
+            phrase: '「地に足がつく」「足もとを見る」「浮き足立つ」',
+            hint: '足の裏は、あなたと大地がふれている場所。人の反応にゆれていると、意識は上のほうへ浮いて、足もとの感覚がうすくなります。',
+            q: 'どんなとき、あなたは「地に足がついている」と感じる？',
+            care: '立ったまま、足の裏全体で床をおすように30秒。重さが下へ下へとおりていくのを感じる。' }
+};
+const PART_KEYS = Object.keys(PARTS);
+
+let state = { marks: {}, current: null, entryIndex: -1 };
+
+function load() {
+  try { return JSON.parse(localStorage.getItem(STORE)) || { entries: [] }; }
+  catch (e) { return { entries: [] }; }
+}
+function save(data) {
+  try { localStorage.setItem(STORE, JSON.stringify(data)); } catch (e) {}
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+function fmtDate(t) {
+  const d = new Date(t);
+  return `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`;
+}
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* FIGURE */
+function silhouette() {
+  return `
+    <ellipse class="body-shape" cx="100" cy="52" rx="28" ry="32"/>
+    <rect class="body-shape" x="89" y="78" width="22" height="28" rx="9"/>
+    <path class="body-shape" d="M58 112 Q100 96 142 112 Q153 117 152 132 L146 228 Q144 260 128 264 L72 264 Q56 260 54 228 L48 132 Q47 117 58 112 Z"/>
+    <path class="body-line" stroke-width="19" d="M53 124 L36 252"/>
+    <path class="body-line" stroke-width="19" d="M147 124 L164 252"/>
+    <circle class="body-shape" cx="34" cy="262" r="12"/>
+    <circle class="body-shape" cx="166" cy="262" r="12"/>
+    <path class="body-line" stroke-width="27" d="M80 258 L79 390"/>
+    <path class="body-line" stroke-width="27" d="M120 258 L121 390"/>
+    <ellipse class="body-shape" cx="78" cy="399" rx="17" ry="9"/>
+    <ellipse class="body-shape" cx="122" cy="399" rx="17" ry="9"/>`;
+}
+const DEFS = `<defs><filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="6"/></filter></defs>`;
+
+function glowFor(marks) {
+  let g = '<g class="glow" filter="url(#soft)">';
+  PART_KEYS.forEach(k => {
+    const m = marks[k];
+    if (!m) return;
+    const color = SENSES[m.s].color;
+    const r = [0, 13, 17, 22][m.lv];
+    const op = [0, 0.45, 0.65, 0.85][m.lv];
+    PARTS[k].spots.forEach(([x, y]) => {
+      g += `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}" opacity="${op}"/>`;
+    });
+  });
+  return g + '</g>';
+}
+
+function renderScanFigure() {
+  const svg = document.getElementById('scan-figure');
+  let html = DEFS + silhouette() + glowFor(state.marks);
+  PART_KEYS.forEach(k => {
+    const p = PARTS[k];
+    p.spots.forEach(([x, y]) => {
+      html += `<circle class="dot${state.marks[k] ? ' marked' : ''}" cx="${x}" cy="${y}" r="2.6"/>`;
+    });
+    p.hits.forEach(([cx, cy, rx, ry]) => {
+      html += `<ellipse class="hit-ring${state.current === k ? ' on' : ''}" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/>`;
+    });
+  });
+  // tap areas drawn last so they sit on top
+  PART_KEYS.forEach(k => {
+    PARTS[k].hits.forEach(([cx, cy, rx, ry]) => {
+      html += `<ellipse class="hit" data-part="${k}" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" tabindex="0" role="button" aria-label="${PARTS[k].ja}"/>`;
+    });
+  });
+  svg.innerHTML = html;
+}
+
+function renderChips() {
+  document.getElementById('part-chips').innerHTML = PART_KEYS.map(k =>
+    `<button type="button" class="${state.marks[k] ? 'marked' : ''}${state.current === k ? ' current' : ''}" onclick="selectPart('${k}')">${PARTS[k].ja}</button>`
+  ).join('');
+}
+
+function renderPanel() {
+  const el = document.getElementById('panel');
+  const k = state.current;
+  if (!k) {
+    const n = Object.keys(state.marks).length;
+    el.innerHTML = `<p class="panel-empty">${n ? `${n}か所えらびました。ほかに気になる場所があればタップ、なければ「つぎへ」。` : 'からだの絵か、上の名前をタップしてください。<br>ぴんとこなければ、いちばん「なんとなく」気になる場所で大丈夫。'}</p>`;
+    return;
+  }
+  const p = PARTS[k];
+  const m = state.marks[k];
+  el.innerHTML = `
+    <div class="panel-head"><span class="panel-name">${p.ja}</span>${m ? `<button class="panel-clear" onclick="clearPart('${k}')">この場所をはずす</button>` : ''}</div>
+    <p class="panel-hint">いちばん近い感覚は？</p>
+    <div class="sense-grid">${SENSE_KEYS.map(s => `<button type="button" class="${m && m.s === s ? 'on' : ''}" style="${m && m.s === s ? 'color:' + SENSES[s].color : ''}" onclick="setSense('${s}')"><i style="background:${SENSES[s].color}"></i><span style="color:var(--ink)">${SENSES[s].ja}</span></button>`).join('')}</div>
+    <p class="lv-label">強さは？</p>
+    <div class="lv-row">${[1, 2, 3].map(lv => `<button type="button" class="${m && m.lv === lv ? 'on' : ''}" onclick="setLevel(${lv})" ${m ? '' : 'disabled style="opacity:.45"'}>${LV_TEXT[lv]}</button>`).join('')}</div>`;
+}
+
+function refreshScan() {
+  renderScanFigure();
+  renderChips();
+  renderPanel();
+  const n = Object.keys(state.marks).length;
+  const btn = document.getElementById('to-voice');
+  btn.disabled = n === 0;
+  btn.textContent = n ? `つぎへ（${n}か所）` : 'つぎへ';
+}
+
+function selectPart(k) {
+  state.current = k;
+  refreshScan();
+  if (window.innerWidth < 600) {
+    setTimeout(() => document.getElementById('panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 30);
+  }
+}
+function setSense(s) {
+  const k = state.current; if (!k) return;
+  const prev = state.marks[k];
+  state.marks[k] = { s, lv: prev ? prev.lv : 2, voice: prev ? prev.voice : '' };
+  refreshScan();
+}
+function setLevel(lv) {
+  const k = state.current; if (!k || !state.marks[k]) return;
+  state.marks[k].lv = lv;
+  refreshScan();
+}
+function clearPart(k) {
+  delete state.marks[k];
+  state.current = null;
+  refreshScan();
+}
+function resetMarks() {
+  state.marks = {};
+  state.current = null;
+  refreshScan();
+}
+
+document.addEventListener('click', e => {
+  const t = e.target;
+  if (t && t.classList && t.classList.contains('hit')) selectPart(t.getAttribute('data-part'));
+});
+document.addEventListener('keydown', e => {
+  const t = e.target;
+  if ((e.key === 'Enter' || e.key === ' ') && t && t.classList && t.classList.contains('hit')) {
+    e.preventDefault(); selectPart(t.getAttribute('data-part'));
+  }
+});
+
+/* INTRO */
+function renderIntro() {
+  const data = load();
+  const last = data.entries[0];
+  document.getElementById('last').innerHTML = last
+    ? `前回のマップ：${fmtDate(last.t)}（${Object.keys(last.marks).length}か所）　<a href="#" onclick="openResult(0);return false;">もう一度見る</a>`
+    : '';
+}
+function goHome() { renderIntro(); showScreen('screen-intro'); }
+
+/* BREATH */
+let breathTimers = [];
+function clearBreath() { breathTimers.forEach(clearTimeout); breathTimers = []; }
+function startBreath() {
+  clearBreath();
+  showScreen('screen-breath');
+  const circle = document.getElementById('breath-circle');
+  const count = document.getElementById('breath-count');
+  const text = document.getElementById('breath-text');
+  circle.classList.remove('in');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const IN = reduced ? 1500 : 4000, OUT = reduced ? 1500 : 5000;
+  let t = 300;
+  const lines = ['鼻からゆっくり吸って、<br>口から細く長く吐きます。', '意識を、頭から<br>のど、胸、おなかへとおろしていきます。', '足の裏まで息が届くように。<br>からだの声に耳をすませます。'];
+  for (let i = 0; i < 3; i++) {
+    breathTimers.push(setTimeout(() => {
+      count.textContent = `${i + 1} / 3`;
+      circle.textContent = '吸って';
+      circle.style.transitionDuration = IN + 'ms';
+      circle.classList.add('in');
+      text.innerHTML = lines[i];
+    }, t));
+    t += IN;
+    breathTimers.push(setTimeout(() => {
+      circle.textContent = '吐いて';
+      circle.style.transitionDuration = OUT + 'ms';
+      circle.classList.remove('in');
+    }, t));
+    t += OUT;
+  }
+  breathTimers.push(setTimeout(goScan, t + 200));
+}
+function skipBreath() { clearBreath(); goScan(); }
+
+function goScan() {
+  clearBreath();
+  state.marks = {};
+  state.current = null;
+  state.entryIndex = -1;
+  refreshScan();
+  showScreen('screen-scan');
+}
+
+/* VOICE */
+function orderedMarks(marks) {
+  return PART_KEYS.filter(k => marks[k]);
+}
+function goVoice() {
+  const keys = orderedMarks(state.marks);
+  if (!keys.length) return;
+  document.getElementById('voice-list').innerHTML = keys.map(k => {
+    const m = state.marks[k];
+    return `<div class="voice-item">
+      <div class="voice-head"><i style="background:${SENSES[m.s].color}"></i>${PARTS[k].ja}<small>${SENSES[m.s].ja}・${LV_TEXT[m.lv]}</small></div>
+      <input type="text" maxlength="60" data-part="${k}" value="${esc(m.voice || '')}" placeholder="${PARTS[k].ja}は、なんて言ってる？">
+    </div>`;
+  }).join('');
+  showScreen('screen-voice');
+}
+
+function finish() {
+  document.querySelectorAll('#voice-list input').forEach(inp => {
+    const k = inp.getAttribute('data-part');
+    if (state.marks[k]) state.marks[k].voice = inp.value.trim();
+  });
+  const data = load();
+  const marks = JSON.parse(JSON.stringify(state.marks));
+  data.entries.unshift({ t: Date.now(), marks, note: '' });
+  data.entries = data.entries.slice(0, 200);
+  save(data);
+  openResult(0);
+}
+
+/* RESULT */
+function overallMessage(marks) {
+  const keys = orderedMarks(marks);
+  const pos = keys.filter(k => POSITIVE.includes(marks[k].s));
+  const neg = keys.filter(k => !POSITIVE.includes(marks[k].s));
+  if (!neg.length) {
+    return 'からだは、いまわりと安心しているようです。あたたかさやゆるみを感じられる場所があるのは、あなたがちゃんと自分を休ませてこられた証。その感覚を、しばらく味わってみてください。';
+  }
+  const strongest = neg.slice().sort((a, b) => marks[b].lv - marks[a].lv)[0];
+  const p = PARTS[strongest];
+  let msg = `今日いちばん大きな声を出していたのは、「${p.ja}」でした。`;
+  if (neg.length >= 4) msg += `${neg.length}か所もサインが出ているのは、それだけ長いあいだ、がんばりつづけてきたということ。全部をいっぺんにほどかなくていいので、まずはひとつの場所から、いたわってあげましょう。`;
+  else if (neg.length >= 2) msg += 'いくつかの場所が、それぞれの言いかたで「少し休みたい」と伝えています。どれも、あなたを守ろうとしてきたからだの声です。';
+  else msg += 'からだは、言葉にならない気持ちを、ひとつの場所に集めて知らせてくれることがあります。その声に、そっと耳をかたむけてみましょう。';
+  if (pos.length) msg += `そして「${pos.map(k => PARTS[k].ja).join('」「')}」には、ほっとできる感覚もありました。しんどさだけじゃなく、支えもちゃんとあなたの中にあります。`;
+  return msg;
+}
+
+function legendFor(marks) {
+  const used = [...new Set(orderedMarks(marks).map(k => marks[k].s))];
+  return used.map(s => `<span><i style="background:${SENSES[s].color}"></i>${SENSES[s].ja}</span>`).join('');
+}
+
+function openResult(entryIndex) {
+  const data = load();
+  const entry = data.entries[entryIndex];
+  if (!entry) { goHome(); return; }
+  state.entryIndex = entryIndex;
+  const marks = entry.marks;
+  const keys = orderedMarks(marks);
+
+  document.getElementById('r-date').textContent = `${fmtDate(entry.t)}・${keys.length}か所のサイン`;
+  document.getElementById('result-figure').innerHTML = DEFS + silhouette() + glowFor(marks);
+  document.getElementById('r-legend').innerHTML = legendFor(marks);
+  document.getElementById('r-message').textContent = overallMessage(marks);
+
+  // つよいサインから順に
+  const sorted = keys.slice().sort((a, b) => {
+    const pa = POSITIVE.includes(marks[a].s) ? 1 : 0, pb = POSITIVE.includes(marks[b].s) ? 1 : 0;
+    return pa - pb || marks[b].lv - marks[a].lv;
+  });
+  document.getElementById('r-parts').innerHTML = sorted.map(k => {
+    const p = PARTS[k], m = marks[k], s = SENSES[m.s];
+    const positive = POSITIVE.includes(m.s);
+    return `<div class="card part-card" style="--c:${s.color}">
+      <div class="pc-head"><span class="pc-name">${p.ja}</span><span class="pc-sense">${s.ja}</span><span class="pc-lv">${LV_TEXT[m.lv]}</span></div>
+      ${m.voice ? `<p class="pc-voice">${esc(m.voice)}</p>` : ''}
+      <p class="pc-phrase">からだの言いまわし：${p.phrase}</p>
+      <p class="pc-hint">${positive ? `${p.hint.split('。')[0]}。いまその場所に${s.ja === 'あたたかい' ? 'あたたかさ' : 'ゆるみ'}を感じられているのは、ここに安心があるしるしかもしれません。` : p.hint}</p>
+      <p class="pc-sense-note">${s.note}</p>
+      <p class="pc-q">${positive ? `${p.ja}がほっとしているのは、何のおかげだと思う？` : p.q}</p>
+      <div class="pc-care"><b>SELF CARE</b>${p.care}</div>
+    </div>`;
+  }).join('');
+
+  const note = document.getElementById('r-note');
+  note.value = entry.note || '';
+  document.getElementById('saved').textContent = '';
+  document.getElementById('share-toast').textContent = '';
+  showScreen('screen-result');
+}
+
+let noteTimer;
+document.addEventListener('input', e => {
+  if (e.target.id !== 'r-note') return;
+  clearTimeout(noteTimer);
+  noteTimer = setTimeout(() => {
+    const data = load();
+    const entry = data.entries[state.entryIndex];
+    if (!entry) return;
+    entry.note = e.target.value;
+    save(data);
+    document.getElementById('saved').textContent = '記録に保存しました';
+  }, 500);
+});
+
+/* JOURNAL */
+function showJournal() {
+  const data = load();
+  const n = data.entries.length;
+  const freq = {};
+  data.entries.forEach(e => orderedMarks(e.marks).forEach(k => {
+    if (POSITIVE.includes(e.marks[k].s)) return;
+    freq[k] = (freq[k] || 0) + 1;
+  }));
+  const totalSigns = Object.values(freq).reduce((a, b) => a + b, 0);
+  document.getElementById('stats').innerHTML =
+    `<div class="stat"><b>${n}</b><span>つくったマップ</span></div>` +
+    `<div class="stat"><b>${totalSigns}</b><span>気づいたサイン</span></div>`;
+
+  const wrap = document.getElementById('overlay-wrap');
+  if (n) {
+    // 重ねたマップ：よくサインが出る部位ほど濃く
+    const max = Math.max(1, ...Object.values(freq));
+    let g = '<g filter="url(#soft)">';
+    PART_KEYS.forEach(k => {
+      if (!freq[k]) return;
+      const ratio = freq[k] / max;
+      PARTS[k].spots.forEach(([x, y]) => {
+        g += `<circle cx="${x}" cy="${y}" r="${12 + ratio * 10}" fill="#4F7F7C" opacity="${(0.25 + ratio * 0.6).toFixed(2)}"/>`;
+      });
+    });
+    g += '</g>';
+    const top = Object.entries(freq).sort((a, b) => b[1] - a[1]).slice(0, 3);
+    wrap.innerHTML = `
+      <div style="text-align:center;margin-bottom:10px"><svg class="figure" viewBox="0 0 200 420" style="max-width:170px;margin:0 auto" aria-hidden="true">${DEFS}${silhouette()}${g}</svg>
+      <p style="font-size:11px;color:var(--dim);margin-top:4px">これまでのマップを重ねたもの（色が濃いほど、よくサインが出る場所）</p></div>
+      ${top.length ? `<div class="often"><p class="label" style="margin-bottom:8px">よくサインが出る場所</p>${top.map(([k, c]) =>
+        `<div class="often-row"><b>${PARTS[k].ja}</b><div class="often-bar"><div style="width:${Math.round(c / n * 100)}%"></div></div><small>${c}回</small></div>`).join('')}
+        <p style="font-size:12px;color:var(--ink-soft);margin-top:6px">何度もサインが出る場所は、あなたの心がよく使う“伝え方”なのかもしれません。</p></div>` : ''}`;
+  } else {
+    wrap.innerHTML = '';
+  }
+
+  document.getElementById('journal').innerHTML = n
+    ? data.entries.map((e, i) => {
+        const keys = orderedMarks(e.marks);
+        return `<div class="entry">
+          <div class="entry-head"><span class="entry-date">${fmtDate(e.t)}</span><a href="#" class="entry-open" onclick="openResult(${i});return false;">マップを見る</a></div>
+          <div class="entry-parts">${keys.map(k => `<span><i style="background:${SENSES[e.marks[k].s].color}"></i>${PARTS[k].ja}・${SENSES[e.marks[k].s].ja}</span>`).join('')}</div>
+          ${e.note ? `<div class="entry-note">${esc(e.note)}</div>` : ''}
+        </div>`;
+      }).join('')
+    : '<p class="empty">まだ記録はありません。<br>最初のマップをつくってみましょう。</p>';
+  showScreen('screen-journal');
+}
+function clearJournal() {
+  if (!load().entries.length) return;
+  if (!confirm('これまでのマップの記録とメモを、すべて消しますか？')) return;
+  save({ entries: [] });
+  showJournal();
+}
+
+/* SHARE */
+function shareText() {
+  return 'からだのサインから、心の奥の声をきく「KoKoRo からだの声マップ」をやってみました🫧\n#KoKoRoからだの声マップ #KoKoRoBeing';
+}
+function shareTo(service) {
+  const text = encodeURIComponent(shareText());
+  const url = encodeURIComponent(SHARE_URL);
+  const links = {
+    x: `https://twitter.com/intent/tweet?text=${text}&url=${url}`,
+    line: `https://social-plugins.line.me/lineit/share?url=${url}&text=${text}`,
+    threads: `https://www.threads.net/intent/post?text=${text}%0A${url}`
+  };
+  window.open(links[service], '_blank', 'noopener');
+}
+function copyShare() {
+  const s = shareText() + '\n' + SHARE_URL;
+  const done = () => { document.getElementById('share-toast').textContent = 'コピーしました'; };
+  if (navigator.clipboard) navigator.clipboard.writeText(s).then(done, () => {});
+  else {
+    const t = document.createElement('textarea'); t.value = s; document.body.appendChild(t);
+    t.select(); document.execCommand('copy'); t.remove(); done();
+  }
+}
+
+(function init() {
+  const lb = document.getElementById('line-btn');
+  if (LINE_URL) lb.href = LINE_URL; else lb.style.display = 'none';
+  document.getElementById('more-games').innerHTML = GAMES.map(([h, t, d]) => `<a href="${h}">${t}<small>${d}</small></a>`).join('');
+  document.getElementById('more-mini').innerHTML = 'ほかのゲーム：' + GAMES.map(([h, t]) => `<a href="${h}">${t}</a>`).join('');
+  renderIntro();
+})();
+</script>
+<script src="games.js"></script>
+</body>
+</html>
