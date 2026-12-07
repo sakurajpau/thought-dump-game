@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KoKoRo 潜在意識ゲーム</title>
-<meta name="description" content="直感で選ぶ、書く、置いてみる。心の奥の“本当の気持ち”に気づくための、KoKoRoBeing のセルフワークゲーム集。毎月2本ずつ増えていきます。">
+<meta name="description" content="直感で選ぶ、書く、置いてみる。心の奥の“本当の気持ち”に気づくための、KoKoRoBeing のセルフワークゲーム集。毎月2本ずつ入れかわります。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="KoKoRo 潜在意識ゲーム｜心の奥の声に気づくセルフワーク集">
-<meta property="og:description" content="直感で選ぶ、書く、置いてみる。心の奥の“本当の気持ち”に気づくための、KoKoRoBeing のセルフワークゲーム集。毎月2本ずつ増えていきます。">
+<meta property="og:description" content="直感で選ぶ、書く、置いてみる。心の奥の“本当の気持ち”に気づくための、KoKoRoBeing のセルフワークゲーム集。毎月2本ずつ入れかわります。">
 <meta property="og:url" content="https://sakurajpau.github.io/thought-dump-game/games.html">
 <meta property="og:image" content="https://sakurajpau.github.io/thought-dump-game/ogp-kokoro.png">
 <meta property="og:image:width" content="1200">
@@ -33,63 +33,31 @@
   .card { background: white; border-radius: var(--radius); padding: 24px 20px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
   .sec { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; color: var(--accent); text-transform: uppercase; margin-bottom: 4px; }
   .sec-title { font-size: 15px; font-weight: 500; margin-bottom: 14px; }
-  .list { display: flex; flex-direction: column; gap: 8px; }
+  .month { text-align: center; font-size: 14px; color: var(--accent); font-weight: 500; letter-spacing: 0.08em; margin-bottom: 14px; }
+  .list { display: flex; flex-direction: column; gap: 14px; }
   .game {
     display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink);
-    background: #F6F8F6; border-radius: 12px; padding: 12px 14px;
-    transition: transform 0.1s;
+    background: white; border-radius: var(--radius); padding: 26px 22px;
+    box-shadow: 0 2px 10px rgba(47,74,64,0.10); transition: transform 0.1s;
   }
   .game:active { transform: scale(0.98); }
-  .game .num { font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--dim); width: 22px; flex-shrink: 0; }
   .game .txt { flex: 1; min-width: 0; }
-  .game b { display: block; font-weight: 500; font-size: 15px; }
-  .game small { display: block; font-size: 12px; color: var(--ink-soft); }
-  .game .arrow { color: var(--accent); font-size: 18px; }
-  .new { display: inline-block; font-family: 'DM Sans', sans-serif; font-size: 10px; letter-spacing: 0.1em; background: #A9792B; color: white; border-radius: 999px; padding: 1px 8px; margin-left: 6px; vertical-align: 2px; }
-  .soon { background: white; border: 1px dashed var(--line); color: var(--dim); }
-  .soon b { color: var(--ink-soft); }
-  .soon-badge { font-size: 11px; color: var(--accent); white-space: nowrap; }
-  .lead { font-size: 13px; color: var(--ink-soft); margin-bottom: 14px; line-height: 1.9; }
-  .session { background: var(--deep); color: white; border-radius: var(--radius); padding: 24px 20px; margin-bottom: 16px; }
-  .session p { font-size: 13px; line-height: 1.9; opacity: 0.9; margin: 6px 0 14px; }
-  .session b { font-size: 17px; font-weight: 500; }
-  .btn { display: block; text-align: center; text-decoration: none; padding: 14px; border-radius: 12px; background: #06C755; color: white; font-weight: 500; letter-spacing: 0.05em; }
-  .note { font-size: 11px; color: var(--ink-soft); line-height: 1.8; margin: 4px 4px 0; }
+  .game b { display: block; font-weight: 500; font-size: 20px; letter-spacing: 0.04em; }
+  .game small { display: block; font-size: 13px; color: var(--ink-soft); margin-top: 2px; }
+  .game .arrow { color: var(--accent); font-size: 26px; }
+  .foot { text-align: center; font-size: 12px; color: var(--dim); margin-top: 18px; }
 </style>
 </head>
 <body>
 <header>
   <div class="eyebrow">KoKoRo subconscious games</div>
   <h1>KoKoRo <span>潜在意識ゲーム</span></h1>
-  <p class="subtitle">直感で選ぶ、書く、置いてみる。<br>心の奥の“本当の気持ち”に気づくセルフワーク集</p>
+  <p class="subtitle">心の奥の“本当の気持ち”に気づくセルフワーク</p>
 </header>
 <main>
-  <div class="card" id="new-card" hidden>
-    <div class="sec">New</div>
-    <div class="sec-title">今月の新しいゲーム</div>
-    <div class="list" id="new-list"></div>
-  </div>
-
-  <div class="card">
-    <div class="sec">Games</div>
-    <div class="sec-title">あそべるゲーム</div>
-    <p class="lead">その日の気分で、ピンときたものをひとつ。記録は、この端末の中だけに保存されます。</p>
-    <div class="list" id="all-list"></div>
-  </div>
-
-  <div class="card" id="soon-card" hidden>
-    <div class="sec">Coming soon</div>
-    <div class="sec-title">来月とどくゲーム</div>
-    <div class="list" id="soon-list"></div>
-  </div>
-
-  <div class="session">
-    <b>ゲームの続きを、ことばにしてみませんか</b>
-    <p>ゲームは、心の奥にある気持ちに気づく“入口”です。セッションでは、あなたの声をじっくり聴きながら一緒にほどいていきます。新しいゲームのお知らせも、LINEで届きます。</p>
-    <a class="btn" href="https://lin.ee/v6xlqGl" target="_blank" rel="noopener">LINEで友だち追加する</a>
-  </div>
-
-  <p class="note">※どのゲームも、自分の気持ちをふり返るためのセルフワークです。占いや心理検査・診断ではありません。つらさが続くときは、専門家にも相談してください。</p>
+  <p class="month" id="month"></p>
+  <div class="list" id="now-list"></div>
+  <p class="foot">毎月1日に、2つのゲームが入れかわります</p>
 </main>
 
 <script src="games.js"></script>
@@ -97,31 +65,12 @@
 (function () {
   const K = window.KOKORO;
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const released = K.released();
-  const isNew = g => g.from === K.month;
-  const row = (g, i, badge) =>
-    `<a class="game" href="${g.href}"><span class="num">${String(i).padStart(2, '0')}</span>` +
-    `<span class="txt"><b>${esc(g.name)}${badge && isNew(g) ? '<span class="new">NEW</span>' : ''}</b><small>${esc(g.sub)}</small></span>` +
-    `<span class="arrow">›</span></a>`;
-
-  const fresh = released.filter(isNew);
-  if (fresh.length) {
-    document.getElementById('new-card').hidden = false;
-    document.getElementById('new-list').innerHTML = fresh.map(g => row(g, K.games.indexOf(g) + 1, false)).join('');
-  }
-  // 新しいものが上に来るように
-  document.getElementById('all-list').innerHTML = released.slice().reverse()
-    .map(g => row(g, K.games.indexOf(g) + 1, true)).join('');
-
-  const up = K.upcoming();
-  if (up.length) {
-    const next = up.filter(g => g.from === up[0].from);
-    const [y, m] = up[0].from.split('-');
-    document.getElementById('soon-card').hidden = false;
-    document.querySelector('#soon-card .sec-title').textContent = `${y}年${Number(m)}月にとどくゲーム`;
-    document.getElementById('soon-list').innerHTML = next.map(g =>
-      `<div class="game soon"><span class="txt"><b>${esc(g.name)}</b><small>${esc(g.sub)}</small></span><span class="soon-badge">もうすぐ</span></div>`).join('');
-  }
+  const [y, m] = K.month.split('-');
+  document.getElementById('month').textContent = K.preview ? 'すべてのゲーム（プレビュー）' : `${Number(m)}月の心のゲーム`;
+  const list = K.current();
+  document.getElementById('now-list').innerHTML = list.length
+    ? list.map(g => `<a class="game" href="${g.href}"><span class="txt"><b>${esc(g.name)}</b><small>${esc(g.sub)}</small></span><span class="arrow">›</span></a>`).join('')
+    : '<p class="foot">今月のゲームは、もうすぐとどきます</p>';
 })();
 </script>
 </body>
