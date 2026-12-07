@@ -79,6 +79,21 @@
     });
   }
   var idx = nowIndex();
+  function nextDate() {
+    // 次に入れかわる日（M/D）
+    var p = START.split('-');
+    var start = Date.UTC(+p[0], +p[1] - 1, +p[2]);
+    var jst = new Date(Date.now() + 9 * 3600 * 1000);
+    var today = Date.UTC(jst.getUTCFullYear(), jst.getUTCMonth(), jst.getUTCDate());
+    var n = Math.max(0, Math.floor((today - start) / (DAYS * 86400000)));
+    var d = new Date(start + (n + 1) * DAYS * 86400000);
+    return (d.getUTCMonth() + 1) + '/' + d.getUTCDate();
+  }
+  // いまのゲームの画面に出す「2週間ごとに入れかわります」の案内
+  function swapNote() {
+    var nx = GAMES[(idx + 1) % GAMES.length];
+    return 'このゲームは、2週間ごとに入れかわります<br>次は ' + nextDate() + ' から「' + esc(nx.name) + '」';
+  }
 
   window.KOKORO = {
     games: GAMES,
@@ -119,7 +134,10 @@
     });
     document.querySelectorAll(MINI).forEach(function (el) {
       var prefix = el.classList.contains('games-mini') ? 'ほかの潜在意識ゲーム<br>' : 'ほかのゲーム：';
-      paint(el, empty ? '' : prefix + links, el, empty);
+      // いまのゲームの画面では、ほかのゲームのかわりに入れかわりの案内を出す
+      var isCurrent = !preview && GAMES[idx].href === self;
+      if (empty && isCurrent) paint(el, swapNote(), el, false);
+      else paint(el, empty ? '' : prefix + links, el, empty);
     });
   }
   function start() {

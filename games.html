@@ -68,6 +68,8 @@
   const [y, m] = K.month.split('-');
   document.getElementById('month').textContent = K.preview ? 'すべてのゲーム（プレビュー）' : 'いまの心のゲーム';
   const list = K.current();
+  // いまのゲームが1本のときは、選ぶ画面を飛ばして、そのままゲームを開く
+  if (!K.preview && list.length === 1) { location.replace(list[0].href); return; }
   document.getElementById('now-list').innerHTML = list.length
     ? list.map(g => `<a class="game" href="${g.href}"><span class="txt"><b>${esc(g.name)}</b><small>${esc(g.sub)}</small></span><span class="arrow">›</span></a>`).join('')
     : '<p class="foot">ゲームは、もうすぐとどきます</p>';
