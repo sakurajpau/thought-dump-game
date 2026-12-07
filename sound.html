@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KoKoRo こころの音さがし</title>
+<meta name="description" content="雨、波、鈴、鼓動、静けさ…。12の音を聴きくらべて、直感で「これ」と思う音をえらぶだけ。えらんだ音が、いまの心の声に気づくきっかけをくれます。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KoKoRo こころの音さがし｜直感でえらぶ音から、心の声をきく">
+<meta property="og:description" content="雨、波、鈴、鼓動、静けさ…。12の音を聴きくらべて、直感で「これ」と思う音をえらぶだけ。えらんだ音が、いまの心の声に気づくきっかけをくれます。">
+<meta property="og:url" content="https://sakurajpau.github.io/thought-dump-game/sound.html">
+<meta property="og:image" content="https://sakurajpau.github.io/thought-dump-game/ogp-kokoro.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sakurajpau.github.io/thought-dump-game/sound.html">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --bg: #ECF3F4;
+    --surface: #FFFFFF;
+    --ink: #26292B;
+    --ink-soft: #626B6E;
+    --dim: #8A9396;
+    --line: #DCE3E5;
+    --accent: #4A7F8C;
+    --accent-bg: #E3EEF0;
+    --deep: #2E5560;
+    --radius: 16px;
+  }
+
+  body {
+    font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+    background: linear-gradient(180deg, #EAF3F4 0%, #EEF0F6 100%) fixed;
+    background-color: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 16px 60px;
+    line-height: 1.7;
+  }
+
+  button { font-family: inherit; color: inherit; cursor: pointer; }
+
+  header { text-align: center; margin-bottom: 28px; }
+  .eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; letter-spacing: 0.15em; color: var(--ink-soft);
+    text-transform: uppercase; margin-bottom: 10px;
+  }
+  h1 { font-size: 28px; font-weight: 300; letter-spacing: -0.01em; line-height: 1.3; }
+  h1 span { font-weight: 500; }
+  .subtitle { margin-top: 8px; font-size: 13px; color: var(--ink-soft); font-weight: 300; }
+
+  .screen { display: none; width: 100%; max-width: 480px; }
+  .screen.active { display: block; }
+
+  .card {
+    background: var(--surface); border-radius: var(--radius);
+    padding: 28px 24px; margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+
+  .rule-list { display: flex; flex-direction: column; gap: 12px; margin: 4px 0 22px; }
+  .rule-item { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.7; }
+  .rule-num {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--accent-bg); color: var(--accent);
+    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+  }
+
+  .btn {
+    display: block; width: 100%; padding: 15px;
+    background: var(--accent); color: white; border: none; border-radius: 12px;
+    font-size: 15px; font-weight: 500; letter-spacing: 0.05em; text-align: center; text-decoration: none;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .btn:active { transform: scale(0.98); opacity: 0.9; }
+  .btn:disabled { opacity: 0.4; cursor: default; }
+  .btn-ghost {
+    background: transparent; color: var(--ink-soft);
+    font-size: 13px; padding: 11px; margin-top: 8px; border: 1px solid #D2DADC;
+  }
+  .btn-row { display: flex; gap: 8px; }
+  .btn-row .btn { margin-top: 8px; }
+
+  .last { margin-top: 14px; font-size: 12px; color: var(--ink-soft); text-align: center; }
+  .last a { color: var(--accent); }
+
+  /* SOUND PERMISSION */
+  .sound-box {
+    background: var(--accent-bg); border-radius: 12px; padding: 16px; margin-bottom: 20px;
+  }
+  .sound-box p { font-size: 13px; line-height: 1.8; }
+  .sound-box .warn { font-size: 12px; color: var(--ink-soft); margin-top: 6px; }
+  .sound-test { display: flex; gap: 8px; margin-top: 12px; }
+  .sound-test button {
+    flex: 1; border-radius: 10px; padding: 11px 6px; font-size: 13px;
+    border: 1px solid var(--accent); background: white; color: var(--accent);
+  }
+  .sound-test button.on { background: var(--accent); color: white; }
+  .sound-status { font-size: 12px; color: var(--accent); margin-top: 8px; min-height: 18px; }
+  .vol { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 12px; color: var(--ink-soft); }
+  .vol input { flex: 1; accent-color: var(--accent); min-width: 0; }
+
+  /* QUESTION */
+  .steps { display: flex; gap: 6px; justify-content: center; margin-bottom: 16px; }
+  .steps i { width: 26px; height: 4px; border-radius: 2px; background: #D0DCDF; }
+  .steps i.on { background: var(--accent); }
+  .step-no { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; color: var(--accent); text-transform: uppercase; margin-bottom: 4px; }
+  .label { font-size: 16px; font-weight: 500; margin-bottom: 4px; }
+  .hint { font-size: 12px; color: var(--ink-soft); margin-bottom: 14px; }
+  .sound-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  .snd {
+    position: relative; display: flex; flex-direction: column; align-items: center; text-align: center;
+    border: 1.5px solid var(--line); background: #FBFCFC; border-radius: 14px;
+    padding: 14px 8px 12px; min-height: 120px;
+    transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    animation: fadeIn 0.4s ease both;
+  }
+  .snd:active { transform: scale(0.98); }
+  .snd svg { width: 34px; height: 34px; color: var(--accent); margin-bottom: 6px; }
+  .snd b { font-size: 15px; font-weight: 500; }
+  .snd small { font-size: 11px; color: var(--ink-soft); line-height: 1.5; }
+  .snd.sel { border-color: var(--accent); background: var(--accent-bg); }
+  .snd .play {
+    position: absolute; top: 8px; right: 8px; display: flex; gap: 2px; align-items: flex-end; height: 14px;
+    opacity: 0; transition: opacity 0.2s;
+  }
+  .snd .play i { width: 3px; height: 4px; background: var(--accent); border-radius: 1px; }
+  .snd.playing .play { opacity: 1; }
+  .snd.playing .play i { animation: bar 0.9s ease-in-out infinite; }
+  .snd.playing .play i:nth-child(2) { animation-delay: 0.2s; }
+  .snd.playing .play i:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes bar { 0%, 100% { height: 4px; } 50% { height: 14px; } }
+  .snd .state { font-size: 10px; color: var(--accent); min-height: 15px; margin-top: 2px; font-family: 'DM Sans', 'Noto Sans JP', sans-serif; letter-spacing: 0.05em; }
+  .pick-note { font-size: 12px; color: var(--ink-soft); text-align: center; margin-bottom: 12px; min-height: 18px; }
+  .linklike { background: none; border: none; color: var(--accent); font-size: 12px; text-decoration: underline; padding: 6px; }
+
+  /* RESULT */
+  .sec-label {
+    font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .sec-title { font-size: 13px; color: var(--ink-soft); margin-bottom: 12px; }
+  .seq { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; text-align: center; }
+  .seq div { background: #F4F8F8; border-radius: 12px; padding: 10px 2px 8px; }
+  .seq svg { width: 28px; height: 28px; color: var(--accent); }
+  .seq b { display: block; font-size: 12px; font-weight: 500; line-height: 1.4; }
+  .seq small { display: block; font-size: 10px; color: var(--dim); line-height: 1.4; margin-bottom: 4px; }
+  .seq-flow { font-family: 'Noto Serif JP', serif; font-size: 14px; text-align: center; color: var(--ink-soft); margin-top: 14px; line-height: 1.9; }
+  .read { border-top: 1px solid var(--line); padding: 16px 0 4px; }
+  .read:first-of-type { border-top: none; padding-top: 0; }
+  .read-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .read-head svg { width: 26px; height: 26px; color: var(--accent); flex-shrink: 0; }
+  .read-q { font-size: 11px; color: var(--dim); }
+  .read-name { font-size: 15px; font-weight: 500; line-height: 1.4; }
+  .read-msg { font-family: 'Noto Serif JP', serif; font-size: 15px; line-height: 1.95; margin-bottom: 8px; }
+  .read-ask { font-size: 13px; line-height: 1.8; background: #F4F8F8; border-radius: 10px; padding: 10px 12px; }
+  .read-ask::before { content: '問いかけ　'; color: var(--accent); font-size: 11px; }
+  .question { font-size: 16px; font-weight: 500; line-height: 1.9; margin-bottom: 14px; }
+  .step { font-size: 14px; line-height: 1.9; background: #F4F8F8; border-radius: 10px; padding: 12px 14px; }
+  textarea {
+    width: 100%; border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 14px; font-size: 15px; font-family: inherit; background: #FBFCFC;
+    resize: vertical; outline: none; line-height: 1.7;
+  }
+  textarea:focus { border-color: var(--accent); background: white; }
+  .saved { font-size: 12px; color: var(--accent); margin-top: 8px; min-height: 18px; }
+
+  /* LISTEN */
+  .listen-wrap { text-align: center; padding: 34px 24px 28px; }
+  .listen-name { font-size: 13px; color: var(--ink-soft); margin-bottom: 4px; }
+  .breath-circle {
+    width: 160px; height: 160px; margin: 14px auto 22px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, var(--accent-bg) 70%);
+    border: 2px solid var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent); font-size: 15px;
+    transform: scale(0.7);
+    transition: transform 4s ease-in-out;
+  }
+  .breath-circle.in { transform: scale(1.05); }
+  .listen-time { font-family: 'DM Sans', sans-serif; font-size: 28px; font-weight: 300; color: var(--accent); letter-spacing: 0.05em; }
+  .breath-text { font-size: 14px; color: var(--ink-soft); min-height: 48px; margin-top: 6px; }
+
+  /* SESSION / SHARE */
+  .session-card {
+    background: var(--deep); color: white; border-radius: var(--radius);
+    padding: 26px 24px; margin-bottom: 16px;
+  }
+  .session-eyebrow { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; opacity: 0.7; margin-bottom: 6px; }
+  .session-title { font-size: 18px; font-weight: 500; margin-bottom: 10px; }
+  .session-lead { font-size: 13px; line-height: 1.9; opacity: 0.9; margin-bottom: 16px; }
+  .session-btn { background: #06C755; color: white; }
+  .session-contact { font-size: 12px; text-align: center; opacity: 0.85; margin-top: 10px; }
+
+  .share-title { font-size: 13px; color: var(--ink-soft); text-align: center; margin-bottom: 12px; }
+  .share-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .share-btn { border: none; border-radius: 10px; padding: 10px 4px; font-size: 12px; color: white; }
+  .share-x { background: #1C1C1C; }
+  .share-line { background: #06C755; }
+  .share-threads { background: #555; }
+  .share-copy { background: #EEF2F2; color: var(--ink); }
+  .share-toast { text-align: center; font-size: 12px; color: var(--accent); margin-top: 8px; min-height: 18px; }
+
+  /* JOURNAL */
+  .list-title { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .list-sub { font-size: 12px; color: var(--ink-soft); margin-bottom: 16px; }
+  .entry { border-top: 1px solid var(--line); padding: 14px 0; }
+  .entry:first-of-type { border-top: none; padding-top: 0; }
+  .entry-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; flex-wrap: wrap; }
+  .entry-date { font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--dim); }
+  .entry-name { font-weight: 500; font-size: 14px; color: var(--accent); text-decoration: none; }
+  .entry-note { font-size: 13px; color: var(--ink); margin-top: 4px; white-space: pre-wrap; word-break: break-word; }
+  .empty { font-size: 13px; color: var(--ink-soft); text-align: center; padding: 20px 0; }
+  .stats { display: flex; gap: 8px; margin-bottom: 18px; }
+  .stat { flex: 1; background: #F4F8F8; border-radius: 10px; padding: 10px; text-align: center; }
+  .stat b { display: block; font-family: 'DM Sans', 'Noto Sans JP', sans-serif; font-size: 18px; font-weight: 500; }
+  .stat span { font-size: 11px; color: var(--ink-soft); }
+
+  .more-games { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .more-games a {
+    display: block; text-decoration: none; color: var(--ink); font-size: 13px;
+    background: #F4F8F8; border-radius: 10px; padding: 10px 12px; line-height: 1.5;
+  }
+  .more-games a small { display: block; font-size: 11px; color: var(--ink-soft); }
+  .more-mini { margin-top: 14px; font-size: 12px; text-align: center; color: var(--ink-soft); line-height: 2; }
+  .more-mini a { color: var(--accent); margin: 0 4px; }
+
+  .note { font-size: 11px; color: var(--ink-soft); line-height: 1.8; margin: 4px 4px 18px; }
+
+  .fade-in { animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Inner sound</div>
+  <h1>KoKoRo <span>こころの音さがし</span></h1>
+  <p class="subtitle">耳をすませて、直感で「これ」と思う音を。<br>えらんだ音が、いまの心の声を教えてくれます</p>
+</header>
+
+<!-- INTRO -->
+<div class="screen active" id="screen-intro">
+  <div class="card fade-in">
+    <div class="rule-list">
+      <div class="rule-item"><div class="rule-num">1</div><div>4つの問いに、ひとつずつ答えます。問いごとに6つの音がならびます。</div></div>
+      <div class="rule-item"><div class="rule-num">2</div><div>音のボタンをタップすると、その音が鳴ります。もう一度タップで止まります。</div></div>
+      <div class="rule-item"><div class="rule-num">3</div><div><b style="font-weight:500">理由を考えずに</b>、聴いて「これ」と感じた音をひとつえらびます。</div></div>
+      <div class="rule-item"><div class="rule-num">4</div><div>最後に、えらんだ音のヒントを読んで、「いま聴きたい音」と1分だけ呼吸します。</div></div>
+    </div>
+
+    <div class="sound-box">
+      <p>このゲームは<b style="font-weight:500">音が出ます</b>。下のボタンをタップして、音が聞こえるか確かめてください。</p>
+      <p class="warn">※はじめは小さめの音量で。イヤホンの方は、とくに音量に気をつけてください。マナーモードだと鳴らない端末もあります。</p>
+      <div class="sound-test">
+        <button type="button" id="test-btn" onclick="testSound()">音をためす</button>
+        <button type="button" id="mute-btn" onclick="toggleMute()">音なしで進む</button>
+      </div>
+      <div class="vol"><span>音量</span><input type="range" class="vol-input" min="0" max="100" value="45" aria-label="音量"></div>
+      <p class="sound-status" id="sound-status"></p>
+    </div>
+
+    <button class="btn" onclick="startGame()">はじめる</button>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="showJournal()">音の記録</button>
+    </div>
+    <p class="last" id="last"></p>
+    <p class="more-mini"></p>
+  </div>
+</div>
+
+<!-- QUESTION -->
+<div class="screen" id="screen-q">
+  <div class="steps" id="steps"></div>
+  <div class="card fade-in" id="q-card">
+    <div class="step-no" id="q-no">Question 1</div>
+    <p class="label" id="q-label"></p>
+    <p class="hint" id="q-hint"></p>
+    <div class="sound-grid" id="sound-grid"></div>
+    <p class="pick-note" id="pick-note"></p>
+    <button class="btn" id="q-next" onclick="nextQ()" disabled>この音にする</button>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="prevQ()">もどる</button>
+      <button class="btn btn-ghost" onclick="reshuffle()">ほかの音にする</button>
+    </div>
+    <div class="vol"><span>音量</span><input type="range" class="vol-input" min="0" max="100" value="45" aria-label="音量"></div>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div class="screen" id="screen-result">
+  <div class="card fade-in">
+    <div class="sec-label">Your sounds</div>
+    <div class="sec-title">あなたがえらんだ音のならび</div>
+    <div class="seq" id="r-seq"></div>
+    <p class="seq-flow" id="r-flow"></p>
+  </div>
+
+  <div class="card">
+    <div class="sec-label">Hints</div>
+    <div class="sec-title">音からのヒント</div>
+    <div id="r-reads"></div>
+  </div>
+
+  <div class="card">
+    <div class="sec-label">Listen &amp; breathe</div>
+    <div class="sec-title">いま聴きたい音と、1分間</div>
+    <p class="question" id="r-listen-lead"></p>
+    <button class="btn" onclick="startListen()">1分、この音と呼吸する</button>
+    <p class="hint" style="margin:10px 0 0;text-align:center">とばしても大丈夫です。音が鳴らないときは、音を思い浮かべながら。</p>
+  </div>
+
+  <div class="card">
+    <div class="sec-label">Question</div>
+    <div class="sec-title">自分にそっと聞いてみる</div>
+    <p class="question" id="r-question"></p>
+    <textarea id="r-note" rows="4" placeholder="浮かんだことを、そのまま書いてみましょう。正解はありません。"></textarea>
+    <p class="saved" id="saved"></p>
+  </div>
+
+  <div class="card">
+    <div class="sec-label">Small step</div>
+    <div class="sec-title">明日の朝の、小さな一歩</div>
+    <p class="step" id="r-step"></p>
+  </div>
+
+  <div class="session-card">
+    <div class="session-eyebrow">KoKoRoBeing</div>
+    <div class="session-title">えらんだ音の奥にある気持ちを、聴かせてください</div>
+    <p class="session-lead">ふと惹かれる音、なぜか苦手な音。その小さな反応の奥に、まだことばになっていない気持ちがあります。セッションでは、あなたの声をじっくり聴きながら、一緒にほどいていきます。</p>
+    <a class="btn session-btn" id="line-btn" target="_blank" rel="noopener">LINEで友だち追加する</a>
+    <p class="session-contact">セッションのご案内は <b>@KoKoRoBeing</b> まで</p>
+  </div>
+
+  <div class="card">
+    <p class="share-title">こころの音さがしをシェアする</p>
+    <div class="share-grid">
+      <button class="share-btn share-x" onclick="shareTo('x')">X</button>
+      <button class="share-btn share-line" onclick="shareTo('line')">LINE</button>
+      <button class="share-btn share-threads" onclick="shareTo('threads')">Threads</button>
+      <button class="share-btn share-copy" onclick="copyShare()">コピー</button>
+    </div>
+    <p class="share-toast" id="share-toast"></p>
+  </div>
+
+  <div class="card"><p class="share-title">ほかの潜在意識ゲーム</p><div class="more-games"></div></div>
+
+  <p class="note">※このゲームは、自分の気持ちをふり返るためのセルフワークです。占いや心理検査・診断ではありません。音のヒントは「答え」ではなく、自分に問いかけるきっかけとして使ってください。つらさが続くときは、専門家にも相談してください。</p>
+
+  <button class="btn" onclick="startGame()">もう一度あそぶ</button>
+  <div class="btn-row">
+    <button class="btn btn-ghost" onclick="showJournal()">音の記録</button>
+    <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+  </div>
+</div>
+
+<!-- LISTEN -->
+<div class="screen" id="screen-listen">
+  <div class="card listen-wrap fade-in">
+    <p class="listen-name" id="listen-name"></p>
+    <div class="breath-circle" id="breath-circle">吸って</div>
+    <div class="listen-time" id="listen-time">1:00</div>
+    <p class="breath-text" id="breath-text"></p>
+    <button class="btn btn-ghost" onclick="endListen()">とばす</button>
+  </div>
+</div>
+
+<!-- JOURNAL -->
+<div class="screen" id="screen-journal">
+  <div class="card fade-in">
+    <p class="list-title">音の記録</p>
+    <p class="list-sub">この端末の中だけに保存されています。日付をタップすると、そのときの結果をもう一度ひらけます。</p>
+    <div class="stats" id="stats"></div>
+    <div id="journal"></div>
+  </div>
+  <button class="btn" onclick="startGame()">音をさがす</button>
+  <div class="btn-row">
+    <button class="btn btn-ghost" onclick="clearJournal()">記録を消す</button>
+    <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+  </div>
+</div>
+
+<script>
+const LINE_URL = 'https://lin.ee/v6xlqGl';
+const SHARE_URL = 'https://sakurajpau.github.io/thought-dump-game/sound.html';
+const STORE = 'kokoro-sound-v1';
+
+const ICON = {
+  rain:  '<path d="M8 14a6 6 0 0 1 11-4 5 5 0 0 1 9 2 4 4 0 0 1 0 8H10a4 4 0 0 1-2-6z"/><path d="M12 25l-2 4M18 25l-2 4M24 25l-2 4"/>',
+  wave:  '<path d="M4 18c4-4 8-4 12 0s8 4 12 0"/><path d="M4 25c4-4 8-4 12 0s8 4 12 0"/><path d="M8 11c3-3 6-3 9 0"/>',
+  wind:  '<path d="M4 12h16a4 4 0 1 0-4-4"/><path d="M4 18h22a4 4 0 1 1-4 4"/><path d="M4 24h9"/>',
+  suzu:  '<circle cx="16" cy="18" r="9"/><path d="M8 18h16"/><circle cx="16" cy="22" r="1.5"/><path d="M16 9V5M13 5h6"/>',
+  kane:  '<path d="M10 24V14a6 6 0 0 1 12 0v10z"/><path d="M7 24h18"/><path d="M16 8V5"/><path d="M14 27h4"/>',
+  nut:   '<path d="M9 13h14a7 9 0 0 1-14 0z"/><path d="M8 13a8 4 0 0 1 16 0"/><path d="M16 9V6"/><path d="M24 25a1.5 1.5 0 1 0 0.1 0M28 21a1 1 0 1 0 0.1 0"/>',
+  heart: '<path d="M16 27C9 22 5 18 5 13a5.5 5.5 0 0 1 11-2 5.5 5.5 0 0 1 11 2c0 5-4 9-11 14z"/><path d="M9 16h4l2-3 2 6 2-3h4"/>',
+  orgel: '<path d="M12 23V8l12-3v15"/><circle cx="9.5" cy="23" r="2.5"/><circle cx="21.5" cy="20" r="2.5"/><path d="M12 12l12-3"/>',
+  hum:   '<path d="M4 16h3l2-4 3 8 3-10 3 12 3-9 2 5 2-2h3"/>',
+  bird:  '<path d="M6 18c2 5 7 7 12 6 5-1 8-5 8-9l3-2-3-1a5 5 0 0 0-9 2c-2 3-6 4-11 4z"/><circle cx="23" cy="13" r="0.6"/><path d="M14 24l-1 4M18 24v4"/>',
+  fire:  '<path d="M16 28c-5 0-8-3-8-7 0-5 5-7 5-13 4 3 5 6 5 9 1-1 2-3 2-4 2 2 4 5 4 8 0 4-3 7-8 7z"/><path d="M6 29h20"/>',
+  quiet: '<path d="M21 6a10 10 0 1 0 6 16 8 8 0 0 1-6-16z"/><path d="M8 8h2M9 7v2"/>'
+};
+function icon(id) {
+  return `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ICON[id]}</svg>`;
+}
+
+const SOUNDS = [
+  { id: 'rain', name: '雨音', sub: 'しとしと降る雨',
+    hint: '雨は、流したい気持ちのしるし。言えなかったことや、ためこんだ涙を、そろそろ洗い流したいのかもしれません。',
+    neg: '雨が苦手なのは、気持ちが沈んでいくのを止めたいからかもしれません。悲しみに近づくことを、いまはまだこわいと感じているのかも。',
+    q: '流してしまいたいものがあるとしたら、それは何？',
+    step: '朝、顔を洗うときに「きのうの分は、ここで流す」と心の中で言ってみる。' },
+  { id: 'wave', name: '波', sub: 'よせてはかえす波',
+    hint: '波は、ゆれる気持ちと、ゆだねたい気持ち。行ったり来たりしている心を、大きなリズムにまかせたいのかもしれません。',
+    neg: '波が苦手なのは、コントロールできないものへの不安かもしれません。流れにまかせることが、いまはこわいのかも。',
+    q: 'いま、行ったり来たりしている気持ちは何と何？',
+    step: '朝いちばんに、吐く息を長く3回。波が引いていくように。' },
+  { id: 'wind', name: '風', sub: '木々をわたる風',
+    hint: '風は、変化と身軽さのしるし。いまの場所に少し風を通して、身軽になりたい気持ちがあるのかもしれません。',
+    neg: '風が苦手なのは、ゆさぶられることに疲れているからかもしれません。いまは、動かずにいたい時期なのかも。',
+    q: '心の中で、風を通したい場所はどこ？',
+    step: '朝、窓を少しあけて、外の空気を1分だけ入れる。' },
+  { id: 'suzu', name: '鈴', sub: 'ちりんと鳴る鈴',
+    hint: '鈴は、気づきの合図。ぼんやりしていた心に「ここだよ」と知らせたい、澄んだ感覚を求めているのかもしれません。',
+    neg: '鈴が苦手なのは、急に呼ばれること、せかされることに疲れているからかもしれません。',
+    q: 'いま、自分に「ちりん」と知らせてあげたいことは？',
+    step: '朝、目がさめたら「おはよう、わたし」とひとこと声をかける。' },
+  { id: 'kane', name: '鐘', sub: '遠くでひびく鐘',
+    hint: '鐘は、区切りと節目のしるし。なにかに一区切りをつけて、心をあらためたい気持ちがあるのかもしれません。',
+    neg: '鐘が苦手なのは、終わりや別れを感じさせるからかもしれません。まだ区切りをつけたくないものがあるのかも。',
+    q: 'そろそろ一区切りをつけたいことは何？',
+    step: '朝、今日やめておくことを、ひとつだけ決める。' },
+  { id: 'nut', name: '木の実', sub: 'ころころはねる木の実',
+    hint: '木の実は、遊び心と小さなよろこび。まじめにがんばりつづけた心が、少しはずみたがっているのかもしれません。',
+    neg: '木の実の音が苦手なのは、落ちつかなさを感じるからかもしれません。いまは、静かに整えたい時期なのかも。',
+    q: '最近、心がはずんだのはどんなとき？',
+    step: '朝、好きな音楽を1曲だけかけて、からだを少しゆらす。' },
+  { id: 'heart', name: '鼓動', sub: 'とくとくと打つ鼓動',
+    hint: '鼓動は、からだの声。頭でいろいろ考える前に、からだが何かを伝えたがっているのかもしれません。',
+    neg: '鼓動が苦手なのは、自分のからだの緊張に気づきたくないからかもしれません。それだけ、がんばってきたのかも。',
+    q: 'いま、からだはあなたに何と言っている？',
+    step: '朝、胸に手を当てて、鼓動を10回だけ数える。' },
+  { id: 'orgel', name: 'オルゴール', sub: 'ちいさなオルゴール',
+    hint: 'オルゴールは、なつかしさとやさしい記憶。小さかったころの自分や、守られていた感覚を思い出したいのかもしれません。',
+    neg: 'オルゴールが苦手なのは、思い出したくない昔の気持ちにふれるからかもしれません。無理に開けなくて大丈夫です。',
+    q: '小さかったころのあなたは、何が好きだった？',
+    step: '朝、子どものころ好きだった食べものや色を、ひとつ思い出す。' },
+  { id: 'hum', name: 'ハミング', sub: '低くやわらかなハミング',
+    hint: 'ハミングは、安心と内側の声。だれかに包まれたい、あるいは自分の声をそっと聴きたい気持ちがあるのかもしれません。',
+    neg: 'ハミングが苦手なのは、人の気配にもう疲れているからかもしれません。ひとりの時間が必要なのかも。',
+    q: 'あなたがほっと安心できるのは、どんな声のそば？',
+    step: '朝、歯みがきのあとに、好きな歌を口をとじて1フレーズだけハミングする。' },
+  { id: 'bird', name: '小鳥', sub: '小鳥のさえずり',
+    hint: '小鳥は、新しいはじまりと、つながりのしるし。だれかと軽やかにことばを交わしたい、声に出したい気持ちがあるのかもしれません。',
+    neg: '小鳥の声が苦手なのは、にぎやかさや人の話し声に疲れているからかもしれません。',
+    q: 'いま、だれに、どんなことを話したい？',
+    step: '朝、だれかにひとことだけ、自分から声をかけてみる。' },
+  { id: 'fire', name: '焚き火', sub: 'ぱちぱち焚き火',
+    hint: '焚き火は、ぬくもりと手放し。あたたまりたい気持ちと、燃やして手放したいものがあるのかもしれません。',
+    neg: '焚き火の音が苦手なのは、燃えつきることへの心配かもしれません。いまは、火を小さくしていい時期なのかも。',
+    q: '燃やして手放せるとしたら、何をくべたい？',
+    step: '朝、あたたかい飲みものを、両手で包んでゆっくり飲む。' },
+  { id: 'quiet', name: '静けさ', sub: 'ほとんど音のない時間',
+    hint: '静けさは、休みたいサイン。まわりの声や音が、もう多すぎるのかもしれません。何も聞かない時間を、心がほしがっています。',
+    neg: '静けさが苦手なのは、ひとりになると浮かんでくる気持ちがあるからかもしれません。それは、聴いてほしい声のことも。',
+    q: '何も聞かなくていいとしたら、どこで、どんなふうに過ごしたい？',
+    step: '朝、スマホを見る前に、1分だけ何もしない時間をつくる。' }
+];
+const BY_ID = {};
+SOUNDS.forEach(s => { BY_ID[s.id] = s; });
+
+const QUESTIONS = [
+  { key: 'now',  label: 'いまの心に近い音は？', short: 'いまの心',
+    hint: '気分にいちばん似ている音を。いい音・わるい音ではなく、「近い」と感じるものを。',
+    lead: 'いまの心は「{n}」。' },
+  { key: 'want', label: 'いま、いちばん聴きたい音は？', short: '聴きたい音',
+    hint: '理由はいりません。「ずっと聴いていたい」と感じる音を。',
+    lead: 'いま心が求めているのは「{n}」。' },
+  { key: 'dis',  label: '苦手だな、と感じる音は？', short: '苦手な音',
+    hint: 'なんとなく落ちつかない、聴いていたくない音を。苦手な音にも、大切なヒントがあります。',
+    lead: '苦手な音は「{n}」。' },
+  { key: 'morn', label: '明日の朝、目がさめたときに聴きたい音は？', short: '明日の朝',
+    hint: '明日の朝の自分を思いうかべて。どんな音で一日をはじめたい？',
+    lead: '明日の朝は「{n}」とはじめたい。' }
+];
+
+let state = { q: 0, picks: [], options: [], sel: null, entryIndex: -1 };
+
+function load() {
+  try { return JSON.parse(localStorage.getItem(STORE)) || { entries: [] }; }
+  catch (e) { return { entries: [] }; }
+}
+function save(data) {
+  try { localStorage.setItem(STORE, JSON.stringify(data)); } catch (e) {}
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+function fmtDate(t) {
+  const d = new Date(t);
+  return `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`;
+}
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function randInt(n) {
+  if (window.crypto && crypto.getRandomValues) {
+    const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n;
+  }
+  return Math.floor(Math.random() * n);
+}
+function shuffled(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = randInt(i + 1); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ===== AUDIO (Web Audio API でつくる音) ===== */
+let ctx = null, master = null, whiteBuf = null, brownBuf = null;
+let muted = false, volume = 0.45, current = null, autoStop = null;
+
+function initAudio() {
+  if (muted) return false;
+  try {
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      ctx = new AC();
+      master = ctx.createGain();
+      master.gain.value = volume * volume;
+      master.connect(ctx.destination);
+      const len = ctx.sampleRate * 2;
+      whiteBuf = ctx.createBuffer(1, len, ctx.sampleRate);
+      brownBuf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const w = whiteBuf.getChannelData(0), b = brownBuf.getChannelData(0);
+      let last = 0;
+      for (let i = 0; i < len; i++) {
+        const r = Math.random() * 2 - 1;
+        w[i] = r;
+        last = (last + 0.02 * r) / 1.02;
+        b[i] = last * 3.5;
+      }
+    }
+    if (ctx.state === 'suspended') ctx.resume();
+    return true;
+  } catch (e) { ctx = null; return false; }
+}
+function setVolume(v) {
+  volume = v;
+  document.querySelectorAll('.vol-input').forEach(el => { el.value = Math.round(v * 100); });
+  if (ctx && master) master.gain.setTargetAtTime(v * v, ctx.currentTime, 0.05);
+}
+document.addEventListener('input', e => {
+  if (e.target.classList && e.target.classList.contains('vol-input')) setVolume(e.target.value / 100);
+});
+
+// 小さな部品
+function noise(buf, out, rate) {
+  const s = ctx.createBufferSource();
+  s.buffer = buf; s.loop = true;
+  if (rate) s.playbackRate.value = rate;
+  s.connect(out); s.start();
+  return s;
+}
+function filt(type, freq, q) {
+  const f = ctx.createBiquadFilter();
+  f.type = type; f.frequency.value = freq; if (q) f.Q.value = q;
+  return f;
+}
+function gainNode(v) { const g = ctx.createGain(); g.gain.value = v; return g; }
+function lfo(freq, depth, target) {
+  const o = ctx.createOscillator(); const g = ctx.createGain();
+  o.frequency.value = freq; g.gain.value = depth;
+  o.connect(g); g.connect(target); o.start();
+  return o;
+}
+// 減衰する音（鈴・鐘・オルゴールなど）
+function ping(out, t, freq, dur, vol, type, attack) {
+  const o = ctx.createOscillator(); const g = ctx.createGain();
+  o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + (attack || 0.004));
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(out);
+  o.start(t); o.stop(t + dur + 0.05);
+}
+function burst(out, t, dur, vol, ftype, freq, q) {
+  const s = ctx.createBufferSource(); s.buffer = whiteBuf;
+  const f = filt(ftype, freq, q); const g = ctx.createGain();
+  g.gain.setValueAtTime(vol, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  s.connect(f); f.connect(g); g.connect(out);
+  s.start(t, Math.random() * 1.5); s.stop(t + dur + 0.02);
+}
+// くりかえし鳴らす（間隔は関数でもOK）
+function repeat(out, fn, every) {
+  let alive = true, timer;
+  const tick = () => {
+    if (!alive || !ctx) return;
+    fn(ctx.currentTime + 0.05);
+    timer = setTimeout(tick, typeof every === 'function' ? every() : every);
+  };
+  tick();
+  return () => { alive = false; clearTimeout(timer); };
+}
+const rnd = (a, b) => a + Math.random() * (b - a);
+
+const SYNTH = {
+  rain(out) {
+    const hp = filt('highpass', 500), lp = filt('lowpass', 5200), g = gainNode(0.32);
+    const src = noise(whiteBuf, hp); hp.connect(lp); lp.connect(g); g.connect(out);
+    const stopDrops = repeat(out, t => burst(out, t, rnd(0.01, 0.03), rnd(0.04, 0.16), 'bandpass', rnd(1800, 5000), 2), () => rnd(40, 180));
+    return () => { stopDrops(); src.stop(); };
+  },
+  wave(out) {
+    const lp = filt('lowpass', 650), g = gainNode(0.35);
+    const src = noise(brownBuf, lp); lp.connect(g); g.connect(out);
+    const l1 = lfo(0.11, 0.3, g.gain), l2 = lfo(0.11, 380, lp.frequency);
+    return () => { src.stop(); l1.stop(); l2.stop(); };
+  },
+  wind(out) {
+    const bp = filt('bandpass', 520, 0.9), g = gainNode(0.5);
+    const src = noise(whiteBuf, bp); bp.connect(g); g.connect(out);
+    const l1 = lfo(0.07, 320, bp.frequency), l2 = lfo(0.13, 0.3, g.gain);
+    return () => { src.stop(); l1.stop(); l2.stop(); };
+  },
+  suzu(out) {
+    return repeat(out, t => {
+      const n = 2 + randInt(2);
+      for (let i = 0; i < n; i++) {
+        const f = rnd(2600, 3200), tt = t + i * rnd(0.09, 0.16);
+        ping(out, tt, f, 0.9, 0.12);
+        ping(out, tt, f * 2.76, 0.4, 0.04);
+        ping(out, tt, f * 5.4, 0.2, 0.02);
+      }
+    }, () => rnd(1400, 2400));
+  },
+  kane(out) {
+    return repeat(out, t => {
+      const f = 98;
+      [[1, 0.28, 7], [1.007, 0.2, 7], [2, 0.12, 5], [2.76, 0.1, 4], [4.1, 0.05, 2.5], [5.4, 0.03, 1.6]]
+        .forEach(([m, v, d]) => ping(out, t, f * m, d, v, 'sine', 0.01));
+    }, 6500);
+  },
+  nut(out) {
+    return repeat(out, t => {
+      let tt = t, v = 0.35, gap = 0.34, f = rnd(700, 950);
+      for (let i = 0; i < 7; i++) {
+        ping(out, tt, f, 0.07, v, 'triangle', 0.002);
+        ping(out, tt, f * 2.3, 0.04, v * 0.4, 'sine', 0.002);
+        tt += gap; gap *= 0.68; v *= 0.72; f *= 1.02;
+      }
+    }, () => rnd(2400, 3400));
+  },
+  heart(out) {
+    const thump = (t, v) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.setValueAtTime(95, t); o.frequency.exponentialRampToValueAtTime(45, t + 0.12);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+      o.connect(g); g.connect(out); o.start(t); o.stop(t + 0.3);
+      burst(out, t, 0.06, v * 0.25, 'lowpass', 180);
+    };
+    return repeat(out, t => { thump(t, 0.9); thump(t + 0.28, 0.6); }, 950);
+  },
+  orgel(out) {
+    const N = { D6: 1174.7, E6: 1318.5, G6: 1568, A6: 1760, C7: 2093, D7: 2349.3, E7: 2637 };
+    const phrases = [['E6', 'G6', 'A6', 'C7', 'A6', 'G6', 'E6', 'D6'], ['G6', 'A6', 'C7', 'D7', 'E7', 'D7', 'C7', 'A6']];
+    let k = 0;
+    return repeat(out, t => {
+      phrases[k++ % 2].forEach((n, i) => {
+        const tt = t + i * 0.36;
+        ping(out, tt, N[n], 1.4, 0.1);
+        ping(out, tt, N[n] * 3, 0.5, 0.02);
+      });
+    }, 3900);
+  },
+  hum(out) {
+    const lp = filt('lowpass', 520, 1.2), g = gainNode(0.18);
+    lp.connect(g); g.connect(out);
+    const o1 = ctx.createOscillator(), o2 = ctx.createOscillator();
+    o1.type = 'sawtooth'; o2.type = 'triangle';
+    o1.frequency.value = 130.8; o2.frequency.value = 131.4;
+    o1.connect(lp); o2.connect(lp); o1.start(); o2.start();
+    const v1 = lfo(4.5, 1.2, o1.frequency), v2 = lfo(0.15, 0.08, g.gain);
+    const notes = [130.8, 146.8, 164.8, 146.8, 130.8, 110];
+    let i = 0;
+    const stopMel = repeat(out, t => {
+      const f = notes[i++ % notes.length];
+      o1.frequency.setTargetAtTime(f, t, 0.25); o2.frequency.setTargetAtTime(f * 1.004, t, 0.25);
+    }, 2600);
+    return () => { stopMel(); [o1, o2, v1, v2].forEach(o => o.stop()); };
+  },
+  bird(out) {
+    return repeat(out, t => {
+      const n = 2 + randInt(3), base = rnd(2800, 3800);
+      for (let i = 0; i < n; i++) {
+        const tt = t + i * rnd(0.1, 0.16);
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.frequency.setValueAtTime(base, tt);
+        o.frequency.exponentialRampToValueAtTime(base * 1.45, tt + 0.04);
+        o.frequency.exponentialRampToValueAtTime(base * 0.95, tt + 0.09);
+        g.gain.setValueAtTime(0.0001, tt); g.gain.exponentialRampToValueAtTime(0.09, tt + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0001, tt + 0.1);
+        o.connect(g); g.connect(out); o.start(tt); o.stop(tt + 0.12);
+      }
+    }, () => rnd(700, 2300));
+  },
+  fire(out) {
+    const lp = filt('lowpass', 380), g = gainNode(0.4);
+    const src = noise(brownBuf, lp); lp.connect(g); g.connect(out);
+    const stop = repeat(out, t => {
+      burst(out, t, rnd(0.004, 0.02), rnd(0.05, 0.45), 'highpass', rnd(1200, 3500));
+      if (Math.random() < 0.25) burst(out, t + 0.03, 0.01, rnd(0.05, 0.2), 'highpass', 2500);
+    }, () => rnd(30, 260));
+    return () => { stop(); src.stop(); };
+  },
+  quiet(out) {
+    // ほとんど無音。遠くの空気だけ、かすかに
+    const lp = filt('lowpass', 260), g = gainNode(0.03);
+    const src = noise(brownBuf, lp); lp.connect(g); g.connect(out);
+    return () => { src.stop(); };
+  }
+};
+
+function playSound(id, maxMs) {
+  stopSound();
+  if (!initAudio()) return false;
+  try {
+    const g = ctx.createGain();
+    const now = ctx.currentTime;
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.exponentialRampToValueAtTime(1, now + 0.5);
+    g.connect(master);
+    const stopFn = SYNTH[id](g);
+    current = { id, g, stopFn };
+    clearTimeout(autoStop);
+    autoStop = setTimeout(() => { stopSound(); refreshPlaying(); }, maxMs || 25000);
+    return true;
+  } catch (e) { current = null; return false; }
+}
+function stopSound() {
+  clearTimeout(autoStop);
+  if (!current) return;
+  const c = current; current = null;
+  try {
+    const now = ctx.currentTime;
+    c.g.gain.cancelScheduledValues(now);
+    c.g.gain.setValueAtTime(Math.max(c.g.gain.value, 0.0001), now);
+    c.g.gain.exponentialRampToValueAtTime(0.0001, now + 0.4);
+  } catch (e) {}
+  setTimeout(() => { try { c.stopFn(); c.g.disconnect(); } catch (e) {} }, 500);
+}
+
+/* INTRO */
+function soundStatus(msg) { document.getElementById('sound-status').textContent = msg; }
+function testSound() {
+  if (muted) toggleMute();
+  if (current && current.id === 'suzu') { stopSound(); soundStatus(''); return; }
+  if (playSound('suzu', 3500)) {
+    soundStatus('鈴の音が鳴っています。聞こえたら準備OKです（もう一度タップで止まります）');
+  } else {
+    soundStatus('この端末では音が出せないようです。音の名前と説明から思い浮かべて進められます。');
+  }
+}
+function toggleMute() {
+  muted = !muted;
+  if (muted) stopSound();
+  document.getElementById('mute-btn').classList.toggle('on', muted);
+  document.getElementById('mute-btn').textContent = muted ? '音なしで進む（ON）' : '音なしで進む';
+  soundStatus(muted ? '音を出さずに進みます。音の名前と説明から、思い浮かべてえらんでください。' : '');
+}
+function renderIntro() {
+  const data = load();
+  const last = data.entries[0];
+  document.getElementById('last').innerHTML = last
+    ? `前回：${fmtDate(last.t)}　${last.picks.map(id => esc(BY_ID[id].name)).join(' → ')}　<a href="#" onclick="openResult(0);return false;">もう一度見る</a>`
+    : '';
+}
+function goHome() { stopSound(); endListen(true); if (!muted) soundStatus(''); renderIntro(); showScreen('screen-intro'); }
+
+/* QUESTIONS */
+function startGame() {
+  stopSound();
+  initAudio(); // タップの中で音を準備しておく
+  state = { q: 0, picks: [], options: [], sel: null, entryIndex: -1 };
+  renderQ(true);
+  showScreen('screen-q');
+}
+function makeOptions(keepSel) {
+  const pool = SOUNDS.map(s => s.id).filter(id => id !== keepSel);
+  const opts = shuffled(pool).slice(0, keepSel ? 5 : 6);
+  if (keepSel) opts.splice(randInt(6), 0, keepSel);
+  return opts;
+}
+function renderQ(fresh) {
+  const Q = QUESTIONS[state.q];
+  if (fresh || !state.options.length) {
+    state.sel = state.picks[state.q] || null;
+    state.options = makeOptions(state.sel);
+  }
+  document.getElementById('steps').innerHTML = QUESTIONS.map((_, i) => `<i class="${i <= state.q ? 'on' : ''}"></i>`).join('');
+  document.getElementById('q-no').textContent = `Question ${state.q + 1} / 4`;
+  document.getElementById('q-label').textContent = Q.label;
+  document.getElementById('q-hint').textContent = Q.hint;
+  document.getElementById('sound-grid').innerHTML = state.options.map((id, i) => {
+    const s = BY_ID[id];
+    return `<button type="button" class="snd" id="snd-${id}" style="animation-delay:${i * 50}ms" onclick="tapSound('${id}')" aria-pressed="false">
+      <span class="play"><i></i><i></i><i></i></span>${icon(id)}<b>${s.name}</b><small>${s.sub}</small><span class="state"></span></button>`;
+  }).join('');
+  document.getElementById('q-next').textContent = state.q < 3 ? 'この音にする' : 'この音にして結果を見る';
+  document.getElementById('pick-note').textContent = muted || !ctx ? '音が出ないときは、名前から音を思い浮かべてえらんでください。' : 'タップで試聴。もう一度タップで止まります。';
+  refreshPlaying();
+}
+function refreshPlaying() {
+  document.querySelectorAll('.snd').forEach(b => {
+    const id = b.id.replace('snd-', '');
+    const playing = !!(current && current.id === id);
+    const sel = state.sel === id;
+    b.classList.toggle('playing', playing);
+    b.classList.toggle('sel', sel);
+    b.setAttribute('aria-pressed', sel ? 'true' : 'false');
+    b.querySelector('.state').textContent = playing ? '再生中・タップで止める' : sel ? 'えらんでいます' : '';
+  });
+  const next = document.getElementById('q-next');
+  if (next) next.disabled = !state.sel;
+}
+function tapSound(id) {
+  if (current && current.id === id) {
+    stopSound();
+  } else {
+    playSound(id);
+  }
+  state.sel = id;
+  refreshPlaying();
+}
+function reshuffle() {
+  stopSound();
+  state.options = makeOptions(state.sel);
+  renderQ(false);
+}
+function nextQ() {
+  if (!state.sel) return;
+  stopSound();
+  state.picks[state.q] = state.sel;
+  if (state.q < 3) {
+    state.q++;
+    renderQ(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    finish();
+  }
+}
+function prevQ() {
+  stopSound();
+  if (state.q === 0) { goHome(); return; }
+  state.picks[state.q] = state.sel || state.picks[state.q];
+  state.q--;
+  renderQ(true);
+}
+
+/* RESULT */
+function finish() {
+  const data = load();
+  data.entries.unshift({ t: Date.now(), picks: state.picks.slice(0, 4), note: '' });
+  data.entries = data.entries.slice(0, 200);
+  save(data);
+  openResult(0);
+}
+function openResult(entryIndex) {
+  stopSound();
+  const data = load();
+  const entry = data.entries[entryIndex];
+  if (!entry) { goHome(); return; }
+  state.entryIndex = entryIndex;
+  state.picks = entry.picks.slice();
+  const P = entry.picks.map(id => BY_ID[id]);
+
+  document.getElementById('r-seq').innerHTML = P.map((s, i) =>
+    `<div><small>${QUESTIONS[i].short}</small>${icon(s.id)}<b>${s.name}</b></div>`).join('');
+  document.getElementById('r-flow').innerHTML =
+    `${esc(P[0].name)}のような心で、${esc(P[1].name)}をもとめて、<br>${esc(P[2].name)}からは少しはなれて、明日は${esc(P[3].name)}と。`;
+
+  document.getElementById('r-reads').innerHTML = P.map((s, i) => {
+    const Q = QUESTIONS[i];
+    const msg = Q.key === 'dis' ? s.neg : s.hint;
+    const extra = Q.key === 'morn' ? '明日の朝にこの音をえらんだのは、こんな一日をはじめたいから、かもしれません。' : '';
+    return `<div class="read"><div class="read-head">${icon(s.id)}<div><div class="read-q">${Q.label}</div><div class="read-name">${s.name}</div></div></div>
+      <p class="read-msg">${extra ? extra + '<br>' : ''}${msg}</p><p class="read-ask">${s.q}</p></div>`;
+  }).join('');
+
+  const want = P[1];
+  document.getElementById('r-listen-lead').textContent = `いま聴きたい音「${want.name}」を、1分だけそのまま流します。音に合わせて、ゆっくり呼吸してみましょう。`;
+  const same = P[0].id === P[1].id;
+  document.getElementById('r-question').textContent = same
+    ? `いまの心と、聴きたい音が同じ「${P[0].name}」でした。いまの自分を、そのまま受けとめたい気持ちがあるのかも。その気持ちに、どんなことばをかけてあげたい？`
+    : `いまの心は「${P[0].name}」、聴きたい音は「${P[1].name}」。${P[0].name}から${P[1].name}へ近づくために、いまの暮らしで変えられそうなことは何？`;
+  document.getElementById('r-step').textContent = P[3].step;
+
+  const note = document.getElementById('r-note');
+  note.value = entry.note || '';
+  document.getElementById('saved').textContent = '';
+  document.getElementById('share-toast').textContent = '';
+  showScreen('screen-result');
+}
+
+let noteTimer;
+document.addEventListener('input', e => {
+  if (e.target.id !== 'r-note') return;
+  clearTimeout(noteTimer);
+  noteTimer = setTimeout(() => {
+    const data = load();
+    const entry = data.entries[state.entryIndex];
+    if (!entry) return;
+    entry.note = e.target.value;
+    save(data);
+    document.getElementById('saved').textContent = '記録に保存しました';
+  }, 500);
+});
+
+/* LISTEN (1分) */
+let listenTimers = [], listenTick = null, listening = false;
+function startListen() {
+  const s = BY_ID[state.picks[1]];
+  if (!s) return;
+  listening = true;
+  showScreen('screen-listen');
+  document.getElementById('listen-name').textContent = `「${s.name}」と、1分間`;
+  const ok = playSound(s.id, 62000);
+  const circle = document.getElementById('breath-circle');
+  const text = document.getElementById('breath-text');
+  const timeEl = document.getElementById('listen-time');
+  text.innerHTML = ok ? '音に耳をすませながら、<br>吸う息より、吐く息を長く。' : '音が鳴らないときは、<br>その音を思い浮かべながら呼吸します。';
+  const end = Date.now() + 60000;
+  timeEl.textContent = '1:00';
+  listenTick = setInterval(() => {
+    const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+    timeEl.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+    if (left <= 0) endListen();
+  }, 250);
+  const IN = 4000, OUT = 6000;
+  circle.classList.remove('in');
+  const cycle = () => {
+    if (!listening) return;
+    circle.textContent = '吸って';
+    circle.style.transitionDuration = (reduced() ? 0 : IN) + 'ms';
+    circle.classList.add('in');
+    listenTimers.push(setTimeout(() => {
+      if (!listening) return;
+      circle.textContent = '吐いて';
+      circle.style.transitionDuration = (reduced() ? 0 : OUT) + 'ms';
+      circle.classList.remove('in');
+    }, IN));
+    listenTimers.push(setTimeout(cycle, IN + OUT));
+  };
+  listenTimers.push(setTimeout(cycle, 200));
+}
+function endListen(silent) {
+  const was = listening;
+  listening = false;
+  listenTimers.forEach(clearTimeout); listenTimers = [];
+  clearInterval(listenTick); listenTick = null;
+  if (!was) return;
+  stopSound();
+  if (silent !== true) {
+    showScreen('screen-result');
+    document.getElementById('r-question').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+}
+
+/* JOURNAL */
+function showJournal() {
+  stopSound();
+  const data = load();
+  const count = {};
+  data.entries.forEach(e => { count[e.picks[1]] = (count[e.picks[1]] || 0) + 1; });
+  const top = Object.entries(count).sort((a, b) => b[1] - a[1])[0];
+  document.getElementById('stats').innerHTML =
+    `<div class="stat"><b>${data.entries.length}</b><span>あそんだ回数</span></div>` +
+    `<div class="stat"><b>${top ? esc(BY_ID[top[0]].name) : '−'}</b><span>よく聴きたくなる音</span></div>`;
+  document.getElementById('journal').innerHTML = data.entries.length
+    ? data.entries.map((e, i) => `<div class="entry">
+        <div class="entry-head"><span class="entry-date">${fmtDate(e.t)}</span>
+        <a href="#" class="entry-name" onclick="openResult(${i});return false;">${e.picks.map(id => esc(BY_ID[id].name)).join(' → ')}</a></div>
+        ${e.note ? `<div class="entry-note">${esc(e.note)}</div>` : ''}
+      </div>`).join('')
+    : '<p class="empty">まだ記録はありません。<br>最初の音をさがしてみましょう。</p>';
+  showScreen('screen-journal');
+}
+function clearJournal() {
+  if (!load().entries.length) return;
+  if (!confirm('これまでの音の記録とメモを、すべて消しますか？')) return;
+  save({ entries: [] });
+  showJournal();
+}
+
+/* SHARE（本人が書いたメモは入れない） */
+function shareText() {
+  const s = BY_ID[state.picks[1]];
+  return s
+    ? `いま聴きたい音は「${s.name}」でした🎧\n直感でえらぶ音から、心の声に気づく「KoKoRo こころの音さがし」\n#KoKoRoこころの音さがし #KoKoRoBeing`
+    : '直感でえらぶ音から、心の声に気づく「KoKoRo こころの音さがし」🎧\n#KoKoRoこころの音さがし #KoKoRoBeing';
+}
+function shareTo(service) {
+  const text = encodeURIComponent(shareText());
+  const url = encodeURIComponent(SHARE_URL);
+  const links = {
+    x: `https://twitter.com/intent/tweet?text=${text}&url=${url}`,
+    line: `https://social-plugins.line.me/lineit/share?url=${url}&text=${text}`,
+    threads: `https://www.threads.net/intent/post?text=${text}%0A${url}`
+  };
+  window.open(links[service], '_blank', 'noopener');
+}
+function copyShare() {
+  const s = shareText() + '\n' + SHARE_URL;
+  const done = () => { document.getElementById('share-toast').textContent = 'コピーしました'; };
+  if (navigator.clipboard) navigator.clipboard.writeText(s).then(done, () => {});
+  else {
+    const t = document.createElement('textarea'); t.value = s; document.body.appendChild(t);
+    t.select(); document.execCommand('copy'); t.remove(); done();
+  }
+}
+
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopSound(); });
+
+(function init() {
+  const lb = document.getElementById('line-btn');
+  if (LINE_URL) lb.href = LINE_URL; else lb.style.display = 'none';
+  renderIntro();
+})();
+</script>
+<script src="games.js"></script>
+</body>
+</html>

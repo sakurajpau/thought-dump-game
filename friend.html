@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KoKoRo 親友に話すように</title>
+<meta name="description" content="自分を責めてしまうとき、もし大切な親友が同じことで落ちこんでいたら、なんて声をかける？　そのことばを、自分にも向けてみるセルフワーク。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KoKoRo 親友に話すように｜自分にやさしいことばを">
+<meta property="og:description" content="自分を責めてしまうとき、もし大切な親友が同じことで落ちこんでいたら、なんて声をかける？　そのことばを、自分にも向けてみるセルフワーク。">
+<meta property="og:url" content="https://sakurajpau.github.io/thought-dump-game/friend.html">
+<meta property="og:image" content="https://sakurajpau.github.io/thought-dump-game/ogp-kokoro.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sakurajpau.github.io/thought-dump-game/friend.html">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --bg: #F7EEEF;
+    --surface: #FFFFFF;
+    --ink: #2B2728;
+    --ink-soft: #6E6365;
+    --dim: #968A8C;
+    --line: #EADDDF;
+    --accent: #B0707A;
+    --accent-bg: #F6E8EA;
+    --deep: #6E4650;
+    --radius: 16px;
+  }
+
+  body {
+    font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+    background: linear-gradient(180deg, #F8EDEE 0%, #F2EEF4 100%) fixed;
+    background-color: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 16px 60px;
+    line-height: 1.7;
+  }
+
+  button { font-family: inherit; color: inherit; cursor: pointer; }
+
+  header { text-align: center; margin-bottom: 28px; }
+  .eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; letter-spacing: 0.15em; color: var(--ink-soft);
+    text-transform: uppercase; margin-bottom: 10px;
+  }
+  h1 { font-size: 28px; font-weight: 300; letter-spacing: -0.01em; line-height: 1.3; }
+  h1 span { font-weight: 500; }
+  .subtitle { margin-top: 8px; font-size: 13px; color: var(--ink-soft); font-weight: 300; }
+
+  .screen { display: none; width: 100%; max-width: 480px; }
+  .screen.active { display: block; }
+
+  .card {
+    background: var(--surface); border-radius: var(--radius);
+    padding: 28px 24px; margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+
+  .rule-list { display: flex; flex-direction: column; gap: 12px; margin: 4px 0 26px; }
+  .rule-item { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.7; }
+  .rule-num {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--accent-bg); color: var(--accent);
+    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+  }
+
+  .btn {
+    display: block; width: 100%; padding: 15px;
+    background: var(--accent); color: white; border: none; border-radius: 12px;
+    font-size: 15px; font-weight: 500; letter-spacing: 0.05em; text-align: center; text-decoration: none;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .btn:active { transform: scale(0.98); opacity: 0.9; }
+  .btn-ghost {
+    background: transparent; color: var(--ink-soft);
+    font-size: 13px; padding: 11px; margin-top: 8px; border: 1px solid #DDD2D4;
+  }
+  .btn-row { display: flex; gap: 8px; }
+  .btn-row .btn { margin-top: 8px; }
+
+  .last { margin-top: 14px; font-size: 12px; color: var(--ink-soft); text-align: center; }
+  .last a { color: var(--accent); }
+
+  /* STEPS */
+  .steps { display: flex; gap: 6px; justify-content: center; margin-bottom: 16px; }
+  .steps i { width: 26px; height: 4px; border-radius: 2px; background: #E5D5D8; }
+  .steps i.on { background: var(--accent); }
+  .step-no { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; color: var(--accent); text-transform: uppercase; margin-bottom: 4px; }
+  .label { font-size: 16px; font-weight: 500; margin-bottom: 4px; line-height: 1.6; }
+  .hint { font-size: 12px; color: var(--ink-soft); margin-bottom: 14px; }
+  textarea, input[type=text] {
+    width: 100%; border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 14px; font-size: 15px; font-family: inherit; background: #FDFBFB;
+    resize: vertical; outline: none; line-height: 1.7;
+  }
+  textarea:focus, input[type=text]:focus { border-color: var(--accent); background: white; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 18px; }
+  .chips button {
+    font-size: 13px; padding: 7px 12px; border-radius: 999px;
+    border: 1px solid var(--line); background: white; color: var(--ink-soft);
+  }
+  .chips button:active { background: var(--accent-bg); }
+  .chips-label { font-size: 11px; color: var(--dim); margin-top: 12px; }
+  .echo {
+    font-size: 13px; color: var(--ink-soft); margin-bottom: 14px; padding: 10px 12px;
+    background: #FAF5F6; border-radius: 10px; white-space: pre-wrap; word-break: break-word;
+  }
+  .echo b { font-weight: 500; color: var(--ink); }
+  .warn { font-size: 12px; color: var(--accent); min-height: 18px; margin: -8px 0 8px; }
+  .name-row { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+  .name-row input { flex: 1; min-width: 0; }
+  .name-row span { font-size: 14px; color: var(--ink-soft); flex-shrink: 0; }
+  .scene { text-align: center; margin: 2px 0 14px; }
+  .scene svg { width: 88px; height: 64px; color: var(--accent); }
+
+  /* HAND ON HEART */
+  .heart-wrap { text-align: center; padding: 34px 24px 28px; }
+  .glow {
+    width: 170px; height: 170px; margin: 10px auto 22px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 50%, #FFFFFF 0%, #F6E4E7 55%, rgba(246,228,231,0) 72%);
+    display: flex; align-items: center; justify-content: center; position: relative;
+    animation: glow 5s ease-in-out infinite;
+  }
+  .glow svg { width: 70px; height: 70px; color: var(--accent); }
+  .glow::after {
+    content: ''; position: absolute; inset: 14px; border-radius: 50%;
+    border: 1.5px solid var(--accent); opacity: 0.35;
+    animation: ripple 5s ease-in-out infinite;
+  }
+  @keyframes glow { 0%, 100% { transform: scale(0.9); } 50% { transform: scale(1.05); } }
+  @keyframes ripple { 0%, 100% { transform: scale(0.9); opacity: 0.15; } 50% { transform: scale(1.12); opacity: 0.45; } }
+  .heart-words {
+    font-family: 'Noto Serif JP', serif; font-size: 17px; line-height: 2.1; margin: 0 0 18px;
+    white-space: pre-wrap; word-break: break-word;
+  }
+  .heart-words .to { display: block; font-size: 13px; color: var(--ink-soft); }
+  .heart-guide { font-size: 13px; color: var(--ink-soft); min-height: 44px; }
+  .heart-bar { height: 3px; background: var(--line); border-radius: 2px; overflow: hidden; margin: 12px 0 4px; }
+  .heart-bar i { display: block; height: 100%; width: 0; background: var(--accent); }
+
+  /* RESULT */
+  .sec-label {
+    font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .sec-title { font-size: 13px; color: var(--ink-soft); margin-bottom: 12px; }
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .side { border-radius: 12px; padding: 12px 10px; min-width: 0; }
+  .side h3 { font-size: 11px; font-weight: 500; margin-bottom: 6px; line-height: 1.5; }
+  .side p { font-size: 13px; line-height: 1.8; white-space: pre-wrap; word-break: break-word; }
+  .side.self { background: #F2F0F1; color: #5E585A; }
+  .side.self h3 { color: var(--dim); }
+  .side.friend { background: var(--accent-bg); }
+  .side.friend h3 { color: var(--accent); }
+  .side.friend p { font-family: 'Noto Serif JP', serif; }
+  .about { font-size: 12px; color: var(--ink-soft); margin-top: 12px; padding-left: 10px; border-left: 2px solid var(--line); white-space: pre-wrap; word-break: break-word; }
+  .message { font-family: 'Noto Serif JP', serif; font-size: 15px; line-height: 2; }
+  .tips { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+  .tip { font-size: 13px; line-height: 1.8; background: #FAF5F6; border-radius: 10px; padding: 10px 12px; }
+  .tip b { font-weight: 500; color: var(--accent); }
+  .question { font-size: 16px; font-weight: 500; line-height: 1.9; margin-bottom: 14px; }
+  .step { font-size: 14px; line-height: 1.9; background: #FAF5F6; border-radius: 10px; padding: 12px 14px; }
+  .saved { font-size: 12px; color: var(--accent); margin-top: 8px; min-height: 18px; }
+  .self-card {
+    border-radius: var(--radius); padding: 30px 22px; margin-bottom: 16px; text-align: center;
+    background: linear-gradient(160deg, #FBF1F2 0%, #F3E6EC 100%);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .self-card .to { font-size: 13px; color: var(--ink-soft); margin-bottom: 8px; }
+  .self-card .words { font-family: 'Noto Serif JP', serif; font-size: 18px; line-height: 2; white-space: pre-wrap; word-break: break-word; margin-bottom: 18px; }
+
+  /* BIG VIEW */
+  .big {
+    position: fixed; inset: 0; z-index: 50; display: none; flex-direction: column; align-items: center; justify-content: center;
+    background: linear-gradient(170deg, #F9EEF0 0%, #EFE3EA 100%); padding: 32px 22px; overflow-y: auto;
+  }
+  .big.show { display: flex; animation: fadeIn 0.4s ease; }
+  .big-inner { width: 100%; max-width: 440px; text-align: center; }
+  .big .to { font-size: 15px; color: var(--ink-soft); margin-bottom: 14px; }
+  .big .words { font-family: 'Noto Serif JP', serif; font-size: 24px; line-height: 2; white-space: pre-wrap; word-break: break-word; }
+  .big .sign { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; color: var(--accent); margin: 22px 0 22px; }
+  .big img { width: 100%; max-width: 320px; border-radius: 12px; box-shadow: 0 4px 16px rgba(110,70,80,0.18); margin: 4px auto 8px; display: block; }
+  .big .img-hint { font-size: 12px; color: var(--ink-soft); margin-bottom: 8px; }
+
+  /* SESSION / SHARE */
+  .session-card {
+    background: var(--deep); color: white; border-radius: var(--radius);
+    padding: 26px 24px; margin-bottom: 16px;
+  }
+  .session-eyebrow { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; opacity: 0.7; margin-bottom: 6px; }
+  .session-title { font-size: 18px; font-weight: 500; margin-bottom: 10px; }
+  .session-lead { font-size: 13px; line-height: 1.9; opacity: 0.9; margin-bottom: 16px; }
+  .session-btn { background: #06C755; color: white; }
+  .session-contact { font-size: 12px; text-align: center; opacity: 0.85; margin-top: 10px; }
+
+  .share-title { font-size: 13px; color: var(--ink-soft); text-align: center; margin-bottom: 12px; }
+  .share-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .share-btn { border: none; border-radius: 10px; padding: 10px 4px; font-size: 12px; color: white; }
+  .share-x { background: #1C1C1C; }
+  .share-line { background: #06C755; }
+  .share-threads { background: #555; }
+  .share-copy { background: #F3EFF0; color: var(--ink); }
+  .share-toast { text-align: center; font-size: 12px; color: var(--accent); margin-top: 8px; min-height: 18px; }
+
+  /* JOURNAL */
+  .list-title { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .list-sub { font-size: 12px; color: var(--ink-soft); margin-bottom: 16px; }
+  .entry { border-top: 1px solid var(--line); padding: 14px 0; }
+  .entry:first-of-type { border-top: none; padding-top: 0; }
+  .entry-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; }
+  .entry-date { font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--dim); }
+  .entry-name { font-weight: 500; font-size: 14px; color: var(--accent); text-decoration: none; word-break: break-word; }
+  .entry-sub { font-size: 13px; color: var(--ink-soft); white-space: pre-wrap; word-break: break-word; }
+  .entry-note { font-size: 13px; color: var(--ink); margin-top: 4px; white-space: pre-wrap; word-break: break-word; }
+  .empty { font-size: 13px; color: var(--ink-soft); text-align: center; padding: 20px 0; }
+
+  .more-games { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .more-games a {
+    display: block; text-decoration: none; color: var(--ink); font-size: 13px;
+    background: #FAF5F6; border-radius: 10px; padding: 10px 12px; line-height: 1.5;
+  }
+  .more-games a small { display: block; font-size: 11px; color: var(--ink-soft); }
+  .more-mini { margin-top: 14px; font-size: 12px; text-align: center; color: var(--ink-soft); line-height: 2; }
+  .more-mini a { color: var(--accent); margin: 0 4px; }
+
+  .note { font-size: 11px; color: var(--ink-soft); line-height: 1.8; margin: 4px 4px 18px; }
+
+  .fade-in { animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Self-compassion</div>
+  <h1>KoKoRo <span>親友に話すように</span></h1>
+  <p class="subtitle">大切な人にかけることばを、<br>こんどは自分にも向けてみる</p>
+</header>
+
+<!-- INTRO -->
+<div class="screen active" id="screen-intro">
+  <div class="card fade-in">
+    <div class="rule-list">
+      <div class="rule-item"><div class="rule-num">1</div><div>いま自分を責めていること、うまくいかなかったことを書きます。</div></div>
+      <div class="rule-item"><div class="rule-num">2</div><div>そのことで、心の中で自分に言っていることばを書きます。</div></div>
+      <div class="rule-item"><div class="rule-num">3</div><div>場面をかえて。<b style="font-weight:500">大切な親友</b>が同じことで落ちこんでいたら、なんて声をかけるか書きます。</div></div>
+      <div class="rule-item"><div class="rule-num">4</div><div>そのことばを、自分の名前に向けて言いなおします。</div></div>
+      <div class="rule-item"><div class="rule-num">5</div><div>胸に手を当てて、そのことばをゆっくり読みます（10秒）。</div></div>
+    </div>
+    <button class="btn" onclick="startGame()">はじめる</button>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="showJournal()">ことばの記録</button>
+    </div>
+    <p class="last" id="last"></p>
+    <p class="more-mini"></p>
+  </div>
+</div>
+
+<!-- STEP 1 -->
+<div class="screen" id="screen-s1">
+  <div class="steps" data-step="1"></div>
+  <div class="card fade-in">
+    <div class="step-no">Step 1</div>
+    <p class="label">いま、自分を責めていることは？</p>
+    <p class="hint">うまくいかなかったこと、気になっていること。小さなことでも大丈夫。ここに書いたことは、この端末の中だけに残ります。</p>
+    <textarea id="in-blame" rows="4" maxlength="400" placeholder="例：会議で言いたいことが言えなかった"></textarea>
+    <p class="chips-label">思いつかないときは：</p>
+    <div class="chips" data-target="in-blame" data-mode="replace" id="chips-blame"></div>
+    <p class="warn" id="warn-1"></p>
+    <button class="btn" onclick="goStep(2)">つぎへ</button>
+    <button class="btn btn-ghost" onclick="goHome()">やめる</button>
+  </div>
+</div>
+
+<!-- STEP 2 -->
+<div class="screen" id="screen-s2">
+  <div class="steps" data-step="2"></div>
+  <div class="card fade-in">
+    <div class="step-no">Step 2</div>
+    <p class="label">そのことで、心の中で自分に言っていることばは？</p>
+    <p class="hint">きれいにしなくていいので、頭の中で聞こえている声を、そのまま。</p>
+    <div class="echo" id="echo-2"></div>
+    <textarea id="in-self" rows="3" maxlength="300" placeholder="例：なんでいつもこうなの"></textarea>
+    <p class="chips-label">タップで足せます：</p>
+    <div class="chips" data-target="in-self" data-mode="append" id="chips-self"></div>
+    <p class="warn" id="warn-2"></p>
+    <button class="btn" onclick="goStep(3)">つぎへ</button>
+    <button class="btn btn-ghost" onclick="goStep(1, true)">もどる</button>
+  </div>
+</div>
+
+<!-- STEP 3 -->
+<div class="screen" id="screen-s3">
+  <div class="steps" data-step="3"></div>
+  <div class="card fade-in">
+    <div class="step-no">Step 3</div>
+    <div class="scene"><svg viewBox="0 0 88 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="28" cy="20" r="8"/><path d="M14 58c0-10 6-18 14-18s14 8 14 18"/><circle cx="60" cy="24" r="8"/><path d="M48 58c0-9 5-16 12-16s12 7 12 16"/><path d="M40 46c4-2 8-2 12 1"/><path d="M44 9c1.5-2 4-2 4.5 0.5.5-2.5 3-2.5 4.5-.5 1 2-1 4-4.5 6.5-3.5-2.5-5.5-4.5-4.5-6.5z"/></svg></div>
+    <p class="label">場面をかえてみます。<br>もし大切な親友が、同じことで落ちこんでいたら、なんて声をかける？</p>
+    <p class="hint">目の前に、あなたの大好きな人がいると思って。その人が、うつむいて話しています。</p>
+    <div class="echo" id="echo-3"></div>
+    <textarea id="in-friend" rows="4" maxlength="400" placeholder="例：言えなかったのは、まわりを大事にしてたからだよ"></textarea>
+    <p class="chips-label">ヒント（タップで足せます）：</p>
+    <div class="chips" data-target="in-friend" data-mode="append" id="chips-friend"></div>
+    <p class="warn" id="warn-3"></p>
+    <button class="btn" onclick="goStep(4)">つぎへ</button>
+    <button class="btn btn-ghost" onclick="goStep(2, true)">もどる</button>
+  </div>
+</div>
+
+<!-- STEP 4 -->
+<div class="screen" id="screen-s4">
+  <div class="steps" data-step="4"></div>
+  <div class="card fade-in">
+    <div class="step-no">Step 4</div>
+    <p class="label">そのことばを、こんどは自分に。</p>
+    <p class="hint">親友にかけたことばを、自分の名前（呼ばれたい呼び名でも）に向けて言いなおします。名前はなくても大丈夫。「あなた」を「わたし」や名前にかえたり、ことばを少し足したりしてみてください。</p>
+    <div class="name-row"><input type="text" id="in-name" maxlength="20" placeholder="呼び名（任意）"><span>へ</span></div>
+    <textarea id="in-words" rows="5" maxlength="400"></textarea>
+    <p class="warn" id="warn-4"></p>
+    <button class="btn" onclick="goHeart()">胸に手を当てて読む</button>
+    <button class="btn btn-ghost" onclick="goStep(3, true)">もどる</button>
+  </div>
+</div>
+
+<!-- STEP 5 -->
+<div class="screen" id="screen-s5">
+  <div class="steps" data-step="5"></div>
+  <div class="card heart-wrap fade-in">
+    <div class="step-no">Step 5</div>
+    <div class="glow"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 38C14 31 8 26 8 19a7.5 7.5 0 0 1 16-3 7.5 7.5 0 0 1 16 3c0 7-6 12-16 19z"/><path d="M15 30c3-1 6-1 8 1l5-3c2-1 4 0 3 2l-6 5c-2 2-5 2-8 1l-4-1"/></svg></div>
+    <p class="heart-words" id="heart-words"></p>
+    <div class="heart-bar"><i id="heart-bar"></i></div>
+    <p class="heart-guide" id="heart-guide">胸に手を当てて、<br>ことばをゆっくり読んでみましょう。</p>
+    <button class="btn btn-ghost" onclick="finishHeart()">とばして結果へ</button>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div class="screen" id="screen-result">
+  <div class="card fade-in">
+    <div class="sec-label">Two voices</div>
+    <div class="sec-title">同じできごとに、ふたつのことば</div>
+    <div class="compare">
+      <div class="side self"><h3>自分に言っていたことば</h3><p id="r-self"></p></div>
+      <div class="side friend"><h3>親友にかけることば</h3><p id="r-friend"></p></div>
+    </div>
+    <p class="about" id="r-about"></p>
+  </div>
+
+  <div class="card">
+    <div class="sec-label">Message</div>
+    <div class="sec-title">そのちがいについて</div>
+    <p class="message" id="r-message"></p>
+    <div class="tips">
+      <div class="tip"><b>やさしさ</b>　責めるかわりに、親友にするように、あたたかいことばを。</div>
+      <div class="tip"><b>あなただけじゃない</b>　うまくいかないことは、だれにでもある。人として自然なこと。</div>
+      <div class="tip"><b>気づいてあげる</b>　「いま、つらいんだね」と、大げさにも小さくもせず、そのまま認める。</div>
+    </div>
+  </div>
+
+  <div class="self-card">
+    <div class="sec-label">For you</div>
+    <p class="to" id="r-to"></p>
+    <p class="words" id="r-words"></p>
+    <button class="btn" onclick="showBig()">画面に大きく表示・保存</button>
+  </div>
+
+  <div class="card">
+    <div class="sec-label">Question</div>
+    <div class="sec-title">自分にそっと聞いてみる</div>
+    <p class="question" id="r-question"></p>
+    <textarea id="r-note" rows="4" placeholder="浮かんだことを、そのまま書いてみましょう。正解はありません。"></textarea>
+    <p class="saved" id="saved"></p>
+  </div>
+
+  <div class="card">
+    <div class="sec-label">Small step</div>
+    <div class="sec-title">今日の小さな一歩</div>
+    <p class="step" id="r-step"></p>
+  </div>
+
+  <div class="session-card">
+    <div class="session-eyebrow">KoKoRoBeing</div>
+    <div class="session-title">自分を責める声を、一緒にやわらげていきませんか</div>
+    <p class="session-lead">人にはやさしくできるのに、自分にだけはきびしい。その声は、どこで身につけたものなのでしょう。セッションでは、あなたの声をじっくり聴きながら、自分の味方でいられることばを一緒にさがしていきます。</p>
+    <a class="btn session-btn" id="line-btn" target="_blank" rel="noopener">LINEで友だち追加する</a>
+    <p class="session-contact">セッションのご案内は <b>@KoKoRoBeing</b> まで</p>
+  </div>
+
+  <div class="card">
+    <p class="share-title">親友に話すようにをシェアする</p>
+    <div class="share-grid">
+      <button class="share-btn share-x" onclick="shareTo('x')">X</button>
+      <button class="share-btn share-line" onclick="shareTo('line')">LINE</button>
+      <button class="share-btn share-threads" onclick="shareTo('threads')">Threads</button>
+      <button class="share-btn share-copy" onclick="copyShare()">コピー</button>
+    </div>
+    <p class="share-toast" id="share-toast"></p>
+  </div>
+
+  <div class="card"><p class="share-title">ほかの潜在意識ゲーム</p><div class="more-games"></div></div>
+
+  <p class="note">※このゲームは、自分の気持ちをふり返るためのセルフワークです。占いや心理検査・診断ではありません。セルフ・コンパッション（自分へのやさしさ）の考え方をヒントにしたオリジナルのワークです。出てきたことばは「答え」ではなく、自分に問いかけるきっかけとして使ってください。つらさが続くときは、専門家にも相談してください。</p>
+
+  <button class="btn" onclick="startGame()">もう一度やってみる</button>
+  <div class="btn-row">
+    <button class="btn btn-ghost" onclick="showJournal()">ことばの記録</button>
+    <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+  </div>
+</div>
+
+<!-- JOURNAL -->
+<div class="screen" id="screen-journal">
+  <div class="card fade-in">
+    <p class="list-title">ことばの記録</p>
+    <p class="list-sub">この端末の中だけに保存されています。ことばをタップすると、そのときの結果をもう一度ひらけます。</p>
+    <div id="journal"></div>
+  </div>
+  <button class="btn" onclick="startGame()">はじめる</button>
+  <div class="btn-row">
+    <button class="btn btn-ghost" onclick="clearJournal()">記録を消す</button>
+    <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+  </div>
+</div>
+
+<!-- BIG VIEW -->
+<div class="big" id="big" role="dialog" aria-label="自分にかけることば">
+  <div class="big-inner">
+    <div id="big-text">
+      <p class="to" id="big-to"></p>
+      <p class="words" id="big-words"></p>
+      <p class="sign">KoKoRo ・ 親友に話すように</p>
+    </div>
+    <div id="big-img" hidden>
+      <img id="big-img-el" alt="自分にかけることばの画像">
+      <p class="img-hint">画像を長押し（パソコンは右クリック）でも保存できます。</p>
+    </div>
+    <button class="btn" onclick="saveImage()">画像にして保存</button>
+    <button class="btn btn-ghost" onclick="hideBig()">とじる</button>
+  </div>
+</div>
+
+<script>
+const LINE_URL = 'https://lin.ee/v6xlqGl';
+const SHARE_URL = 'https://sakurajpau.github.io/thought-dump-game/friend.html';
+const STORE = 'kokoro-friend-v1';
+
+const CHIPS = {
+  blame: ['言いたいことが言えなかった', '頼まれごとを断れなかった', '予定どおりにできなかった', '人と比べて落ちこんだ', 'つい強く言ってしまった', 'ミスをしてしまった'],
+  self: ['なんでできないの', 'またやった', 'わたしってだめ', 'ちゃんとしなきゃ', 'みんなはできるのに', 'もっとがんばらないと', 'どうせわたしなんか'],
+  friend: ['よくがんばってたよ', 'そんな日もあるよ', 'あなたのせいだけじゃないよ', 'それだけ大事だったんだね', '完璧じゃなくていいよ', 'いまは休んでいいよ', 'わたしは味方だよ', '話してくれてありがとう']
+};
+
+const MESSAGES = [
+  '同じできごとなのに、自分に向けることばと、親友に向けることばは、こんなにちがっていました。きびしいことばは、あなたが自分をよくしたい、守りたいと願ってきたしるしでもあります。でも、人は責められるより、味方がいるときのほうが、もう一度立ち上がれるものです。',
+  '親友には自然にかけられるやさしさを、自分にはなかなか向けられない。それは、あなたが冷たい人だからではなく、「自分にはきびしくあるべき」とどこかで覚えてきたからかもしれません。右がわのことばも、あなたの中からちゃんと出てきたことばです。',
+  '左のことばは、がんばってきたあなたを急かす声。右のことばは、あなたがもともと持っている、あたたかい声。どちらもあなたの一部です。今日は、右の声のほうを少しだけ大きくしてあげましょう。'
+];
+const QUESTIONS_R = [
+  '自分を責めることばは、もともとだれの口ぐせに似ている？',
+  '親友にかけたことばを、自分に言われたら、からだはどんな感じがする？',
+  'このできごとから、あなたが本当に大切にしたかったものは何？',
+  '親友に言えて、自分に言えないことばがあるとしたら、それはなぜ？'
+];
+const STEPS_R = [
+  '今日、鏡の前か、心の中で、自分の名前を呼んで「よくやってるよ」と言ってみる。',
+  '自分を責めることばが浮かんだら、「親友ならなんて言う？」と一度だけ聞いてみる。',
+  '今夜、寝る前に胸に手を当てて、今日のことばをもう一度読む。',
+  '温かい飲みものをいれて、親友をもてなすように、自分にゆっくり出してあげる。',
+  'スマホの待ち受けやメモに、自分にかけることばを1行だけ残しておく。'
+];
+
+let state = { blame: '', self: '', friend: '', name: '', words: '', entryIndex: -1 };
+
+function load() {
+  try { return JSON.parse(localStorage.getItem(STORE)) || { entries: [] }; }
+  catch (e) { return { entries: [] }; }
+}
+function save(data) {
+  try { localStorage.setItem(STORE, JSON.stringify(data)); } catch (e) {}
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+function fmtDate(t) {
+  const d = new Date(t);
+  return `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`;
+}
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function pick(arr, seed) { return arr[Math.abs(seed) % arr.length]; }
+const $ = id => document.getElementById(id);
+const val = id => $(id).value.trim();
+
+/* INTRO */
+function renderIntro() {
+  const last = load().entries[0];
+  $('last').innerHTML = last
+    ? `前回：${fmtDate(last.t)}　<a href="#" onclick="openResult(0);return false;">自分にかけたことばを読む</a>`
+    : '';
+}
+function goHome() { stopHeart(); hideBig(); renderIntro(); showScreen('screen-intro'); }
+
+function renderChips() {
+  ['blame', 'self', 'friend'].forEach(k => {
+    $('chips-' + k).innerHTML = CHIPS[k].map(c => `<button type="button">${esc(c)}</button>`).join('');
+  });
+  document.querySelectorAll('.steps').forEach(el => {
+    const n = +el.dataset.step;
+    el.innerHTML = [1, 2, 3, 4, 5].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('');
+  });
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.chips button');
+  if (!b) return;
+  const box = b.parentElement;
+  const ta = $(box.dataset.target);
+  const text = b.textContent;
+  if (box.dataset.mode === 'replace' || !ta.value.trim()) ta.value = text;
+  else ta.value = ta.value.replace(/\s+$/, '') + (/[。！？!?、]$/.test(ta.value.trim()) ? '' : '。') + text;
+  ta.focus();
+});
+
+/* FLOW */
+function startGame() {
+  stopHeart();
+  state = { blame: '', self: '', friend: '', name: state.name || '', words: '', entryIndex: -1 };
+  ['in-blame', 'in-self', 'in-friend', 'in-words'].forEach(id => { $(id).value = ''; });
+  $('in-name').value = state.name;
+  document.querySelectorAll('.warn').forEach(w => { w.textContent = ''; });
+  showScreen('screen-s1');
+}
+function goStep(n, back) {
+  if (!back) {
+    // いまのステップの入力をたしかめる
+    if (n === 2 && !val('in-blame')) { $('warn-1').textContent = 'ひとことだけでも書いてみましょう。'; return; }
+    if (n === 3 && !val('in-self')) { $('warn-2').textContent = '頭の中で聞こえている声を、ひとことだけでも。'; return; }
+    if (n === 4 && !val('in-friend')) { $('warn-3').textContent = '親友にかけることばを、ひとことだけでも。ヒントのチップも使えます。'; return; }
+  }
+  document.querySelectorAll('.warn').forEach(w => { w.textContent = ''; });
+  state.blame = val('in-blame'); state.self = val('in-self'); state.friend = val('in-friend');
+  if (n === 2) $('echo-2').innerHTML = `<b>できごと：</b>${esc(state.blame)}`;
+  if (n === 3) $('echo-3').innerHTML = `親友が、<b>${esc(state.blame)}</b> と落ちこんでいます。<br>（あなたなら、「${esc(state.self.slice(0, 40))}」とは言わないかもしれません）`;
+  if (n === 4 && !back) {
+    // 親友へのことばを下書きとして入れる（書きかえていたら残す）
+    if (!val('in-words') || $('in-words').dataset.from !== state.friend) {
+      $('in-words').value = state.friend;
+      $('in-words').dataset.from = state.friend;
+    }
+  }
+  showScreen('screen-s' + n);
+}
+
+/* HAND ON HEART */
+let heartTimers = [], heartRaf = null;
+function stopHeart() { heartTimers.forEach(clearTimeout); heartTimers = []; cancelAnimationFrame(heartRaf); }
+function goHeart() {
+  if (!val('in-words')) { $('warn-4').textContent = '親友にかけたことばを、自分に向けて書いてみましょう。'; return; }
+  $('warn-4').textContent = '';
+  state.name = val('in-name');
+  state.words = val('in-words');
+  $('heart-words').innerHTML = (state.name ? `<span class="to">${esc(state.name)}へ</span>` : '') + esc(state.words);
+  showScreen('screen-s5');
+  stopHeart();
+  const guide = $('heart-guide');
+  const bar = $('heart-bar');
+  const DUR = 10000, t0 = performance.now();
+  const lines = [
+    [0, '胸に手を当てて、<br>手のあたたかさを感じます。'],
+    [3500, 'ことばを、ひと文字ずつ、<br>ゆっくり読んでみましょう。'],
+    [7000, '親友に言うときと、<br>同じ声のトーンで。']
+  ];
+  lines.forEach(([t, s]) => heartTimers.push(setTimeout(() => { guide.innerHTML = s; }, t)));
+  const step = now => {
+    const p = Math.min(1, (now - t0) / DUR);
+    bar.style.width = (p * 100) + '%';
+    if (p < 1) heartRaf = requestAnimationFrame(step);
+  };
+  heartRaf = requestAnimationFrame(step);
+  heartTimers.push(setTimeout(() => {
+    guide.innerHTML = 'ゆっくり手をおろします。';
+    heartTimers.push(setTimeout(finishHeart, 1200));
+  }, DUR));
+}
+function finishHeart() {
+  stopHeart();
+  const data = load();
+  data.entries.unshift({
+    t: Date.now(), blame: state.blame, self: state.self, friend: state.friend,
+    name: state.name, words: state.words, note: '', seed: Math.floor(Math.random() * 1000)
+  });
+  data.entries = data.entries.slice(0, 200);
+  save(data);
+  openResult(0);
+}
+
+/* RESULT */
+function openResult(i) {
+  stopHeart();
+  const e = load().entries[i];
+  if (!e) { goHome(); return; }
+  state = { blame: e.blame, self: e.self, friend: e.friend, name: e.name, words: e.words, entryIndex: i };
+  $('r-self').textContent = e.self;
+  $('r-friend').textContent = e.friend;
+  $('r-about').textContent = `できごと：${e.blame}`;
+  const seed = e.seed || 0;
+  $('r-message').textContent = pick(MESSAGES, seed);
+  $('r-question').textContent = pick(QUESTIONS_R, seed + 1);
+  $('r-step').textContent = pick(STEPS_R, seed + 2);
+  $('r-to').textContent = e.name ? `${e.name}へ` : 'わたしへ';
+  $('r-words').textContent = e.words;
+  $('r-note').value = e.note || '';
+  $('saved').textContent = '';
+  $('share-toast').textContent = '';
+  showScreen('screen-result');
+}
+
+let noteTimer;
+document.addEventListener('input', e => {
+  if (e.target.id !== 'r-note') return;
+  clearTimeout(noteTimer);
+  noteTimer = setTimeout(() => {
+    const data = load();
+    const entry = data.entries[state.entryIndex];
+    if (!entry) return;
+    entry.note = e.target.value;
+    save(data);
+    $('saved').textContent = '記録に保存しました';
+  }, 500);
+});
+
+/* BIG VIEW / 画像保存 */
+function showBig() {
+  $('big-to').textContent = state.name ? `${state.name}へ` : 'わたしへ';
+  $('big-words').textContent = state.words;
+  $('big-img').hidden = true;
+  $('big-text').hidden = false;
+  $('big').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+function hideBig() {
+  $('big').classList.remove('show');
+  document.body.style.overflow = '';
+}
+function wrapLines(c, text, maxW) {
+  const out = [];
+  String(text).split('\n').forEach(para => {
+    let line = '';
+    for (const ch of para) {
+      if (c.measureText(line + ch).width > maxW && line) {
+        // 句読点は行頭にこないように
+        if (/[、。！？」）]/.test(ch)) { line += ch; out.push(line); line = ''; continue; }
+        out.push(line); line = ch;
+      } else line += ch;
+    }
+    out.push(line);
+  });
+  return out;
+}
+function saveImage() {
+  try {
+    const W = 1080, H = 1350;
+    const cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    const c = cv.getContext('2d');
+    const g = c.createLinearGradient(0, 0, W * 0.4, H);
+    g.addColorStop(0, '#FBF0F2'); g.addColorStop(1, '#EEDFE7');
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    c.strokeStyle = 'rgba(176,112,122,0.35)'; c.lineWidth = 3;
+    c.strokeRect(50, 50, W - 100, H - 100);
+    const serif = "'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', serif";
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    let size = 58;
+    let lines;
+    for (; size >= 34; size -= 4) {
+      c.font = `500 ${size}px ${serif}`;
+      lines = wrapLines(c, state.words, W - 240);
+      if (lines.length * size * 1.9 < H - 520) break;
+    }
+    const lh = size * 1.9;
+    const total = lines.length * lh;
+    let y = H / 2 - total / 2 + lh / 2 + 20;
+    c.fillStyle = '#6E6365';
+    c.font = `400 36px ${serif}`;
+    c.fillText(state.name ? `${state.name}へ` : 'わたしへ', W / 2, y - lh - 30);
+    c.fillStyle = '#2B2728';
+    c.font = `500 ${size}px ${serif}`;
+    lines.forEach((l, i) => c.fillText(l, W / 2, y + i * lh));
+    // ハート
+    c.strokeStyle = '#B0707A'; c.lineWidth = 3;
+    const hx = W / 2, hy = 170;
+    c.beginPath();
+    c.moveTo(hx, hy + 26);
+    c.bezierCurveTo(hx - 50, hy - 6, hx - 26, hy - 40, hx, hy - 16);
+    c.bezierCurveTo(hx + 26, hy - 40, hx + 50, hy - 6, hx, hy + 26);
+    c.stroke();
+    c.fillStyle = '#B0707A';
+    c.font = "500 28px 'DM Sans', sans-serif";
+    c.fillText('KoKoRo  ・  親友に話すように', W / 2, H - 130);
+    const url = cv.toDataURL('image/png');
+    $('big-img-el').src = url;
+    $('big-img').hidden = false;
+    $('big-text').hidden = true;
+    const a = document.createElement('a');
+    a.href = url; a.download = 'kokoro-friend.png';
+    document.body.appendChild(a); a.click(); a.remove();
+  } catch (e) {
+    alert('画像をつくれませんでした。画面のスクリーンショットで保存してください。');
+  }
+}
+
+/* JOURNAL */
+function showJournal() {
+  const data = load();
+  $('journal').innerHTML = data.entries.length
+    ? data.entries.map((e, i) => `<div class="entry">
+        <div class="entry-head"><span class="entry-date">${fmtDate(e.t)}</span>
+        <a href="#" class="entry-name" onclick="openResult(${i});return false;">${esc(e.words.length > 40 ? e.words.slice(0, 40) + '…' : e.words)}</a></div>
+        <div class="entry-sub">できごと：${esc(e.blame)}</div>
+        ${e.note ? `<div class="entry-note">${esc(e.note)}</div>` : ''}
+      </div>`).join('')
+    : '<p class="empty">まだ記録はありません。<br>自分にかけることばを、さがしてみましょう。</p>';
+  showScreen('screen-journal');
+}
+function clearJournal() {
+  if (!load().entries.length) return;
+  if (!confirm('これまでのことばの記録とメモを、すべて消しますか？')) return;
+  save({ entries: [] });
+  showJournal();
+}
+
+/* SHARE（本人が書いたことばは入れない） */
+function shareText() {
+  return '自分を責めてしまうとき、親友にかけることばを自分にも。\n「KoKoRo 親友に話すように」で、自分にやさしいことばをさがしました🌷\n#KoKoRo親友に話すように #KoKoRoBeing';
+}
+function shareTo(service) {
+  const text = encodeURIComponent(shareText());
+  const url = encodeURIComponent(SHARE_URL);
+  const links = {
+    x: `https://twitter.com/intent/tweet?text=${text}&url=${url}`,
+    line: `https://social-plugins.line.me/lineit/share?url=${url}&text=${text}`,
+    threads: `https://www.threads.net/intent/post?text=${text}%0A${url}`
+  };
+  window.open(links[service], '_blank', 'noopener');
+}
+function copyShare() {
+  const s = shareText() + '\n' + SHARE_URL;
+  const done = () => { $('share-toast').textContent = 'コピーしました'; };
+  if (navigator.clipboard) navigator.clipboard.writeText(s).then(done, () => {});
+  else {
+    const t = document.createElement('textarea'); t.value = s; document.body.appendChild(t);
+    t.select(); document.execCommand('copy'); t.remove(); done();
+  }
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') hideBig(); });
+
+(function init() {
+  const lb = $('line-btn');
+  if (LINE_URL) lb.href = LINE_URL; else lb.style.display = 'none';
+  renderChips();
+  renderIntro();
+})();
+</script>
+<script src="games.js"></script>
+</body>
+</html>
