@@ -31,11 +31,11 @@ LINE のメニューで **毎月2本ずつ入れかえていく** 計画です�
 | 2027年12月 | ✅ 口ぐせの書きかえ `kuchiguse.html` | ✅ 自分会議（ふたつの気持ち） `council.html` |
 | 2028年1月 | ✅ 仮面と素顔 `mask.html` | ✅ こころの部屋の片づけ `rooms.html` |
 | 2028年2月 | ✅ わたしの星座 `stars.html` | ✅ こころの植物を育てる（30日） `plant.html` |
-| 2028年3月 | 📝 迷ったらコイン `coin.html` | 📝 止まらないペン `freewrite.html` |
-| 2028年4月 | 📝 いまここの宝さがし `treasure.html` | 📝 こころの木 `tree.html` |
-| 2028年5月 | 📝 こころの音さがし `sound.html` | 📝 親友に話すように `friend.html` |
-| 2028年6月 | 📝 願いごと100 `wish100.html` | 📝 わたしの帽子 `hats.html` |
-| 2028年7月 | 📝 理想の一日 `day.html` | 📝 思い出の引き出し `memory.html` |
+| 2028年3月 | ✅ 迷ったらコイン `coin.html` | ✅ 止まらないペン `freewrite.html` |
+| 2028年4月 | ✅ いまここの宝さがし `treasure.html` | ✅ こころの木 `tree.html` |
+| 2028年5月 | ✅ こころの音さがし `sound.html` | ✅ 親友に話すように `friend.html` |
+| 2028年6月 | ✅ 願いごと100 `wish100.html` | ✅ わたしの帽子 `hats.html` |
+| 2028年7月 | ✅ 理想の一日 `day.html` | ✅ 思い出の引き出し `memory.html` |
 
 ## 追加した20本の中身
 

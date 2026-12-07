@@ -151,14 +151,21 @@
   #pad:focus { border-color: var(--accent); background: white; }
   #pad[readonly] { background: var(--soft); color: var(--ink-soft); }
   .nudge {
-    margin-top: 10px; font-size: 13px; line-height: 1.8; color: var(--deep);
+    position: fixed; top: 10px; left: 16px; right: 16px; max-width: 448px; margin: 0 auto; z-index: 10;
+    box-shadow: 0 4px 16px rgba(52,62,80,0.18);
+    font-size: 13px; line-height: 1.8; color: var(--deep);
     background: var(--accent-bg); border-radius: 10px; padding: 10px 12px;
     opacity: 0; transform: translateY(4px); transition: opacity 0.5s, transform 0.5s; pointer-events: none;
   }
   .nudge.show { opacity: 1; transform: none; pointer-events: auto; }
   .nudge-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
   .nudge-chips button { font-size: 12px; padding: 6px 12px; border-radius: 999px; border: 1px solid #C6CDD8; background: white; }
-  .info { font-size: 12px; color: var(--accent); min-height: 20px; margin-top: 6px; text-align: center; }
+  .info {
+    position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 10; width: max-content; max-width: calc(100% - 32px);
+    font-size: 12px; color: white; background: var(--deep); border-radius: 999px; padding: 8px 14px; text-align: center;
+    opacity: 0; transition: opacity 0.3s; pointer-events: none;
+  }
+  .info.show { opacity: 1; }
   .write-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
   .count { font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--dim); }
   .stop-link { background: none; border: none; color: var(--ink-soft); font-size: 12px; text-decoration: underline; padding: 10px 4px; }
@@ -645,7 +652,7 @@ function startWrite() {
   w = { running: true, start: performance.now(), dur: state.min * 60000, raf: 0, idleTimer: 0, last: Date.now(), lastValue: '', composing: false, ended: false };
   document.getElementById('write-prompt').textContent = state.prompt;
   document.getElementById('count').textContent = '0 文字';
-  document.getElementById('info').textContent = '';
+  document.getElementById('info').classList.remove('show');
   document.getElementById('timeup').textContent = '';
   document.getElementById('stop-link').style.display = '';
   document.getElementById('nudge').classList.remove('show');
@@ -681,8 +688,9 @@ let infoTimer;
 function gentle(msg) {
   const el = document.getElementById('info');
   el.textContent = msg;
+  el.classList.add('show');
   clearTimeout(infoTimer);
-  infoTimer = setTimeout(() => { el.textContent = ''; }, 2600);
+  infoTimer = setTimeout(() => { el.classList.remove('show'); }, 2600);
 }
 function noDelete() { gentle('消さなくて大丈夫。そのまま、先へ書きつづけましょう'); }
 function insertAt(text) {
