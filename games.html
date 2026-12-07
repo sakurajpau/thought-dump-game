@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KoKoRo 潜在意識ゲーム</title>
-<meta name="description" content="直感で選ぶ、書く、置いてみる。心の奥の“本当の気持ち”に気づくための、KoKoRoBeing のセルフワークゲーム集。毎月2本ずつ入れかわります。">
+<meta name="description" content="直感で選ぶ、書く、置いてみる。心の奥の“本当の気持ち”に気づくための、KoKoRoBeing のセルフワークゲーム集。2週間ごとに入れかわります。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="KoKoRo 潜在意識ゲーム｜心の奥の声に気づくセルフワーク集">
-<meta property="og:description" content="直感で選ぶ、書く、置いてみる。心の奥の“本当の気持ち”に気づくための、KoKoRoBeing のセルフワークゲーム集。毎月2本ずつ入れかわります。">
+<meta property="og:description" content="直感で選ぶ、書く、置いてみる。心の奥の“本当の気持ち”に気づくための、KoKoRoBeing のセルフワークゲーム集。2週間ごとに入れかわります。">
 <meta property="og:url" content="https://sakurajpau.github.io/thought-dump-game/games.html">
 <meta property="og:image" content="https://sakurajpau.github.io/thought-dump-game/ogp-kokoro.png">
 <meta property="og:image:width" content="1200">
@@ -57,7 +57,7 @@
 <main>
   <p class="month" id="month"></p>
   <div class="list" id="now-list"></div>
-  <p class="foot">毎月1日に、2つのゲームが入れかわります</p>
+  <p class="foot">2週間ごとに、ゲームが入れかわります</p>
 </main>
 
 <script src="games.js"></script>
@@ -66,11 +66,11 @@
   const K = window.KOKORO;
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const [y, m] = K.month.split('-');
-  document.getElementById('month').textContent = K.preview ? 'すべてのゲーム（プレビュー）' : `${Number(m)}月の心のゲーム`;
+  document.getElementById('month').textContent = K.preview ? 'すべてのゲーム（プレビュー）' : 'いまの心のゲーム';
   const list = K.current();
   document.getElementById('now-list').innerHTML = list.length
     ? list.map(g => `<a class="game" href="${g.href}"><span class="txt"><b>${esc(g.name)}</b><small>${esc(g.sub)}</small></span><span class="arrow">›</span></a>`).join('')
-    : '<p class="foot">今月のゲームは、もうすぐとどきます</p>';
+    : '<p class="foot">ゲームは、もうすぐとどきます</p>';
 })();
 </script>
 </body>

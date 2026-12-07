@@ -1,10 +1,12 @@
 /*
- * KoKoRo 潜在意識ゲームの一覧と公開月。
- * - from: その月（日本時間）の「今月の心のゲーム」。毎月1日に2本ずつ自動で入れかわります。
- *   LINE のメニューには games.html を1つ入れておくだけで、その月の2本が表示されます。
- * - 今月以外のゲームも、URL を直接開けば遊べます（一覧やリンクに出ないだけ）。
+ * KoKoRo 潜在意識ゲームの一覧。
+ * - 2週間ごとに1本ずつ、上から順番に自動で入れかわります（日本時間。START の日から数えます）。
+ *   最後まで行ったら、最初に戻ります。
+ *   LINE のメニューには games.html を1つ入れておくだけで、いまの1本が表示されます。
+ * - いま以外のゲームも、URL を直接開けば遊べます（一覧やリンクに出ないだけ）。
  * - URL に ?preview をつけて開くと、その端末ではすべてのゲームが表示されます（?preview=0 で解除）。
  * 新しいゲームを足すときは、ここに1行足すだけで全ページのリンクに反映されます。
+ * （from は以前の「月ごと」の名残で、いまは使っていません）
  */
 (function () {
   var GAMES = [
@@ -41,10 +43,23 @@
     { href: 'plant.html',        name: 'こころの植物を育てる',    sub: '30日のひとこと',        from: '2028-02' }
   ];
 
+  var START = '2026-12-07';   // 1本目が始まる日（日本時間）。直感ふたつの道 から
+  var FIRST = 1;              // 1本目にするゲーム（上から数えて 0 始まり）
+  var DAYS = 14;              // 何日ごとに入れかえるか
   function thisMonth() {
     // 日本時間の年月（YYYY-MM）
     var d = new Date(Date.now() + 9 * 3600 * 1000);
     return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0');
+  }
+  function nowIndex() {
+    // 日本時間の今日が、START から数えて何回目の2週間か
+    var p = START.split('-');
+    var start = Date.UTC(+p[0], +p[1] - 1, +p[2]);
+    var jst = new Date(Date.now() + 9 * 3600 * 1000);
+    var today = Date.UTC(jst.getUTCFullYear(), jst.getUTCMonth(), jst.getUTCDate());
+    var n = Math.floor((today - start) / (DAYS * 86400000));
+    if (n < 0) n = 0;
+    return (FIRST + n) % GAMES.length;
   }
   var preview = false;
   try {
@@ -63,24 +78,21 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-  function isNow(g) { return g.from === month; }
+  var idx = nowIndex();
 
   window.KOKORO = {
     games: GAMES,
     month: month,
     preview: preview,
-    // 今月の2本（preview のときは全部）
-    current: function () { return preview ? GAMES.slice() : GAMES.filter(isNow); },
-    // 来月の2本
-    next: function () {
-      var later = GAMES.filter(function (g) { return g.from > month; });
-      return later.length ? later.filter(function (g) { return g.from === later[0].from; }) : [];
-    },
-    // このページ以外の、今月のゲーム
+    // いまの1本（preview のときは全部）
+    current: function () { return preview ? GAMES.slice() : [GAMES[idx]]; },
+    // 次の1本
+    next: function () { return [GAMES[(idx + 1) % GAMES.length]]; },
+    // このページ以外の、いまのゲーム
     others: function () { return this.current().filter(function (g) { return g.href !== self; }); }
   };
 
-  // 各ページの「ほかの潜在意識ゲーム」欄を、今月のゲームだけで描きなおす。
+  // 各ページの「ほかの潜在意識ゲーム」欄を、いまのゲームだけで描きなおす。
   // ページ側があとから描きかえても、そのたびに描きなおす。
   var GRID = '.more-games, .games';
   var MINI = '.more-mini, .games-mini';
