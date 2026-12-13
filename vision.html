@@ -748,7 +748,8 @@ function roundRect(ctx, x, y, w, h, r) {
 function wrap(ctx, text, maxW, maxLines) {
   const lines = []; let cur = '';
   for (const ch of String(text)) {
-    if (ctx.measureText(cur + ch).width > maxW && cur) { lines.push(cur); cur = ch; } else cur += ch;
+    const noStart = '、。，．・）」』！？ーぁぃぅぇぉっゃゅょァィゥェォッャュョ…'.includes(ch);
+    if (ctx.measureText(cur + ch).width > maxW && cur && !noStart) { lines.push(cur); cur = ch; } else cur += ch;
   }
   if (cur) lines.push(cur);
   if (lines.length > maxLines) {
