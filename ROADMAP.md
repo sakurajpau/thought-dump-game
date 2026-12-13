@@ -36,11 +36,11 @@ LINE のメニューで **毎月2本ずつ入れかえていく** 計画です�
 | 2028年5月 | ✅ こころの音さがし `sound.html` | ✅ 親友に話すように `friend.html` |
 | 2028年6月 | ✅ 願いごと100 `wish100.html` | ✅ わたしの帽子 `hats.html` |
 | 2028年7月 | ✅ 理想の一日 `day.html` | ✅ 思い出の引き出し `memory.html` |
-| 2028年8月 | 📝 思考のしゃぼん玉 `bubbles.html` | 📝 大切なものカード `values.html` |
-| 2028年9月 | 📝 こころのコップ `cup.html` | 📝 わたしの物語 `story.html` |
-| 2028年10月 | 📝 こころの天秤 `scale.html` | 📝 断る練習 `sayno.html` |
-| 2028年11月 | 📝 こころの曼荼羅ぬりえ `mandala.html` | 📝 未来の宝地図 `vision.html` |
-| 2028年12月 | 📝 こころの迷路 `maze.html` | 📝 わたしへの表彰状 `award.html` |
+| 2028年8月 | ✅ 思考のしゃぼん玉 `bubbles.html` | ✅ 大切なものカード `values.html` |
+| 2028年9月 | ✅ こころのコップ `cup.html` | ✅ わたしの物語 `story.html` |
+| 2028年10月 | ✅ こころの天秤 `scale.html` | ✅ 断る練習 `sayno.html` |
+| 2028年11月 | ✅ こころの曼荼羅ぬりえ `mandala.html` | ✅ 未来の宝地図 `vision.html` |
+| 2028年12月 | ✅ こころの迷路 `maze.html` | ✅ わたしへの表彰状 `award.html` |
 
 ## 追加した20本の中身
 
