@@ -442,7 +442,7 @@ const PERIOD_BY = Object.fromEntries(PERIODS.map(p => [p.k, p]));
 
 const QS = [
   { k: 'effort', title: 'がんばったこと', q: 'がんばったことは？', sub: '結果が出たかどうかは、関係ありません。',
-    virtue: 'そのひたむきながんばり',
+    virtue: 'ひたむきながんばり',
     chips: ['朝、ちゃんと起きた', '仕事や学校に行った', '家事をこなした', 'いやな連絡に返事をした', '最後までやりきった', '人前で話した'] },
   { k: 'over', title: '乗りこえたこと', q: '乗りこえたことは？', sub: 'しんどかった日、こわかった場面を思い出して。',
     virtue: 'しなやかな強さ',
@@ -614,7 +614,7 @@ function virtues(e) {
   const ks = e.items.map(i => i.k);
   const v = ks.map(k => Q_BY[k] ? Q_BY[k].virtue : '').filter(Boolean);
   if (v.length >= 2) return v.slice(0, 2).join('と　');
-  return v[0] || 'そのがんばり';
+  return v[0] || 'がんばり';
 }
 function certParts(e) {
   const p = PERIOD_BY[e.period] || PERIODS[1];
@@ -789,21 +789,21 @@ function drawCert(ctx, e) {
   drawPaper(ctx, Math.floor(e.t / 1000));
   drawFrame(ctx);
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  const TOP = 150, BOTTOM = CH - 150, LEFT = 128;
-  let x = CW - 160;
+  const TOP = 150, BOTTOM = CH - 150, LEFT = 100;
+  let x = CW - 165;
 
   // 表彰状
   ctx.fillStyle = '#2B2520';
   ctx.font = `500 100px ${SERIF}`;
   vText(ctx, c.title, x, TOP + 30, 100, 1.55);
-  x -= 128;
+  x -= 112;
 
   // 賞の名前
   const fsA = fitSize(ctx, c.award, 50, BOTTOM - TOP - 80);
   ctx.fillStyle = '#7A5A22';
   ctx.font = `500 ${fsA}px ${SERIF}`;
   vText(ctx, c.award, x, TOP + 50, fsA);
-  x -= Math.max(fsA, 44) * 1.75;
+  x -= Math.max(fsA, 44) * 1.55;
 
   // 呼び名　殿
   const nameStr = c.name + '　殿';
@@ -811,11 +811,11 @@ function drawCert(ctx, e) {
   ctx.fillStyle = '#2B2520';
   ctx.font = `500 ${fsN}px ${SERIF}`;
   vText(ctx, nameStr, x, TOP + 250, fsN, 1.12);
-  x -= Math.max(fsN, 44) * 1.85;
+  x -= Math.max(fsN, 44) * 1.6;
 
   // 本文（入るまで文字を小さくする）
   const H = BOTTOM - TOP - 40;
-  let fs = 40, layout;
+  let fs = 44, layout;
   for (; fs >= 20; fs -= 1) {
     const cap = Math.floor(H / (fs * 1.06));
     const cols = [];
@@ -824,10 +824,10 @@ function drawCert(ctx, e) {
     c.items.forEach(s => cols.push(...wrapCols(s, cap - 1, 2).map(o => Object.assign(o, { item: true }))));
     cols.push({ gap: 0.4 });
     c.close.forEach(s => cols.push(...wrapCols(s, cap, 0)));
-    const step = fs * 1.72;
+    const step = fs * 1.55;
     const width = cols.reduce((a, o) => a + (o.gap ? step * o.gap : step), 0);
-    const tail = fs * 1.6 + fs * 1.5 + 60; // 日付・わたしより
-    if (x - width - tail >= LEFT || fs === 20) { layout = { cols, step }; break; }
+    const tail = fs * 0.6 + Math.min(fs * 0.92, 36) * 1.9; // 日付・わたしより
+    if (x - width - tail >= LEFT + 70 || fs === 20) { layout = { cols, step }; break; }
   }
   ctx.font = `400 ${fs}px ${SERIF}`;
   ctx.fillStyle = '#2B2520';

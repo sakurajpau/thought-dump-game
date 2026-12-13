@@ -1009,9 +1009,9 @@ function renderJournal() {
   document.getElementById('stats').innerHTML =
     `<div class="stat"><b>${es.length}</b><span>仕分けた回数</span></div>` +
     `<div class="stat"><b class="jp">${topFirst ? esc(topFirst[0]) : '―'}</b><span>いちばん多い1位</span></div>` +
-    `<div class="stat"><b>${fr.length}</b><span>トップ5に入った価値</span></div>`;
+    `<div class="stat"><b>${fr.length}</b><span>入った価値の数</span></div>`;
   const max = fr.length ? fr[0][1] : 1;
-  document.getElementById('freq').innerHTML = es.length > 1
+  document.getElementById('freq').innerHTML = es.length > 1 && max >= 2
     ? `<p class="block-title">よくトップ5に入る価値</p>
        <p class="block-sub">何度も入ってくるものは、時期が変わっても変わらない、あなたの芯に近い価値かもしれません。</p>` +
       fr.slice(0, 6).map(([n, c]) => `<div class="freq-row"><span class="freq-name">${esc(n)}</span><span class="freq-bar"><i style="width:${Math.round(c / max * 100)}%"></i></span><span class="freq-num">${c}回</span></div>`).join('')

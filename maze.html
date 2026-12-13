@@ -672,7 +672,7 @@ function mazeSVG(open, C, R, o) {
   let walls = '', fog = '';
   for (let c = 0; c < C * R; c++) {
     const x = PAD + (c % C) * CELL, y = PAD + Math.floor(c / C) * CELL;
-    if (reveal && !reveal.has(c)) { fog += `<rect class="fog" x="${x}" y="${y}" width="${CELL}" height="${CELL}"/>`; continue; }
+    if (reveal && !reveal.has(c)) { fog += `<rect class="fog" x="${x - 0.3}" y="${y - 0.3}" width="${CELL + 0.6}" height="${CELL + 0.6}"/>`; continue; }
     if (!(open[c] & 1) && !(c === 0)) walls += `M${x} ${y}h${CELL}`;
     if (!(open[c] & 2)) walls += `M${x + CELL} ${y}v${CELL}`;
     if (!(open[c] & 4) && c !== C * R - 1) walls += `M${x} ${y + CELL}h${CELL}`;
