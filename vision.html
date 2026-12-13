@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KoKoRo 未来の宝地図</title>
+<meta name="description" content="1年後の「こうなっていたらうれしい」を、ことばとイラストで1枚の地図に。テーマをえらんで、ひとことを書いて、台紙の上に自由にならべる、やさしいビジョンづくりのワークです。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KoKoRo 未来の宝地図｜1年後のうれしいを、1枚の地図に">
+<meta property="og:description" content="1年後の「こうなっていたらうれしい」を、ことばとイラストで1枚の地図に。テーマをえらんで、ひとことを書いて、台紙の上に自由にならべる、やさしいビジョンづくりのワークです。">
+<meta property="og:url" content="https://sakurajpau.github.io/thought-dump-game/vision.html">
+<meta property="og:image" content="https://sakurajpau.github.io/thought-dump-game/ogp-kokoro.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sakurajpau.github.io/thought-dump-game/vision.html">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --bg: #EAF2EC;
+    --surface: #FFFFFF;
+    --ink: #252B27;
+    --ink-soft: #5F6B63;
+    --dim: #8A958D;
+    --line: #D8E4DB;
+    --accent: #4E8A6A;
+    --accent-bg: #E4F0E8;
+    --deep: #2F5844;
+    --soft: #F3F8F4;
+    --radius: 16px;
+  }
+
+  body {
+    font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+    background: linear-gradient(180deg, #E1EFE5 0%, #F3F5F2 100%) fixed;
+    background-color: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 16px 60px;
+    line-height: 1.7;
+  }
+
+  button { font-family: inherit; color: inherit; cursor: pointer; }
+
+  header { text-align: center; margin-bottom: 28px; }
+  .eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; letter-spacing: 0.15em; color: var(--ink-soft);
+    text-transform: uppercase; margin-bottom: 10px;
+  }
+  h1 { font-size: 28px; font-weight: 300; letter-spacing: -0.01em; line-height: 1.3; }
+  h1 span { font-weight: 500; display: inline-block; }
+  .subtitle { margin-top: 8px; font-size: 13px; color: var(--ink-soft); font-weight: 300; }
+
+  .screen { display: none; width: 100%; max-width: 480px; }
+  .screen.active { display: block; }
+
+  .card {
+    background: var(--surface); border-radius: var(--radius);
+    padding: 28px 24px; margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+
+  .rule-list { display: flex; flex-direction: column; gap: 12px; margin: 4px 0 26px; }
+  .rule-item { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.7; }
+  .rule-num {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--accent-bg); color: var(--accent);
+    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+  }
+
+  .btn {
+    display: block; width: 100%; padding: 15px;
+    background: var(--accent); color: white; border: none; border-radius: 12px;
+    font-size: 15px; font-weight: 500; letter-spacing: 0.05em; text-align: center; text-decoration: none;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .btn:active { transform: scale(0.98); opacity: 0.9; }
+  .btn:disabled { opacity: 0.4; cursor: default; }
+  .btn-ghost {
+    background: transparent; color: var(--ink-soft);
+    font-size: 13px; padding: 11px; margin-top: 8px; border: 1px solid #C9D9CD;
+  }
+  .btn-row { display: flex; gap: 8px; }
+  .btn-row .btn { margin-top: 8px; }
+
+  .last { margin-top: 14px; font-size: 12px; color: var(--ink-soft); text-align: center; }
+  .last a { color: var(--accent); }
+
+  .steps { display: flex; gap: 6px; justify-content: center; margin-bottom: 16px; }
+  .steps i { width: 26px; height: 4px; border-radius: 2px; background: #CADBCF; }
+  .steps i.on { background: var(--accent); }
+  .step-no { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; color: var(--accent); text-transform: uppercase; margin-bottom: 4px; }
+  .label { font-size: 16px; font-weight: 500; margin-bottom: 4px; }
+  .hint { font-size: 12px; color: var(--ink-soft); margin-bottom: 14px; }
+  input[type=text] {
+    width: 100%; border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 14px; font-size: 15px; font-family: inherit; background: #FBFCFB;
+    outline: none; line-height: 1.6;
+  }
+  input[type=text]:focus { border-color: var(--accent); background: white; }
+
+  /* THEMES */
+  .theme-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
+  .theme {
+    border: 1px solid var(--line); background: white; border-radius: 12px; padding: 12px 10px;
+    display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--ink-soft); min-height: 56px; min-width: 0; text-align: left;
+  }
+  .theme svg { width: 28px; height: 28px; flex-shrink: 0; }
+  .theme.on { background: var(--accent-bg); border-color: var(--accent); color: var(--ink); }
+  .count { font-size: 12px; color: var(--accent); text-align: center; margin-bottom: 16px; min-height: 20px; }
+
+  /* WORDS */
+  .word-row { margin-bottom: 16px; }
+  .word-head { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+  .word-head svg { width: 22px; height: 22px; }
+  .word-pre { font-size: 12px; color: var(--ink-soft); margin-bottom: 4px; }
+
+  /* ICONS */
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .tab {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 6px 12px 6px 8px;
+    border-radius: 999px; border: 1px solid var(--line); background: white; color: var(--ink-soft); min-height: 40px;
+  }
+  .tab svg { width: 22px; height: 22px; }
+  .tab.on { background: var(--accent-bg); border-color: var(--accent); color: var(--ink); }
+  .icon-for { font-size: 13px; color: var(--ink-soft); margin-bottom: 8px; overflow-wrap: anywhere; }
+  .icon-for b { color: var(--ink); font-weight: 500; }
+  .icon-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-bottom: 20px; }
+  .ic {
+    aspect-ratio: 1 / 1; min-width: 0; border: 1px solid var(--line); background: white; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center; padding: 0; color: var(--deep);
+  }
+  .ic svg { width: 62%; height: 62%; }
+  .ic.on { background: var(--accent-bg); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+
+  /* BOARD */
+  .papers { display: flex; gap: 8px; margin-bottom: 12px; }
+  .paper-btn {
+    flex: 1; border: 1px solid var(--line); border-radius: 10px; padding: 8px 4px; font-size: 12px; color: var(--ink-soft);
+    display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 42px; background: white;
+  }
+  .paper-btn i { width: 18px; height: 18px; border-radius: 50%; display: block; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.15); }
+  .paper-btn.on { border-color: var(--accent); background: var(--accent-bg); color: var(--ink); }
+  .board-card { padding: 14px 12px 18px; }
+  .board {
+    position: relative; width: 100%; aspect-ratio: 3 / 4; border-radius: 10px; overflow: hidden;
+    box-shadow: inset 0 0 40px rgba(110,80,30,0.22), 0 1px 3px rgba(0,0,0,0.08);
+    user-select: none; -webkit-user-select: none;
+  }
+  .board::before {
+    content: ''; position: absolute; inset: 8px; border: 1.5px dashed rgba(90,70,40,0.35); border-radius: 6px; pointer-events: none;
+  }
+  .board-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .board-title {
+    position: absolute; top: 3%; left: 0; right: 0; text-align: center; pointer-events: none;
+    font-family: 'Noto Serif JP', serif; font-size: 13px; color: rgba(70,55,30,0.7); letter-spacing: 0.1em;
+  }
+  .me {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 22%; aspect-ratio: 1 / 1; border-radius: 50%; background: var(--deep); color: white;
+    display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif JP', serif; font-size: 14px;
+    box-shadow: 0 0 0 4px rgba(255,255,255,0.6), 0 3px 10px rgba(0,0,0,0.15); pointer-events: none;
+  }
+  .vcard {
+    position: absolute; width: 40%; transform: translate(-50%, -50%);
+    border-radius: 10px; padding: 6px 7px 7px; touch-action: none; cursor: grab;
+    box-shadow: 0 2px 6px rgba(60,50,30,0.18); border: 1px solid rgba(0,0,0,0.06);
+    transition: box-shadow 0.15s;
+  }
+  .vcard.drag { cursor: grabbing; box-shadow: 0 8px 20px rgba(60,50,30,0.28); z-index: 5; }
+  .vcard-head { display: flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 500; pointer-events: none; }
+  .vcard-head svg { width: 22px; height: 22px; flex-shrink: 0; }
+  .vcard-text {
+    font-size: 11px; line-height: 1.5; color: var(--ink); margin-top: 3px; pointer-events: none; overflow-wrap: anywhere;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .board-note { font-size: 12px; color: var(--ink-soft); text-align: center; margin: 10px 0 14px; }
+
+  /* RESULT */
+  .art-card { padding: 16px; animation: rise 0.9s cubic-bezier(.2,.7,.2,1) both; }
+  .art-img { width: 100%; height: auto; display: block; border-radius: 10px; background: var(--soft); min-height: 200px; }
+  .save-hint { font-size: 12px; color: var(--ink-soft); text-align: center; margin: 8px 0 0; }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+  .msg-card { border-top: 3px solid var(--accent); }
+  .sec-label {
+    font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .sec-title { font-size: 13px; color: var(--ink-soft); margin-bottom: 10px; }
+  .message { font-family: 'Noto Serif JP', serif; font-size: 16px; line-height: 2; }
+  .sub-line { font-size: 13px; line-height: 1.9; color: var(--ink-soft); margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .step-row { background: var(--soft); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+  .step-head { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+  .step-head svg { width: 26px; height: 26px; flex-shrink: 0; }
+  .step-head div { min-width: 0; }
+  .step-theme { font-size: 11px; color: var(--ink-soft); }
+  .step-word { font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
+  .step-row input[type=text] { font-size: 14px; padding: 10px 12px; }
+  .saved { font-size: 12px; color: var(--accent); min-height: 18px; text-align: right; }
+
+  .reveal-rest { opacity: 0; transform: translateY(10px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal-rest.show { opacity: 1; transform: none; }
+
+  /* SESSION / SHARE */
+  .session-card {
+    background: var(--deep); color: white; border-radius: var(--radius);
+    padding: 26px 24px; margin-bottom: 16px;
+  }
+  .session-eyebrow { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; opacity: 0.7; margin-bottom: 6px; }
+  .session-title { font-size: 18px; font-weight: 500; margin-bottom: 10px; }
+  .session-lead { font-size: 13px; line-height: 1.9; opacity: 0.9; margin-bottom: 16px; }
+  .session-btn { background: #06C755; color: white; }
+  .session-contact { font-size: 12px; text-align: center; opacity: 0.85; margin-top: 10px; }
+
+  .share-title { font-size: 13px; color: var(--ink-soft); text-align: center; margin-bottom: 12px; }
+  .share-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .share-btn { border: none; border-radius: 10px; padding: 10px 4px; font-size: 12px; color: white; }
+  .share-x { background: #1C1C1C; }
+  .share-line { background: #06C755; }
+  .share-threads { background: #555; }
+  .share-copy { background: #EDF3EF; color: var(--ink); }
+  .share-toast { text-align: center; font-size: 12px; color: var(--accent); margin-top: 8px; min-height: 18px; }
+
+  /* JOURNAL */
+  .list-title { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .list-sub { font-size: 12px; color: var(--ink-soft); margin-bottom: 16px; }
+  .stats { display: flex; gap: 8px; margin-bottom: 18px; }
+  .stat { flex: 1; background: var(--soft); border-radius: 10px; padding: 10px 4px; text-align: center; min-width: 0; }
+  .stat b { display: block; font-family: 'DM Sans', sans-serif; font-size: 20px; font-weight: 500; }
+  .stat span { font-size: 11px; color: var(--ink-soft); }
+  .thumbs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .thumb { border: none; background: var(--soft); border-radius: 12px; padding: 8px; min-width: 0; text-align: left; }
+  .thumb img { width: 100%; aspect-ratio: 3 / 4; display: block; border-radius: 6px; background: #EFE6D2; }
+  .thumb-date { font-family: 'DM Sans', sans-serif; font-size: 11px; color: var(--dim); margin-top: 6px; display: block; }
+  .thumb-themes { font-size: 11px; color: var(--ink-soft); display: block; line-height: 1.6; }
+  .empty { font-size: 13px; color: var(--ink-soft); text-align: center; padding: 16px 0; }
+
+  /* MORE GAMES */
+  .more-games { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .more-games a {
+    display: block; text-decoration: none; color: var(--ink); font-size: 13px;
+    background: var(--soft); border-radius: 10px; padding: 10px 12px; line-height: 1.5;
+  }
+  .more-games a small { display: block; font-size: 11px; color: var(--ink-soft); }
+  .more-mini { margin-top: 14px; font-size: 12px; text-align: center; color: var(--ink-soft); line-height: 2; }
+  .more-mini a { color: var(--accent); margin: 0 4px; }
+
+  .note { font-size: 11px; color: var(--ink-soft); line-height: 1.8; margin: 4px 4px 18px; }
+
+  .fade-in { animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  .cover-art { display: block; width: 100%; height: auto; margin: 0 0 18px; border-radius: 14px; }
+  .cover-art .bg { fill: var(--accent-bg); }
+  .cover-art .a { fill: var(--accent); }
+  .cover-art .d { fill: var(--deep); }
+  .cover-art .w { fill: #FFFFFF; }
+  .cover-art .sun { fill: #F6E3B4; }
+  .cover-art .soft { fill: var(--accent); opacity: 0.16; }
+  .cover-art .mid { fill: var(--accent); opacity: 0.34; }
+  .cover-art .s { fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .cover-art .sd { fill: none; stroke: var(--deep); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Vision map</div>
+  <h1>KoKoRo <span>未来の宝地図</span></h1>
+  <p class="subtitle">1年後の「こうなっていたらうれしい」を、<br>ことばとイラストで1枚の地図に</p>
+</header>
+
+<!-- INTRO -->
+<div class="screen active" id="screen-intro">
+  <div class="card fade-in">
+    <svg class="cover-art" viewBox="0 0 320 170" role="img" aria-label="丘の上にひろげた宝の地図のイラスト">
+      <rect class="bg" width="320" height="170"/>
+      <circle class="sun" cx="268" cy="36" r="16"/>
+      <path class="soft" d="M0 118 Q80 94 160 110 T320 104 V170 H0 Z"/>
+      <path class="mid" d="M0 142 Q90 122 170 138 T320 130 V170 H0 Z"/>
+      <g transform="translate(160 84) rotate(-5)">
+        <path d="M-78 -54 L-26 -46 L26 -56 L78 -48 L78 50 L26 42 L-26 52 L-78 44 Z" fill="#F4E8CC" stroke="#2F5844" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M-26 -46 L-26 52 M26 -56 L26 42" stroke="#2F5844" stroke-width="1" opacity="0.25"/>
+        <path class="sd" d="M-58 26 C-40 6 -22 30 -6 10 S 22 -18 44 -24" stroke-dasharray="4 5"/>
+        <path class="sd" d="M38 -30 l12 12 M50 -30 l-12 12" stroke="#C0704B"/>
+        <circle cx="-58" cy="26" r="5" class="a"/>
+        <path d="M-52 -30 l4 -8 l4 8 l-4 3 z" class="d" opacity="0.6"/>
+        <path d="M-62 -22 h22" class="s" opacity="0.6"/>
+        <path d="M4 26 a6 6 0 1 1 12 0 a6 6 0 1 1 -12 0" fill="none" stroke="#4E8A6A" stroke-width="1.6"/>
+        <path d="M10 18 v-4 M10 38 v-4 M2 26 h-4 M18 26 h4" class="s" stroke-width="1.4"/>
+      </g>
+      <path class="s" d="M48 60 l3 -7 l3 7 l7 1 l-5 5 l1.5 7 l-6.5 -3.5 l-6.5 3.5 l1.5 -7 l-5 -5 z" fill="#F6E3B4" stroke-width="1.6"/>
+    </svg>
+    <div class="rule-list">
+      <div class="rule-item"><div class="rule-num">1</div><div>からだ・心・人間関係・仕事・お金・住まい・あそび・学びから、気になるテーマを3〜6つえらびます。</div></div>
+      <div class="rule-item"><div class="rule-num">2</div><div>テーマごとに「1年後のわたしは〜」と、うれしい姿をひとことで書きます。</div></div>
+      <div class="rule-item"><div class="rule-num">3</div><div>それぞれに合うイラストをえらんで、台紙の上に自由にならべます。まんなかには「わたし」。</div></div>
+      <div class="rule-item"><div class="rule-num">4</div><div>できあがった宝地図は画像で保存できます。カードごとに「今月できる、いちばん小さな一歩」も書きこめます。</div></div>
+    </div>
+    <button class="btn" onclick="startMap()">宝地図をつくる</button>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="showJournal()">これまでの地図</button>
+    </div>
+    <p class="last" id="last"></p>
+    <p class="more-mini"></p>
+  </div>
+</div>
+
+<!-- STEP 1: THEMES -->
+<div class="screen" id="screen-themes">
+  <div class="steps" id="steps-1"></div>
+  <div class="card fade-in">
+    <div class="step-no">Step 1</div>
+    <p class="label">1年後が、たのしみになるテーマは？</p>
+    <p class="hint">「こうなっていたらうれしいな」と、少しでも心がうごくものを3〜6つ。</p>
+    <div class="theme-grid" id="theme-grid"></div>
+    <p class="count" id="theme-count"></p>
+    <button class="btn" id="themes-next" onclick="goWords()" disabled>つぎへ</button>
+    <button class="btn btn-ghost" onclick="cancelMap()">やめる</button>
+  </div>
+</div>
+
+<!-- STEP 2: WORDS -->
+<div class="screen" id="screen-words">
+  <div class="steps" id="steps-2"></div>
+  <div class="card fade-in">
+    <div class="step-no">Step 2</div>
+    <p class="label">1年後のわたしは……</p>
+    <p class="hint">「〜している」「〜になっている」と、もうかなった姿で書いてみてください。大きな目標でなくて大丈夫。ちょっとうれしい、くらいがちょうどいいです。</p>
+    <div id="word-list"></div>
+    <button class="btn" id="words-next" onclick="goIcons()" disabled>つぎへ</button>
+    <button class="btn btn-ghost" onclick="showScreen('screen-themes')">もどる</button>
+  </div>
+</div>
+
+<!-- STEP 3: ICONS -->
+<div class="screen" id="screen-icons">
+  <div class="steps" id="steps-3"></div>
+  <div class="card fade-in">
+    <div class="step-no">Step 3</div>
+    <p class="label">カードに、イラストをひとつ</p>
+    <p class="hint">テーマをえらんでから、しっくりくる絵をタップ。テーマとちがう絵でもかまいません。</p>
+    <div class="tabs" id="icon-tabs"></div>
+    <p class="icon-for" id="icon-for"></p>
+    <div class="icon-grid" id="icon-grid"></div>
+    <button class="btn" onclick="goBoard()">地図にならべる</button>
+    <button class="btn btn-ghost" onclick="showScreen('screen-words')">もどる</button>
+  </div>
+</div>
+
+<!-- STEP 4: BOARD -->
+<div class="screen" id="screen-board">
+  <div class="steps" id="steps-4"></div>
+  <div class="card board-card fade-in">
+    <div class="step-no" style="padding:0 6px">Step 4</div>
+    <p class="label" style="padding:0 6px">台紙の上に、自由にならべて</p>
+    <p class="hint" style="padding:0 6px">カードを指でドラッグして動かせます。近くに置きたいもの、遠くに置きたいもの。感じるままにどうぞ。</p>
+    <div class="papers" id="papers"></div>
+    <div class="board" id="board">
+      <svg class="board-lines" id="board-lines" viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="board-title">1年後の宝地図</div>
+      <div class="me">わたし</div>
+      <div id="board-cards"></div>
+    </div>
+    <p class="board-note">地図は、あとから何度でも描きなおせます。</p>
+    <button class="btn" onclick="finish()">宝地図をしあげる</button>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="resetLayout()">ならびをもとに戻す</button>
+      <button class="btn btn-ghost" onclick="showScreen('screen-icons')">もどる</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div class="screen" id="screen-result">
+  <div class="card art-card">
+    <img class="art-img" id="art-img" alt="あなたの未来の宝地図">
+    <button class="btn" style="margin-top:14px" onclick="downloadPng()">画像を保存する（PNG）</button>
+    <p class="save-hint">スマホでうまく保存できないときは、上の地図を<b style="font-weight:500">長押し</b>して「画像を保存」「写真に追加」をえらんでください。待ち受けにして、ときどきながめるのもおすすめです。</p>
+  </div>
+
+  <div class="reveal-rest" id="reveal-rest">
+    <div class="card msg-card">
+      <div class="sec-label">Message</div>
+      <div class="sec-title">地図をひろげたあなたへ</div>
+      <p class="message" id="r-message"></p>
+      <p class="sub-line" id="r-sub"></p>
+    </div>
+
+    <div class="card">
+      <div class="sec-label">Small step</div>
+      <div class="sec-title">今月できる、いちばん小さな一歩</div>
+      <p class="hint">「これならできそう」と思えるくらい、小さくてOK。書いた一歩は、地図の画像にも入ります。</p>
+      <div id="r-steps"></div>
+      <p class="saved" id="saved"></p>
+    </div>
+
+    <div class="session-card">
+      <div class="session-eyebrow">KoKoRoBeing</div>
+      <div class="session-title">あなたの「うれしい」を、一緒に育てませんか</div>
+      <p class="session-lead">人のことばかり考えていると、自分が本当はどうなりたいのか、わからなくなることがあります。セッションでは、あなたの中にある小さな願いをていねいにすくいあげて、むりのない一歩に変えていきます。</p>
+      <a class="btn session-btn" id="line-btn" target="_blank" rel="noopener">LINEで友だち追加する</a>
+      <p class="session-contact">セッションのご案内は <b>@KoKoRoBeing</b> まで</p>
+    </div>
+
+    <div class="card">
+      <p class="share-title">未来の宝地図をシェアする</p>
+      <div class="share-grid">
+        <button class="share-btn share-x" onclick="shareTo('x')">X</button>
+        <button class="share-btn share-line" onclick="shareTo('line')">LINE</button>
+        <button class="share-btn share-threads" onclick="shareTo('threads')">Threads</button>
+        <button class="share-btn share-copy" onclick="copyShare()">コピー</button>
+      </div>
+      <p class="share-toast" id="share-toast"></p>
+    </div>
+
+    <div class="card"><p class="share-title">ほかの潜在意識ゲーム</p><div class="more-games"></div></div>
+
+    <p class="note">※未来の宝地図は、自分の気持ちをふり返るためのセルフワークです。占いや心理検査・診断ではなく、願いがかなうことを約束するものでもありません。書いたことは、いまのあなたの「こうなったらうれしい」を知るための手がかりです。つらさが続くときは、無理をせず専門家にも相談してください。</p>
+
+    <button class="btn" onclick="editMap()">この地図を描きなおす</button>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="startMap()">新しくつくる</button>
+      <button class="btn btn-ghost" onclick="showJournal()">これまでの地図</button>
+    </div>
+    <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+  </div>
+</div>
+
+<!-- JOURNAL -->
+<div class="screen" id="screen-journal">
+  <div class="card fade-in">
+    <p class="list-title">これまでの地図</p>
+    <p class="list-sub">この端末の中だけに保存されています。タップすると開きなおせます。</p>
+    <div class="stats" id="stats"></div>
+    <div id="journal"></div>
+  </div>
+  <button class="btn" onclick="startMap()">宝地図をつくる</button>
+  <div class="btn-row">
+    <button class="btn btn-ghost" onclick="clearJournal()">記録を消す</button>
+    <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+  </div>
+</div>
+
+<script>
+const LINE_URL = 'https://lin.ee/v6xlqGl';
+const SHARE_URL = 'https://sakurajpau.github.io/thought-dump-game/vision.html';
+const STORE = 'kokoro-vision-v1';
+
+/* ---------- イラスト（viewBox 0 0 24 24、すべて path。canvas でも同じ線で描く） ---------- */
+const C = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
+const ICONS = [
+  { n: '家', d: ['M3.5 11 12 4l8.5 7', 'M6 9.5V20h12V9.5', 'M10 20v-5.5h4V20'] },
+  { n: '花', d: [C(12, 4.8, 2.1), C(15.2, 8, 2.1), C(12, 11.2, 2.1), C(8.8, 8, 2.1), C(12, 8, 1.1), 'M12 13.3V21', 'M12 18.5c-2.6 0-4-1.5-4-3.6 2.6 0 4 1.5 4 3.6z'] },
+  { n: '本', d: ['M4 5.5c3-1 6-.8 8 1v13c-2-1.6-5-1.8-8-1z', 'M20 5.5c-3-1-6-.8-8 1v13c2-1.6 5-1.8 8-1z'] },
+  { n: '旅のかばん', d: ['M4 8h16v11H4z', 'M9 8V5.5h6V8', 'M4 13h16', 'M8 8v11M16 8v11'] },
+  { n: 'ハート', d: ['M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z'] },
+  { n: '太陽', d: [C(12, 12, 4), 'M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4'] },
+  { n: 'コーヒー', d: ['M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z', 'M16 10.5h1.5a2.3 2.3 0 0 1 0 4.6H16', 'M8.5 3.5c-.8 1 .8 2 0 3.2M12 3.5c-.8 1 .8 2 0 3.2', 'M4 21h13'] },
+  { n: 'ペン', d: ['M15.5 4.5l4 4L9 19l-5 1 1-5z', 'M13.5 6.5l4 4'] },
+  { n: '鍵', d: [C(8, 12, 3.8), 'M11.8 12h8.7', 'M17.5 12v3M20.5 12v2.5'] },
+  { n: '星', d: ['M12 3.2l2.6 5.5 6 .8-4.4 4.1 1.1 6L12 16.7l-5.3 2.9 1.1-6-4.4-4.1 6-.8z'] },
+  { n: '虹', d: ['M3 18a9 9 0 0 1 18 0', 'M6.5 18a5.5 5.5 0 0 1 11 0', 'M10 18a2 2 0 0 1 4 0'] },
+  { n: '月', d: ['M19 14.8A7.6 7.6 0 1 1 9.2 5a6.1 6.1 0 0 0 9.8 9.8z'] },
+  { n: '木', d: ['M12 21v-7', 'M12 14.5c-3.6 0-6-2.3-6-5.3s2.4-5.7 6-5.7 6 2.7 6 5.7-2.4 5.3-6 5.3z', 'M8.5 21h7'] },
+  { n: '芽', d: ['M12 21v-8', 'M12 13c0-3.5-2.5-6-6.5-6 0 3.5 2.5 6 6.5 6z', 'M12 15.5c0-3 2.3-5.5 6-5.5 0 3-2.3 5.5-6 5.5z'] },
+  { n: '葉', d: ['M5 19C5 11 10 5 19 5c0 9-6 14-14 14z', 'M5 19l8-8'] },
+  { n: '音楽', d: ['M9 18V6.5l10-2.2V16', C(7, 18, 2), C(17, 16, 2)] },
+  { n: '紙ひこうき', d: ['M3 11.5 21 4l-5.5 16.5-4-6.5z', 'M11.5 14 21 4'] },
+  { n: '山', d: ['M2.5 19.5 9 9l3.8 6 2.7-4 6 8.5z', 'M7.4 11.6 9 13l1.6-1.4'] },
+  { n: '海', d: ['M3 8.5c2-2 4-2 6 0s4 2 6 0 4-2 6 0', 'M3 13.5c2-2 4-2 6 0s4 2 6 0 4-2 6 0', 'M3 18.5c2-2 4-2 6 0s4 2 6 0 4-2 6 0'] },
+  { n: '自転車', d: [C(6, 16, 3.5), C(18, 16, 3.5), 'M6 16l3.5-7h6L18 16', 'M9.5 9l3 7H6', 'M8 6.5h3', 'M15.5 9l-1-3H17'] },
+  { n: 'お金', d: [C(12, 12, 8.5), 'M9 7.5l3 4.5 3-4.5', 'M12 12v5', 'M9.3 13h5.4M9.3 15.4h5.4'] },
+  { n: 'プレゼント', d: ['M4 9.5h16v4H4z', 'M5.5 13.5h13V20h-13z', 'M12 9.5V20', 'M12 9.5C11 6 7.5 5 7.5 7.3 7.5 9 12 9.5 12 9.5z', 'M12 9.5c1-3.5 4.5-4.5 4.5-2.2C16.5 9 12 9.5 12 9.5z'] },
+  { n: 'えがお', d: [C(12, 12, 8.5), 'M8.3 14.3c2 2.2 5.4 2.2 7.4 0', 'M9 10h.01M15 10h.01'] },
+  { n: 'なかま', d: [C(8.5, 8, 2.8), C(15.5, 8, 2.8), 'M3.5 19c0-3 2.2-5.2 5-5.2s5 2.2 5 5.2', 'M14 14c.5-.1 1-.2 1.5-.2 2.8 0 5 2.2 5 5.2'] },
+  { n: 'ねむり', d: ['M3 18.5v-12', 'M3 12.5h18v6', 'M3 15.5h18', 'M6 12.5V10h4.5v2.5', 'M15 4.5h3l-3 3h3'] },
+  { n: 'パソコン', d: ['M5 6h14v9H5z', 'M3 18.5h18'] },
+  { n: '時計', d: [C(12, 12, 8.5), 'M12 7.5V12l3 2'] },
+  { n: '手紙', d: ['M3.5 6.5h17v11h-17z', 'M3.5 7l8.5 6 8.5-6'] },
+  { n: '宝石', d: ['M7 4.5h10l4 4.5-9 11-9-11z', 'M3 9h18', 'M10 4.5 8.5 9 12 20l3.5-11L14 4.5'] },
+  { n: 'とびら', d: ['M6 21V3.5h12V21', 'M4 21h16', 'M14.5 12.5h.01'] }
+];
+const ICON_IX = Object.fromEntries(ICONS.map((ic, i) => [ic.n, i]));
+
+const THEMES = [
+  { k: 'body', name: 'からだ', icon: '自転車', ex: '朝、気持ちよく目がさめている', bg: '#FCEADF', ink: '#B9653F' },
+  { k: 'mind', name: '心', icon: 'ハート', ex: '小さなことで、自分を責めなくなっている', bg: '#FBE4EA', ink: '#B4526B' },
+  { k: 'people', name: '人間関係', icon: 'なかま', ex: 'いやなことは「いや」と言えている', bg: '#FFF1CF', ink: '#A87C14' },
+  { k: 'work', name: '仕事', icon: 'パソコン', ex: '自分のペースで、好きな仕事をしている', bg: '#E2EDF7', ink: '#3F729C' },
+  { k: 'money', name: 'お金', icon: 'お金', ex: '安心できるくらいの、ゆとりがある', bg: '#F3EDCB', ink: '#8C7618' },
+  { k: 'home', name: '住まい', icon: '家', ex: 'お気に入りの部屋で、ほっとくつろいでいる', bg: '#EFE5D6', ink: '#83613F' },
+  { k: 'play', name: 'あそび', icon: '旅のかばん', ex: 'ずっと行きたかった場所へ旅している', bg: '#DFF0E4', ink: '#3E7D5B' },
+  { k: 'learn', name: '学び', icon: '本', ex: '新しいことを、たのしく学んでいる', bg: '#EAE4F4', ink: '#6E58A0' }
+];
+const TH = Object.fromEntries(THEMES.map(t => [t.k, t]));
+
+const PAPERS = [
+  { name: '生成り', bg: '#F2E5C6', edge: '#D3BC8C', line: 'rgba(110,80,35,0.38)' },
+  { name: 'わかば', bg: '#E3EDD2', edge: '#B3C996', line: 'rgba(60,95,50,0.38)' },
+  { name: 'そら', bg: '#DCE8EE', edge: '#A9C2CE', line: 'rgba(50,85,105,0.38)' }
+];
+
+/* ---------- 共通 ---------- */
+let state = newState();
+function newState() { return { themes: [], words: {}, icons: {}, pos: {}, paper: 0, tab: '', entryIndex: -1, png: '' }; }
+
+function load() {
+  try { const d = JSON.parse(localStorage.getItem(STORE)); return d && Array.isArray(d.entries) ? d : { entries: [] }; }
+  catch (e) { return { entries: [] }; }
+}
+function save(data) {
+  try { localStorage.setItem(STORE, JSON.stringify(data)); return true; } catch (e) { return false; }
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+function fmtDate(t) { const d = new Date(t); return `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`; }
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function renderSteps(n) {
+  document.getElementById('steps-' + n).innerHTML = [1, 2, 3, 4].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('');
+}
+function icOf(i) { return ICONS[i] || ICONS[9]; }
+function iconSvg(i, color, cls) {
+  return `<svg${cls ? ` class="${cls}"` : ''} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${color ? ` style="color:${color}"` : ''}>${icOf(i).d.map(d => `<path d="${d}"/>`).join('')}</svg>`;
+}
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+/* ---------- INTRO ---------- */
+function renderIntro() {
+  const last = load().entries[0];
+  document.getElementById('last').innerHTML = last
+    ? `${fmtDate(last.t)} の宝地図（${last.cards.length}まい）　<a href="#" onclick="openResult(0);return false;">もう一度見る</a>` : '';
+}
+function goHome() { renderIntro(); showScreen('screen-intro'); }
+function startMap() { state = newState(); renderThemes(); showScreen('screen-themes'); }
+function cancelMap() {
+  if (state.themes.length && !confirm('つくりかけの地図は保存されません。やめますか？')) return;
+  goHome();
+}
+function editMap() {
+  const e = load().entries[state.entryIndex];
+  if (!e) return;
+  const idx = state.entryIndex;
+  state = newState();
+  state.entryIndex = idx;
+  state.paper = e.paper || 0;
+  e.cards.forEach(c => {
+    if (!TH[c.k]) return;
+    state.themes.push(c.k); state.words[c.k] = c.w; state.icons[c.k] = c.ic; state.pos[c.k] = [c.x, c.y];
+  });
+  renderThemes();
+  showScreen('screen-themes');
+}
+
+/* ---------- STEP 1 ---------- */
+function renderThemes() {
+  renderSteps(1);
+  document.getElementById('theme-grid').innerHTML = THEMES.map(t => {
+    const on = state.themes.includes(t.k);
+    return `<button type="button" class="theme${on ? ' on' : ''}" aria-pressed="${on}" onclick="toggleTheme('${t.k}')">${iconSvg(ICON_IX[t.icon], t.ink)}${t.name}</button>`;
+  }).join('');
+  const n = state.themes.length;
+  document.getElementById('theme-count').textContent =
+    n === 0 ? '3〜6つえらんでください' : n < 3 ? `${n}つえらびました（あと${3 - n}つ）` : n >= 6 ? '6つえらびました（これでいっぱいです）' : `${n}つえらびました`;
+  document.getElementById('themes-next').disabled = n < 3 || n > 6;
+}
+function toggleTheme(k) {
+  const i = state.themes.indexOf(k);
+  if (i >= 0) state.themes.splice(i, 1);
+  else if (state.themes.length < 6) state.themes.push(k);
+  state.themes.sort((a, b) => THEMES.findIndex(t => t.k === a) - THEMES.findIndex(t => t.k === b));
+  renderThemes();
+}
+
+/* ---------- STEP 2 ---------- */
+function goWords() {
+  renderSteps(2);
+  document.getElementById('word-list').innerHTML = state.themes.map(k => {
+    const t = TH[k];
+    return `<div class="word-row"><div class="word-head">${iconSvg(ICON_IX[t.icon], t.ink)}${t.name}</div>` +
+      `<p class="word-pre">1年後のわたしは</p>` +
+      `<input type="text" maxlength="40" data-k="${k}" value="${esc(state.words[k] || '')}" placeholder="例：${esc(t.ex)}" aria-label="${t.name}：1年後のわたしは"></div>`;
+  }).join('');
+  document.querySelectorAll('#word-list input').forEach(inp => inp.addEventListener('input', () => {
+    state.words[inp.dataset.k] = inp.value; checkWords();
+  }));
+  checkWords();
+  showScreen('screen-words');
+}
+function checkWords() {
+  document.getElementById('words-next').disabled = !state.themes.every(k => (state.words[k] || '').trim());
+}
+
+/* ---------- STEP 3 ---------- */
+function goIcons() {
+  state.themes.forEach(k => {
+    state.words[k] = (state.words[k] || '').trim();
+    if (!(state.icons[k] >= 0)) state.icons[k] = ICON_IX[TH[k].icon];
+  });
+  state.tab = state.themes[0];
+  renderSteps(3);
+  renderIcons();
+  showScreen('screen-icons');
+}
+function renderIcons() {
+  document.getElementById('icon-tabs').innerHTML = state.themes.map(k =>
+    `<button type="button" class="tab${state.tab === k ? ' on' : ''}" onclick="setTab('${k}')">${iconSvg(state.icons[k], TH[k].ink)}${TH[k].name}</button>`).join('');
+  document.getElementById('icon-for').innerHTML = `<b>${esc(TH[state.tab].name)}</b>：1年後のわたしは${esc(state.words[state.tab] || '')}`;
+  document.getElementById('icon-grid').innerHTML = ICONS.map((ic, i) =>
+    `<button type="button" class="ic${state.icons[state.tab] === i ? ' on' : ''}" aria-label="${ic.n}" aria-pressed="${state.icons[state.tab] === i}" onclick="pickIcon(${i})">${iconSvg(i)}</button>`).join('');
+}
+function setTab(k) { state.tab = k; renderIcons(); }
+function pickIcon(i) {
+  state.icons[state.tab] = i;
+  const at = state.themes.indexOf(state.tab);
+  if (at < state.themes.length - 1) state.tab = state.themes[at + 1];
+  renderIcons();
+}
+
+/* ---------- STEP 4: BOARD ---------- */
+function defaultPos(n, i) {
+  const a = -Math.PI / 2 + i * Math.PI * 2 / n + (n % 2 ? 0 : Math.PI / n);
+  return [clamp(50 + 29 * Math.cos(a), 21, 79), clamp(50 + 34 * Math.sin(a), 13, 90)];
+}
+function goBoard() {
+  const n = state.themes.length;
+  state.themes.forEach((k, i) => { if (!state.pos[k]) state.pos[k] = defaultPos(n, i); });
+  renderSteps(4);
+  renderPapers();
+  renderBoard();
+  showScreen('screen-board');
+}
+function resetLayout() {
+  const n = state.themes.length;
+  state.themes.forEach((k, i) => { state.pos[k] = defaultPos(n, i); });
+  renderBoard();
+}
+function renderPapers() {
+  document.getElementById('papers').innerHTML = PAPERS.map((p, i) =>
+    `<button type="button" class="paper-btn${state.paper === i ? ' on' : ''}" aria-pressed="${state.paper === i}" onclick="setPaper(${i})"><i style="background:${p.bg}"></i>${p.name}</button>`).join('');
+}
+function setPaper(i) { state.paper = i; renderPapers(); paintBoardBg(); }
+function paintBoardBg() {
+  const p = PAPERS[state.paper] || PAPERS[0];
+  const b = document.getElementById('board');
+  b.style.background = `radial-gradient(ellipse at 50% 45%, ${p.bg} 55%, ${p.edge} 135%)`;
+}
+function renderBoard() {
+  paintBoardBg();
+  document.getElementById('board-cards').innerHTML = state.themes.map(k => {
+    const t = TH[k], [x, y] = state.pos[k];
+    return `<div class="vcard" data-k="${k}" style="left:${x}%;top:${y}%;background:${t.bg}">` +
+      `<div class="vcard-head" style="color:${t.ink}">${iconSvg(state.icons[k], t.ink)}${t.name}</div>` +
+      `<div class="vcard-text">${esc(state.words[k] || '')}</div></div>`;
+  }).join('');
+  drawBoardLines();
+}
+function drawBoardLines() {
+  const p = PAPERS[state.paper] || PAPERS[0];
+  document.getElementById('board-lines').innerHTML = state.themes.map(k => {
+    const [x, y] = state.pos[k];
+    const X = x * 3, Y = y * 4, mx = (150 + X) / 2 + (Y - 200) * 0.12, my = (200 + Y) / 2 - (X - 150) * 0.12;
+    return `<path d="M150 200 Q${mx.toFixed(1)} ${my.toFixed(1)} ${X.toFixed(1)} ${Y.toFixed(1)}" fill="none" stroke="${p.line}" stroke-width="1.6" stroke-dasharray="5 5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`;
+  }).join('');
+}
+let drag = null;
+const boardEl = document.getElementById('board');
+boardEl.addEventListener('pointerdown', e => {
+  const el = e.target.closest('.vcard');
+  if (!el) return;
+  e.preventDefault();
+  const k = el.dataset.k;
+  drag = { k, el, id: e.pointerId, sx: e.clientX, sy: e.clientY, o: state.pos[k].slice(), rect: boardEl.getBoundingClientRect() };
+  el.classList.add('drag');
+  try { el.setPointerCapture(e.pointerId); } catch (err) {}
+});
+boardEl.addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const x = clamp(drag.o[0] + (e.clientX - drag.sx) / drag.rect.width * 100, 20, 80);
+  const y = clamp(drag.o[1] + (e.clientY - drag.sy) / drag.rect.height * 100, 7, 93);
+  state.pos[drag.k] = [Math.round(x * 10) / 10, Math.round(y * 10) / 10];
+  drag.el.style.left = x + '%'; drag.el.style.top = y + '%';
+  drawBoardLines();
+});
+function endDrag(e) {
+  if (!drag || (e && e.pointerId !== drag.id)) return;
+  drag.el.classList.remove('drag');
+  drag = null;
+}
+boardEl.addEventListener('pointerup', endDrag);
+boardEl.addEventListener('pointercancel', endDrag);
+
+function finish() {
+  const data = load();
+  const old = state.entryIndex >= 0 ? data.entries[state.entryIndex] : null;
+  const oldSteps = {};
+  if (old) old.cards.forEach(c => { oldSteps[c.k] = c.step || ''; });
+  const entry = {
+    t: old ? old.t : Date.now(),
+    u: Date.now(),
+    paper: state.paper,
+    cards: state.themes.map(k => ({ k, w: state.words[k] || '', ic: state.icons[k], x: state.pos[k][0], y: state.pos[k][1], step: oldSteps[k] || '' }))
+  };
+  if (old) data.entries[state.entryIndex] = entry;
+  else { data.entries.unshift(entry); data.entries = data.entries.slice(0, 60); }
+  save(data);
+  openResult(old ? state.entryIndex : 0, true);
+}
+
+/* ---------- CANVAS ---------- */
+let fontPromise = null;
+function fontsReady() {
+  if (!fontPromise) {
+    const p = (document.fonts && document.fonts.load)
+      ? Promise.all([
+          document.fonts.load('500 40px "Noto Serif JP"', '1年後の宝地図わたし'),
+          document.fonts.load('400 26px "Noto Sans JP"', 'からだ心人間関係仕事お金住まいあそび学び'),
+          document.fonts.load('400 20px "DM Sans"', 'KoKoRo 2026.12')
+        ]).catch(() => {})
+      : Promise.resolve();
+    fontPromise = Promise.race([p, new Promise(r => setTimeout(r, 1500))]);
+  }
+  return fontPromise;
+}
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+function wrap(ctx, text, maxW, maxLines) {
+  const lines = []; let cur = '';
+  for (const ch of String(text)) {
+    if (ctx.measureText(cur + ch).width > maxW && cur) { lines.push(cur); cur = ch; } else cur += ch;
+  }
+  if (cur) lines.push(cur);
+  if (lines.length > maxLines) {
+    let l = lines[maxLines - 1];
+    while (l && ctx.measureText(l + '…').width > maxW) l = l.slice(0, -1);
+    lines.length = maxLines; lines[maxLines - 1] = l + '…';
+  }
+  return lines;
+}
+function drawIcon(ctx, i, x, y, size, color) {
+  ctx.save();
+  ctx.translate(x, y); ctx.scale(size / 24, size / 24);
+  ctx.strokeStyle = color; ctx.lineWidth = 1.7; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  icOf(i).d.forEach(d => ctx.stroke(new Path2D(d)));
+  ctx.restore();
+}
+function drawMap(e) {
+  const W = 900, H = 1200;
+  const cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  const ctx = cv.getContext('2d');
+  const p = PAPERS[e.paper] || PAPERS[0];
+  const g = ctx.createRadialGradient(W / 2, H * 0.45, W * 0.3, W / 2, H * 0.45, H * 0.78);
+  g.addColorStop(0, p.bg); g.addColorStop(1, p.edge);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // 紙のしわのような、うすい線
+  ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 2;
+  [[0.33, 0], [0.66, 0]].forEach(([fx]) => { ctx.beginPath(); ctx.moveTo(W * fx, 30); ctx.lineTo(W * fx + 6, H - 30); ctx.stroke(); });
+  ctx.beginPath(); ctx.moveTo(30, H / 2); ctx.lineTo(W - 30, H / 2 + 6); ctx.stroke();
+  ctx.setLineDash([10, 9]); ctx.strokeStyle = p.line; ctx.lineWidth = 3;
+  roundRect(ctx, 24, 24, W - 48, H - 48, 16); ctx.stroke();
+
+  // タイトル
+  ctx.setLineDash([]);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = 'rgba(70,55,30,0.8)';
+  ctx.font = '500 38px "Noto Serif JP", serif';
+  ctx.fillText('1年後の宝地図', W / 2, 92);
+  ctx.font = '400 20px "DM Sans", sans-serif';
+  ctx.fillStyle = 'rgba(70,55,30,0.6)';
+  ctx.fillText(`KoKoRo  ${fmtDate(e.t)}`, W / 2, 124);
+
+  // 方位じるし
+  ctx.save(); ctx.translate(W - 92, H - 96); ctx.strokeStyle = p.line; ctx.fillStyle = p.line; ctx.lineWidth = 2.4;
+  ctx.beginPath(); ctx.arc(0, 0, 34, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0, -46); ctx.lineTo(8, 0); ctx.lineTo(0, 46); ctx.lineTo(-8, 0); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-46, 0); ctx.lineTo(0, 6); ctx.lineTo(46, 0); ctx.lineTo(0, -6); ctx.closePath(); ctx.fill();
+  ctx.font = '500 18px "DM Sans", sans-serif'; ctx.fillText('N', 0, -54);
+  ctx.restore();
+
+  const cx = W / 2, cy = H / 2;
+  // カードのレイアウト
+  const cw = W * 0.4, pad = 18;
+  const cards = e.cards.map(c => {
+    ctx.font = '400 26px "Noto Sans JP", sans-serif';
+    const lines = wrap(ctx, c.w, cw - pad * 2, 3);
+    ctx.font = '400 20px "Noto Sans JP", sans-serif';
+    const steps = c.step ? wrap(ctx, '一歩：' + c.step, cw - pad * 2, 2) : [];
+    const h = pad + 44 + 8 + lines.length * 38 + (steps.length ? 10 + steps.length * 30 : 0) + pad;
+    let x = c.x / 100 * W, y = c.y / 100 * H;
+    x = clamp(x, cw / 2 + 34, W - cw / 2 - 34);
+    y = clamp(y, h / 2 + 140, H - h / 2 - 34);
+    return { c, lines, steps, h, x, y };
+  });
+  // 道すじ（点線）
+  ctx.setLineDash([12, 12]); ctx.strokeStyle = p.line; ctx.lineWidth = 4; ctx.lineCap = 'round';
+  cards.forEach(({ x, y }) => {
+    const mx = (cx + x) / 2 + (y - cy) * 0.12, my = (cy + y) / 2 - (x - cx) * 0.12;
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.quadraticCurveTo(mx, my, x, y); ctx.stroke();
+  });
+  ctx.setLineDash([]);
+  // わたし
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,0.18)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 4;
+  ctx.fillStyle = 'rgba(255,255,255,0.7)';
+  ctx.beginPath(); ctx.arc(cx, cy, 108, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+  ctx.fillStyle = '#2F5844';
+  ctx.beginPath(); ctx.arc(cx, cy, 98, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#FFFFFF'; ctx.font = '500 34px "Noto Serif JP", serif'; ctx.textBaseline = 'middle';
+  ctx.fillText('わたし', cx, cy);
+  // カード
+  cards.forEach(({ c, lines, steps, h, x, y }) => {
+    const t = TH[c.k] || THEMES[0];
+    const left = x - cw / 2, top = y - h / 2;
+    ctx.save();
+    ctx.shadowColor = 'rgba(60,50,30,0.22)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 4;
+    ctx.fillStyle = t.bg; roundRect(ctx, left, top, cw, h, 18); ctx.fill();
+    ctx.restore();
+    drawIcon(ctx, c.ic, left + pad, top + pad, 44, t.ink);
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = t.ink; ctx.font = '500 22px "Noto Sans JP", sans-serif';
+    ctx.fillText(t.name, left + pad + 54, top + pad + 22);
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = '#2A2F2B'; ctx.font = '400 26px "Noto Sans JP", sans-serif';
+    let yy = top + pad + 44 + 8 + 28;
+    lines.forEach(l => { ctx.fillText(l, left + pad, yy); yy += 38; });
+    if (steps.length) {
+      yy += 2;
+      ctx.strokeStyle = 'rgba(0,0,0,0.12)'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(left + pad, yy - 22); ctx.lineTo(left + cw - pad, yy - 22); ctx.stroke();
+      ctx.fillStyle = t.ink; ctx.font = '400 20px "Noto Sans JP", sans-serif';
+      yy += 6;
+      steps.forEach(l => { ctx.fillText(l, left + pad, yy); yy += 30; });
+    }
+    ctx.textAlign = 'center';
+  });
+  return cv;
+}
+
+/* ---------- RESULT ---------- */
+function openResult(index, animate) {
+  const e = load().entries[index];
+  if (!e) return;
+  state.entryIndex = index;
+  state.png = '';
+  document.getElementById('art-img').removeAttribute('src');
+  redraw(e);
+  const n = e.cards.length;
+  document.getElementById('r-message').textContent =
+    '1年後の「こうなっていたらうれしい」を、1枚の地図にしました。宝地図は、かならずかなえなければいけない約束ではありません。いまのあなたが、どんな方角に心ひかれているかを映した、ただの「地図」です。気持ちが変わったら、地図は何度でも描きなおしていいのです。';
+  document.getElementById('r-sub').textContent =
+    `${n}つのテーマが、まんなかの「わたし」から道でつながっています。人に合わせてばかりの毎日でも、あなたの「うれしい」はちゃんとここにあります。ときどき地図をながめて、近くに置いたもの、遠くに置いたものを感じてみてください。`;
+  document.getElementById('r-steps').innerHTML = e.cards.map((c, i) => {
+    const t = TH[c.k] || THEMES[0];
+    return `<div class="step-row"><div class="step-head">${iconSvg(c.ic, t.ink)}<div><div class="step-theme">${esc(t.name)}</div><div class="step-word">1年後のわたしは${esc(c.w)}</div></div></div>` +
+      `<input type="text" maxlength="40" data-i="${i}" value="${esc(c.step || '')}" placeholder="今月できる、いちばん小さな一歩" aria-label="${esc(t.name)}の、今月できるいちばん小さな一歩"></div>`;
+  }).join('');
+  document.querySelectorAll('#r-steps input').forEach(inp => inp.addEventListener('input', () => saveStep(Number(inp.dataset.i), inp.value)));
+  document.getElementById('saved').textContent = '';
+  document.getElementById('share-toast').textContent = '';
+  const rest = document.getElementById('reveal-rest');
+  rest.classList.remove('show');
+  showScreen('screen-result');
+  setTimeout(() => rest.classList.add('show'), animate ? 500 : 60);
+}
+function redraw(e) {
+  fontsReady().then(() => {
+    try { state.png = drawMap(e).toDataURL('image/png'); document.getElementById('art-img').src = state.png; } catch (err) {}
+  });
+}
+let stepTimer = null;
+function saveStep(i, v) {
+  const data = load();
+  const e = data.entries[state.entryIndex];
+  if (!e || !e.cards[i]) return;
+  e.cards[i].step = v.trim();
+  const ok = save(data);
+  document.getElementById('saved').textContent = ok ? '保存しました（この端末の中だけ）' : '';
+  clearTimeout(stepTimer);
+  stepTimer = setTimeout(() => redraw(e), 700);
+}
+function downloadPng() {
+  const e = load().entries[state.entryIndex];
+  if (!state.png || !e) return;
+  const d = new Date(e.t);
+  const a = document.createElement('a');
+  a.href = state.png;
+  a.download = `kokoro-vision-${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}.png`;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+/* ---------- JOURNAL ---------- */
+function showJournal() {
+  const data = load();
+  const stepsN = data.entries.reduce((s, e) => s + e.cards.filter(c => c.step).length, 0);
+  document.getElementById('stats').innerHTML =
+    `<div class="stat"><b>${data.entries.length}</b><span>つくった地図</span></div>` +
+    `<div class="stat"><b>${data.entries.reduce((s, e) => s + e.cards.length, 0)}</b><span>うれしいカード</span></div>` +
+    `<div class="stat"><b>${stepsN}</b><span>書いた一歩</span></div>`;
+  document.getElementById('journal').innerHTML = data.entries.length
+    ? `<div class="thumbs">${data.entries.map((e, i) =>
+        `<button type="button" class="thumb" onclick="openResult(${i})" aria-label="${fmtDate(e.t)}の宝地図を開く"><img data-i="${i}" alt="">` +
+        `<span class="thumb-date">${fmtDate(e.t)}${e.u && fmtDate(e.u) !== fmtDate(e.t) ? `（${fmtDate(e.u)} 描きなおし）` : ''}</span>` +
+        `<span class="thumb-themes">${e.cards.map(c => esc((TH[c.k] || {}).name || '')).join('・')}</span></button>`).join('')}</div>`
+    : '<p class="empty">まだ地図はありません。<br>気が向いたときに、1枚つくってみてください。</p>';
+  showScreen('screen-journal');
+  fontsReady().then(() => {
+    document.querySelectorAll('#journal img[data-i]').forEach(img => {
+      const e = data.entries[Number(img.dataset.i)];
+      if (!e) return;
+      try {
+        const big = drawMap(e);
+        const sm = document.createElement('canvas');
+        sm.width = 300; sm.height = 400;
+        sm.getContext('2d').drawImage(big, 0, 0, 300, 400);
+        img.src = sm.toDataURL('image/png');
+      } catch (err) {}
+    });
+  });
+}
+function clearJournal() {
+  if (!load().entries.length) return;
+  if (!confirm('これまでの宝地図と小さな一歩を、すべて消しますか？')) return;
+  save({ entries: [] });
+  showJournal();
+}
+
+/* ---------- SHARE（本人が書いた内容は入れない） ---------- */
+function shareText() {
+  return '1年後の「こうなっていたらうれしい」を、ことばとイラストで1枚の地図に。「KoKoRo 未来の宝地図」🗺️\n#KoKoRo未来の宝地図 #KoKoRoBeing';
+}
+function shareTo(service) {
+  const text = encodeURIComponent(shareText());
+  const url = encodeURIComponent(SHARE_URL);
+  const links = {
+    x: `https://twitter.com/intent/tweet?text=${text}&url=${url}`,
+    line: `https://social-plugins.line.me/lineit/share?url=${url}&text=${text}`,
+    threads: `https://www.threads.net/intent/post?text=${text}%0A${url}`
+  };
+  window.open(links[service], '_blank', 'noopener');
+}
+function copyShare() {
+  const s = shareText() + '\n' + SHARE_URL;
+  const done = () => { document.getElementById('share-toast').textContent = 'コピーしました'; };
+  if (navigator.clipboard) navigator.clipboard.writeText(s).then(done, () => {});
+  else {
+    const t = document.createElement('textarea'); t.value = s; document.body.appendChild(t);
+    t.select(); document.execCommand('copy'); t.remove(); done();
+  }
+}
+
+(function init() {
+  const lb = document.getElementById('line-btn');
+  if (LINE_URL) lb.href = LINE_URL; else lb.style.display = 'none';
+  renderIntro();
+})();
+</script>
+<script src="games.js"></script>
+</body>
+</html>

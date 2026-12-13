@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KoKoRo わたしの物語</title>
+<meta name="description" content="「むかしむかし、あるところに…」自分の人生を昔話の形で6つの場面に書いて、世界に1冊の絵本にするセルフワーク。あなたは物語の主人公で、書き手でもあります。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KoKoRo わたしの物語｜むかしむかし、から書く自分の絵本">
+<meta property="og:description" content="「むかしむかし、あるところに…」自分の人生を昔話の形で6つの場面に書いて、世界に1冊の絵本にするセルフワーク。あなたは物語の主人公で、書き手でもあります。">
+<meta property="og:url" content="https://sakurajpau.github.io/thought-dump-game/story.html">
+<meta property="og:image" content="https://sakurajpau.github.io/thought-dump-game/ogp-kokoro.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sakurajpau.github.io/thought-dump-game/story.html">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --bg: #F4EFF5;
+    --surface: #FFFFFF;
+    --ink: #2A2730;
+    --ink-soft: #6A6470;
+    --dim: #8F8994;
+    --line: #E3DDE6;
+    --accent: #7A5A8E;
+    --accent-bg: #EFE8F3;
+    --deep: #4A3659;
+    --paper: #FBF7EE;
+    --paper-line: #E9DFCB;
+    --radius: 16px;
+  }
+
+  body {
+    font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+    background: linear-gradient(180deg, #F2ECF5 0%, #F7F2EA 100%) fixed;
+    background-color: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 32px 16px 60px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  button { font-family: inherit; color: inherit; cursor: pointer; }
+
+  header { text-align: center; margin-bottom: 28px; }
+  .eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; letter-spacing: 0.15em; color: var(--ink-soft);
+    text-transform: uppercase; margin-bottom: 10px;
+  }
+  h1 { font-size: 28px; font-weight: 300; letter-spacing: -0.01em; line-height: 1.3; }
+  h1 span { font-weight: 500; }
+  .subtitle { margin-top: 8px; font-size: 13px; color: var(--ink-soft); font-weight: 300; }
+
+  .screen { display: none; width: 100%; max-width: 480px; }
+  .screen.active { display: block; }
+
+  .card {
+    background: var(--surface); border-radius: var(--radius);
+    padding: 28px 24px; margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+
+  .rule-list { display: flex; flex-direction: column; gap: 12px; margin: 4px 0 20px; }
+  .rule-item { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.7; }
+  .rule-num {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--accent-bg); color: var(--accent);
+    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+  }
+  .soft-note { font-size: 13px; line-height: 1.9; background: var(--paper); border: 1px solid var(--paper-line); border-radius: 12px; padding: 12px 14px; margin-bottom: 22px; color: var(--ink); }
+
+  .btn {
+    display: block; width: 100%; padding: 15px;
+    background: var(--accent); color: white; border: none; border-radius: 12px;
+    font-size: 15px; font-weight: 500; letter-spacing: 0.05em; text-align: center; text-decoration: none;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .btn:active { transform: scale(0.98); opacity: 0.9; }
+  .btn:disabled { opacity: 0.4; cursor: default; }
+  .btn-ghost {
+    background: transparent; color: var(--ink-soft);
+    font-size: 13px; padding: 11px; margin-top: 8px; border: 1px solid #DAD3DE;
+  }
+  .btn-row { display: flex; gap: 8px; }
+  .btn-row .btn { margin-top: 8px; }
+
+  .last { margin-top: 14px; font-size: 12px; color: var(--ink-soft); text-align: center; }
+  .last a { color: var(--accent); }
+
+  /* BREATH */
+  .breath-wrap { text-align: center; padding: 36px 24px 30px; }
+  .breath-circle {
+    width: 150px; height: 150px; margin: 6px auto 26px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, var(--accent-bg) 70%);
+    border: 2px solid var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent); font-size: 15px;
+    transform: scale(0.7);
+    transition: transform 4s ease-in-out;
+  }
+  .breath-circle.in { transform: scale(1.05); }
+  .breath-count { font-family: 'DM Sans', sans-serif; font-size: 12px; letter-spacing: 0.15em; color: var(--dim); margin-bottom: 8px; }
+  .breath-text { font-size: 14px; color: var(--ink-soft); min-height: 48px; }
+
+  /* FORM */
+  .step-eyebrow { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; color: var(--accent); text-transform: uppercase; margin-bottom: 4px; }
+  .label { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .hint { font-size: 12px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.8; }
+  textarea, input[type=text] {
+    width: 100%; border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 14px; font-size: 16px; font-family: inherit; background: #FCFBFD;
+    resize: vertical; outline: none; line-height: 1.8;
+  }
+  textarea:focus, input[type=text]:focus { border-color: var(--accent); background: white; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 20px; }
+  .chips button {
+    font-size: 12px; padding: 7px 12px; border-radius: 999px; line-height: 1.5; text-align: left;
+    border: 1px solid var(--line); background: white; color: var(--ink-soft);
+  }
+  .chips button.on { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); }
+  .or { text-align: center; font-size: 12px; color: var(--dim); margin: 6px 0 10px; }
+
+  .progress { display: flex; gap: 6px; margin-bottom: 14px; }
+  .progress i { flex: 1; height: 4px; border-radius: 2px; background: var(--line); }
+  .progress i.done { background: var(--accent); }
+  .scene-lead {
+    font-family: 'Noto Serif JP', serif; font-size: 18px; line-height: 1.9; color: var(--deep);
+    background: var(--paper); border: 1px solid var(--paper-line); border-radius: 12px;
+    padding: 14px 16px; margin: 8px 0 14px;
+  }
+  .scene-ask { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+  .scene-art { display: block; width: 120px; height: 66px; margin: 0 auto 4px; }
+
+  /* BOOK */
+  .book-wrap { margin-bottom: 16px; }
+  .book {
+    position: relative; width: 100%; min-height: 470px;
+    background: var(--paper); border-radius: 6px 14px 14px 6px;
+    box-shadow: 0 10px 28px rgba(74,54,89,0.18), inset 10px 0 14px -10px rgba(74,54,89,0.35);
+    border: 1px solid var(--paper-line);
+    padding: 26px 24px 46px 30px; overflow: hidden;
+    perspective: 1200px; touch-action: pan-y;
+  }
+  .book::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 8px;
+    background: linear-gradient(90deg, rgba(74,54,89,0.18), transparent);
+  }
+  .book::after {
+    content: ''; position: absolute; right: -1px; top: 6px; bottom: 6px; width: 5px;
+    background: repeating-linear-gradient(180deg, #EEE6D4 0 2px, #FBF7EE 2px 4px); border-radius: 0 4px 4px 0;
+  }
+  .page { display: flex; flex-direction: column; min-height: 398px; transform-origin: left center; }
+  .page.turn-next { animation: turnNext .55s cubic-bezier(.2,.7,.3,1); }
+  .page.turn-prev { animation: turnPrev .55s cubic-bezier(.2,.7,.3,1); }
+  @keyframes turnNext { from { opacity: 0; transform: rotateY(-38deg) translateX(14px); } to { opacity: 1; transform: none; } }
+  @keyframes turnPrev { from { opacity: 0; transform: rotateY(24deg) translateX(-10px); } to { opacity: 1; transform: none; } }
+  .page-art { display: block; width: 100%; max-width: 260px; height: auto; margin: 0 auto 16px; }
+  .page-lead { font-family: 'Noto Serif JP', serif; font-size: 16px; color: var(--deep); line-height: 2; margin-bottom: 6px; }
+  .page-text { font-family: 'Noto Serif JP', serif; font-size: 16px; line-height: 2.1; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .page-text.blank { color: var(--dim); font-size: 14px; }
+  .page-no { position: absolute; left: 0; right: 0; bottom: 16px; text-align: center; font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--dim); letter-spacing: 0.1em; }
+
+  .cover {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    background: linear-gradient(160deg, var(--accent) 0%, var(--deep) 100%);
+    color: white; border-radius: 4px 10px 10px 4px; margin: -26px -24px -46px -30px; padding: 40px 28px 54px;
+    min-height: 468px; position: relative;
+  }
+  .cover::before { content: ''; position: absolute; inset: 14px 14px 14px 20px; border: 1px solid rgba(246,227,180,0.55); border-radius: 6px; pointer-events: none; }
+  .cover-eyebrow { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.2em; opacity: 0.75; margin-bottom: 18px; }
+  .cover-title { font-family: 'Noto Serif JP', serif; font-size: 24px; font-weight: 500; line-height: 1.6; letter-spacing: 0.06em; margin: 16px 0 18px; overflow-wrap: anywhere; }
+  .cover-art-in { width: 150px; height: 110px; }
+  .cover-by { font-size: 12px; opacity: 0.9; line-height: 2; }
+  .end-mark { font-family: 'Noto Serif JP', serif; text-align: center; font-size: 15px; color: var(--deep); margin: 14px 0 10px; letter-spacing: 0.2em; }
+  .end-step { font-size: 14px; line-height: 1.9; background: white; border: 1px dashed var(--paper-line); border-radius: 10px; padding: 12px 14px; overflow-wrap: anywhere; }
+
+  .book-nav { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+  .book-nav button {
+    flex: 1; height: 48px; border-radius: 12px; border: 1px solid var(--line); background: white; font-size: 14px; color: var(--accent);
+  }
+  .book-nav button:disabled { opacity: 0.35; cursor: default; }
+  .book-nav span { font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--ink-soft); min-width: 56px; text-align: center; }
+  .dots { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }
+  .dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); }
+  .dots i.on { background: var(--accent); }
+
+  .sec-label {
+    font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .sec-title { font-size: 13px; color: var(--ink-soft); margin-bottom: 10px; }
+  .message { font-family: 'Noto Serif JP', serif; font-size: 15px; line-height: 2.1; }
+  .message b { font-weight: 500; color: var(--deep); }
+  .step { font-size: 14px; line-height: 1.9; background: var(--paper); border-radius: 10px; padding: 12px 14px; overflow-wrap: anywhere; }
+
+  .reveal-rest { opacity: 0; transform: translateY(10px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal-rest.show { opacity: 1; transform: none; }
+
+  /* SESSION / SHARE */
+  .session-card {
+    background: var(--deep); color: white; border-radius: var(--radius);
+    padding: 26px 24px; margin-bottom: 16px;
+  }
+  .session-eyebrow { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; opacity: 0.7; margin-bottom: 6px; }
+  .session-title { font-size: 18px; font-weight: 500; margin-bottom: 10px; }
+  .session-lead { font-size: 13px; line-height: 1.9; opacity: 0.9; margin-bottom: 16px; }
+  .session-btn { background: #06C755; color: white; }
+  .session-contact { font-size: 12px; text-align: center; opacity: 0.85; margin-top: 10px; }
+
+  .share-title { font-size: 13px; color: var(--ink-soft); text-align: center; margin-bottom: 12px; }
+  .share-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .share-btn { border: none; border-radius: 10px; padding: 10px 4px; font-size: 12px; color: white; }
+  .share-x { background: #1C1C1C; }
+  .share-line { background: #06C755; }
+  .share-threads { background: #555; }
+  .share-copy { background: #F1EEF3; color: var(--ink); }
+  .share-toast { text-align: center; font-size: 12px; color: var(--accent); margin-top: 8px; min-height: 18px; }
+
+  /* BOOKSHELF */
+  .list-title { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .list-sub { font-size: 12px; color: var(--ink-soft); margin-bottom: 18px; }
+  .shelf { margin-bottom: 18px; }
+  .shelf-row {
+    display: flex; align-items: flex-end; gap: 6px; flex-wrap: nowrap; overflow: hidden;
+    min-height: 150px; padding: 0 8px; border-bottom: 10px solid #C9B9A2; border-radius: 0 0 4px 4px;
+    box-shadow: 0 6px 8px -6px rgba(74,54,89,0.4); margin-bottom: 22px;
+  }
+  .spine {
+    width: 38px; flex-shrink: 0; border: none; border-radius: 4px 4px 1px 1px; color: white;
+    padding: 12px 0 10px; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    box-shadow: inset -4px 0 6px -3px rgba(0,0,0,0.25), inset 3px 0 4px -3px rgba(255,255,255,0.4);
+    transition: transform .2s;
+  }
+  .spine:hover, .spine:focus-visible { transform: translateY(-6px); }
+  .spine span { writing-mode: vertical-rl; font-family: 'Noto Serif JP', serif; font-size: 12px; letter-spacing: 0.08em; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-height: calc(100% - 22px); }
+  .spine small { font-family: 'DM Sans', sans-serif; font-size: 8px; opacity: 0.85; }
+  .entry { border-top: 1px solid var(--line); padding: 12px 0; }
+  .entry:first-of-type { border-top: none; padding-top: 0; }
+  .entry-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .entry-date { font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--dim); }
+  .entry-name { font-weight: 500; font-size: 15px; color: var(--accent); text-decoration: none; overflow-wrap: anywhere; }
+  .entry-sub { font-size: 12px; color: var(--ink-soft); overflow-wrap: anywhere; }
+  .empty { font-size: 13px; color: var(--ink-soft); text-align: center; padding: 20px 0; }
+
+  .more-games { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .more-games a {
+    display: block; text-decoration: none; color: var(--ink); font-size: 13px;
+    background: #F6F2F7; border-radius: 10px; padding: 10px 12px; line-height: 1.5;
+  }
+  .more-games a small { display: block; font-size: 11px; color: var(--ink-soft); }
+  .more-mini { margin-top: 14px; font-size: 12px; text-align: center; color: var(--ink-soft); line-height: 2; }
+  .more-mini a { color: var(--accent); margin: 0 4px; }
+
+  .note { font-size: 11px; color: var(--ink-soft); line-height: 1.8; margin: 4px 4px 18px; }
+
+  .fade-in { animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  .cover-art { display: block; width: 100%; height: auto; margin: 0 0 18px; border-radius: 14px; }
+  .art .bg { fill: var(--accent-bg); }
+  .art .a { fill: var(--accent); }
+  .art .d { fill: var(--deep); }
+  .art .w { fill: #FFFFFF; }
+  .art .p { fill: var(--paper); }
+  .art .sun { fill: #F6E3B4; }
+  .art .soft { fill: var(--accent); opacity: 0.16; }
+  .art .mid { fill: var(--accent); opacity: 0.34; }
+  .art .s { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .art .sd { fill: none; stroke: var(--deep); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .art .sg { fill: none; stroke: #F6E3B4; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">My story</div>
+  <h1>KoKoRo <span>わたしの物語</span></h1>
+  <p class="subtitle">「むかしむかし、あるところに…」<br>自分の人生を、昔話のように書いてみる絵本づくり</p>
+</header>
+
+<!-- INTRO -->
+<div class="screen active" id="screen-intro">
+  <div class="card fade-in">
+    <svg class="cover-art art" viewBox="0 0 320 170" role="img" aria-label="ひらいた絵本から、星と小さな道がのびていくイラスト"><rect class="bg" width="320" height="170"/><path class="soft" d="M0 118 Q80 92 160 110 T320 104 V170 H0 Z"/><path class="mid" d="M0 140 Q90 120 170 136 T320 130 V170 H0 Z"/>
+  <path class="d" opacity="0.18" d="M86 140 Q160 150 234 140 L234 146 Q160 156 86 146 Z"/>
+  <path class="p" d="M160 70 Q124 56 88 62 V138 Q124 132 160 146 Z"/>
+  <path class="p" d="M160 70 Q196 56 232 62 V138 Q196 132 160 146 Z"/>
+  <path class="sd" d="M160 70 Q124 56 88 62 V138 Q124 132 160 146 Q196 132 232 138 V62 Q196 56 160 70 V146"/>
+  <path class="s" d="M100 80 Q122 76 146 82 M100 92 Q122 88 146 94 M100 104 Q120 100 138 105" opacity="0.55"/>
+  <path class="a" d="M174 120 l10 -14 10 8 12 -20 14 26 Z" opacity="0.8"/>
+  <circle class="sun" cx="206" cy="82" r="6"/>
+  <path class="s" d="M160 66 Q150 40 172 28 T214 18" stroke-dasharray="2 7"/>
+  <path class="a" d="M226 16 l3 7 7 1 -5 5 1.5 7 -6.5 -3.5 -6.5 3.5 1.5 -7 -5 -5 7 -1 Z"/>
+  <circle class="sun" cx="64" cy="36" r="4"/><circle class="sun" cx="276" cy="48" r="5"/><circle class="sun" cx="40" cy="80" r="3"/><circle class="sun" cx="288" cy="92" r="3"/>
+    </svg>
+    <div class="rule-list">
+      <div class="rule-item"><div class="rule-num">1</div><div>物語の主人公（あなた）の呼び名を決めます。「あるところのむすめ」のように、昔話ふうにしてもかまいません。</div></div>
+      <div class="rule-item"><div class="rule-num">2</div><div>「むかしむかし」から「それから…」まで、6つの場面を順番に書きます。書き出しのヒントとことばのチップがあります。</div></div>
+      <div class="rule-item"><div class="rule-num">3</div><div>タイトルをつけると、表紙つきの絵本ができあがります。1ページずつめくって読みかえしてみましょう。</div></div>
+    </div>
+    <p class="soft-note">つらいできごとを書かなくても大丈夫です。「引っこしをした」「好きなものに出会った」…小さなできごとで十分。書きたくない場面は、白いページのままでもかまいません。</p>
+    <button class="btn" onclick="startBreath()">物語を書きはじめる</button>
+    <button class="btn btn-ghost" onclick="showShelf()">わたしの本棚</button>
+    <p class="last" id="last"></p>
+    <p class="more-mini"></p>
+  </div>
+</div>
+
+<!-- BREATH -->
+<div class="screen" id="screen-breath">
+  <div class="card breath-wrap fade-in">
+    <div class="breath-count" id="breath-count">1 / 3</div>
+    <div class="breath-circle" id="breath-circle">吸って</div>
+    <p class="breath-text" id="breath-text">鼻からゆっくり吸って、<br>口から細く長く吐きます。</p>
+    <button class="btn btn-ghost" onclick="skipBreath()">呼吸をとばす</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="screen" id="screen-hero">
+  <div class="card fade-in">
+    <p class="step-eyebrow">Prologue</p>
+    <p class="label">物語の主人公は、だれにしましょう？</p>
+    <p class="hint">主人公は、あなた自身です。少しはなれたところから自分をながめると、見えてくるものがあります。</p>
+    <div class="chips" id="hero-chips" style="margin-bottom:8px"></div>
+    <p class="or">または、呼び名を書く</p>
+    <input type="text" id="hero-name" maxlength="16" placeholder="例：はなちゃん、ちいさなリス、わたし">
+    <div style="height:20px"></div>
+    <button class="btn" id="hero-next" onclick="startScenes()">この主人公で書く</button>
+    <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+  </div>
+</div>
+
+<!-- SCENE -->
+<div class="screen" id="screen-scene">
+  <div class="card fade-in" id="scene-card">
+    <div class="progress" id="progress"></div>
+    <p class="step-eyebrow" id="scene-no"></p>
+    <svg class="scene-art art" id="scene-art" viewBox="0 0 200 110" aria-hidden="true"></svg>
+    <p class="scene-lead" id="scene-lead"></p>
+    <p class="scene-ask" id="scene-ask"></p>
+    <p class="hint" id="scene-hint"></p>
+    <textarea id="scene-text" rows="5" maxlength="300" placeholder=""></textarea>
+    <div class="chips" id="scene-chips"></div>
+    <button class="btn" id="scene-next" onclick="nextScene()">つぎの場面へ</button>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="prevScene()">ひとつ戻る</button>
+      <button class="btn btn-ghost" onclick="skipScene()">いまは書かない</button>
+    </div>
+  </div>
+</div>
+
+<!-- TITLE -->
+<div class="screen" id="screen-title">
+  <div class="card fade-in">
+    <p class="step-eyebrow">Epilogue</p>
+    <p class="label">この物語に、タイトルをつけましょう</p>
+    <p class="hint">表紙にのるタイトルです。思いつかなければ、チップからえらんでも。</p>
+    <input type="text" id="title-input" maxlength="30" placeholder="例：ちいさな灯りをもったむすめ">
+    <div class="chips" id="title-chips"></div>
+    <p class="label">物語の「つぎのページ」のために</p>
+    <p class="hint">⑥の続きを、ほんの少しだけ。今週できる、小さな一歩は何でしょう？</p>
+    <input type="text" id="next-input" maxlength="60" placeholder="例：週末に、ひとりで好きな喫茶店へ行く">
+    <div class="chips" id="next-chips"></div>
+    <button class="btn" onclick="makeBook()">絵本にする</button>
+    <button class="btn btn-ghost" onclick="backToScene()">場面に戻る</button>
+  </div>
+</div>
+
+<!-- BOOK -->
+<div class="screen" id="screen-book">
+  <div class="book-wrap fade-in">
+    <div class="book" id="book"><div class="page" id="page"></div><div class="page-no" id="page-no"></div></div>
+    <div class="book-nav">
+      <button id="prev-btn" onclick="turn(-1)" aria-label="まえのページ">‹ まえ</button>
+      <span id="page-count"></span>
+      <button id="next-btn" onclick="turn(1)" aria-label="つぎのページ">つぎ ›</button>
+    </div>
+    <div class="dots" id="dots"></div>
+  </div>
+
+  <div class="reveal-rest" id="reveal-rest">
+    <div class="card">
+      <div class="sec-label">Message</div>
+      <div class="sec-title">この本を書いたあなたへ</div>
+      <p class="message"><b>あなたは物語の主人公で、書き手でもあります。</b><br>
+      起きたできごとは変えられなくても、それをどんな物語として語るかは、あなたが選べます。「うまくいかなかった話」が、読みかえすと「それでも歩いてきた話」に見えることもあります。<br>
+      <span id="r-power"></span></p>
+    </div>
+
+    <div class="card">
+      <div class="sec-label">Next page</div>
+      <div class="sec-title">物語の続きの一歩</div>
+      <p class="step" id="r-next"></p>
+    </div>
+
+    <div class="session-card">
+      <div class="session-eyebrow">KoKoRoBeing</div>
+      <div class="session-title">物語の続きを、いっしょに書いてみませんか</div>
+      <p class="session-lead">ひとりで書くと、つい「だめだった話」にまとめてしまうこともあります。セッションでは、あなたの話をじっくり聴きながら、まだ気づいていない力や、別の読みかたを一緒にさがしていきます。</p>
+      <a class="btn session-btn" id="line-btn" target="_blank" rel="noopener">LINEで友だち追加する</a>
+      <p class="session-contact">セッションのご案内は <b>@KoKoRoBeing</b> まで</p>
+    </div>
+
+    <div class="card">
+      <p class="share-title">このワークをシェアする</p>
+      <div class="share-grid">
+        <button class="share-btn share-x" onclick="shareTo('x')">X</button>
+        <button class="share-btn share-line" onclick="shareTo('line')">LINE</button>
+        <button class="share-btn share-threads" onclick="shareTo('threads')">Threads</button>
+        <button class="share-btn share-copy" onclick="copyShare()">コピー</button>
+      </div>
+      <p class="share-toast" id="share-toast"></p>
+    </div>
+
+    <div class="card"><p class="share-title">ほかの潜在意識ゲーム</p><div class="more-games"></div></div>
+
+    <p class="note">※このワークは、自分の気持ちをふり返るためのセルフワークです。占いや心理検査・診断ではありません。書いていてつらくなったら、途中でやめて大丈夫です。つらさが続くときは、専門家にも相談してください。</p>
+
+    <button class="btn" onclick="startBreath()">あたらしい物語を書く</button>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="showShelf()">わたしの本棚</button>
+      <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+    </div>
+  </div>
+</div>
+
+<!-- SHELF -->
+<div class="screen" id="screen-shelf">
+  <div class="card fade-in">
+    <p class="list-title">わたしの本棚</p>
+    <p class="list-sub">この端末の中だけに保存されています。背表紙をタップすると、その本をひらけます。</p>
+    <div class="shelf" id="shelf"></div>
+    <div id="shelf-list"></div>
+  </div>
+  <button class="btn" onclick="startBreath()">あたらしい物語を書く</button>
+  <div class="btn-row">
+    <button class="btn btn-ghost" onclick="clearShelf()">記録を消す</button>
+    <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+  </div>
+</div>
+
+<script>
+const LINE_URL = 'https://lin.ee/v6xlqGl';
+const SHARE_URL = 'https://sakurajpau.github.io/thought-dump-game/story.html';
+const STORE = 'kokoro-story-v1';
+
+const HEROES = [
+  { id: 'musume', label: 'あるところのむすめ', call: 'むすめ' },
+  { id: 'musuko', label: 'あるところのむすこ', call: 'むすこ' },
+  { id: 'hito',   label: 'あるところのひと',   call: 'そのひと' }
+];
+function introOf(hero) {
+  if (hero.id === 'musume') return 'あるところに、ひとりのむすめがいました。';
+  if (hero.id === 'musuko') return 'あるところに、ひとりのむすこがいました。';
+  if (hero.id === 'hito') return 'あるところに、ひとりのひとがいました。';
+  return `あるところに、${hero.call}がいました。`;
+}
+
+/* 6つの場面。c = 主人公の呼び名 */
+const SCENES = [
+  { en: 'Once upon a time',
+    lead: (c, intro) => `むかしむかし、${intro}`,
+    ask: c => `${c}は、どんな子でしたか？`,
+    hint: '好きだったこと、よくしていた遊び、まわりからどう言われていたか。思い出せる小さなことで大丈夫です。',
+    ph: '例：本を読むのが好きで、すみっこで空想ばかりしている子でした。',
+    chips: ['小さいころから、〜が好きな子でした。', 'まわりの顔色をよく見る、やさしい子でした。', 'がまんづよい子でした。', 'ひとりで空想するのが好きでした。', 'よく笑う、元気な子でした。', '「しっかりしてるね」とよく言われました。'],
+    art: '<path class="soft" d="M0 86 Q60 70 120 80 T200 76 V110 H0 Z"/><path class="w" d="M70 52 L100 30 L130 52 V86 H70 Z"/><path class="sd" d="M64 54 L100 26 L136 54 M70 50 V86 H130 V50"/><rect class="a" x="92" y="64" width="16" height="22" rx="2"/><rect class="sun" x="76" y="58" width="10" height="10"/><circle class="a" cx="150" cy="74" r="5"/><path class="s" d="M150 80 v10 M144 84 h12"/><circle class="sun" cx="40" cy="26" r="9"/>' },
+  { en: 'One day',
+    lead: () => 'ある日、こんなことが起きました。',
+    ask: c => `${c}に、どんなできごとがありましたか？`,
+    hint: 'つらい試練でなくてかまいません。「引っこしをした」「好きなものに出会った」「ちょっとしたすれちがい」…小さなできごとで十分です。書きたくないことは書かなくていいのです。',
+    ph: '例：あたらしい学校に行くことになって、知っている人がだれもいませんでした。',
+    chips: ['あたらしい場所に行くことになりました。', 'ちいさなすれちがいがありました。', 'まわりの期待が、急に重くなりました。', 'がんばっても、うまくいかない日がつづきました。', '思いがけない別れがありました。', '心がうごく、だれかに出会いました。'],
+    art: '<path class="soft" d="M0 86 Q60 70 120 80 T200 76 V110 H0 Z"/><path class="mid" d="M52 48 q-16 0 -16 -14 q0 -14 16 -14 q6 -16 26 -12 q14 -10 28 4 q18 0 18 18 q0 18 -18 18 Z"/><path class="s" d="M140 30 q12 4 22 0 M144 44 q14 4 28 -2 M136 58 q10 3 20 0"/><path class="sd" d="M70 66 l-6 12 M90 66 l-6 12 M110 66 l-6 12"/><circle class="a" cx="100" cy="88" r="4"/><path class="s" d="M100 92 v8"/>' },
+  { en: 'Then',
+    lead: c => `${c}は、こう感じて、こうしました。`,
+    ask: () => 'そのとき、どんな気持ちだった？　そして、どうした？',
+    hint: '「何もできなかった」も、そのときのあなたなりの、ひとつのやりかたです。いいわるいはつけずに、そのまま書いてみて。',
+    ph: '例：こわくて、しばらくは誰とも話せませんでした。でも、毎日ちゃんと学校には行きました。',
+    chips: ['こわくて、しばらく動けませんでした。', 'だれにも言わずに、ひとりでがんばりました。', '泣いて、それから少し休みました。', 'とりあえず、目の前のことをひとつずつやりました。', 'くやしくて、こっそり練習をつづけました。', 'いったん、その場をはなれました。'],
+    art: '<path class="soft" d="M0 86 Q60 70 120 80 T200 76 V110 H0 Z"/><circle class="a" cx="100" cy="40" r="10"/><path class="sd" d="M100 52 v22 M86 62 h28 M100 74 l-10 14 M100 74 l10 14"/><path class="a" d="M128 34 c0 -6 8 -8 10 -2 c2 -6 10 -4 10 2 c0 6 -10 12 -10 12 s-10 -6 -10 -12 Z"/><path class="s" d="M60 30 q-8 10 0 20 M50 26 q-12 14 0 28" opacity="0.6"/>' },
+  { en: 'Helper',
+    lead: () => 'そのとき、助けてくれたのは……',
+    ask: () => '支えになった人・もの・ことばは？',
+    hint: '人でなくても大丈夫。本、音楽、ペット、空、ふとんの中、あのときの自分自身でも。「そこにいてくれた」だけのものも、立派な助け手です。',
+    ph: '例：となりの席の子が、だまってお菓子をわけてくれました。',
+    chips: ['ひとりの友だち', '家族のひとこと', '一冊の本', '好きな音楽', '空や木や、動物たち', '先生や、となりの大人', 'あのときの自分'],
+    art: '<path class="soft" d="M0 86 Q60 70 120 80 T200 76 V110 H0 Z"/><path class="sd" d="M60 80 q10 -18 28 -18 h20 M140 80 q-10 -18 -28 -18"/><path class="w" d="M86 62 q14 -10 28 0 q-14 10 -28 0 Z"/><path class="a" d="M100 18 l5 10 11 1.5 -8 7.5 2 11 -10 -5.5 -10 5.5 2 -11 -8 -7.5 11 -1.5 Z"/><circle class="sun" cx="76" cy="30" r="3"/><circle class="sun" cx="128" cy="22" r="3"/>' },
+  { en: 'Gift',
+    lead: c => `そして${c}は、こんな力を手に入れました。`,
+    ask: () => 'そのできごとをこえて、身についたものは？',
+    hint: '「強さ」でなくてもいいのです。人の気持ちがわかること、休むこと、ことわること。いまのあなたがもっている力を、さがしてみて。',
+    ph: '例：はじめての場所でも、ひとりの人とゆっくりなかよくなる力。',
+    chips: ['人の痛みがわかる力', 'じっと待つ力', '助けをもとめる力', '自分をいたわる力', 'ことわる力', 'ころんでも、また立ちあがる力', 'ひとりの時間を楽しむ力'],
+    art: '<path class="soft" d="M0 86 Q60 70 120 80 T200 76 V110 H0 Z"/><path class="a" d="M100 22 L120 44 L100 82 L80 44 Z"/><path class="w" d="M80 44 H120 M100 22 L94 44 L100 82 L106 44 Z" opacity="0.45"/><path class="sg" d="M100 10 v-4 M72 26 l-6 -4 M128 26 l6 -4 M64 50 h-8 M136 50 h8" style="stroke:#D9B66A"/><circle class="sun" cx="56" cy="74" r="3"/><circle class="sun" cx="146" cy="70" r="3"/>' },
+  { en: 'And then',
+    lead: c => `それから${c}は……`,
+    ask: () => 'この物語は、これからどう続いていく？',
+    hint: '「こうなったらいいな」で大丈夫。物語の続きを書けるのは、あなただけです。',
+    ph: '例：すこしずつ、自分のペースで、行ってみたかった場所へ歩きはじめました。',
+    chips: ['すこしずつ、自分のペースで歩きはじめました。', 'やりたかったことを、ひとつ始めました。', '自分を大切にすることを、おぼえていきました。', 'だれかの小さな助け手にもなりました。', 'まだ旅のとちゅう。でも、もうひとりではありません。'],
+    art: '<rect class="sun" x="0" y="0" width="200" height="110" opacity="0.25"/><circle class="sun" cx="150" cy="56" r="18"/><path class="soft" d="M0 74 Q60 60 120 70 T200 66 V110 H0 Z"/><path class="mid" d="M0 90 Q70 78 130 88 T200 84 V110 H0 Z"/><path class="w" d="M64 110 Q100 90 140 72 L146 74 Q110 94 82 110 Z"/><circle class="a" cx="92" cy="82" r="4"/><path class="s" d="M92 86 v8"/>' }
+];
+
+const TITLE_SUGGEST = [
+  c => `${c}の ものがたり`,
+  c => `${c}と ちいさな灯り`,
+  c => `${c}が 見つけたもの`,
+  c => `ながい雨と ${c}`,
+  c => `${c}の、これからの旅`
+];
+const NEXT_SUGGEST = ['好きなことを、10分だけやる', '話を聞いてくれる人に、連絡してみる', '自分のための予定を、カレンダーに入れる', 'あの助け手に「ありがとう」を伝える', '今夜は、いつもより早く眠る'];
+const SPINE_COLORS = ['#7A5A8E', '#4A3659', '#A07B5A', '#5E7E8C', '#9A6A7E', '#6E8A6A', '#B08A4E', '#6B6390'];
+
+let state = { hero: null, texts: ['', '', '', '', '', ''], i: 0, entry: null, page: 0 };
+
+function load() {
+  try { return JSON.parse(localStorage.getItem(STORE)) || { entries: [] }; }
+  catch (e) { return { entries: [] }; }
+}
+function save(data) {
+  try { localStorage.setItem(STORE, JSON.stringify(data)); } catch (e) {}
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+function fmtDate(t) {
+  const d = new Date(t);
+  return `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`;
+}
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* INTRO */
+function renderIntro() {
+  const last = load().entries[0];
+  document.getElementById('last').innerHTML = last
+    ? `前回の本：${fmtDate(last.t)}『${esc(last.title)}』　<a href="#" onclick="openEntry(0);return false;">ひらく</a>`
+    : '';
+}
+function goHome() { clearBreath(); renderIntro(); showScreen('screen-intro'); }
+
+/* BREATH */
+let breathTimers = [];
+function clearBreath() { breathTimers.forEach(clearTimeout); breathTimers = []; }
+function startBreath() {
+  clearBreath();
+  state = { hero: null, texts: ['', '', '', '', '', ''], i: 0, entry: null, page: 0 };
+  showScreen('screen-breath');
+  const circle = document.getElementById('breath-circle');
+  const count = document.getElementById('breath-count');
+  const text = document.getElementById('breath-text');
+  circle.classList.remove('in');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const IN = reduced ? 1500 : 4000, OUT = reduced ? 1500 : 5000;
+  let t = 300;
+  for (let i = 0; i < 3; i++) {
+    breathTimers.push(setTimeout(() => {
+      count.textContent = `${i + 1} / 3`;
+      circle.textContent = '吸って';
+      circle.style.transitionDuration = IN + 'ms';
+      circle.classList.add('in');
+      text.innerHTML = i === 0 ? '鼻からゆっくり吸って、<br>口から細く長く吐きます。' : i === 1 ? '絵本のページを、<br>そっとひらくように。' : 'これまで歩いてきた道を、<br>少し遠くからながめてみます。';
+    }, t));
+    t += IN;
+    breathTimers.push(setTimeout(() => {
+      circle.textContent = '吐いて';
+      circle.style.transitionDuration = OUT + 'ms';
+      circle.classList.remove('in');
+    }, t));
+    t += OUT;
+  }
+  breathTimers.push(setTimeout(goHero, t + 200));
+}
+function skipBreath() { clearBreath(); goHero(); }
+
+/* HERO */
+function goHero() {
+  clearBreath();
+  document.getElementById('hero-name').value = state.hero && state.hero.id === 'custom' ? state.hero.call : '';
+  renderHeroChips();
+  showScreen('screen-hero');
+}
+function renderHeroChips() {
+  document.getElementById('hero-chips').innerHTML = HEROES.map(h =>
+    `<button type="button" class="${state.hero && state.hero.id === h.id ? 'on' : ''}" onclick="pickHero('${h.id}')">${h.label}</button>`).join('');
+}
+function pickHero(id) {
+  state.hero = HEROES.find(h => h.id === id);
+  document.getElementById('hero-name').value = '';
+  renderHeroChips();
+}
+document.addEventListener('input', ev => {
+  if (ev.target.id === 'hero-name' && ev.target.value.trim()) {
+    state.hero = null; renderHeroChips();
+  }
+});
+function startScenes() {
+  const typed = document.getElementById('hero-name').value.trim();
+  if (typed) state.hero = { id: 'custom', call: typed };
+  if (!state.hero) state.hero = HEROES[2];
+  state.i = 0;
+  renderScene();
+  showScreen('screen-scene');
+}
+
+/* SCENES */
+function renderScene(dir) {
+  const sc = SCENES[state.i], c = state.hero.call;
+  document.getElementById('progress').innerHTML = SCENES.map((_, k) => `<i class="${k <= state.i ? 'done' : ''}"></i>`).join('');
+  document.getElementById('scene-no').textContent = `Scene ${state.i + 1} / 6 ・ ${sc.en}`;
+  document.getElementById('scene-art').innerHTML = sc.art;
+  document.getElementById('scene-lead').textContent = sc.lead(c, introOf(state.hero));
+  document.getElementById('scene-ask').textContent = sc.ask(c);
+  document.getElementById('scene-hint').textContent = sc.hint;
+  const ta = document.getElementById('scene-text');
+  ta.value = state.texts[state.i];
+  ta.placeholder = sc.ph;
+  document.getElementById('scene-chips').innerHTML = sc.chips.map((t, k) =>
+    `<button type="button" onclick="addChip(${k})">${esc(t)}</button>`).join('');
+  document.getElementById('scene-next').textContent = state.i < 5 ? 'つぎの場面へ' : 'タイトルをつける';
+  const card = document.getElementById('scene-card');
+  card.classList.remove('fade-in'); void card.offsetWidth; card.classList.add('fade-in');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function addChip(k) {
+  const ta = document.getElementById('scene-text');
+  const t = SCENES[state.i].chips[k];
+  ta.value = ta.value.trim() ? ta.value.replace(/\s+$/, '') + (/[。、！？」]$/.test(ta.value.trim()) ? '' : '、') + t : t;
+  ta.focus();
+}
+function keepText() { state.texts[state.i] = document.getElementById('scene-text').value.trim(); }
+function nextScene() {
+  keepText();
+  if (state.i < 5) { state.i++; renderScene(); }
+  else goTitle();
+}
+function skipScene() {
+  document.getElementById('scene-text').value = '';
+  nextScene();
+}
+function prevScene() {
+  keepText();
+  if (state.i > 0) { state.i--; renderScene(); }
+  else goHero();
+}
+
+/* TITLE */
+function goTitle() {
+  const c = state.hero.call;
+  document.getElementById('title-chips').innerHTML = TITLE_SUGGEST.map((f, k) =>
+    `<button type="button" onclick="document.getElementById('title-input').value=this.textContent">${esc(f(c))}</button>`).join('');
+  document.getElementById('next-chips').innerHTML = NEXT_SUGGEST.map(t =>
+    `<button type="button" onclick="document.getElementById('next-input').value=this.textContent">${esc(t)}</button>`).join('');
+  showScreen('screen-title');
+}
+function backToScene() { state.i = 5; renderScene(); showScreen('screen-scene'); }
+function makeBook() {
+  const c = state.hero.call;
+  const entry = {
+    t: Date.now(),
+    hero: { id: state.hero.id, call: c },
+    texts: state.texts.slice(),
+    title: document.getElementById('title-input').value.trim() || TITLE_SUGGEST[0](c),
+    next: document.getElementById('next-input').value.trim()
+  };
+  const data = load();
+  entry.color = SPINE_COLORS[data.entries.length % SPINE_COLORS.length];
+  data.entries.unshift(entry);
+  data.entries = data.entries.slice(0, 100);
+  save(data);
+  document.getElementById('title-input').value = '';
+  document.getElementById('next-input').value = '';
+  openBook(entry);
+}
+
+/* BOOK */
+const PAGES = 8; // 表紙 + 6場面 + おわり
+function openEntry(i) {
+  const e = load().entries[i];
+  if (e) openBook(e);
+}
+function openBook(e) {
+  state.entry = e; state.page = 0;
+  const c = e.hero.call;
+  const power = e.texts[4];
+  document.getElementById('r-power').textContent = power
+    ? `この物語で${c}が手に入れた「${power.length > 40 ? power.slice(0, 40) + '…' : power}」は、いまのあなたの中にも、ちゃんとあります。`
+    : `${c}がここまで歩いてきたこと。それ自体が、もうひとつの力です。`;
+  document.getElementById('r-next').innerHTML = e.next
+    ? `${esc(e.next)}<br><span style="font-size:12px;color:var(--ink-soft)">できたら、物語に1ページ足されます。できなくても、続きはいつでも書きなおせます。</span>`
+    : `今週、${esc(c)}のために、ほんの小さなことをひとつ。<br><span style="font-size:12px;color:var(--ink-soft)">「それから${esc(c)}は…」の続きは、いつでも書き足せます。</span>`;
+  renderPage(0);
+  showScreen('screen-book');
+  const rest = document.getElementById('reveal-rest');
+  rest.classList.remove('show');
+  document.getElementById('share-toast').textContent = '';
+  setTimeout(() => rest.classList.add('show'), 400);
+}
+function pageHTML(e, n) {
+  const c = e.hero.call;
+  if (n === 0) {
+    return `<div class="cover">
+      <div class="cover-eyebrow">A STORY OF MY OWN</div>
+      <svg class="cover-art-in art" viewBox="0 0 150 110" aria-hidden="true">
+        <path class="sg" d="M75 30 Q50 20 25 24 V86 Q50 82 75 92 Q100 82 125 86 V24 Q100 20 75 30 V92"/>
+        <path d="M75 8 l4 8 9 1 -6.5 6 1.5 9 -8 -4.5 -8 4.5 1.5 -9 -6.5 -6 9 -1 Z" fill="#F6E3B4"/>
+        <circle cx="30" cy="10" r="2.5" fill="#F6E3B4"/><circle cx="122" cy="14" r="3" fill="#F6E3B4"/><circle cx="138" cy="50" r="2" fill="#F6E3B4"/>
+      </svg>
+      <div class="cover-title">${esc(e.title)}</div>
+      <div class="cover-by">主人公：${esc(c)}<br>書き手：あなた<br>${fmtDate(e.t)}</div>
+    </div>`;
+  }
+  if (n === PAGES - 1) {
+    return `<svg class="page-art art" viewBox="0 0 200 110" aria-hidden="true">${SCENES[5].art}</svg>
+      <p class="end-mark">おしまい……？</p>
+      <p class="page-text" style="font-size:15px">いいえ。この物語は、まだつづいています。<br>つぎのページを書くのは、${esc(c)}自身です。</p>
+      <div style="height:14px"></div>
+      <p class="end-step">${e.next ? `<b style="font-weight:500">つぎのページの一歩</b><br>${esc(e.next)}` : '<b style="font-weight:500">つぎのページ</b><br>まだ白いまま。好きなときに、書きはじめてください。'}</p>`;
+  }
+  const sc = SCENES[n - 1];
+  const txt = e.texts[n - 1];
+  return `<svg class="page-art art" viewBox="0 0 200 110" aria-hidden="true">${sc.art}</svg>
+    <p class="page-lead">${esc(sc.lead(c, introOf(e.hero)))}</p>
+    ${txt ? `<p class="page-text">${esc(txt)}</p>` : '<p class="page-text blank">（このページは、まだ白いまま。書きたくなったら、いつでも。）</p>'}`;
+}
+function renderPage(dir) {
+  const e = state.entry, n = state.page;
+  const page = document.getElementById('page');
+  page.innerHTML = pageHTML(e, n);
+  page.className = 'page' + (dir > 0 ? ' turn-next' : dir < 0 ? ' turn-prev' : '');
+  document.getElementById('page-no').textContent = n === 0 || n === PAGES - 1 ? '' : `— ${n} —`;
+  document.getElementById('page-count').textContent = n === 0 ? '表紙' : `${n} / ${PAGES - 1}`;
+  document.getElementById('prev-btn').disabled = n === 0;
+  document.getElementById('next-btn').disabled = n === PAGES - 1;
+  document.getElementById('next-btn').textContent = n === 0 ? 'ひらく ›' : 'つぎ ›';
+  document.getElementById('dots').innerHTML = Array.from({ length: PAGES }, (_, k) => `<i class="${k === n ? 'on' : ''}"></i>`).join('');
+}
+function turn(d) {
+  const n = state.page + d;
+  if (n < 0 || n >= PAGES) return;
+  state.page = n;
+  renderPage(d);
+  const top = document.getElementById('book').getBoundingClientRect().top;
+  if (top < 0) window.scrollBy({ top: top - 12, behavior: 'smooth' });
+}
+(function swipe() {
+  let x0 = null, y0 = null;
+  const book = document.getElementById('book');
+  book.addEventListener('touchstart', ev => { x0 = ev.touches[0].clientX; y0 = ev.touches[0].clientY; }, { passive: true });
+  book.addEventListener('touchend', ev => {
+    if (x0 === null) return;
+    const dx = ev.changedTouches[0].clientX - x0, dy = ev.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) turn(dx < 0 ? 1 : -1);
+    x0 = null;
+  });
+})();
+
+/* SHELF */
+function showShelf() {
+  clearBreath();
+  const entries = load().entries;
+  const perRow = 7;
+  let rows = '';
+  for (let r = 0; r < entries.length; r += perRow) {
+    rows += `<div class="shelf-row">${entries.slice(r, r + perRow).map((e, k) => {
+      const i = r + k;
+      const h = 112 + ((e.t / 1000 | 0) % 4) * 9;
+      return `<button class="spine" style="background:${e.color || SPINE_COLORS[i % SPINE_COLORS.length]};height:${h}px" onclick="openEntry(${i})" aria-label="『${esc(e.title)}』をひらく">
+        <span>${esc(e.title)}</span><small>${new Date(e.t).getMonth() + 1}/${new Date(e.t).getDate()}</small></button>`;
+    }).join('')}</div>`;
+  }
+  document.getElementById('shelf').innerHTML = entries.length ? rows : '<div class="shelf-row" style="min-height:60px"></div>';
+  document.getElementById('shelf-list').innerHTML = entries.length
+    ? entries.map((e, i) => `<div class="entry">
+        <div class="entry-head"><span class="entry-date">${fmtDate(e.t)}</span>
+        <a href="#" class="entry-name" onclick="openEntry(${i});return false;">『${esc(e.title)}』</a></div>
+        <div class="entry-sub">主人公：${esc(e.hero.call)}${e.next ? `・つぎの一歩：${esc(e.next)}` : ''}</div>
+      </div>`).join('')
+    : '<p class="empty">本棚は、まだからっぽです。<br>最初の1冊を書いてみましょう。</p>';
+  showScreen('screen-shelf');
+}
+function clearShelf() {
+  if (!load().entries.length) return;
+  if (!confirm('本棚の物語を、すべて消しますか？（もとに戻せません）')) return;
+  save({ entries: [] });
+  renderIntro();
+  showShelf();
+}
+
+/* SHARE（本人が書いた内容は入れない） */
+function shareText() {
+  return '「むかしむかし、あるところに…」自分の人生を昔話のように書いて、世界に1冊の絵本にする「KoKoRo わたしの物語」📖\n#KoKoRoわたしの物語 #KoKoRoBeing';
+}
+function shareTo(service) {
+  const text = encodeURIComponent(shareText());
+  const url = encodeURIComponent(SHARE_URL);
+  const links = {
+    x: `https://twitter.com/intent/tweet?text=${text}&url=${url}`,
+    line: `https://social-plugins.line.me/lineit/share?url=${url}&text=${text}`,
+    threads: `https://www.threads.net/intent/post?text=${text}%0A${url}`
+  };
+  window.open(links[service], '_blank', 'noopener');
+}
+function copyShare() {
+  const s = shareText() + '\n' + SHARE_URL;
+  const done = () => { document.getElementById('share-toast').textContent = 'コピーしました'; };
+  if (navigator.clipboard) navigator.clipboard.writeText(s).then(done, () => {});
+  else {
+    const t = document.createElement('textarea'); t.value = s; document.body.appendChild(t);
+    t.select(); document.execCommand('copy'); t.remove(); done();
+  }
+}
+
+(function init() {
+  const lb = document.getElementById('line-btn');
+  if (LINE_URL) lb.href = LINE_URL; else lb.style.display = 'none';
+  renderIntro();
+})();
+</script>
+<script src="games.js"></script>
+</body>
+</html>

@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KoKoRo わたしへの表彰状</title>
+<meta name="description" content="がんばったこと、乗りこえたこと、ちゃんと休めたこと。「あたりまえ」と思っていることほど書いていい。自分で自分をたたえる、あなただけの表彰状をつくるセルフワークです。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KoKoRo わたしへの表彰状｜自分で自分をたたえるワーク">
+<meta property="og:description" content="がんばったこと、乗りこえたこと、ちゃんと休めたこと。「あたりまえ」と思っていることほど書いていい。自分で自分をたたえる、あなただけの表彰状をつくるセルフワークです。">
+<meta property="og:url" content="https://sakurajpau.github.io/thought-dump-game/award.html">
+<meta property="og:image" content="https://sakurajpau.github.io/thought-dump-game/ogp-kokoro.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sakurajpau.github.io/thought-dump-game/award.html">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --bg: #F4EEE2;
+    --surface: #FFFFFF;
+    --ink: #2B2722;
+    --ink-soft: #6C655B;
+    --dim: #988F82;
+    --line: #E7DECD;
+    --accent: #A8823E;
+    --accent-bg: #F5EDDC;
+    --deep: #6B5226;
+    --soft: #FAF6EE;
+    --radius: 16px;
+  }
+
+  body {
+    font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+    background: linear-gradient(180deg, #F2E8D4 0%, #F6F4EF 100%) fixed;
+    background-color: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 16px 60px;
+    line-height: 1.7;
+  }
+
+  button { font-family: inherit; color: inherit; cursor: pointer; }
+
+  header { text-align: center; margin-bottom: 28px; }
+  .eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; letter-spacing: 0.15em; color: var(--ink-soft);
+    text-transform: uppercase; margin-bottom: 10px;
+  }
+  h1 { font-size: 28px; font-weight: 300; letter-spacing: -0.01em; line-height: 1.3; }
+  h1 span { font-weight: 500; }
+  .subtitle { margin-top: 8px; font-size: 13px; color: var(--ink-soft); font-weight: 300; }
+
+  .screen { display: none; width: 100%; max-width: 480px; }
+  .screen.active { display: block; }
+
+  .card {
+    background: var(--surface); border-radius: var(--radius);
+    padding: 28px 24px; margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+
+  .rule-list { display: flex; flex-direction: column; gap: 12px; margin: 4px 0 26px; }
+  .rule-item { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.7; }
+  .rule-num {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--accent-bg); color: var(--accent);
+    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+  }
+
+  .btn {
+    display: block; width: 100%; padding: 15px;
+    background: var(--accent); color: white; border: none; border-radius: 12px;
+    font-size: 15px; font-weight: 500; letter-spacing: 0.05em; text-align: center; text-decoration: none;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .btn:active { transform: scale(0.98); opacity: 0.9; }
+  .btn:disabled { opacity: 0.4; cursor: default; }
+  .btn-ghost {
+    background: transparent; color: var(--ink-soft);
+    font-size: 13px; padding: 11px; margin-top: 8px; border: 1px solid #DDD1BA;
+  }
+  .btn-row { display: flex; gap: 8px; }
+  .btn-row .btn { margin-top: 8px; }
+
+  .last { margin-top: 14px; font-size: 12px; color: var(--ink-soft); text-align: center; }
+  .last a { color: var(--accent); }
+
+  /* STEPS */
+  .steps { display: flex; gap: 6px; justify-content: center; margin-bottom: 16px; }
+  .steps i { width: 26px; height: 4px; border-radius: 2px; background: #E2D6BF; }
+  .steps i.on { background: var(--accent); }
+  .step-no { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; color: var(--accent); text-transform: uppercase; margin-bottom: 4px; }
+  .label { font-size: 16px; font-weight: 500; margin-bottom: 4px; }
+  .hint { font-size: 12px; color: var(--ink-soft); margin-bottom: 14px; line-height: 1.8; }
+  textarea, input[type=text] {
+    width: 100%; border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 14px; font-size: 16px; font-family: inherit; background: #FDFBF7;
+    resize: vertical; outline: none; line-height: 1.6;
+  }
+  textarea:focus, input[type=text]:focus { border-color: var(--accent); background: white; }
+
+  .period-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+  .period {
+    border: 1px solid var(--line); background: white; border-radius: 14px; padding: 16px 8px;
+    font-family: 'Noto Serif JP', serif; font-size: 18px; color: var(--ink);
+  }
+  .period small { display: block; font-family: 'Noto Sans JP', sans-serif; font-size: 11px; color: var(--ink-soft); margin-top: 2px; }
+  .period.on { background: var(--accent-bg); border-color: var(--accent); }
+
+  .q-block { border-top: 1px solid var(--line); padding: 16px 0 6px; }
+  .q-block:first-of-type { border-top: none; padding-top: 4px; }
+  .q-title { font-size: 14px; font-weight: 500; margin-bottom: 2px; display: flex; align-items: center; gap: 8px; }
+  .q-title i { width: 8px; height: 8px; border-radius: 50%; background: #DDD1BA; flex-shrink: 0; }
+  .q-block.filled .q-title i { background: var(--accent); }
+  .q-sub { font-size: 12px; color: var(--ink-soft); margin-bottom: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 6px; }
+  .chip {
+    font-size: 12px; padding: 7px 12px; border-radius: 999px;
+    border: 1px solid var(--line); background: white; color: var(--ink-soft);
+  }
+  .chip.on { background: var(--accent-bg); border-color: var(--accent); color: var(--ink); }
+  .counter { font-size: 13px; text-align: center; color: var(--ink-soft); margin: 10px 0 12px; }
+  .counter b { color: var(--accent); font-family: 'DM Sans', sans-serif; font-size: 16px; }
+  .tip { background: var(--soft); border-radius: 12px; padding: 12px 14px; font-size: 13px; line-height: 1.8; margin-bottom: 16px; color: var(--deep); }
+
+  .award-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .award-opt {
+    border: 1px solid var(--line); background: white; border-radius: 12px; padding: 12px 6px;
+    font-family: 'Noto Serif JP', serif; font-size: 14px; color: var(--ink); line-height: 1.5;
+  }
+  .award-opt.on { background: var(--accent-bg); border-color: var(--accent); }
+  .or { text-align: center; font-size: 12px; color: var(--dim); margin: 4px 0 8px; }
+  .field-note { font-size: 11px; color: var(--dim); margin-top: 6px; margin-bottom: 18px; }
+
+  /* RESULT */
+  .cert-wrap {
+    background: white; border-radius: 18px; padding: 16px; margin-bottom: 16px;
+    box-shadow: 0 6px 24px rgba(107,82,38,0.18);
+    animation: rise 0.9s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .cert-img { display: block; width: 100%; height: auto; border-radius: 6px; background: #FBF6EA; -webkit-touch-callout: default; }
+  .cert-loading { text-align: center; font-size: 13px; color: var(--ink-soft); padding: 60px 0; }
+  .save-note { font-size: 12px; color: var(--ink-soft); text-align: center; margin-top: 10px; line-height: 1.8; }
+  .cert-wrap .btn { margin-top: 12px; }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+  .msg-card { border-top: 3px solid var(--accent); }
+  .sec-label {
+    font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .sec-title { font-size: 13px; color: var(--ink-soft); margin-bottom: 10px; }
+  .message { font-family: 'Noto Serif JP', serif; font-size: 16px; line-height: 2; }
+  .read-steps { list-style: none; counter-reset: rs; display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+  .read-steps li { counter-increment: rs; font-size: 14px; line-height: 1.8; padding-left: 30px; position: relative; }
+  .read-steps li::before {
+    content: counter(rs); position: absolute; left: 0; top: 2px; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--accent-bg); color: var(--accent); font-family: 'DM Sans', sans-serif; font-size: 12px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .read-text {
+    font-family: 'Noto Serif JP', serif; font-size: 15px; line-height: 2.1; background: var(--soft);
+    border-radius: 12px; padding: 16px; white-space: pre-wrap; overflow-wrap: anywhere; border-left: 3px solid var(--accent);
+  }
+  .step-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .step-list li { font-size: 14px; line-height: 1.8; background: var(--soft); border-radius: 10px; padding: 10px 12px 10px 34px; position: relative; }
+  .step-list li::before { content: ''; position: absolute; left: 13px; top: 18px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); opacity: 0.7; }
+
+  .reveal-rest { opacity: 0; transform: translateY(10px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal-rest.show { opacity: 1; transform: none; }
+
+  /* SESSION / SHARE */
+  .session-card {
+    background: var(--deep); color: white; border-radius: var(--radius);
+    padding: 26px 24px; margin-bottom: 16px;
+  }
+  .session-eyebrow { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; opacity: 0.7; margin-bottom: 6px; }
+  .session-title { font-size: 18px; font-weight: 500; margin-bottom: 10px; }
+  .session-lead { font-size: 13px; line-height: 1.9; opacity: 0.9; margin-bottom: 16px; }
+  .session-btn { background: #06C755; color: white; }
+  .session-contact { font-size: 12px; text-align: center; opacity: 0.85; margin-top: 10px; }
+
+  .share-title { font-size: 13px; color: var(--ink-soft); text-align: center; margin-bottom: 12px; }
+  .share-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .share-btn { border: none; border-radius: 10px; padding: 10px 4px; font-size: 12px; color: white; }
+  .share-x { background: #1C1C1C; }
+  .share-line { background: #06C755; }
+  .share-threads { background: #555; }
+  .share-copy { background: #F1ECE2; color: var(--ink); }
+  .share-toast { text-align: center; font-size: 12px; color: var(--accent); margin-top: 8px; min-height: 18px; }
+
+  /* JOURNAL */
+  .list-title { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .list-sub { font-size: 12px; color: var(--ink-soft); margin-bottom: 16px; }
+  .stats { display: flex; gap: 8px; margin-bottom: 18px; }
+  .stat { flex: 1; background: var(--soft); border-radius: 10px; padding: 10px 4px; text-align: center; min-width: 0; }
+  .stat b { display: block; font-family: 'DM Sans', sans-serif; font-size: 20px; font-weight: 500; }
+  .stat span { font-size: 11px; color: var(--ink-soft); }
+  .thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .thumb { border: none; background: var(--soft); border-radius: 12px; padding: 8px 8px 10px; text-align: left; min-width: 0; }
+  .thumb img { display: block; width: 100%; height: auto; border-radius: 4px; box-shadow: 0 1px 4px rgba(107,82,38,0.18); background: #FBF6EA; aspect-ratio: 1000 / 1414; }
+  .thumb b { display: block; font-family: 'Noto Serif JP', serif; font-weight: 500; font-size: 13px; margin-top: 8px; line-height: 1.5; overflow-wrap: anywhere; color: var(--deep); }
+  .thumb span { display: block; font-size: 11px; color: var(--dim); font-family: 'DM Sans', 'Noto Sans JP', sans-serif; }
+  .empty { font-size: 13px; color: var(--ink-soft); text-align: center; padding: 16px 0; }
+
+  /* MORE GAMES */
+  .more-games { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .more-games a {
+    display: block; text-decoration: none; color: var(--ink); font-size: 13px;
+    background: var(--soft); border-radius: 10px; padding: 10px 12px; line-height: 1.5;
+  }
+  .more-games a small { display: block; font-size: 11px; color: var(--ink-soft); }
+  .more-mini { margin-top: 14px; font-size: 12px; text-align: center; color: var(--ink-soft); line-height: 2; }
+  .more-mini a { color: var(--accent); margin: 0 4px; }
+
+  .note { font-size: 11px; color: var(--ink-soft); line-height: 1.8; margin: 4px 4px 18px; }
+
+  .fade-in { animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  .cover-art { display: block; width: 100%; height: auto; margin: 0 0 18px; border-radius: 14px; }
+  .cover-art .bg { fill: var(--accent-bg); }
+  .cover-art .a { fill: var(--accent); }
+  .cover-art .d { fill: var(--deep); }
+  .cover-art .w { fill: #FFFDF6; }
+  .cover-art .sun { fill: #F6E3B4; }
+  .cover-art .soft { fill: var(--accent); opacity: 0.16; }
+  .cover-art .mid { fill: var(--accent); opacity: 0.30; }
+  .cover-art .s { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .cover-art .sd { fill: none; stroke: var(--deep); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0.55; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Award for me</div>
+  <h1>KoKoRo <span>わたしへの表彰状</span></h1>
+  <p class="subtitle">「あたりまえ」の毎日を、ちゃんとたたえる<br>自分から自分へ贈る、一枚の表彰状</p>
+</header>
+
+<!-- INTRO -->
+<div class="screen active" id="screen-intro">
+  <div class="card fade-in">
+    <svg class="cover-art" viewBox="0 0 320 170" role="img" aria-label="金の縁どりの表彰状と、リボンのついたメダルのイラスト"><rect class="bg" width="320" height="170"/>
+      <circle class="sun" cx="54" cy="40" r="15"/>
+      <path class="soft" d="M0 118 Q80 96 160 112 T320 104 V170 H0 Z"/>
+      <path class="mid" d="M0 146 Q90 128 170 142 T320 136 V170 H0 Z"/>
+      <rect class="w" x="104" y="16" width="112" height="140" rx="3"/>
+      <rect x="110" y="22" width="100" height="128" rx="2" fill="none" stroke="#A8823E" stroke-width="3"/>
+      <rect x="115" y="27" width="90" height="118" rx="1" fill="none" stroke="#A8823E" stroke-width="1" opacity="0.7"/>
+      <path class="sd" d="M190 40 v34 M190 82 v6" style="stroke-width:5"/>
+      <path class="sd" d="M172 40 v60 M160 52 v66 M148 52 v52 M136 52 v60"/>
+      <path class="sd" d="M126 96 v30"/>
+      <circle cx="136" cy="126" r="7" fill="none" stroke="#C9553E" stroke-width="2" opacity="0.8"/>
+      <path class="a" d="M238 104 l-8 34 l10 -6 l6 10 l6 -34 z" opacity="0.85"/>
+      <path class="d" d="M258 104 l8 34 l-10 -6 l-6 10 l-6 -34 z" opacity="0.7"/>
+      <circle cx="248" cy="96" r="18" fill="#E7C979"/>
+      <circle cx="248" cy="96" r="12" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+      <path d="M248 88 l2.4 5 5.4 .6 -4 3.6 1.1 5.3 -4.9 -2.7 -4.9 2.7 1.1 -5.3 -4 -3.6 5.4 -.6z" fill="#FFFFFF"/>
+      <path class="s" d="M60 92 q4 -14 0 -26 M54 76 q6 4 6 -2 M66 72 q-6 4 -6 -2"/>
+    </svg>
+    <div class="rule-list">
+      <div class="rule-item"><div class="rule-num">1</div><div>ふり返る期間をえらびます（今日・今週・今月・今年）。</div></div>
+      <div class="rule-item"><div class="rule-num">2</div><div>がんばったこと、乗りこえたこと、続けたこと、やさしくできたこと、休めたこと。問いに答えて3〜5つ書きます。「あたりまえ」と思うことほど、書いていいのです。</div></div>
+      <div class="rule-item"><div class="rule-num">3</div><div>賞の名前と、自分の呼び名を決めます。</div></div>
+      <div class="rule-item"><div class="rule-num">4</div><div>縦書きの表彰状ができあがります。画像で保存して、声に出して読んでみましょう。</div></div>
+    </div>
+    <button class="btn" onclick="startWork()">表彰状をつくる</button>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="showJournal()">これまでの表彰状</button>
+    </div>
+    <p class="last" id="last"></p>
+    <p class="more-mini"></p>
+  </div>
+</div>
+
+<!-- STEP 1: PERIOD -->
+<div class="screen" id="screen-period">
+  <div class="steps" id="steps-1"></div>
+  <div class="card fade-in">
+    <div class="step-no">Step 1</div>
+    <p class="label">いつの自分を、たたえますか？</p>
+    <p class="hint">ふり返りたい期間をひとつ。短くても長くても、どれも表彰する価値があります。</p>
+    <div class="period-grid" id="period-grid"></div>
+    <button class="btn" id="period-next" onclick="goWrite()" disabled>つぎへ</button>
+    <button class="btn btn-ghost" onclick="goHome()">やめる</button>
+  </div>
+</div>
+
+<!-- STEP 2: WRITE -->
+<div class="screen" id="screen-write">
+  <div class="steps" id="steps-2"></div>
+  <div class="card fade-in">
+    <div class="step-no">Step 2</div>
+    <p class="label" id="write-label"></p>
+    <p class="hint">答えやすい問いから、3〜5つ書いてみましょう。ヒントをタップすると、そのまま入ります（書きかえてもOK）。</p>
+    <div class="tip">「朝起きた」「ごはんを食べた」「仕事に行った」。<br>「あたりまえ」と思うことほど、書いていいのです。<br>あたりまえを毎日続けるのは、じつはとてもすごいこと。</div>
+    <div id="q-list"></div>
+    <p class="counter" id="counter"></p>
+    <button class="btn" id="write-next" onclick="goAward()" disabled>つぎへ</button>
+    <button class="btn btn-ghost" onclick="goPeriod()">もどる</button>
+  </div>
+</div>
+
+<!-- STEP 3: AWARD NAME -->
+<div class="screen" id="screen-award">
+  <div class="steps" id="steps-3"></div>
+  <div class="card fade-in">
+    <div class="step-no">Step 3</div>
+    <p class="label">賞の名前は？</p>
+    <p class="hint">いちばんしっくりくる賞をひとつ。自分でつくってもかまいません。</p>
+    <div class="award-grid" id="award-grid"></div>
+    <p class="or">または、自分でつくる</p>
+    <input type="text" id="award-custom" maxlength="14" placeholder="例：毎朝えらいで賞">
+    <p class="field-note">14文字まで。「〜で賞」「〜賞」でおわると、表彰状らしくなります。</p>
+    <button class="btn" id="award-next" onclick="goName()" disabled>つぎへ</button>
+    <button class="btn btn-ghost" onclick="goWrite(true)">もどる</button>
+  </div>
+</div>
+
+<!-- STEP 4: NAME -->
+<div class="screen" id="screen-name">
+  <div class="steps" id="steps-4"></div>
+  <div class="card fade-in">
+    <div class="step-no">Step 4</div>
+    <p class="label">表彰状に書く、あなたの呼び名は？</p>
+    <p class="hint">名前でも、ニックネームでも、子どものころの呼ばれ方でも。呼ばれてうれしい名前を。</p>
+    <input type="text" id="name" maxlength="10" placeholder="例：さくら">
+    <div class="chips" id="name-chips"></div>
+    <p class="field-note">10文字まで。空のままなら「わたし」になります。名前は、この端末の中だけに保存されます。</p>
+    <button class="btn" onclick="finish()">表彰状を受けとる</button>
+    <button class="btn btn-ghost" onclick="goAward(true)">もどる</button>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div class="screen" id="screen-result">
+  <div class="cert-wrap" id="cert-wrap">
+    <div id="cert-box"><p class="cert-loading">表彰状を書いています…</p></div>
+    <a class="btn" id="save-btn" download="kokoro-award.png">画像を保存する</a>
+    <p class="save-note">スマホでは、表彰状の画像を長押しして<br>「写真に保存」や「画像を保存」もできます。</p>
+  </div>
+
+  <div class="reveal-rest" id="reveal-rest">
+    <div class="card msg-card">
+      <div class="sec-label">Read aloud</div>
+      <div class="sec-title">声に出して、読んでみる</div>
+      <ol class="read-steps">
+        <li>背すじをのばして、表彰状を両手で受けとるつもりで。</li>
+        <li>自分の名前のところで、ひと呼吸おいて、ゆっくり読みます。</li>
+        <li>書いたことを読むときは、少しだけ胸をはって。</li>
+        <li>読みおえたら「ありがとう」と、心の中で受けとります。</li>
+      </ol>
+      <p class="hint" style="margin-bottom:10px">照れくさくても大丈夫。小さな声でも、ちゃんと自分の耳と心に届きます。</p>
+      <div class="read-text" id="read-text"></div>
+    </div>
+
+    <div class="card">
+      <div class="sec-label">Message</div>
+      <div class="sec-title" id="msg-title"></div>
+      <p class="message" id="r-message"></p>
+    </div>
+
+    <div class="card">
+      <div class="sec-label">Small step</div>
+      <div class="sec-title">表彰状を、お守りにするために</div>
+      <ul class="step-list" id="r-steps"></ul>
+    </div>
+
+    <div class="session-card">
+      <div class="session-eyebrow">KoKoRoBeing</div>
+      <div class="session-title">がんばりを、だれかと一緒にたしかめたいときに</div>
+      <p class="session-lead">人のために動くことが「あたりまえ」になっていると、自分のがんばりほど見えなくなってしまいます。セッションでは、あなたがこれまで大切にしてきたものを一緒に見つけながら、自分を認めて、ゆるめていく時間をつくっていきます。</p>
+      <a class="btn session-btn" id="line-btn" target="_blank" rel="noopener">LINEで友だち追加する</a>
+      <p class="session-contact">セッションのご案内は <b>@KoKoRoBeing</b> まで</p>
+    </div>
+
+    <div class="card">
+      <p class="share-title">わたしへの表彰状をシェアする</p>
+      <div class="share-grid">
+        <button class="share-btn share-x" onclick="shareTo('x')">X</button>
+        <button class="share-btn share-line" onclick="shareTo('line')">LINE</button>
+        <button class="share-btn share-threads" onclick="shareTo('threads')">Threads</button>
+        <button class="share-btn share-copy" onclick="copyShare()">コピー</button>
+      </div>
+      <p class="share-toast" id="share-toast"></p>
+    </div>
+
+    <div class="card"><p class="share-title">ほかの潜在意識ゲーム</p><div class="more-games"></div></div>
+
+    <p class="note">※わたしへの表彰状は、自分の気持ちやがんばりをふり返るためのセルフワークです。占いや心理検査・診断ではありません。書けることが思いつかない日があっても、それはあなたがだめだからではありません。つらさが続くとき、自分を責める気持ちが止まらないときは、無理をせず専門家にも相談してください。</p>
+
+    <button class="btn" onclick="startWork()">もう一枚つくる</button>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="showJournal()">これまでの表彰状</button>
+      <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+    </div>
+  </div>
+</div>
+
+<!-- JOURNAL -->
+<div class="screen" id="screen-journal">
+  <div class="card fade-in">
+    <p class="list-title">これまでの表彰状</p>
+    <p class="list-sub">この端末の中だけに保存されています。タップすると、表彰状をもう一度開けます。</p>
+    <div class="stats" id="stats"></div>
+    <div id="journal"></div>
+  </div>
+  <button class="btn" onclick="startWork()">表彰状をつくる</button>
+  <div class="btn-row">
+    <button class="btn btn-ghost" onclick="clearJournal()">記録を消す</button>
+    <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+  </div>
+</div>
+
+<script>
+const LINE_URL = 'https://lin.ee/v6xlqGl';
+const SHARE_URL = 'https://sakurajpau.github.io/thought-dump-game/award.html';
+const STORE = 'kokoro-award-v1';
+const CW = 1000, CH = 1414;
+const SERIF = '"Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", serif';
+
+const PERIODS = [
+  { k: 'day',   name: '今日',   sub: 'きょう一日のわたし',  phrase: 'きょう一日',  next: '明日' },
+  { k: 'week',  name: '今週',   sub: 'この一週間のわたし',  phrase: 'この一週間',  next: '来週' },
+  { k: 'month', name: '今月',   sub: 'このひと月のわたし',  phrase: 'このひと月',  next: '来月' },
+  { k: 'year',  name: '今年',   sub: 'この一年のわたし',    phrase: 'この一年',    next: '来年' }
+];
+const PERIOD_BY = Object.fromEntries(PERIODS.map(p => [p.k, p]));
+
+const QS = [
+  { k: 'effort', title: 'がんばったこと', q: 'がんばったことは？', sub: '結果が出たかどうかは、関係ありません。',
+    virtue: 'そのひたむきながんばり',
+    chips: ['朝、ちゃんと起きた', '仕事や学校に行った', '家事をこなした', 'いやな連絡に返事をした', '最後までやりきった', '人前で話した'] },
+  { k: 'over', title: '乗りこえたこと', q: '乗りこえたことは？', sub: 'しんどかった日、こわかった場面を思い出して。',
+    virtue: 'しなやかな強さ',
+    chips: ['苦手な人とのやりとり', '緊張する場面', '落ちこんだ日', '体調のわるい日', '言いたいことを伝えた', '失敗から立ちなおった'] },
+  { k: 'keep', title: '続けたこと', q: '続けたことは？', sub: '毎日でなくても、とぎれとぎれでも。',
+    virtue: 'こつこつ続ける力',
+    chips: ['ごはんを食べた', 'お風呂に入った', '仕事を続けている', '日記やメモをつけた', '早めに寝るようにした', '生きてきた'] },
+  { k: 'kind', title: 'やさしくできたこと', q: 'やさしくできたことは？', sub: 'だれかにでも、自分にでも。',
+    virtue: 'あたたかなやさしさ',
+    chips: ['だれかの話を聞いた', 'ありがとうを伝えた', '自分を責めすぎなかった', '家族を気づかった', '八つ当たりしなかった', '自分に「おつかれさま」と言った'] },
+  { k: 'rest', title: '休めたこと', q: 'ちゃんと休めたことは？', sub: '休むことも、りっぱな「できたこと」です。',
+    virtue: '自分をいたわる力',
+    chips: ['ちゃんと眠った', 'ことわることができた', 'なにもしない時間をつくった', '好きなものを食べた', '疲れたと認めた', 'スマホを置いて休んだ'] }
+];
+const Q_BY = Object.fromEntries(QS.map(q => [q.k, q]));
+
+const AWARDS = ['よくがんばったで賞', 'あきらめなかったで賞', '自分をいたわったで賞', 'ちゃんと休んだで賞', 'こつこつ続けたで賞', 'やさしさいっぱいで賞', 'のりこえたで賞', '毎日えらいで賞'];
+const NAME_CHIPS = ['わたし', 'がんばりやのわたし', 'やさしいわたし', 'いまのわたし'];
+
+let state = { period: '', items: {}, award: '', name: '' };
+let entryIndex = -1;
+
+function load() {
+  try { const d = JSON.parse(localStorage.getItem(STORE)); return d && Array.isArray(d.entries) ? d : { entries: [] }; }
+  catch (e) { return { entries: [] }; }
+}
+function save(data) {
+  try { localStorage.setItem(STORE, JSON.stringify(data)); return true; } catch (e) { return false; }
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+function pad(n) { return String(n).padStart(2, '0'); }
+function fmtDate(t) { const d = new Date(t); return `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`; }
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function renderSteps(n) {
+  document.getElementById('steps-' + n).innerHTML = [1, 2, 3, 4].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('');
+}
+function clean(s, max) { return String(s || '').replace(/\s+/g, ' ').trim().slice(0, max); }
+
+/* ===== INTRO ===== */
+function renderIntro() {
+  const data = load();
+  const last = data.entries[0];
+  document.getElementById('last').innerHTML = last
+    ? `前回の表彰状：${fmtDate(last.t)}「${esc(last.award)}」　<a href="#" onclick="openEntry(0);return false;">もう一度見る</a>`
+    : '';
+}
+function goHome() { renderIntro(); showScreen('screen-intro'); }
+
+/* ===== STEP 1 ===== */
+function startWork() {
+  state = { period: '', items: {}, award: '', name: '' };
+  document.getElementById('award-custom').value = '';
+  document.getElementById('name').value = '';
+  goPeriod();
+}
+function goPeriod() {
+  document.getElementById('period-grid').innerHTML = PERIODS.map(p =>
+    `<button type="button" class="period${state.period === p.k ? ' on' : ''}" aria-pressed="${state.period === p.k}" onclick="pickPeriod('${p.k}', this)">${p.name}<small>${p.sub}</small></button>`).join('');
+  document.getElementById('period-next').disabled = !state.period;
+  renderSteps(1);
+  showScreen('screen-period');
+}
+function pickPeriod(k, btn) {
+  state.period = k;
+  document.querySelectorAll('#period-grid .period').forEach(b => { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); });
+  btn.classList.add('on'); btn.setAttribute('aria-pressed', 'true');
+  document.getElementById('period-next').disabled = false;
+}
+
+/* ===== STEP 2 ===== */
+function goWrite(back) {
+  if (!state.period) return goPeriod();
+  const p = PERIOD_BY[state.period];
+  document.getElementById('write-label').textContent = `${p.phrase}のあなたが、できたことは？`;
+  if (!back || !document.getElementById('q-list').children.length) {
+    document.getElementById('q-list').innerHTML = QS.map(q => `
+      <div class="q-block" id="qb-${q.k}">
+        <p class="q-title"><i></i>${q.q}</p>
+        <p class="q-sub">${q.sub}</p>
+        <input type="text" id="in-${q.k}" maxlength="30" placeholder="ひとことで" value="${esc(state.items[q.k] || '')}" oninput="onItem('${q.k}')">
+        <div class="chips">${q.chips.map((c, i) => `<button type="button" class="chip" onclick="useChip('${q.k}', ${i})">${c}</button>`).join('')}</div>
+      </div>`).join('');
+  }
+  QS.forEach(q => onItem(q.k));
+  renderSteps(2);
+  showScreen('screen-write');
+}
+function useChip(k, i) {
+  const inp = document.getElementById('in-' + k);
+  inp.value = Q_BY[k].chips[i];
+  onItem(k);
+}
+function onItem(k) {
+  const v = clean(document.getElementById('in-' + k).value, 30);
+  if (v) state.items[k] = v; else delete state.items[k];
+  document.getElementById('qb-' + k).classList.toggle('filled', !!v);
+  document.querySelectorAll(`#qb-${k} .chip`).forEach((b, i) => b.classList.toggle('on', Q_BY[k].chips[i] === v));
+  const n = Object.keys(state.items).length;
+  document.getElementById('counter').innerHTML = n >= 3
+    ? `<b>${n}</b> つ書けました。${n < 5 ? 'このままでも、もっと書いても。' : 'ぜんぶ書けましたね。'}`
+    : `いま <b>${n}</b> つ　あと ${3 - n} つ書くと、表彰状ができます`;
+  document.getElementById('write-next').disabled = n < 3;
+}
+
+/* ===== STEP 3 ===== */
+function goAward(back) {
+  if (Object.keys(state.items).length < 3) return goWrite(true);
+  const custom = document.getElementById('award-custom');
+  document.getElementById('award-grid').innerHTML = AWARDS.map((a, i) =>
+    `<button type="button" class="award-opt${state.award === a && !custom.value.trim() ? ' on' : ''}" onclick="pickAward(${i}, this)">${a}</button>`).join('');
+  updateAwardNext();
+  renderSteps(3);
+  showScreen('screen-award');
+}
+function pickAward(i, btn) {
+  state.award = AWARDS[i];
+  document.getElementById('award-custom').value = '';
+  document.querySelectorAll('#award-grid .award-opt').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  updateAwardNext();
+}
+document.getElementById('award-custom').addEventListener('input', ev => {
+  const v = clean(ev.target.value, 14);
+  if (v) { state.award = v; document.querySelectorAll('#award-grid .award-opt').forEach(b => b.classList.remove('on')); }
+  else if (!AWARDS.includes(state.award)) state.award = '';
+  updateAwardNext();
+});
+function updateAwardNext() { document.getElementById('award-next').disabled = !state.award; }
+
+/* ===== STEP 4 ===== */
+function goName() {
+  if (!state.award) return;
+  document.getElementById('name-chips').innerHTML = NAME_CHIPS.map(c =>
+    `<button type="button" class="chip" onclick="document.getElementById('name').value='${c}'">${c}</button>`).join('');
+  renderSteps(4);
+  showScreen('screen-name');
+}
+
+function finish() {
+  if (!state.period || Object.keys(state.items).length < 3 || !state.award) return startWork();
+  state.name = clean(document.getElementById('name').value, 10) || 'わたし';
+  const items = QS.filter(q => state.items[q.k]).map(q => ({ k: q.k, text: state.items[q.k] }));
+  const data = load();
+  data.entries.unshift({ t: Date.now(), period: state.period, items, award: state.award, name: state.name });
+  data.entries = data.entries.slice(0, 200);
+  save(data);
+  openEntry(0, true);
+}
+
+/* ===== CERTIFICATE (canvas) ===== */
+const KNUM = ['〇', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
+function kanjiNum(n) {
+  if (n < 10) return KNUM[n];
+  if (n < 100) return (Math.floor(n / 10) === 1 ? '' : KNUM[Math.floor(n / 10)]) + '十' + (n % 10 ? KNUM[n % 10] : '');
+  return String(n).split('').map(d => KNUM[+d]).join('');
+}
+function wareki(t) {
+  const d = new Date(t);
+  const y = d.getFullYear() - 2018;
+  return `令和${y === 1 ? '元' : kanjiNum(y)}年${kanjiNum(d.getMonth() + 1)}月${kanjiNum(d.getDate())}日`;
+}
+function virtues(e) {
+  const ks = e.items.map(i => i.k);
+  const v = ks.map(k => Q_BY[k] ? Q_BY[k].virtue : '').filter(Boolean);
+  if (v.length >= 2) return v.slice(0, 2).join('と　');
+  return v[0] || 'そのがんばり';
+}
+function certParts(e) {
+  const p = PERIOD_BY[e.period] || PERIODS[1];
+  return {
+    title: '表彰状',
+    award: e.award,
+    name: e.name,
+    intro: [`あなたは${p.phrase}　次のことを　なしとげました`],
+    items: e.items.map(i => '一、' + i.text),
+    close: [`どれも　あたりまえのようでいて　あなたにしかできなかった　たいせつな一歩です`, `その${virtues(e)}を　ここにたたえ　表彰します`],
+    date: wareki(e.t),
+    from: 'わたしより'
+  };
+}
+function readText(e) {
+  const c = certParts(e);
+  return `表彰状\n${c.award}\n\n${c.name}　殿\n\n${c.intro[0]}\n${c.items.join('\n')}\n\n${c.close.join('\n')}\n\n${c.date}\n${c.from}`;
+}
+
+function toFull(ch) {
+  const code = ch.charCodeAt(0);
+  if (ch === ' ') return '　';
+  if (code >= 0x21 && code <= 0x7E) return String.fromCharCode(code + 0xFEE0);
+  return ch;
+}
+const ROT = 'ー－—―〜～…‥（）「」『』【】〈〉《》［］｛｝＜＞〔〕(){}[]<>-~＝=';
+const PUNC = '、。，．';
+const SMALL = 'ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ';
+// 縦書きで1文字ずつ置く。y は文字の上はし
+function vText(ctx, str, x, y, fs, gap) {
+  const step = fs * (gap || 1.06);
+  Array.from(str).forEach(raw => {
+    const ch = toFull(raw);
+    const cy = y + step / 2;
+    if (ch === '　') { y += step; return; }
+    ctx.save();
+    if (ROT.includes(ch) || ROT.includes(raw)) {
+      ctx.translate(x, cy); ctx.rotate(Math.PI / 2); ctx.fillText(ch, 0, 0);
+    } else if (PUNC.includes(ch)) {
+      ctx.fillText(ch, x + fs * 0.62, cy - fs * 0.6);
+    } else if (SMALL.includes(ch)) {
+      ctx.fillText(ch, x + fs * 0.1, cy - fs * 0.1);
+    } else {
+      ctx.fillText(ch, x, cy);
+    }
+    ctx.restore();
+    y += step;
+  });
+  return y;
+}
+// 1列に入る文字数で区切る（2列目からは字下げ）
+function wrapCols(str, cap, indent) {
+  const chars = Array.from(str);
+  const cols = [];
+  let first = true;
+  while (chars.length) {
+    const room = first ? cap : cap - (indent || 0);
+    let take = Math.max(1, room);
+    // 句読点や小さい字が列の頭に来ないように
+    if (chars.length > take && (PUNC + 'ーっゃゅょ）」』').includes(chars[take])) take = Math.max(1, take - 1);
+    cols.push({ text: chars.splice(0, take).join(''), indent: first ? 0 : (indent || 0) });
+    first = false;
+  }
+  return cols;
+}
+function rand(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function flower(ctx, x, y, r, color) {
+  ctx.save();
+  ctx.fillStyle = color;
+  for (let i = 0; i < 5; i++) {
+    const a = -Math.PI / 2 + i * Math.PI * 2 / 5;
+    ctx.beginPath();
+    ctx.ellipse(x + Math.cos(a) * r * 0.55, y + Math.sin(a) * r * 0.55, r * 0.5, r * 0.32, a, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.fillStyle = '#FBF6EA';
+  ctx.beginPath(); ctx.arc(x, y, r * 0.2, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+function hanamaru(ctx, x, y, r) {
+  ctx.save();
+  ctx.strokeStyle = 'rgba(201,85,62,0.85)';
+  ctx.lineWidth = r * 0.09; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  // 花びら
+  ctx.beginPath();
+  const n = 10;
+  for (let i = 0; i <= n; i++) {
+    const a = i / n * Math.PI * 2;
+    const px = x + Math.cos(a) * r, py = y + Math.sin(a) * r;
+    if (i === 0) ctx.moveTo(px, py);
+    else {
+      const ma = (i - 0.5) / n * Math.PI * 2;
+      ctx.quadraticCurveTo(x + Math.cos(ma) * r * 1.32, y + Math.sin(ma) * r * 1.32, px, py);
+    }
+  }
+  ctx.stroke();
+  // うずまき
+  ctx.beginPath();
+  for (let i = 0; i <= 120; i++) {
+    const a = i / 120 * Math.PI * 2 * 2.6 - Math.PI / 2;
+    const rr = r * (0.82 - i / 120 * 0.62);
+    const px = x + Math.cos(a) * rr, py = y + Math.sin(a) * rr;
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+  ctx.restore();
+}
+function drawPaper(ctx, seed) {
+  // 和紙の地
+  const g = ctx.createRadialGradient(CW / 2, CH * 0.45, 100, CW / 2, CH / 2, CH * 0.8);
+  g.addColorStop(0, '#FDF9EF'); g.addColorStop(1, '#F3E9D2');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, CW, CH);
+  const r = rand(seed);
+  ctx.lineCap = 'round';
+  for (let i = 0; i < 420; i++) {
+    const x = r() * CW, y = r() * CH, len = 10 + r() * 46, a = r() * Math.PI * 2;
+    ctx.strokeStyle = `rgba(${150 + r() * 40 | 0},${125 + r() * 30 | 0},${80 + r() * 30 | 0},${0.05 + r() * 0.09})`;
+    ctx.lineWidth = 0.6 + r() * 1.4;
+    ctx.beginPath(); ctx.moveTo(x, y);
+    ctx.quadraticCurveTo(x + Math.cos(a + 0.6) * len * 0.5, y + Math.sin(a + 0.6) * len * 0.5, x + Math.cos(a) * len, y + Math.sin(a) * len);
+    ctx.stroke();
+  }
+  for (let i = 0; i < 160; i++) {
+    ctx.fillStyle = `rgba(170,140,90,${0.05 + r() * 0.08})`;
+    ctx.beginPath(); ctx.arc(r() * CW, r() * CH, 0.8 + r() * 2.2, 0, Math.PI * 2); ctx.fill();
+  }
+}
+function drawFrame(ctx) {
+  const gold = ctx.createLinearGradient(0, 0, CW, CH);
+  gold.addColorStop(0, '#E6CB7E'); gold.addColorStop(0.3, '#A8823E'); gold.addColorStop(0.55, '#E2C574');
+  gold.addColorStop(0.8, '#8E6B2C'); gold.addColorStop(1, '#D8B862');
+  ctx.strokeStyle = gold;
+  ctx.lineWidth = 16; ctx.strokeRect(40, 40, CW - 80, CH - 80);
+  ctx.lineWidth = 3; ctx.strokeRect(66, 66, CW - 132, CH - 132);
+  ctx.lineWidth = 1.5; ctx.strokeRect(76, 76, CW - 152, CH - 152);
+  // 縁の点もよう
+  ctx.fillStyle = gold;
+  const dots = (x1, y1, x2, y2) => {
+    const n = Math.round(Math.hypot(x2 - x1, y2 - y1) / 26);
+    for (let i = 0; i <= n; i++) {
+      const x = x1 + (x2 - x1) * i / n, y = y1 + (y2 - y1) * i / n;
+      ctx.save(); ctx.translate(x, y); ctx.rotate(Math.PI / 4); ctx.fillRect(-2.6, -2.6, 5.2, 5.2); ctx.restore();
+    }
+  };
+  dots(96, 56, CW - 96, 56); dots(96, CH - 56, CW - 96, CH - 56);
+  dots(56, 96, 56, CH - 96); dots(CW - 56, 96, CW - 56, CH - 96);
+  // 四すみと上下の花
+  [[56, 56], [CW - 56, 56], [56, CH - 56], [CW - 56, CH - 56]].forEach(([x, y]) => {
+    ctx.fillStyle = '#FBF6EA'; ctx.beginPath(); ctx.arc(x, y, 20, 0, Math.PI * 2); ctx.fill();
+    flower(ctx, x, y, 22, gold);
+  });
+  [[CW / 2, 66], [CW / 2, CH - 66]].forEach(([x, y]) => {
+    ctx.fillStyle = '#FBF6EA'; ctx.fillRect(x - 46, y - 18, 92, 36);
+    flower(ctx, x, y, 26, gold);
+    flower(ctx, x - 34, y, 12, gold); flower(ctx, x + 34, y, 12, gold);
+  });
+}
+function fitSize(ctx, str, maxFs, maxH, gap) {
+  const n = Array.from(str).length || 1;
+  return Math.min(maxFs, maxH / (n * (gap || 1.06)));
+}
+function drawCert(ctx, e) {
+  const c = certParts(e);
+  drawPaper(ctx, Math.floor(e.t / 1000));
+  drawFrame(ctx);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const TOP = 150, BOTTOM = CH - 150, LEFT = 128;
+  let x = CW - 160;
+
+  // 表彰状
+  ctx.fillStyle = '#2B2520';
+  ctx.font = `500 100px ${SERIF}`;
+  vText(ctx, c.title, x, TOP + 30, 100, 1.55);
+  x -= 128;
+
+  // 賞の名前
+  const fsA = fitSize(ctx, c.award, 50, BOTTOM - TOP - 80);
+  ctx.fillStyle = '#7A5A22';
+  ctx.font = `500 ${fsA}px ${SERIF}`;
+  vText(ctx, c.award, x, TOP + 50, fsA);
+  x -= Math.max(fsA, 44) * 1.75;
+
+  // 呼び名　殿
+  const nameStr = c.name + '　殿';
+  const fsN = fitSize(ctx, nameStr, 52, BOTTOM - TOP - 300);
+  ctx.fillStyle = '#2B2520';
+  ctx.font = `500 ${fsN}px ${SERIF}`;
+  vText(ctx, nameStr, x, TOP + 250, fsN, 1.12);
+  x -= Math.max(fsN, 44) * 1.85;
+
+  // 本文（入るまで文字を小さくする）
+  const H = BOTTOM - TOP - 40;
+  let fs = 40, layout;
+  for (; fs >= 20; fs -= 1) {
+    const cap = Math.floor(H / (fs * 1.06));
+    const cols = [];
+    c.intro.forEach(s => cols.push(...wrapCols(s, cap, 0)));
+    cols.push({ gap: 0.4 });
+    c.items.forEach(s => cols.push(...wrapCols(s, cap - 1, 2).map(o => Object.assign(o, { item: true }))));
+    cols.push({ gap: 0.4 });
+    c.close.forEach(s => cols.push(...wrapCols(s, cap, 0)));
+    const step = fs * 1.72;
+    const width = cols.reduce((a, o) => a + (o.gap ? step * o.gap : step), 0);
+    const tail = fs * 1.6 + fs * 1.5 + 60; // 日付・わたしより
+    if (x - width - tail >= LEFT || fs === 20) { layout = { cols, step }; break; }
+  }
+  ctx.font = `400 ${fs}px ${SERIF}`;
+  ctx.fillStyle = '#2B2520';
+  layout.cols.forEach(o => {
+    if (o.gap) { x -= layout.step * o.gap; return; }
+    vText(ctx, o.text, x, TOP + 20 + (o.item ? fs * 1.06 : 0) + o.indent * fs * 1.06, fs);
+    x -= layout.step;
+  });
+
+  // 日付
+  x -= fs * 0.6;
+  const fsD = Math.min(fs * 0.92, 36);
+  ctx.font = `400 ${fsD}px ${SERIF}`;
+  ctx.fillStyle = '#4A4036';
+  vText(ctx, c.date, x, TOP + 120, fsD);
+  x -= fsD * 1.9;
+
+  // わたしより ＋ 花まる
+  const fsF = Math.min(Math.max(fs, 34), 44);
+  ctx.font = `500 ${fsF}px ${SERIF}`;
+  ctx.fillStyle = '#2B2520';
+  const fromLen = Array.from(c.from).length;
+  const fy = BOTTOM - 170 - fromLen * fsF * 1.06;
+  vText(ctx, c.from, x, fy, fsF);
+  hanamaru(ctx, x, BOTTOM - 105, 52);
+}
+function fontsReady(text) {
+  if (!document.fonts || !document.fonts.load) return Promise.resolve();
+  const p = Promise.all([
+    document.fonts.load(`500 40px "Noto Serif JP"`, text),
+    document.fonts.load(`400 40px "Noto Serif JP"`, text)
+  ]).catch(() => {});
+  return Promise.race([p, new Promise(r => setTimeout(r, 2500))]);
+}
+function certCanvas(e, scale) {
+  const cv = document.createElement('canvas');
+  cv.width = Math.round(CW * scale); cv.height = Math.round(CH * scale);
+  const ctx = cv.getContext('2d');
+  ctx.scale(scale, scale);
+  drawCert(ctx, e);
+  return cv;
+}
+
+/* ===== RESULT ===== */
+function openEntry(index, animate) {
+  const data = load();
+  const e = data.entries[index];
+  if (!e) return goHome();
+  entryIndex = index;
+  const p = PERIOD_BY[e.period] || PERIODS[1];
+  const box = document.getElementById('cert-box');
+  box.innerHTML = '<p class="cert-loading">表彰状を書いています…</p>';
+  const saveBtn = document.getElementById('save-btn');
+  saveBtn.removeAttribute('href');
+  const d = new Date(e.t);
+  saveBtn.download = `kokoro-award-${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}.png`;
+  const my = ++renderToken;
+  fontsReady(readText(e)).then(() => {
+    if (my !== renderToken) return;
+    let url = '';
+    try { url = certCanvas(e, 1).toDataURL('image/png'); } catch (err) { url = ''; }
+    if (!url) { box.innerHTML = '<p class="cert-loading">うまく表示できませんでした。</p>'; return; }
+    box.innerHTML = `<img class="cert-img" id="cert-img" alt="${esc(e.name)}殿への表彰状「${esc(e.award)}」" src="${url}">`;
+    saveBtn.href = url;
+  });
+
+  document.getElementById('read-text').textContent = readText(e);
+  const ks = e.items.map(i => i.k);
+  document.getElementById('msg-title').textContent = `${p.phrase}をすごした、${e.name}へ`;
+  let msg = 'ここに書いたことは、どれも、だれかにほめられるためではなく、あなたが毎日を生きるためにしてきたことです。人に合わせたり、人のために動いたりしてきた人ほど、自分のがんばりは「あたりまえ」に見えてしまいます。でも、あたりまえを続けることは、決してあたりまえではありません。';
+  if (ks.includes('rest')) msg += '\n\nそして、休めたことを書けたあなたへ。休むことは、がんばることと同じくらい大切な「仕事」です。';
+  else msg += '\n\n今回は「休めたこと」がなかったかもしれません。もしそうなら、' + p.next + 'は、休むことも表彰のなかに入れてあげてくださいね。';
+  msg += '\n\nだれかが気づいてくれなくても、あなたは、ちゃんと見ていました。今日は、あなたがあなたのいちばんの応援団です。';
+  document.getElementById('r-message').textContent = msg;
+  document.getElementById('r-message').style.whiteSpace = 'pre-wrap';
+  document.getElementById('r-steps').innerHTML = [
+    '表彰状の画像を、スマホの「お気に入り」やすぐ見られる場所に入れておく。',
+    '自分を責めたくなった日に、この表彰状をもう一度、声に出して読む。',
+    `${p.next}も、寝る前にひとつだけ「できたこと」を数えてみる。小さいほど、いいのです。`
+  ].map(s => `<li>${s}</li>`).join('');
+  document.getElementById('share-toast').textContent = '';
+
+  const wrap = document.getElementById('cert-wrap');
+  wrap.style.animation = 'none'; void wrap.offsetWidth; wrap.style.animation = '';
+  const rest = document.getElementById('reveal-rest');
+  rest.classList.remove('show');
+  showScreen('screen-result');
+  setTimeout(() => rest.classList.add('show'), animate ? 700 : 80);
+}
+let renderToken = 0;
+
+/* ===== JOURNAL ===== */
+function showJournal() {
+  const data = load();
+  const es = data.entries;
+  const itemsN = es.reduce((a, e) => a + e.items.length, 0);
+  document.getElementById('stats').innerHTML =
+    `<div class="stat"><b>${es.length}</b><span>表彰状</span></div>` +
+    `<div class="stat"><b>${itemsN}</b><span>たたえたこと</span></div>` +
+    `<div class="stat"><b>${es.filter(e => e.items.some(i => i.k === 'rest')).length}</b><span>休めた回</span></div>`;
+  const box = document.getElementById('journal');
+  box.innerHTML = es.length
+    ? `<div class="thumbs">${es.map((e, i) => `<button type="button" class="thumb" onclick="openEntry(${i})" aria-label="${fmtDate(e.t)}の表彰状「${esc(e.award)}」を開く">
+        <img id="th-${i}" alt="">
+        <b>${esc(e.award)}</b><span>${fmtDate(e.t)}・${(PERIOD_BY[e.period] || PERIODS[1]).name}</span></button>`).join('')}</div>`
+    : '<p class="empty">まだ表彰状はありません。<br>小さな「できた」から、はじめてみましょう。</p>';
+  showScreen('screen-journal');
+  const my = ++renderToken;
+  fontsReady(es.slice(0, 40).map(readText).join('')).then(() => {
+    es.forEach((e, i) => setTimeout(() => {
+      if (my !== renderToken) return;
+      const img = document.getElementById('th-' + i);
+      if (!img) return;
+      try { img.src = certCanvas(e, 0.3).toDataURL('image/png'); } catch (err) {}
+    }, i * 30));
+  });
+}
+function clearJournal() {
+  if (!load().entries.length) return;
+  if (!confirm('これまでの表彰状を、すべて消しますか？（保存した画像は消えません）')) return;
+  save({ entries: [] });
+  showJournal();
+}
+
+/* SHARE（本人が書いた内容は入れない） */
+function shareText() {
+  return 'がんばったこと、乗りこえたこと、ちゃんと休めたこと。自分で自分をたたえる「KoKoRo わたしへの表彰状」\n#KoKoRoわたしへの表彰状 #KoKoRoBeing';
+}
+function shareTo(service) {
+  const text = encodeURIComponent(shareText());
+  const url = encodeURIComponent(SHARE_URL);
+  const links = {
+    x: `https://twitter.com/intent/tweet?text=${text}&url=${url}`,
+    line: `https://social-plugins.line.me/lineit/share?url=${url}&text=${text}`,
+    threads: `https://www.threads.net/intent/post?text=${text}%0A${url}`
+  };
+  window.open(links[service], '_blank', 'noopener');
+}
+function copyShare() {
+  const s = shareText() + '\n' + SHARE_URL;
+  const done = () => { document.getElementById('share-toast').textContent = 'コピーしました'; };
+  if (navigator.clipboard) navigator.clipboard.writeText(s).then(done, () => {});
+  else {
+    const t = document.createElement('textarea'); t.value = s; document.body.appendChild(t);
+    t.select(); document.execCommand('copy'); t.remove(); done();
+  }
+}
+
+(function init() {
+  const lb = document.getElementById('line-btn');
+  if (LINE_URL) lb.href = LINE_URL; else lb.style.display = 'none';
+  renderIntro();
+})();
+</script>
+<script src="games.js"></script>
+</body>
+</html>
