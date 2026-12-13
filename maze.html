@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KoKoRo こころの迷路</title>
+<meta name="description" content="上から見た小さな迷路を、分かれ道ごとに直感で道をえらびながら歩くイメージの旅。歩いた道すじから、いまのあなたが心ひかれるものをそっとふり返ります。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KoKoRo こころの迷路｜分かれ道を直感でえらぶ小さな旅">
+<meta property="og:description" content="上から見た小さな迷路を、分かれ道ごとに直感で道をえらびながら歩くイメージの旅。歩いた道すじから、いまのあなたが心ひかれるものをそっとふり返ります。">
+<meta property="og:url" content="https://sakurajpau.github.io/thought-dump-game/maze.html">
+<meta property="og:image" content="https://sakurajpau.github.io/thought-dump-game/ogp-kokoro.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sakurajpau.github.io/thought-dump-game/maze.html">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --bg: #ECEFF4;
+    --surface: #FFFFFF;
+    --ink: #262A30;
+    --ink-soft: #636A75;
+    --dim: #8B919B;
+    --line: #DCE1E9;
+    --accent: #5A6E8A;
+    --accent-bg: #E5EAF1;
+    --deep: #36455C;
+    --soft: #F4F6F9;
+    --radius: 16px;
+  }
+
+  body {
+    font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+    background: linear-gradient(180deg, #E1E7F0 0%, #F3F3F5 100%) fixed;
+    background-color: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 16px 60px;
+    line-height: 1.7;
+  }
+
+  button { font-family: inherit; color: inherit; cursor: pointer; }
+
+  header { text-align: center; margin-bottom: 28px; }
+  .eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; letter-spacing: 0.15em; color: var(--ink-soft);
+    text-transform: uppercase; margin-bottom: 10px;
+  }
+  h1 { font-size: 28px; font-weight: 300; letter-spacing: -0.01em; line-height: 1.3; }
+  h1 span { font-weight: 500; }
+  .subtitle { margin-top: 8px; font-size: 13px; color: var(--ink-soft); font-weight: 300; }
+
+  .screen { display: none; width: 100%; max-width: 480px; }
+  .screen.active { display: block; }
+
+  .card {
+    background: var(--surface); border-radius: var(--radius);
+    padding: 28px 24px; margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+
+  .rule-list { display: flex; flex-direction: column; gap: 12px; margin: 4px 0 26px; }
+  .rule-item { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.7; }
+  .rule-num {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--accent-bg); color: var(--accent);
+    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+  }
+
+  .btn {
+    display: block; width: 100%; padding: 15px;
+    background: var(--accent); color: white; border: none; border-radius: 12px;
+    font-size: 15px; font-weight: 500; letter-spacing: 0.05em; text-align: center; text-decoration: none;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .btn:active { transform: scale(0.98); opacity: 0.9; }
+  .btn:disabled { opacity: 0.4; cursor: default; }
+  .btn-ghost {
+    background: transparent; color: var(--ink-soft);
+    font-size: 13px; padding: 11px; margin-top: 8px; border: 1px solid #CDD5E0;
+  }
+  .btn-row { display: flex; gap: 8px; }
+  .btn-row .btn { margin-top: 8px; }
+
+  .last { margin-top: 14px; font-size: 12px; color: var(--ink-soft); text-align: center; }
+  .last a { color: var(--accent); }
+
+  /* BREATH */
+  .breath-wrap { text-align: center; padding: 36px 24px 30px; }
+  .breath-circle {
+    width: 150px; height: 150px; margin: 6px auto 26px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, var(--accent-bg) 70%);
+    border: 2px solid var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent); font-size: 15px;
+    transform: scale(0.7);
+    transition: transform 4s ease-in-out;
+  }
+  .breath-circle.in { transform: scale(1.05); }
+  .breath-count { font-family: 'DM Sans', sans-serif; font-size: 12px; letter-spacing: 0.15em; color: var(--dim); margin-bottom: 8px; }
+  .breath-text { font-size: 14px; color: var(--ink-soft); min-height: 48px; }
+
+  /* WALK */
+  .walk-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+  .step-no { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; color: var(--accent); text-transform: uppercase; }
+  .walk-count { font-size: 12px; color: var(--ink-soft); }
+  .maze-box { background: var(--soft); border-radius: 14px; padding: 10px; margin-bottom: 16px; }
+  .maze-svg { display: block; width: 100%; height: auto; max-height: 52vh; margin: 0 auto; }
+  .maze-svg .wall { stroke: var(--deep); stroke-width: 2.4; stroke-linecap: round; fill: none; }
+  .maze-svg .frame { stroke: var(--deep); stroke-width: 2.4; stroke-linecap: round; fill: none; opacity: 0.25; }
+  .maze-svg .fog { fill: #DCE2EB; }
+  .maze-svg .floor { fill: #FFFFFF; }
+  .maze-svg .trail { stroke: #D9925F; stroke-width: 4.2; stroke-linecap: round; stroke-linejoin: round; fill: none; opacity: 0.9; }
+  .maze-svg .me { fill: #D9925F; stroke: white; stroke-width: 2; }
+  .maze-svg .gate { fill: var(--accent); font-size: 8px; font-family: 'Noto Sans JP', sans-serif; }
+  .maze-svg .opt { fill: var(--accent); font-size: 10px; font-weight: 500; font-family: 'Noto Sans JP', sans-serif; }
+  .maze-svg .opt-bg { fill: var(--accent-bg); stroke: var(--accent); stroke-width: 1; }
+  .maze-svg .dead-back { fill: white; stroke: #B08A6A; stroke-width: 1.8; }
+  .maze-svg .dead-rest { fill: #8FA88F; stroke: white; stroke-width: 1.5; }
+
+  .panel { min-height: 120px; }
+  .panel-label { font-size: 16px; font-weight: 500; margin-bottom: 4px; }
+  .panel-hint { font-size: 12px; color: var(--ink-soft); margin-bottom: 14px; line-height: 1.8; }
+  .walking { text-align: center; color: var(--ink-soft); font-size: 14px; padding: 30px 0; }
+  .walking i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin: 0 3px; animation: hop 1.1s infinite ease-in-out; }
+  .walking i:nth-child(2) { animation-delay: 0.15s; }
+  .walking i:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes hop { 0%, 100% { opacity: 0.25; transform: none; } 50% { opacity: 1; transform: translateY(-4px); } }
+
+  .opts { display: flex; flex-direction: column; gap: 10px; }
+  .opt-btn {
+    text-align: left; border: 1px solid var(--line); background: white; border-radius: 14px;
+    padding: 14px 16px; display: block; width: 100%; transition: background 0.2s, border-color 0.2s;
+  }
+  .opt-btn:active { background: var(--accent-bg); border-color: var(--accent); }
+  .opt-btn small { display: block; font-family: 'DM Sans', 'Noto Sans JP', sans-serif; font-size: 11px; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 2px; }
+  .opt-btn b { display: block; font-family: 'Noto Serif JP', serif; font-size: 16px; font-weight: 500; color: var(--ink); }
+  .opt-btn span { display: block; font-size: 12px; color: var(--ink-soft); margin-top: 2px; line-height: 1.7; }
+  .opt-btn:disabled { opacity: 0.45; cursor: default; background: var(--soft); }
+  .opt-btn:disabled b::after { content: '　（行き止まりだった道）'; font-family: 'Noto Sans JP', sans-serif; font-size: 11px; color: var(--dim); font-weight: 400; }
+
+  .dead-text { font-family: 'Noto Serif JP', serif; font-size: 15px; line-height: 2; margin-bottom: 16px; }
+  .reply { font-family: 'Noto Serif JP', serif; font-size: 15px; line-height: 2; background: var(--soft); border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; }
+  .rest-circle {
+    width: 84px; height: 84px; margin: 4px auto 16px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, var(--accent-bg) 72%);
+    border: 2px solid var(--accent);
+    animation: restBreath 9s ease-in-out infinite;
+  }
+  @keyframes restBreath { 0%, 100% { transform: scale(0.75); } 44% { transform: scale(1.05); } }
+  .rest-text { text-align: center; font-size: 13px; color: var(--ink-soft); margin-bottom: 14px; }
+
+  /* SCENE */
+  .label { font-size: 16px; font-weight: 500; margin-bottom: 4px; }
+  .hint { font-size: 12px; color: var(--ink-soft); margin-bottom: 14px; }
+  .scene-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+  .scene {
+    border: 1px solid var(--line); background: white; border-radius: 14px; padding: 0 0 10px; overflow: hidden;
+    display: flex; flex-direction: column; align-items: stretch; text-align: center; font-size: 13px; color: var(--ink);
+  }
+  .scene svg { display: block; width: 100%; height: auto; margin-bottom: 8px; }
+  .scene small { display: block; font-size: 11px; color: var(--ink-soft); padding: 0 6px; line-height: 1.6; }
+  .scene.on { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-bg); }
+
+  /* RESULT */
+  .map-card {
+    background: white; border-radius: 18px; padding: 22px 20px 20px; margin-bottom: 16px;
+    box-shadow: 0 6px 24px rgba(54,69,92,0.16); border-top: 3px solid var(--accent);
+    animation: rise 0.9s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .map-date { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.18em; color: var(--accent); margin-bottom: 4px; }
+  .map-title { font-family: 'Noto Serif JP', serif; font-size: 20px; font-weight: 500; margin-bottom: 12px; }
+  .map-card .maze-box { margin-bottom: 12px; }
+  .map-stats { display: flex; gap: 8px; }
+  .map-stats div { flex: 1; min-width: 0; background: var(--soft); border-radius: 10px; padding: 8px 4px; text-align: center; }
+  .map-stats b { display: block; font-family: 'Noto Serif JP', serif; font-weight: 500; font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
+  .map-stats span { font-size: 11px; color: var(--ink-soft); }
+  .map-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; justify-content: center; font-size: 11px; color: var(--ink-soft); margin: -4px 0 12px; }
+  .map-legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .map-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+  .msg-card { border-top: 3px solid var(--accent); }
+  .sec-label {
+    font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .sec-title { font-size: 13px; color: var(--ink-soft); margin-bottom: 10px; }
+  .message { font-family: 'Noto Serif JP', serif; font-size: 16px; line-height: 2; }
+  .sub-line { font-size: 13px; line-height: 1.9; color: var(--ink-soft); margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .tend { margin-bottom: 14px; }
+  .tend-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 13px; }
+  .tend-name { width: 64px; flex-shrink: 0; }
+  .tend-bar { flex: 1; height: 10px; background: #EBEEF3; border-radius: 5px; overflow: hidden; }
+  .tend-bar i { display: block; height: 100%; border-radius: 5px; }
+  .tend-num { width: 28px; text-align: right; font-family: 'DM Sans', sans-serif; color: var(--ink-soft); }
+  .question { font-family: 'Noto Serif JP', serif; font-size: 16px; line-height: 1.9; margin-bottom: 14px; }
+  textarea {
+    width: 100%; border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 14px; font-size: 15px; font-family: inherit; background: #FBFCFD;
+    resize: vertical; outline: none; line-height: 1.7;
+  }
+  textarea:focus { border-color: var(--accent); background: white; }
+  .step-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .step-list li { font-size: 14px; line-height: 1.8; background: var(--soft); border-radius: 10px; padding: 10px 12px 10px 34px; position: relative; }
+  .step-list li::before { content: ''; position: absolute; left: 13px; top: 18px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); opacity: 0.7; }
+  .saved { font-size: 12px; color: var(--accent); margin-top: 8px; min-height: 18px; }
+
+  .reveal-rest { opacity: 0; transform: translateY(10px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal-rest.show { opacity: 1; transform: none; }
+
+  /* SESSION / SHARE */
+  .session-card {
+    background: var(--deep); color: white; border-radius: var(--radius);
+    padding: 26px 24px; margin-bottom: 16px;
+  }
+  .session-eyebrow { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; opacity: 0.7; margin-bottom: 6px; }
+  .session-title { font-size: 18px; font-weight: 500; margin-bottom: 10px; }
+  .session-lead { font-size: 13px; line-height: 1.9; opacity: 0.9; margin-bottom: 16px; }
+  .session-btn { background: #06C755; color: white; }
+  .session-contact { font-size: 12px; text-align: center; opacity: 0.85; margin-top: 10px; }
+
+  .share-title { font-size: 13px; color: var(--ink-soft); text-align: center; margin-bottom: 12px; }
+  .share-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .share-btn { border: none; border-radius: 10px; padding: 10px 4px; font-size: 12px; color: white; }
+  .share-x { background: #1C1C1C; }
+  .share-line { background: #06C755; }
+  .share-threads { background: #555; }
+  .share-copy { background: #EEF1F5; color: var(--ink); }
+  .share-toast { text-align: center; font-size: 12px; color: var(--accent); margin-top: 8px; min-height: 18px; }
+
+  /* JOURNAL */
+  .list-title { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .list-sub { font-size: 12px; color: var(--ink-soft); margin-bottom: 16px; }
+  .stats { display: flex; gap: 8px; margin-bottom: 18px; }
+  .stat { flex: 1; background: var(--soft); border-radius: 10px; padding: 10px 4px; text-align: center; min-width: 0; }
+  .stat b { display: block; font-family: 'DM Sans', sans-serif; font-size: 20px; font-weight: 500; }
+  .stat span { font-size: 11px; color: var(--ink-soft); }
+  .entry { border-top: 1px solid var(--line); padding: 12px 0; display: flex; gap: 12px; align-items: flex-start; }
+  .entry:first-of-type { border-top: none; padding-top: 0; }
+  .entry-map { width: 76px; flex-shrink: 0; background: var(--soft); border-radius: 10px; padding: 4px; border: none; }
+  .entry-map svg { display: block; width: 100%; height: auto; }
+  .entry-body { min-width: 0; flex: 1; }
+  .entry-date { font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--dim); }
+  .entry-name { display: block; font-weight: 500; font-size: 15px; color: var(--accent); text-decoration: none; }
+  .entry-sub { font-size: 12px; color: var(--ink-soft); }
+  .entry-note { font-size: 13px; color: var(--ink); margin-top: 2px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .empty { font-size: 13px; color: var(--ink-soft); text-align: center; padding: 16px 0; }
+
+  /* MORE GAMES */
+  .more-games { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .more-games a {
+    display: block; text-decoration: none; color: var(--ink); font-size: 13px;
+    background: var(--soft); border-radius: 10px; padding: 10px 12px; line-height: 1.5;
+  }
+  .more-games a small { display: block; font-size: 11px; color: var(--ink-soft); }
+  .more-mini { margin-top: 14px; font-size: 12px; text-align: center; color: var(--ink-soft); line-height: 2; }
+  .more-mini a { color: var(--accent); margin: 0 4px; }
+
+  .note { font-size: 11px; color: var(--ink-soft); line-height: 1.8; margin: 4px 4px 18px; }
+
+  .fade-in { animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  .cover-art { display: block; width: 100%; height: auto; margin: 0 0 18px; border-radius: 14px; }
+  .cover-art .bg { fill: var(--accent-bg); }
+  .cover-art .a { fill: var(--accent); }
+  .cover-art .d { fill: var(--deep); }
+  .cover-art .w { fill: #FFFFFF; }
+  .cover-art .sun { fill: #F6E3B4; }
+  .cover-art .soft { fill: var(--accent); opacity: 0.16; }
+  .cover-art .mid { fill: var(--accent); opacity: 0.34; }
+  .cover-art .s { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .cover-art .sd { fill: none; stroke: var(--deep); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; }
+  .cover-art .tr { fill: none; stroke: #D9925F; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 6; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Inner maze</div>
+  <h1>KoKoRo <span>こころの迷路</span></h1>
+  <p class="subtitle">分かれ道ごとに、直感で道をえらぶ<br>上から見た、小さな迷路の旅</p>
+</header>
+
+<!-- INTRO -->
+<div class="screen active" id="screen-intro">
+  <div class="card fade-in">
+    <svg class="cover-art" viewBox="0 0 320 170" role="img" aria-label="丘の上の小さな迷路と、出口へつづく道すじのイラスト"><rect class="bg" width="320" height="170"/>
+      <circle class="sun" cx="268" cy="38" r="16"/>
+      <path class="soft" d="M0 120 Q80 96 160 112 T320 104 V170 H0 Z"/>
+      <path class="mid" d="M0 146 Q90 128 170 142 T320 136 V170 H0 Z"/>
+      <rect class="w" x="96" y="22" width="128" height="122" rx="10" opacity="0.92"/>
+      <path class="sd" d="M128 30 H214 V134 M106 30 V134 H190 M106 62 H150 M182 62 V102 H150 M128 82 V112 M150 82 H182 M128 112 H160 M206 62 V112"/>
+      <path class="tr" d="M117 22 V50 H140 V72 H118 V100 H140 V122 H200 V146"/>
+      <circle class="a" cx="117" cy="22" r="4"/>
+      <path class="a" d="M200 146 l-6 -10 h12 z" opacity="0.9"/>
+      <path class="s" d="M44 104 q4 -16 0 -30 M38 84 q6 4 6 -2 M50 80 q-6 4 -6 -2"/>
+      <path class="s" d="M276 98 q4 -14 0 -26 M270 80 q6 4 6 -2"/>
+    </svg>
+    <div class="rule-list">
+      <div class="rule-item"><div class="rule-num">1</div><div>入り口の前で3回、ゆっくり呼吸をします。迷路は、毎回すこしずつ形がちがいます。</div></div>
+      <div class="rule-item"><div class="rule-num">2</div><div>分かれ道に来たら、それぞれの道の様子を読んで、心がひかれるほうを直感でえらびます。</div></div>
+      <div class="rule-item"><div class="rule-num">3</div><div>行き止まりに出会ったら「引き返す」か「しばらく休む」を。どちらをえらんでも大丈夫です。</div></div>
+      <div class="rule-item"><div class="rule-num">4</div><div>出口に着いたら、その向こうの景色をえらびます。歩いた道すじから、いまのあなたへのヒントを受けとります。</div></div>
+    </div>
+    <button class="btn" onclick="startBreath()">迷路に入る</button>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="showJournal()">迷路の記録</button>
+    </div>
+    <p class="last" id="last"></p>
+    <p class="more-mini"></p>
+  </div>
+</div>
+
+<!-- BREATH -->
+<div class="screen" id="screen-breath">
+  <div class="card breath-wrap fade-in">
+    <div class="breath-count" id="breath-count">1 / 3</div>
+    <div class="breath-circle" id="breath-circle">吸って</div>
+    <p class="breath-text" id="breath-text">迷路の入り口に立っています。<br>鼻からゆっくり吸って、細く長く吐きます。</p>
+    <button class="btn btn-ghost" onclick="skipBreath()">呼吸をとばす</button>
+  </div>
+</div>
+
+<!-- WALK -->
+<div class="screen" id="screen-walk">
+  <div class="card fade-in">
+    <div class="walk-top">
+      <div class="step-no">Inner maze</div>
+      <div class="walk-count" id="walk-count"></div>
+    </div>
+    <div class="maze-box"><div id="walk-map"></div></div>
+    <div class="panel" id="panel"></div>
+  </div>
+  <button class="btn btn-ghost" onclick="quitWalk()">迷路を出て、はじめに戻る</button>
+</div>
+
+<!-- SCENE -->
+<div class="screen" id="screen-scene">
+  <div class="card fade-in">
+    <div class="step-no">Exit</div>
+    <p class="label">出口の向こうには、どんな景色が広がっている？</p>
+    <p class="hint">目をとじて、出口をくぐるところを想像してみます。いちばん「見たい」と感じる景色をひとつ。</p>
+    <div class="scene-grid" id="scene-grid"></div>
+    <button class="btn" id="scene-next" onclick="finish()" disabled>この景色へ歩いていく</button>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div class="screen" id="screen-result">
+  <div class="map-card" id="map-card">
+    <div class="map-date" id="r-date"></div>
+    <div class="map-title" id="r-title"></div>
+    <div class="maze-box"><div id="r-map"></div></div>
+    <div class="map-legend">
+      <span><i style="background:#D9925F"></i>歩いた道すじ</span>
+      <span><i style="background:white;box-shadow:inset 0 0 0 2px #B08A6A"></i>引き返した場所</span>
+      <span><i style="background:#8FA88F"></i>休んだ場所</span>
+    </div>
+    <div class="map-stats" id="r-stats"></div>
+  </div>
+
+  <div class="reveal-rest" id="reveal-rest">
+    <div class="card msg-card">
+      <div class="sec-label">Your path</div>
+      <div class="sec-title">えらんだ道の傾向</div>
+      <div class="tend" id="r-tend"></div>
+      <p class="message" id="r-tend-msg"></p>
+    </div>
+
+    <div class="card">
+      <div class="sec-label">Dead ends</div>
+      <div class="sec-title">行き止まりでのあなた</div>
+      <p class="message" id="r-dead"></p>
+    </div>
+
+    <div class="card">
+      <div class="sec-label">Beyond the exit</div>
+      <div class="sec-title" id="r-scene-title"></div>
+      <p class="message" id="r-scene"></p>
+    </div>
+
+    <div class="card">
+      <div class="sec-label">Question</div>
+      <div class="sec-title">自分にそっと聞いてみる</div>
+      <p class="question" id="r-question"></p>
+      <textarea id="r-note" rows="3" placeholder="浮かんだことを、そのまま。書かずに心の中で答えるだけでも大丈夫です。"></textarea>
+      <p class="saved" id="saved"></p>
+    </div>
+
+    <div class="card">
+      <div class="sec-label">Small step</div>
+      <div class="sec-title">迷路の外で、できる小さな一歩</div>
+      <ul class="step-list" id="r-steps"></ul>
+    </div>
+
+    <div class="session-card">
+      <div class="session-eyebrow">KoKoRoBeing</div>
+      <div class="session-title">分かれ道で、ひとりで迷わなくていい</div>
+      <p class="session-lead">人の期待や声にひっぱられて、どの道が「自分の道」なのかわからなくなることがあります。セッションでは、あなたが本当にひかれている方向を一緒にたしかめながら、自分の足で歩きだす力をとりもどしていきます。</p>
+      <a class="btn session-btn" id="line-btn" target="_blank" rel="noopener">LINEで友だち追加する</a>
+      <p class="session-contact">セッションのご案内は <b>@KoKoRoBeing</b> まで</p>
+    </div>
+
+    <div class="card">
+      <p class="share-title">こころの迷路をシェアする</p>
+      <div class="share-grid">
+        <button class="share-btn share-x" onclick="shareTo('x')">X</button>
+        <button class="share-btn share-line" onclick="shareTo('line')">LINE</button>
+        <button class="share-btn share-threads" onclick="shareTo('threads')">Threads</button>
+        <button class="share-btn share-copy" onclick="copyShare()">コピー</button>
+      </div>
+      <p class="share-toast" id="share-toast"></p>
+    </div>
+
+    <div class="card"><p class="share-title">ほかの潜在意識ゲーム</p><div class="more-games"></div></div>
+
+    <p class="note">※こころの迷路は、自分の気持ちをふり返るためのセルフワークです。占いや心理検査・診断ではありません。道や景色のことばは「ヒント」のひとつで、意味を決めるのはあなた自身です。つらさが続くとき、迷いが苦しくて動けないときは、無理をせず専門家にも相談してください。</p>
+
+    <button class="btn" onclick="startBreath()">もう一度、迷路に入る</button>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="showJournal()">迷路の記録</button>
+      <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+    </div>
+  </div>
+</div>
+
+<!-- JOURNAL -->
+<div class="screen" id="screen-journal">
+  <div class="card fade-in">
+    <p class="list-title">迷路の記録</p>
+    <p class="list-sub">この端末の中だけに保存されています。地図をタップすると、そのときの結果を開けます。</p>
+    <div class="stats" id="stats"></div>
+    <div id="journal"></div>
+  </div>
+  <button class="btn" onclick="startBreath()">迷路に入る</button>
+  <div class="btn-row">
+    <button class="btn btn-ghost" onclick="clearJournal()">記録を消す</button>
+    <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+  </div>
+</div>
+
+<script>
+const LINE_URL = 'https://lin.ee/v6xlqGl';
+const SHARE_URL = 'https://sakurajpau.github.io/thought-dump-game/maze.html';
+const STORE = 'kokoro-maze-v1';
+const COLS = 7, ROWS = 8, CELL = 20, PAD = 12;
+
+/* 道のプール（cat: safe=安心 / adv=冒険 / people=人 / quiet=静けさ） */
+const ROADS = [
+  { c: 'safe', t: '明るく広い道', d: '日ざしがたっぷりさしこむ、ひろびろとした道。' },
+  { c: 'safe', t: '石だたみの道', d: '足もとがしっかりしていて、歩きやすそう。' },
+  { c: 'safe', t: 'あたたかい灯りの道', d: '少し先に、やわらかいランプがともっている。' },
+  { c: 'safe', t: '見おぼえのある道', d: 'なぜだか、前にも通ったことがある気がする。' },
+  { c: 'safe', t: 'ゆるやかな下り坂', d: 'むりなく、すうっと進めそうな道。' },
+  { c: 'adv', t: 'せまいけど花が咲く道', d: '肩がふれそうなほどせまいのに、足もとに小さな花。' },
+  { c: 'adv', t: '先が見えないまがり道', d: 'くねくねと曲がっていて、この先はまだわからない。' },
+  { c: 'adv', t: '風がふきぬける坂道', d: 'のぼりはきついけれど、上から風が呼んでいる。' },
+  { c: 'adv', t: 'ふしぎな模様の道', d: '壁に、見たことのない模様がえがかれている。' },
+  { c: 'adv', t: '小さな階段の道', d: 'でこぼこの階段が、どこかへつづいている。' },
+  { c: 'people', t: 'だれかの声がする道', d: '奥のほうから、だれかの話し声がきこえる。' },
+  { c: 'people', t: '笑い声がきこえる道', d: 'たのしそうな笑い声が、かすかにひびいてくる。' },
+  { c: 'people', t: '足あとがたくさんある道', d: 'たくさんの人が、ここを通っていったみたい。' },
+  { c: 'people', t: 'だれかが手をふる道', d: '遠くで、だれかがこちらに手をふっている気がする。' },
+  { c: 'people', t: '窓の灯りがならぶ道', d: '両側に小さな窓。中から、ごはんのにおい。' },
+  { c: 'quiet', t: '静かな暗い道', d: 'しんとしていて、自分の足音だけがきこえる。' },
+  { c: 'quiet', t: '苔のむした道', d: 'しっとりと緑の苔。ひんやりして、落ちつく。' },
+  { c: 'quiet', t: '水の音がする道', d: 'どこかで、ちょろちょろと水が流れている。' },
+  { c: 'quiet', t: '月あかりの小道', d: '青白い月の光が、細くつづいている。' },
+  { c: 'quiet', t: '霧のかかった細い道', d: 'うすい霧のなか、ゆっくりなら進めそう。' }
+];
+const CATS = {
+  safe:   { name: '安心',   color: '#D9A94E',
+    msg: '安心できる道を、えらぶことが多かったようです。いまのあなたは、心の足場をたしかめながら進みたい時期なのかもしれません。それは臆病さではなく、自分を守るための、たしかな知恵です。',
+    q: 'いまのあなたにとって「ここなら大丈夫」と思える場所や人は、どこ？　だれ？',
+    steps: ['ほっとできる場所や時間を、ひとつ書き出しておく。しんどい日の「帰り道」になります。', '今週は、新しいことより「いつもの心地よいこと」をひとつ大切に。', 'だれかに合わせて無理に冒険しなくていい、と自分に言ってあげる。'] },
+  adv:    { name: '冒険',   color: '#D9825F',
+    msg: 'まだ見たことのない道に、ひかれることが多かったようです。心のどこかで、新しい風や、ちょっとした変化を求めているのかもしれません。わくわくする気持ちは、あなたの中の元気が「こっちだよ」と教えてくれているサインです。',
+    q: 'ほんとうは、どんな「ちいさな冒険」をしてみたい？　人の目を気にしなくていいとしたら？',
+    steps: ['いつもとちがう道で帰る、知らない店に入るなど、5分でできる冒険をひとつ。', '「やってみたいけど」の「けど」を、紙に書き出してながめてみる。', '冒険する前に、帰ってこられる場所もひとつ用意しておく。'] },
+  people: { name: '人',     color: '#6F9E86',
+    msg: '人の気配がする道に、ひかれることが多かったようです。だれかとのつながりや、ぬくもりを求めている心があるのかもしれません。それと同時に、人の声にひっぱられやすい自分がいないか、そっと見てみるのもいいかもしれません。',
+    q: 'いま、会いたい人はだれ？　その人といるとき、あなたは「自分らしく」いられている？',
+    steps: ['会うとほっとする人に、短いメッセージをひとつ送ってみる。', '会うと疲れる人との予定は、ひとつだけ減らしてみる。', 'だれかの声ではなく「自分の声」は何と言っているか、寝る前に聞いてみる。'] },
+  quiet:  { name: '静けさ', color: '#5A6E8A',
+    msg: '静かな道を、えらぶことが多かったようです。いまのあなたには、ひとりで考えたり、なにもしないで休んだりする時間が必要なのかもしれません。人の声から少しはなれることは、自分の声を聴くための大切な時間です。',
+    q: 'もし丸一日、だれにも気をつかわなくていい日があったら、どんなふうに過ごしたい？',
+    steps: ['1日10分、スマホをはなれて、ひとりで静かに過ごす時間をつくる。', '返事をいそがなくていい連絡は、ひと晩おいてから返す。', '静かな音楽や水の音をききながら、ゆっくり湯船につかる。'] }
+};
+const MIX = {
+  msg: 'いろいろな道を、まんべんなくえらんでいたようです。そのときどきで、心がひかれるものが変わる。それは、あなたの心がやわらかく動いている証拠です。どの道をえらんだときに、いちばん足どりが軽かったか、思い出してみてください。',
+  q: 'えらんだ道のなかで、いちばん「歩いていて気持ちよかった」のはどれだった？　それは、いまのあなたの何に近い？',
+  steps: ['今日いちばん心が動いた瞬間を、ひとことメモに残す。', '「安心」「冒険」「人」「静けさ」のうち、いま足りないものをひとつだけ、今週の予定に入れる。', 'えらぶのに迷ったら、からだが軽くなるほうへ。']
+};
+
+const DEAD_TEXTS = [
+  'おや、行き止まりです。目の前には、つたのからまった壁。',
+  '行き止まりに出ました。小さな石のベンチがひとつ、置いてあります。',
+  'ここで道はおしまい。壁のすき間から、少しだけ空が見えます。',
+  '行き止まりです。足もとに、だれかが置いていった小さな花。',
+  '道が途切れました。しんとした、やわらかな影の中です。'
+];
+const BACK_REPLY = [
+  'くるりと向きを変えて、来た道をもどります。「ちがう」と感じたら引き返せる。それは失敗ではなく、自分の感覚を信じられる力です。',
+  '来た道をもどります。ここまで歩いたからこそ、この道ではないとわかりました。引き返すのも、りっぱな一歩です。',
+  '向きを変えて、もどります。行き止まりを知ったぶんだけ、迷路はあなたのものになっていきます。'
+];
+const REST_REPLY = [
+  '壁にもたれて、ひと休み。立ちどまる時間は、迷っている時間ではなく、心をととのえる時間です。',
+  'その場に腰をおろして、ゆっくり呼吸をします。急がなくても、迷路はちゃんと待っていてくれます。',
+  'しばらく休みます。疲れたら止まっていい。休めるあなたは、ちゃんと自分を大切にできています。'
+];
+
+const SCENES = [
+  { k: 'flower', name: '一面の花畑', sub: 'やさしい色の花が、風にゆれる',
+    msg: '出口の向こうには、一面の花畑。やわらかさや、ほっとするぬくもりを、心が求めているのかもしれません。がんばったあとの自分に、きれいなものをたっぷり見せてあげてください。',
+    art: '<rect width="120" height="70" fill="#F2E9EC"/><path d="M0 46 Q60 34 120 44 V70 H0Z" fill="#B9CFA5"/><g fill="#E39AAE"><circle cx="18" cy="54" r="3"/><circle cx="38" cy="60" r="3"/><circle cx="62" cy="52" r="3"/><circle cx="84" cy="61" r="3"/><circle cx="104" cy="53" r="3"/></g><g fill="#F3D27A"><circle cx="28" cy="48" r="2.5"/><circle cx="74" cy="46" r="2.5"/><circle cx="96" cy="66" r="2.5"/></g><circle cx="96" cy="18" r="8" fill="#F6E3B4"/>' },
+  { k: 'sea', name: '夕暮れの海', sub: 'しずかな波の音と、オレンジの空',
+    msg: '出口の向こうには、夕暮れの海。何かをひと区切りしたい、広いところで深呼吸したい。そんな気持ちがあるのかもしれません。終わりがあるから、また次がはじまります。',
+    art: '<rect width="120" height="70" fill="#F4D9C4"/><circle cx="60" cy="40" r="12" fill="#F0A77A"/><rect y="40" width="120" height="30" fill="#7E95B0"/><path d="M10 50 h20 M50 56 h26 M86 50 h22 M30 62 h18" stroke="#F4D9C4" stroke-width="2" stroke-linecap="round"/>' },
+  { k: 'stars', name: '星がいっぱいの夜空', sub: '数えきれない星が、またたく',
+    msg: '出口の向こうには、星いっぱいの夜空。遠くの夢や、大きな願いに、そっと心をむけているのかもしれません。暗い時間があるからこそ、星は見えます。',
+    art: '<rect width="120" height="70" fill="#34405A"/><path d="M0 58 Q60 48 120 56 V70 H0Z" fill="#232C40"/><g fill="#F6E3B4"><circle cx="14" cy="14" r="1.6"/><circle cx="34" cy="28" r="1.2"/><circle cx="52" cy="10" r="1.8"/><circle cx="72" cy="24" r="1.2"/><circle cx="90" cy="12" r="1.6"/><circle cx="106" cy="30" r="1.2"/><circle cx="24" cy="40" r="1"/><circle cx="82" cy="40" r="1"/></g><path d="M96 16 a8 8 0 1 0 6 12 a6 6 0 1 1 -6 -12z" fill="#F6E3B4"/>' },
+  { k: 'town', name: 'にぎやかな町の灯り', sub: '人の気配と、あたたかい窓',
+    msg: '出口の向こうには、にぎやかな町の灯り。人とのつながりや、だれかと分かちあう時間を、心がのぞんでいるのかもしれません。あなたが安心していられる人のそばへ。',
+    art: '<rect width="120" height="70" fill="#4A5670"/><g fill="#6A7894"><rect x="8" y="30" width="22" height="40"/><rect x="34" y="20" width="18" height="50"/><rect x="56" y="34" width="24" height="36"/><rect x="84" y="24" width="28" height="46"/></g><g fill="#F3D27A"><rect x="13" y="36" width="5" height="5"/><rect x="21" y="48" width="5" height="5"/><rect x="39" y="28" width="5" height="5"/><rect x="39" y="44" width="5" height="5"/><rect x="62" y="42" width="5" height="5"/><rect x="70" y="54" width="5" height="5"/><rect x="90" y="32" width="5" height="5"/><rect x="100" y="44" width="5" height="5"/></g>' },
+  { k: 'lake', name: '森の中の静かな湖', sub: '鏡のような水面と、鳥の声',
+    msg: '出口の向こうには、森の中の静かな湖。だれにもじゃまされない、自分だけの時間を、心がほしがっているのかもしれません。静けさの中で、あなたの本音が浮かんできます。',
+    art: '<rect width="120" height="70" fill="#E3ECE6"/><g fill="#7FA08C"><path d="M10 44 l10 -26 l10 26z"/><path d="M26 44 l8 -20 l8 20z"/><path d="M84 44 l10 -24 l10 24z"/><path d="M100 44 l8 -18 l8 18z"/></g><ellipse cx="60" cy="54" rx="50" ry="10" fill="#9DB6C6"/><path d="M40 54 h16 M66 57 h14" stroke="#E3ECE6" stroke-width="1.5" stroke-linecap="round"/>' },
+  { k: 'sunrise', name: '朝日がのぼる丘', sub: 'まぶしい光が、ゆっくり広がる',
+    msg: '出口の向こうには、朝日がのぼる丘。新しいはじまりや、もう一度やりなおす力を、心が感じているのかもしれません。今日からでも、朝はなんどでも来ます。',
+    art: '<rect width="120" height="70" fill="#FBEBD3"/><circle cx="60" cy="46" r="14" fill="#F4C27A"/><path d="M60 22 v-8 M38 32 l-6 -6 M82 32 l6 -6" stroke="#F4C27A" stroke-width="2.5" stroke-linecap="round"/><path d="M0 50 Q60 36 120 50 V70 H0Z" fill="#A9C29A"/>' },
+  { k: 'home', name: 'なつかしい家の窓', sub: 'あかりのともる、小さな家',
+    msg: '出口の向こうには、なつかしい家の窓。帰れる場所、ありのままでいられる場所を、心がさがしているのかもしれません。あなた自身が、あなたの帰る場所にもなれます。',
+    art: '<rect width="120" height="70" fill="#E8E2EE"/><path d="M0 56 Q60 50 120 56 V70 H0Z" fill="#B7C7A6"/><path d="M38 58 V34 L60 18 L82 34 V58 Z" fill="#FFFFFF"/><path d="M34 36 L60 16 L86 36" fill="none" stroke="#8C6E68" stroke-width="3" stroke-linejoin="round"/><rect x="52" y="36" width="16" height="12" fill="#F3D27A"/><path d="M60 36 v12 M52 42 h16" stroke="#FFFFFF" stroke-width="1.5"/>' },
+  { k: 'field', name: 'まだ見ぬ広い草原', sub: 'どこまでも、地平線がつづく',
+    msg: '出口の向こうには、まだ見たことのない広い草原。決められた道ではなく、自分で道をえらべる自由を、心が求めているのかもしれません。どこへ歩いていってもいいのです。',
+    art: '<rect width="120" height="70" fill="#E2ECF2"/><path d="M0 44 H120 V70 H0Z" fill="#B5CC9A"/><path d="M0 44 H120" stroke="#9FB98A" stroke-width="1"/><path d="M60 70 Q62 56 60 44" stroke="#E8DDB8" stroke-width="3" fill="none"/><path d="M20 22 q8 -6 16 0 q8 -6 16 0" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/><path d="M86 16 q6 -4 12 0" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>' }
+];
+const SCENE_BY = Object.fromEntries(SCENES.map(s => [s.k, s]));
+
+const DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0];
+
+let game = null;
+let walkTimer = null;
+let sceneSel = '';
+let entryIndex = -1;
+
+function load() {
+  try { const d = JSON.parse(localStorage.getItem(STORE)); return d && Array.isArray(d.entries) ? d : { entries: [] }; }
+  catch (e) { return { entries: [] }; }
+}
+function save(data) {
+  try { localStorage.setItem(STORE, JSON.stringify(data)); } catch (e) {}
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+function pad(n) { return String(n).padStart(2, '0'); }
+function fmtDate(t) { const d = new Date(t); return `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`; }
+function fmtTime(t) { const d = new Date(t); return `${d.getHours()}:${pad(d.getMinutes())}`; }
+function reduced() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+/* ===== MAZE ===== */
+function rng(a) {
+  return function () {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function genMaze(seed, C, R) {
+  const r = rng(seed);
+  const open = new Array(C * R).fill(0);
+  const seen = new Array(C * R).fill(false);
+  const act = [Math.floor(r() * C * R)];
+  seen[act[0]] = true;
+  while (act.length) {
+    const ii = r() < 0.5 ? act.length - 1 : Math.floor(r() * act.length);
+    const c = act[ii], x = c % C, y = Math.floor(c / C);
+    const ds = [0, 1, 2, 3].filter(d => {
+      const nx = x + DX[d], ny = y + DY[d];
+      return nx >= 0 && ny >= 0 && nx < C && ny < R && !seen[ny * C + nx];
+    });
+    if (!ds.length) { act.splice(ii, 1); continue; }
+    const d = ds[Math.floor(r() * ds.length)];
+    const n = (y + DY[d]) * C + x + DX[d];
+    open[c] |= 1 << d; open[n] |= 1 << ((d + 2) % 4);
+    seen[n] = true; act.push(n);
+  }
+  return open;
+}
+function stepTo(c, d, C) { return c + DX[d] + DY[d] * C; }
+function solve(open, C, R) {
+  const prev = new Array(C * R).fill(-1);
+  const q = [0]; prev[0] = 0;
+  while (q.length) {
+    const c = q.shift();
+    for (let d = 0; d < 4; d++) if (open[c] >> d & 1) { const n = stepTo(c, d, C); if (prev[n] < 0) { prev[n] = c; q.push(n); } }
+  }
+  const p = []; let c = C * R - 1;
+  while (c !== 0) { p.push(c); c = prev[c]; }
+  p.push(0);
+  return p.reverse();
+}
+function dirsOf(open, c) { const a = []; for (let d = 0; d < 4; d++) if (open[c] >> d & 1) a.push(d); return a; }
+function dirBetween(a, b, C) { for (let d = 0; d < 4; d++) if (stepTo(a, d, C) === b) return d; return 2; }
+function forwardDirs(open, c, prev, C) { return dirsOf(open, c).filter(d => prev < 0 || stepTo(c, d, C) !== prev); }
+function countForks(open, C, sol) {
+  let n = 0;
+  for (let i = 0; i < sol.length - 1; i++) if (forwardDirs(open, sol[i], i ? sol[i - 1] : -1, C).length >= 2) n++;
+  return n;
+}
+function makeMaze(C, R) {
+  let best = null;
+  for (let i = 0; i < 400; i++) {
+    const seed = Math.floor(Math.random() * 2147483647);
+    const open = genMaze(seed, C, R);
+    const sol = solve(open, C, R);
+    const f = countForks(open, C, sol);
+    if (f >= 5 && f <= 6) return { seed, open, sol, forks: f };
+    if (!best || Math.abs(f - 5.5) < Math.abs(best.forks - 5.5)) best = { seed, open, sol, forks: f };
+  }
+  return best;
+}
+// 脇道に入ったときの、いちばん近い行き止まりまでの道
+function sidePath(open, fork, first, C) {
+  const prev = new Map([[first, fork]]);
+  const q = [first];
+  while (q.length) {
+    const c = q.shift();
+    const nexts = dirsOf(open, c).map(d => stepTo(c, d, C)).filter(n => n !== prev.get(c));
+    if (!nexts.length) {
+      const p = []; let x = c;
+      while (x !== fork) { p.push(x); x = prev.get(x); }
+      return p.reverse();
+    }
+    nexts.forEach(n => { if (!prev.has(n)) { prev.set(n, c); q.push(n); } });
+  }
+  return [first];
+}
+
+/* SVG で迷路をえがく */
+function cxy(c, C) { return [PAD + (c % C) * CELL + CELL / 2, PAD + Math.floor(c / C) * CELL + CELL / 2]; }
+function mazeSVG(open, C, R, o) {
+  o = o || {};
+  const W = C * CELL + PAD * 2, H = R * CELL + PAD * 2;
+  const reveal = o.reveal || null;
+  let s = `<svg class="maze-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.label || '迷路の地図'}">`;
+  s += `<rect class="floor" x="${PAD}" y="${PAD}" width="${C * CELL}" height="${R * CELL}" rx="3"/>`;
+  let walls = '', fog = '';
+  for (let c = 0; c < C * R; c++) {
+    const x = PAD + (c % C) * CELL, y = PAD + Math.floor(c / C) * CELL;
+    if (reveal && !reveal.has(c)) { fog += `<rect class="fog" x="${x}" y="${y}" width="${CELL}" height="${CELL}"/>`; continue; }
+    if (!(open[c] & 1) && !(c === 0)) walls += `M${x} ${y}h${CELL}`;
+    if (!(open[c] & 2)) walls += `M${x + CELL} ${y}v${CELL}`;
+    if (!(open[c] & 4) && c !== C * R - 1) walls += `M${x} ${y + CELL}h${CELL}`;
+    if (!(open[c] & 8)) walls += `M${x} ${y}v${CELL}`;
+  }
+  s += fog;
+  // 外わく（入口と出口はあける）
+  const L = PAD, T = PAD, Rt = PAD + C * CELL, B = PAD + R * CELL;
+  s += `<path class="frame" d="M${L + CELL} ${T}H${Rt}V${B - 0}M${Rt - CELL} ${B}H${L}V${T}"/>`;
+  if (walls) s += `<path class="wall" d="${walls}"/>`;
+  s += `<text class="gate" x="${PAD + CELL / 2}" y="${PAD - 3}" text-anchor="middle">入口</text>`;
+  s += `<text class="gate" x="${Rt - CELL / 2}" y="${B + 9}" text-anchor="middle">出口</text>`;
+  const trail = o.trail || [];
+  if (trail.length) {
+    const [sx, sy] = cxy(trail[0], C);
+    let d = `M${sx} ${PAD - 2}L${sx} ${sy}`;
+    trail.slice(1).forEach(c => { const [x, y] = cxy(c, C); d += `L${x} ${y}`; });
+    if (o.out) { const [x] = cxy(C * R - 1, C); d += `L${x} ${B + 2}`; }
+    s += `<path class="trail" d="${d}"/>`;
+  }
+  (o.dead || []).forEach(e => {
+    const [x, y] = cxy(e.c, C);
+    s += `<circle class="${e.a === 'rest' ? 'dead-rest' : 'dead-back'}" cx="${x}" cy="${y}" r="4.2"/>`;
+  });
+  (o.opts || []).forEach(op => {
+    const [x, y] = cxy(op.cell, C);
+    s += `<circle class="opt-bg" cx="${x}" cy="${y}" r="7.5"/><text class="opt" x="${x}" y="${y + 3.6}" text-anchor="middle">${op.mark}</text>`;
+  });
+  if (o.cur != null) { const [x, y] = cxy(o.cur, C); s += `<circle class="me" cx="${x}" cy="${y}" r="5.5"/>`; }
+  return s + '</svg>';
+}
+
+/* ===== INTRO ===== */
+function renderIntro() {
+  const data = load();
+  const last = data.entries[0];
+  document.getElementById('last').innerHTML = last
+    ? `前回の旅：${fmtDate(last.t)}　出口の向こうは「${esc((SCENE_BY[last.scene] || SCENES[0]).name)}」　<a href="#" onclick="openEntry(0);return false;">もう一度見る</a>`
+    : '';
+}
+function goHome() { stopWalk(); clearBreath(); renderIntro(); showScreen('screen-intro'); }
+
+/* ===== BREATH ===== */
+let breathTimers = [];
+function clearBreath() { breathTimers.forEach(clearTimeout); breathTimers = []; }
+function startBreath() {
+  clearBreath(); stopWalk();
+  showScreen('screen-breath');
+  const circle = document.getElementById('breath-circle');
+  const count = document.getElementById('breath-count');
+  const text = document.getElementById('breath-text');
+  circle.classList.remove('in');
+  const IN = reduced() ? 1500 : 4000, OUT = reduced() ? 1500 : 5000;
+  let t = 300;
+  for (let i = 0; i < 3; i++) {
+    breathTimers.push(setTimeout(() => {
+      count.textContent = `${i + 1} / 3`;
+      circle.textContent = '吸って';
+      circle.style.transitionDuration = IN + 'ms';
+      circle.classList.add('in');
+      text.innerHTML = i === 0 ? '迷路の入り口に立っています。<br>鼻からゆっくり吸って、細く長く吐きます。'
+        : i === 1 ? '正しい道をさがさなくて大丈夫。<br>心がひかれるほうへ、歩けばいい。'
+        : '足もとの地面を感じて。<br>さあ、一歩目をふみだします。';
+    }, t));
+    t += IN;
+    breathTimers.push(setTimeout(() => {
+      circle.textContent = '吐いて';
+      circle.style.transitionDuration = OUT + 'ms';
+      circle.classList.remove('in');
+    }, t));
+    t += OUT;
+  }
+  breathTimers.push(setTimeout(startWalk, t + 200));
+}
+function skipBreath() { clearBreath(); startWalk(); }
+
+/* ===== WALK ===== */
+function startWalk() {
+  clearBreath();
+  const m = makeMaze(COLS, ROWS);
+  game = {
+    seed: m.seed, open: m.open, sol: m.sol, total: m.forks,
+    pos: 0, prev: -1, trail: [0], picks: [], dead: [], forkNo: 0,
+    explored: {}, offers: {}, usedRoads: new Set(), out: false
+  };
+  showScreen('screen-walk');
+  advance();
+}
+function stopWalk() { clearTimeout(walkTimer); walkTimer = null; }
+function quitWalk() {
+  if (game && game.trail.length > 1 && !confirm('迷路の旅をここでやめて、はじめに戻りますか？（記録は残りません）')) return;
+  game = null;
+  goHome();
+}
+function revealSet() {
+  const s = new Set();
+  game.trail.forEach(c => { s.add(c); dirsOf(game.open, c).forEach(d => s.add(stepTo(c, d, COLS))); });
+  return s;
+}
+function drawWalk(opts) {
+  document.getElementById('walk-map').innerHTML = mazeSVG(game.open, COLS, ROWS, {
+    reveal: revealSet(), trail: game.trail, cur: game.pos, dead: game.dead, opts: opts || [], out: game.out,
+    label: '歩いている迷路の地図'
+  });
+  document.getElementById('walk-count').textContent = `分かれ道 ${Math.min(game.forkNo + (game.out ? 0 : 1), game.total)} / ${game.total}`;
+}
+function setPanel(html) { document.getElementById('panel').innerHTML = html; }
+function walkingPanel(text) { setPanel(`<p class="walking">${text}<br><i></i><i></i><i></i></p>`); }
+
+// cells の順に歩く（アニメーション）
+function walkCells(cells, done) {
+  stopWalk();
+  const delay = reduced() ? 0 : 130;
+  let i = 0;
+  const g = game;
+  const tick = () => {
+    if (game !== g) return;
+    if (i >= cells.length) { drawWalk(); done(); return; }
+    game.prev = game.pos; game.pos = cells[i++]; game.trail.push(game.pos);
+    if (delay) { drawWalk(); walkTimer = setTimeout(tick, delay); } else tick();
+  };
+  tick();
+}
+// いまの場所から、次の分かれ道か出口まで、一本道を進む
+function advance() {
+  const exit = COLS * ROWS - 1;
+  const cells = [];
+  let pos = game.pos, prev = game.prev;
+  while (pos !== exit) {
+    const fw = forwardDirs(game.open, pos, prev, COLS);
+    if (fw.length !== 1) break;
+    const n = stepTo(pos, fw[0], COLS);
+    prev = pos; pos = n; cells.push(n);
+  }
+  if (cells.length) walkingPanel('てくてく、歩いています');
+  drawWalk();
+  walkCells(cells, () => {
+    if (game.pos === exit) return arrive();
+    showFork();
+  });
+}
+function rel(heading, d) { return d === heading ? 'まっすぐ' : d === (heading + 1) % 4 ? '右' : d === (heading + 3) % 4 ? '左' : 'うしろ'; }
+function relOrder(heading, d) { return d === (heading + 3) % 4 ? 0 : d === heading ? 1 : 2; }
+function roadsFor(n) {
+  const cats = shuffle(Object.keys(CATS)).slice(0, n);
+  return cats.map(c => {
+    let pool = ROADS.filter(r => r.c === c && !game.usedRoads.has(r.t));
+    if (!pool.length) pool = ROADS.filter(r => r.c === c);
+    const r = pick(pool);
+    game.usedRoads.add(r.t);
+    return r;
+  });
+}
+function showFork() {
+  const c = game.pos;
+  const heading = game.prev < 0 ? 2 : dirBetween(game.prev, c, COLS);
+  const fw = forwardDirs(game.open, c, game.prev, COLS).sort((a, b) => relOrder(heading, a) - relOrder(heading, b));
+  if (!game.offers[c]) {
+    const roads = roadsFor(fw.length);
+    game.offers[c] = { heading, prev: game.prev, list: fw.map((d, i) => ({ d, road: roads[i], label: rel(heading, d) })) };
+    game.explored[c] = [];
+  }
+  const offer = game.offers[c];
+  const marks = { '左': '左', 'まっすぐ': '前', '右': '右', 'うしろ': '後' };
+  drawWalk(offer.list.filter(o => !game.explored[c].includes(o.d)).map(o => ({ cell: stepTo(c, o.d, COLS), mark: marks[o.label] })));
+  const again = game.explored[c].length > 0;
+  setPanel(`<p class="panel-label">${again ? 'もう一度、分かれ道です' : '道が分かれています'}</p>
+    <p class="panel-hint">${again ? 'のこっている道から、心がひかれるほうへ。' : '地図ではなく、ことばを読んで。直感で、心がひかれるほうへ。'}</p>
+    <div class="opts">${offer.list.map((o, i) => {
+      const done = game.explored[c].includes(o.d);
+      return `<button type="button" class="opt-btn" ${done ? 'disabled' : ''} onclick="chooseRoad(${i})"><small>${o.label}の道</small><b>${o.road.t}</b><span>${o.road.d}</span></button>`;
+    }).join('')}</div>`);
+}
+function chooseRoad(i) {
+  const c = game.pos;
+  const offer = game.offers[c];
+  const o = offer && offer.list[i];
+  if (!o || game.explored[c].includes(o.d)) return;
+  game.picks.push(o.road.c);
+  const n = stepTo(c, o.d, COLS);
+  const idx = game.sol.indexOf(c);
+  if (game.sol[idx + 1] === n) {
+    game.forkNo++;
+    walkingPanel(`「${o.road.t}」を進みます`);
+    walkCells([n], advance);
+  } else {
+    const path = sidePath(game.open, c, n, COLS);
+    walkingPanel(`「${o.road.t}」を進みます`);
+    walkCells(path, () => deadEnd(c, o.d, path));
+  }
+}
+function deadEnd(fork, d, path) {
+  setPanel(`<p class="panel-label">行き止まり</p>
+    <p class="dead-text">${pick(DEAD_TEXTS)}</p>
+    <p class="panel-hint">ここで、どうしますか？　どちらをえらんでも大丈夫です。</p>
+    <div class="btn-row">
+      <button class="btn" style="margin-top:0" onclick="deadChoice('back')">引き返す</button>
+      <button class="btn" style="margin-top:0;background:#7E9A86" onclick="deadChoice('rest')">しばらく休む</button>
+    </div>`);
+  game.pending = { fork, d, path };
+}
+function deadChoice(a) {
+  const p = game.pending;
+  if (!p) return;
+  game.dead.push({ c: game.pos, a });
+  drawWalk();
+  if (a === 'rest') {
+    setPanel(`<div class="rest-circle" aria-hidden="true"></div>
+      <p class="rest-text">円にあわせて、ゆっくり呼吸。<br>気がすむまで、ここにいていいのです。</p>
+      <p class="reply">${pick(REST_REPLY)}</p>
+      <button class="btn" onclick="goBack()">また歩きだす</button>`);
+  } else {
+    setPanel(`<p class="reply">${pick(BACK_REPLY)}</p>
+      <button class="btn" onclick="goBack()">分かれ道までもどる</button>`);
+  }
+}
+function goBack() {
+  const p = game.pending;
+  if (!p) return;
+  game.pending = null;
+  game.explored[p.fork].push(p.d);
+  const back = p.path.slice(0, -1).reverse().concat([p.fork]);
+  walkingPanel('来た道を、もどっています');
+  walkCells(back, () => {
+    game.prev = game.offers[p.fork].prev; // 分かれ道に来たときの向きにもどす
+    showFork();
+  });
+}
+function arrive() {
+  game.out = true;
+  drawWalk();
+  setPanel(`<p class="panel-label">出口に着きました</p>
+    <p class="panel-hint">ここまで、よく歩いてきました。出口の向こうから、やわらかな光がさしこんでいます。</p>
+    <button class="btn" onclick="goScene()">出口の向こうへ</button>`);
+}
+
+/* ===== SCENE ===== */
+function goScene() {
+  sceneSel = '';
+  game.scenes = game.scenes || shuffle(SCENES).slice(0, 4);
+  document.getElementById('scene-grid').innerHTML = game.scenes.map(s =>
+    `<button type="button" class="scene" aria-pressed="false" onclick="pickScene('${s.k}', this)"><svg viewBox="0 0 120 70" aria-hidden="true">${s.art}</svg>${s.name}<small>${s.sub}</small></button>`).join('');
+  document.getElementById('scene-next').disabled = true;
+  showScreen('screen-scene');
+}
+function pickScene(k, btn) {
+  sceneSel = k;
+  document.querySelectorAll('#scene-grid .scene').forEach(b => { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); });
+  btn.classList.add('on'); btn.setAttribute('aria-pressed', 'true');
+  document.getElementById('scene-next').disabled = false;
+}
+function finish() {
+  if (!game || !sceneSel) return;
+  const data = load();
+  data.entries.unshift({ t: Date.now(), seed: game.seed, C: COLS, R: ROWS, trail: game.trail.slice(), picks: game.picks.slice(), dead: game.dead.slice(), forks: game.total, scene: sceneSel, note: '' });
+  data.entries = data.entries.slice(0, 300);
+  save(data);
+  game = null;
+  openEntry(0, true);
+}
+
+/* ===== RESULT ===== */
+function tendency(picks) {
+  const n = { safe: 0, adv: 0, people: 0, quiet: 0 };
+  picks.forEach(c => { if (c in n) n[c]++; });
+  const max = Math.max(...Object.values(n));
+  const tops = Object.keys(n).filter(k => n[k] === max && max > 0);
+  return { n, top: tops.length === 1 ? tops[0] : null, tops };
+}
+function deadComment(dead) {
+  const b = dead.filter(e => e.a === 'back').length, r = dead.filter(e => e.a === 'rest').length;
+  if (!dead.length) return '今回は、行き止まりに出会わずに出口まで歩けました。迷わずに進めた日は、心の声と足どりがそろっていたのかもしれません。もし行き止まりに出会う日があっても、それもまた、迷路のたのしみのひとつです。';
+  if (!r) return `行き止まりに${b}回出会って、そのたびに「引き返す」をえらびました。ちがうと感じたら、こだわらずに向きを変えられる。それは、自分の感覚を信じて動ける力です。ときには、立ちどまって休むことも、自分にゆるしてあげてくださいね。`;
+  if (!b) return `行き止まりに${r}回出会って、そのたびに「しばらく休む」をえらびました。うまくいかないとき、まず自分をいたわれる。それは、とても大切な力です。休んだあとは、ちゃんとまた歩きだせていましたよ。`;
+  return `行き止まりに${dead.length}回出会って、引き返すことも（${b}回）、休むことも（${r}回）えらびました。そのときの自分に合わせて、動いたり止まったりできる。そのしなやかさが、迷路をぬけるいちばんの力です。`;
+}
+function openEntry(index, animate) {
+  const data = load();
+  const e = data.entries[index];
+  if (!e) return goHome();
+  entryIndex = index;
+  const C = e.C || COLS, R = e.R || ROWS;
+  const open = genMaze(e.seed, C, R);
+  document.getElementById('r-date').textContent = `INNER MAZE · ${fmtDate(e.t)} ${fmtTime(e.t)}`;
+  const sc = SCENE_BY[e.scene] || SCENES[0];
+  document.getElementById('r-title').textContent = `出口の向こうは「${sc.name}」`;
+  document.getElementById('r-map').innerHTML = mazeSVG(open, C, R, { trail: e.trail, dead: e.dead, out: true, label: '歩いた道すじが残った迷路の地図' });
+  const steps = e.trail.length - 1;
+  document.getElementById('r-stats').innerHTML =
+    `<div><b>${e.forks || '-'}か所</b><span>分かれ道</span></div>` +
+    `<div><b>${e.dead.length}回</b><span>行き止まり</span></div>` +
+    `<div><b>${steps}歩</b><span>歩いたマス</span></div>`;
+
+  const td = tendency(e.picks || []);
+  const maxN = Math.max(1, ...Object.values(td.n));
+  document.getElementById('r-tend').innerHTML = Object.keys(CATS).map(k =>
+    `<div class="tend-row"><span class="tend-name">${CATS[k].name}</span><span class="tend-bar"><i style="width:${Math.round(td.n[k] / maxN * 100)}%;background:${CATS[k].color}"></i></span><span class="tend-num">${td.n[k]}</span></div>`).join('');
+  const T = td.top ? CATS[td.top] : MIX;
+  let tm = T.msg;
+  if (!td.top && td.tops.length === 2) tm = `「${CATS[td.tops[0]].name}」と「${CATS[td.tops[1]].name}」の道を、同じくらいえらんでいました。` + MIX.msg.replace('いろいろな道を、まんべんなくえらんでいたようです。', '');
+  document.getElementById('r-tend-msg').textContent = tm;
+  document.getElementById('r-dead').textContent = deadComment(e.dead || []);
+  document.getElementById('r-scene-title').textContent = `出口の向こうの景色「${sc.name}」`;
+  document.getElementById('r-scene').textContent = sc.msg;
+  document.getElementById('r-question').textContent = T.q;
+  document.getElementById('r-steps').innerHTML = T.steps.map(s => `<li>${s}</li>`).join('');
+  document.getElementById('r-note').value = e.note || '';
+  document.getElementById('saved').textContent = '';
+  document.getElementById('share-toast').textContent = '';
+
+  const card = document.getElementById('map-card');
+  card.style.animation = 'none'; void card.offsetWidth; card.style.animation = '';
+  const rest = document.getElementById('reveal-rest');
+  rest.classList.remove('show');
+  showScreen('screen-result');
+  setTimeout(() => rest.classList.add('show'), animate ? 700 : 80);
+}
+
+let noteTimer;
+document.addEventListener('input', ev => {
+  if (ev.target.id !== 'r-note') return;
+  clearTimeout(noteTimer);
+  noteTimer = setTimeout(() => {
+    const data = load();
+    const entry = data.entries[entryIndex];
+    if (!entry) return;
+    entry.note = ev.target.value;
+    save(data);
+    document.getElementById('saved').textContent = '記録に保存しました';
+  }, 500);
+});
+
+/* ===== JOURNAL ===== */
+function showJournal() {
+  stopWalk(); clearBreath();
+  const data = load();
+  const es = data.entries;
+  const all = es.reduce((a, e) => a.concat(e.picks || []), []);
+  const td = tendency(all);
+  document.getElementById('stats').innerHTML =
+    `<div class="stat"><b>${es.length}</b><span>歩いた迷路</span></div>` +
+    `<div class="stat"><b>${es.reduce((a, e) => a + (e.dead || []).length, 0)}</b><span>行き止まり</span></div>` +
+    `<div class="stat"><b style="font-family:'Noto Serif JP',serif;font-size:17px">${td.top ? CATS[td.top].name : (all.length ? 'いろいろ' : '-')}</b><span>よくえらぶ道</span></div>`;
+  document.getElementById('journal').innerHTML = es.length
+    ? es.map((e, i) => {
+        const t = tendency(e.picks || []);
+        const sc = SCENE_BY[e.scene] || SCENES[0];
+        const map = mazeSVG(genMaze(e.seed, e.C || COLS, e.R || ROWS), e.C || COLS, e.R || ROWS, { trail: e.trail, dead: e.dead, out: true, label: '道すじのミニ地図' });
+        return `<div class="entry"><button type="button" class="entry-map" onclick="openEntry(${i})" aria-label="${fmtDate(e.t)}の迷路を開く">${map}</button><div class="entry-body">
+          <span class="entry-date">${fmtDate(e.t)} ${fmtTime(e.t)}</span>
+          <a href="#" class="entry-name" onclick="openEntry(${i});return false;">${esc(sc.name)}</a>
+          <div class="entry-sub">よくえらんだ道：${t.top ? CATS[t.top].name : 'いろいろ'}・行き止まり ${(e.dead || []).length}回</div>
+          ${e.note ? `<div class="entry-note">${esc(e.note)}</div>` : ''}
+        </div></div>`;
+      }).join('')
+    : '<p class="empty">まだ記録はありません。<br>小さな迷路から、はじめてみましょう。</p>';
+  showScreen('screen-journal');
+}
+function clearJournal() {
+  if (!load().entries.length) return;
+  if (!confirm('これまでの迷路の記録とメモを、すべて消しますか？')) return;
+  save({ entries: [] });
+  showJournal();
+}
+
+/* SHARE（本人が書いた内容は入れない） */
+function shareText() {
+  return '分かれ道ごとに、直感で道をえらぶ小さな迷路の旅「KoKoRo こころの迷路」\n#KoKoRoこころの迷路 #KoKoRoBeing';
+}
+function shareTo(service) {
+  const text = encodeURIComponent(shareText());
+  const url = encodeURIComponent(SHARE_URL);
+  const links = {
+    x: `https://twitter.com/intent/tweet?text=${text}&url=${url}`,
+    line: `https://social-plugins.line.me/lineit/share?url=${url}&text=${text}`,
+    threads: `https://www.threads.net/intent/post?text=${text}%0A${url}`
+  };
+  window.open(links[service], '_blank', 'noopener');
+}
+function copyShare() {
+  const s = shareText() + '\n' + SHARE_URL;
+  const done = () => { document.getElementById('share-toast').textContent = 'コピーしました'; };
+  if (navigator.clipboard) navigator.clipboard.writeText(s).then(done, () => {});
+  else {
+    const t = document.createElement('textarea'); t.value = s; document.body.appendChild(t);
+    t.select(); document.execCommand('copy'); t.remove(); done();
+  }
+}
+
+(function init() {
+  const lb = document.getElementById('line-btn');
+  if (LINE_URL) lb.href = LINE_URL; else lb.style.display = 'none';
+  renderIntro();
+})();
+</script>
+<script src="games.js"></script>
+</body>
+</html>

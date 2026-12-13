@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KoKoRo こころのコップ</title>
+<meta name="description" content="心をコップにたとえて、いま注がれているもの（仕事・人間関係・睡眠不足…）を水の層にしてみるセルフワーク。あふれる前に気づいて、今日ひらく「ガス抜きの蛇口」を決めます。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KoKoRo こころのコップ｜あふれる前に、心の水位に気づく">
+<meta property="og:description" content="心をコップにたとえて、いま注がれているものを水の層にしてみるセルフワーク。あふれる前に気づいて、今日ひらく「ガス抜きの蛇口」を決めます。">
+<meta property="og:url" content="https://sakurajpau.github.io/thought-dump-game/cup.html">
+<meta property="og:image" content="https://sakurajpau.github.io/thought-dump-game/ogp-kokoro.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sakurajpau.github.io/thought-dump-game/cup.html">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --bg: #ECF4F6;
+    --surface: #FFFFFF;
+    --ink: #26292B;
+    --ink-soft: #66686A;
+    --dim: #8B8E90;
+    --line: #DDE3E5;
+    --accent: #4F8A9A;
+    --accent-bg: #E2EFF2;
+    --deep: #2E5561;
+    --warn: #C9785F;
+    --radius: 16px;
+  }
+
+  body {
+    font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+    background: linear-gradient(180deg, #E8F3F5 0%, #EFF1F7 100%) fixed;
+    background-color: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 32px 16px 60px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  button { font-family: inherit; color: inherit; cursor: pointer; }
+
+  header { text-align: center; margin-bottom: 28px; }
+  .eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; letter-spacing: 0.15em; color: var(--ink-soft);
+    text-transform: uppercase; margin-bottom: 10px;
+  }
+  h1 { font-size: 28px; font-weight: 300; letter-spacing: -0.01em; line-height: 1.3; }
+  h1 span { font-weight: 500; }
+  .subtitle { margin-top: 8px; font-size: 13px; color: var(--ink-soft); font-weight: 300; }
+
+  .screen { display: none; width: 100%; max-width: 480px; }
+  .screen.active { display: block; }
+
+  .card {
+    background: var(--surface); border-radius: var(--radius);
+    padding: 28px 24px; margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+
+  .rule-list { display: flex; flex-direction: column; gap: 12px; margin: 4px 0 26px; }
+  .rule-item { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.7; }
+  .rule-num {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--accent-bg); color: var(--accent);
+    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+  }
+
+  .btn {
+    display: block; width: 100%; padding: 15px;
+    background: var(--accent); color: white; border: none; border-radius: 12px;
+    font-size: 15px; font-weight: 500; letter-spacing: 0.05em; text-align: center; text-decoration: none;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .btn:active { transform: scale(0.98); opacity: 0.9; }
+  .btn:disabled { opacity: 0.4; cursor: default; }
+  .btn-ghost {
+    background: transparent; color: var(--ink-soft);
+    font-size: 13px; padding: 11px; margin-top: 8px; border: 1px solid #D3DADC;
+  }
+  .btn-row { display: flex; gap: 8px; }
+  .btn-row .btn { margin-top: 8px; }
+
+  .last { margin-top: 14px; font-size: 12px; color: var(--ink-soft); text-align: center; }
+  .last a { color: var(--accent); }
+
+  /* BREATH */
+  .breath-wrap { text-align: center; padding: 36px 24px 30px; }
+  .breath-circle {
+    width: 150px; height: 150px; margin: 6px auto 26px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, var(--accent-bg) 70%);
+    border: 2px solid var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent); font-size: 15px;
+    transform: scale(0.7);
+    transition: transform 4s ease-in-out;
+  }
+  .breath-circle.in { transform: scale(1.05); }
+  .breath-count { font-family: 'DM Sans', sans-serif; font-size: 12px; letter-spacing: 0.15em; color: var(--dim); margin-bottom: 8px; }
+  .breath-text { font-size: 14px; color: var(--ink-soft); min-height: 48px; }
+
+  /* FORM */
+  .step-eyebrow { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; color: var(--accent); text-transform: uppercase; margin-bottom: 4px; }
+  .label { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .hint { font-size: 12px; color: var(--ink-soft); margin-bottom: 14px; }
+  textarea, input[type=text] {
+    width: 100%; border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 14px; font-size: 16px; font-family: inherit; background: #FAFCFC;
+    resize: vertical; outline: none; line-height: 1.7;
+  }
+  textarea:focus, input[type=text]:focus { border-color: var(--accent); background: white; }
+
+  /* SIZE */
+  .size-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+  .size-btn {
+    border: 1.5px solid var(--line); background: white; border-radius: 14px;
+    padding: 12px 8px 10px; text-align: center; min-height: 140px;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px;
+    transition: border-color .2s, background .2s;
+  }
+  .size-btn svg { width: 100%; height: 70px; }
+  .size-btn b { font-weight: 500; font-size: 14px; }
+  .size-btn small { font-size: 11px; color: var(--ink-soft); line-height: 1.5; }
+  .size-btn.on { border-color: var(--accent); background: var(--accent-bg); }
+
+  /* CUP */
+  .cup-stage {
+    position: sticky; top: 0; z-index: 5;
+    background: var(--surface); border-radius: var(--radius);
+    padding: 10px 12px 8px; margin-bottom: 12px;
+    box-shadow: 0 2px 10px rgba(46,85,97,0.10);
+  }
+  .cup-svg { display: block; width: 100%; height: 190px; }
+  .cup-meter { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; color: var(--ink-soft); padding: 0 4px; }
+  .cup-meter b { font-family: 'DM Sans', sans-serif; font-size: 20px; font-weight: 500; color: var(--deep); }
+  .cup-meter .st { font-size: 12px; padding: 2px 10px; border-radius: 999px; background: var(--accent-bg); color: var(--deep); }
+  .cup-meter .st.full { background: #F6EBDD; color: #8A6233; }
+  .cup-meter .st.over { background: #F7E2DC; color: #9A4F3A; }
+  .cup-svg .wave { animation: wave 3.2s linear infinite; }
+  .cup-svg .wave.alt { animation-duration: 4.4s; animation-direction: reverse; }
+  .cup-svg .lvl { transition: transform 1s cubic-bezier(.3,.7,.3,1); }
+  @keyframes wave { from { transform: translateX(0); } to { transform: translateX(-48px); } }
+  .cup-svg .drip { animation: drip 1.6s ease-in infinite; opacity: 0; }
+  @keyframes drip {
+    0% { transform: translateY(0); opacity: 0; }
+    10% { opacity: 0.9; }
+    85% { opacity: 0.8; }
+    100% { transform: translateY(var(--fall, 80px)); opacity: 0; }
+  }
+  .cup-svg .puddle { transition: opacity .6s; }
+
+  .src-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+  .src-row {
+    display: flex; align-items: center; gap: 8px;
+    border: 1px solid var(--line); border-radius: 12px; padding: 6px 6px 6px 10px; background: white;
+    transition: border-color .2s, background .2s;
+  }
+  .src-row.on { border-color: var(--src); background: color-mix(in srgb, var(--src) 10%, white); }
+  .src-row i { width: 12px; height: 12px; border-radius: 4px; background: var(--src); flex-shrink: 0; }
+  .src-name { flex: 1; font-size: 14px; min-width: 0; overflow-wrap: anywhere; line-height: 1.4; }
+  .amt { display: flex; gap: 4px; flex-shrink: 0; }
+  .amt button {
+    width: 42px; height: 40px; border-radius: 10px; border: 1px solid var(--line);
+    background: #F7F9F9; font-size: 13px; color: var(--ink-soft);
+  }
+  .amt button.on { background: var(--src); border-color: var(--src); color: white; font-weight: 500; }
+  .add-row { display: flex; gap: 8px; margin-bottom: 20px; }
+  .add-row input { flex: 1; min-width: 0; }
+  .add-row button { flex-shrink: 0; border: 1px solid var(--accent); color: var(--accent); background: white; border-radius: 12px; padding: 0 14px; font-size: 14px; }
+
+  .tap-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .tap-btn {
+    border: 1px solid var(--line); background: white; border-radius: 12px;
+    padding: 10px 10px; text-align: left; font-size: 14px; min-height: 56px;
+    display: flex; align-items: center; gap: 8px; line-height: 1.4;
+  }
+  .tap-btn svg { width: 22px; height: 22px; flex-shrink: 0; color: var(--accent); }
+  .tap-btn small { display: block; font-size: 10px; color: var(--dim); }
+  .tap-btn.on { border-color: var(--accent); background: var(--accent-bg); }
+  .tap-toast { font-size: 12px; color: var(--accent); min-height: 20px; text-align: center; margin-bottom: 8px; }
+  .promise-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
+  .promise-chips button {
+    font-size: 13px; padding: 8px 14px; border-radius: 999px;
+    border: 1px solid var(--line); background: white; color: var(--ink-soft);
+  }
+  .promise-chips button.on { background: var(--accent); border-color: var(--accent); color: white; }
+  .sub-block { border-top: 1px dashed var(--line); padding-top: 16px; margin-top: 6px; }
+
+  /* RESULT */
+  .res-head { text-align: center; }
+  .res-cup { width: 100%; height: 210px; display: block; }
+  .res-pct { font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--ink-soft); margin-top: 4px; }
+  .res-pct b { font-size: 24px; font-weight: 500; color: var(--deep); }
+  .res-pct .arrow { margin: 0 8px; color: var(--dim); }
+  .res-state { display: inline-block; margin: 10px 0 6px; font-size: 14px; font-weight: 500; padding: 4px 16px; border-radius: 999px; background: var(--accent-bg); color: var(--deep); }
+  .res-state.full { background: #F6EBDD; color: #8A6233; }
+  .res-state.over { background: #F7E2DC; color: #9A4F3A; }
+  .res-size { font-size: 12px; color: var(--ink-soft); }
+  .sec-label {
+    font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .sec-title { font-size: 13px; color: var(--ink-soft); margin-bottom: 10px; }
+  .message { font-family: 'Noto Serif JP', serif; font-size: 15px; line-height: 2; }
+  .question { font-size: 16px; font-weight: 500; line-height: 1.9; margin-bottom: 14px; }
+  .step { font-size: 14px; line-height: 1.9; background: #F4F8F9; border-radius: 10px; padding: 12px 14px; }
+  .layer-list { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+  .layer-item { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+  .layer-item i { width: 12px; height: 12px; border-radius: 4px; flex-shrink: 0; }
+  .layer-item span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .layer-bar { width: 90px; height: 8px; background: #EEF2F3; border-radius: 4px; overflow: hidden; flex-shrink: 0; }
+  .layer-bar b { display: block; height: 100%; border-radius: 4px; }
+  .hint-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .hint-list li { font-size: 14px; line-height: 1.8; padding-left: 20px; position: relative; }
+  .hint-list li::before { content: ''; position: absolute; left: 4px; top: 10px; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--accent); }
+  .saved { font-size: 12px; color: var(--accent); margin-top: 8px; min-height: 18px; }
+
+  .reveal-rest { opacity: 0; transform: translateY(10px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal-rest.show { opacity: 1; transform: none; }
+
+  /* SESSION / SHARE */
+  .session-card {
+    background: var(--deep); color: white; border-radius: var(--radius);
+    padding: 26px 24px; margin-bottom: 16px;
+  }
+  .session-eyebrow { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; opacity: 0.7; margin-bottom: 6px; }
+  .session-title { font-size: 18px; font-weight: 500; margin-bottom: 10px; }
+  .session-lead { font-size: 13px; line-height: 1.9; opacity: 0.9; margin-bottom: 16px; }
+  .session-btn { background: #06C755; color: white; }
+  .session-contact { font-size: 12px; text-align: center; opacity: 0.85; margin-top: 10px; }
+
+  .share-title { font-size: 13px; color: var(--ink-soft); text-align: center; margin-bottom: 12px; }
+  .share-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .share-btn { border: none; border-radius: 10px; padding: 10px 4px; font-size: 12px; color: white; }
+  .share-x { background: #1C1C1C; }
+  .share-line { background: #06C755; }
+  .share-threads { background: #555; }
+  .share-copy { background: #EEF2F3; color: var(--ink); }
+  .share-toast { text-align: center; font-size: 12px; color: var(--accent); margin-top: 8px; min-height: 18px; }
+
+  /* JOURNAL */
+  .list-title { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .list-sub { font-size: 12px; color: var(--ink-soft); margin-bottom: 16px; }
+  .chart { display: flex; align-items: flex-end; gap: 4px; height: 130px; padding: 0 2px; margin-bottom: 6px; position: relative; border-bottom: 1px solid var(--line); }
+  .chart::before { content: '100%'; position: absolute; left: 0; right: 0; bottom: 100px; border-top: 1px dashed #E7B7A8; font-size: 9px; color: #C48E7E; font-family: 'DM Sans', sans-serif; line-height: 1; padding-top: 2px; text-align: right; }
+  .bar { flex: 1; max-width: 26px; position: relative; height: 100%; display: flex; align-items: flex-end; justify-content: center; border: none; background: none; padding: 0; }
+  .bar .b-before { position: absolute; bottom: 0; left: 0; right: 0; border-radius: 4px 4px 0 0; background: var(--accent); opacity: 0.25; }
+  .bar .b-after { position: absolute; bottom: 0; left: 20%; right: 20%; border-radius: 3px 3px 0 0; background: var(--accent); }
+  .chart-dates { display: flex; justify-content: space-between; font-family: 'DM Sans', sans-serif; font-size: 10px; color: var(--dim); margin-bottom: 6px; }
+  .chart-legend { font-size: 11px; color: var(--ink-soft); display: flex; gap: 14px; margin-bottom: 18px; }
+  .chart-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--accent); margin-right: 4px; vertical-align: -1px; }
+  .chart-legend i.l { opacity: 0.25; }
+  .entry { border-top: 1px solid var(--line); padding: 14px 0; }
+  .entry:first-of-type { border-top: none; padding-top: 0; }
+  .entry-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; flex-wrap: wrap; }
+  .entry-date { font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--dim); }
+  .entry-name { font-weight: 500; font-size: 15px; color: var(--accent); text-decoration: none; }
+  .entry-sub, .entry-note { font-size: 13px; color: var(--ink-soft); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .entry-note { color: var(--ink); margin-top: 4px; }
+  .empty { font-size: 13px; color: var(--ink-soft); text-align: center; padding: 20px 0; }
+
+  .more-games { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .more-games a {
+    display: block; text-decoration: none; color: var(--ink); font-size: 13px;
+    background: #F4F8F9; border-radius: 10px; padding: 10px 12px; line-height: 1.5;
+  }
+  .more-games a small { display: block; font-size: 11px; color: var(--ink-soft); }
+  .more-mini { margin-top: 14px; font-size: 12px; text-align: center; color: var(--ink-soft); line-height: 2; }
+  .more-mini a { color: var(--accent); margin: 0 4px; }
+
+  .note { font-size: 11px; color: var(--ink-soft); line-height: 1.8; margin: 4px 4px 18px; }
+
+  .fade-in { animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  .cover-art { display: block; width: 100%; height: auto; margin: 0 0 18px; border-radius: 14px; }
+  .cover-art .bg { fill: var(--accent-bg); }
+  .cover-art .a { fill: var(--accent); }
+  .cover-art .d { fill: var(--deep); }
+  .cover-art .w { fill: #FFFFFF; }
+  .cover-art .sun { fill: #F6E3B4; }
+  .cover-art .soft { fill: var(--accent); opacity: 0.16; }
+  .cover-art .mid { fill: var(--accent); opacity: 0.34; }
+  .cover-art .s { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .cover-art .sd { fill: none; stroke: var(--deep); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .cup-svg .drip { opacity: 0.7; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Stress cup</div>
+  <h1>KoKoRo <span>こころのコップ</span></h1>
+  <p class="subtitle">心をコップにたとえたら、いまの水位はどのくらい？<br>あふれる前に気づいて、そっと水をぬくワーク</p>
+</header>
+
+<!-- INTRO -->
+<div class="screen active" id="screen-intro">
+  <div class="card fade-in">
+    <svg class="cover-art" viewBox="0 0 320 170" role="img" aria-label="水が層になってたまったコップと、しずくのイラスト"><rect class="bg" width="320" height="170"/><path class="soft" d="M0 118 Q80 92 160 110 T320 104 V170 H0 Z"/><path class="mid" d="M0 140 Q90 120 170 136 T320 130 V170 H0 Z"/>
+  <ellipse class="d" cx="160" cy="146" rx="52" ry="6" opacity="0.18"/>
+  <path class="w" d="M118 40 H202 L194 140 Q193 146 187 146 H133 Q127 146 126 140 Z"/>
+  <path class="mid" d="M122 92 Q140 86 160 92 T198 92 L194 140 Q193 146 187 146 H133 Q127 146 126 140 Z"/>
+  <path class="a" opacity="0.55" d="M124 112 Q142 106 160 112 T196 112 L194 140 Q193 146 187 146 H133 Q127 146 126 140 Z"/>
+  <path class="d" opacity="0.55" d="M125 128 Q143 123 160 128 T195 128 L194 140 Q193 146 187 146 H133 Q127 146 126 140 Z"/>
+  <path class="sd" d="M118 40 H202 L194 140 Q193 146 187 146 H133 Q127 146 126 140 Z"/>
+  <path class="s" d="M134 54 L130 120" opacity="0.5"/>
+  <path class="a" d="M226 54 q8 12 0 18 q-8 -6 0 -18 Z"/>
+  <path class="a" opacity="0.6" d="M242 80 q6 9 0 13 q-6 -4 0 -13 Z"/>
+  <rect class="d" x="36" y="66" width="48" height="9" rx="3"/><rect class="d" x="75" y="66" width="9" height="20" rx="3"/><path class="sd" d="M58 66 v-8 M50 58 h16"/><path class="a" d="M79.5 94 q4 6 0 9 q-4 -3 0 -9 Z"/><path class="a" opacity="0.55" d="M79.5 110 q3 5 0 7 q-3 -2 0 -7 Z"/>
+  <circle class="sun" cx="270" cy="34" r="5"/><circle class="sun" cx="44" cy="36" r="4"/><circle class="sun" cx="290" cy="64" r="3"/>
+    </svg>
+    <div class="rule-list">
+      <div class="rule-item"><div class="rule-num">1</div><div>いまの心の「余裕」を、コップの大きさでえらびます。おちょこの日も、ジョッキの日もあります。</div></div>
+      <div class="rule-item"><div class="rule-num">2</div><div>コップに注がれているもの（仕事・人間関係・睡眠不足…）と、その量をえらびます。色ちがいの水が、層になってたまっていきます。</div></div>
+      <div class="rule-item"><div class="rule-num">3</div><div>水をへらす「蛇口」＝ガス抜きをえらぶと、水位が下がります。今日ひらく蛇口を、ひとつ約束しましょう。</div></div>
+      <div class="rule-item"><div class="rule-num">4</div><div>水位と状態、いちばん多い層への問いかけを受けとります。記録すると、水位の移りかわりも見られます。</div></div>
+    </div>
+    <button class="btn" onclick="startBreath()">はじめる</button>
+    <button class="btn btn-ghost" onclick="showJournal()">水位の記録</button>
+    <p class="last" id="last"></p>
+    <p class="more-mini"></p>
+  </div>
+</div>
+
+<!-- BREATH -->
+<div class="screen" id="screen-breath">
+  <div class="card breath-wrap fade-in">
+    <div class="breath-count" id="breath-count">1 / 3</div>
+    <div class="breath-circle" id="breath-circle">吸って</div>
+    <p class="breath-text" id="breath-text">鼻からゆっくり吸って、<br>口から細く長く吐きます。</p>
+    <button class="btn btn-ghost" onclick="skipBreath()">呼吸をとばす</button>
+  </div>
+</div>
+
+<!-- SIZE -->
+<div class="screen" id="screen-size">
+  <div class="card fade-in">
+    <p class="step-eyebrow">Step 1 / 3</p>
+    <p class="label">いまの心は、どんな大きさのコップ？</p>
+    <p class="hint">コップの大きさは「いまの心の余裕」。よく眠れて元気な日は大きく、つかれている日は小さくなります。どれがいい・わるいはありません。</p>
+    <div class="size-grid" id="size-grid"></div>
+    <button class="btn" id="size-next" onclick="goPour()" disabled>このコップにする</button>
+    <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+  </div>
+</div>
+
+<!-- POUR -->
+<div class="screen" id="screen-pour">
+  <div class="cup-stage">
+    <svg class="cup-svg" id="cup-pour" viewBox="0 0 260 220" role="img" aria-label="水がたまっていくコップ"></svg>
+    <div class="cup-meter"><span>水位 <b id="pour-pct">0</b>%</span><span class="st" id="pour-st">余裕あり</span></div>
+  </div>
+  <div class="card fade-in">
+    <p class="step-eyebrow">Step 2 / 3</p>
+    <p class="label">いま、コップに注がれているものは？</p>
+    <p class="hint">あてはまるものに、量（小・中・大）をえらびます。もう一度おすと、取りのぞけます。</p>
+    <div class="src-list" id="src-list"></div>
+    <div class="add-row">
+      <input type="text" id="src-input" maxlength="20" placeholder="ほかに注がれているもの">
+      <button type="button" onclick="addSource()">足す</button>
+    </div>
+    <button class="btn" id="pour-next" onclick="goTap()" disabled>蛇口をさがす</button>
+    <button class="btn btn-ghost" onclick="goSize()">コップをえらびなおす</button>
+  </div>
+</div>
+
+<!-- TAP -->
+<div class="screen" id="screen-tap">
+  <div class="cup-stage">
+    <svg class="cup-svg" id="cup-tap" viewBox="0 0 260 220" role="img" aria-label="水位が下がっていくコップ"></svg>
+    <div class="cup-meter"><span>水位 <b id="tap-pct">0</b>%</span><span class="st" id="tap-st">余裕あり</span></div>
+  </div>
+  <div class="card fade-in">
+    <p class="step-eyebrow">Step 3 / 3</p>
+    <p class="label">水をへらす「蛇口」は？</p>
+    <p class="hint">あなたにとってのガス抜きをえらびます。えらぶたびに、水位が少しずつ下がります。いくつでもどうぞ。</p>
+    <div class="tap-grid" id="tap-grid"></div>
+    <p class="tap-toast" id="tap-toast"></p>
+    <div class="sub-block" id="promise-block" hidden>
+      <p class="label">今日ひらく蛇口を、ひとつだけ約束するなら？</p>
+      <p class="hint">全部じゃなくて大丈夫。今日の自分にできそうなものを、ひとつ。</p>
+      <div class="promise-chips" id="promise-chips"></div>
+      <input type="text" id="promise-when" maxlength="40" placeholder="いつ・どこで？（例：夜ごはんのあと）">
+    </div>
+    <div style="height:18px"></div>
+    <button class="btn" id="tap-next" onclick="finish()" disabled>水位を見る</button>
+    <button class="btn btn-ghost" onclick="backToPour()">注がれているものに戻る</button>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div class="screen" id="screen-result">
+  <div class="card res-head fade-in">
+    <p class="sec-label">Your cup</p>
+    <svg class="cup-svg res-cup" id="cup-result" viewBox="0 0 260 220" role="img" aria-label="いまのコップの水位"></svg>
+    <p class="res-pct" id="r-pct"></p>
+    <span class="res-state" id="r-state"></span>
+    <p class="res-size" id="r-size"></p>
+  </div>
+
+  <div class="reveal-rest" id="reveal-rest">
+    <div class="card">
+      <div class="sec-label">Message</div>
+      <div class="sec-title">いまのコップから</div>
+      <p class="message" id="r-message"></p>
+      <div class="layer-list" id="r-layers"></div>
+    </div>
+
+    <div class="card">
+      <div class="sec-label">Question</div>
+      <div class="sec-title" id="r-qtitle">いちばん多い層に、そっと聞いてみる</div>
+      <p class="question" id="r-question"></p>
+      <textarea id="r-note" rows="3" placeholder="浮かんだことを、そのまま書いてみましょう。正解はありません。"></textarea>
+      <p class="saved" id="saved"></p>
+    </div>
+
+    <div class="card">
+      <div class="sec-label">Today's tap</div>
+      <div class="sec-title">今日ひらく蛇口の約束</div>
+      <p class="step" id="r-promise"></p>
+    </div>
+
+    <div class="card">
+      <div class="sec-label">Bigger cup</div>
+      <div class="sec-title">コップを大きくする（余裕をつくる）ヒント</div>
+      <ul class="hint-list" id="r-hints"></ul>
+    </div>
+
+    <div class="session-card">
+      <div class="session-eyebrow">KoKoRoBeing</div>
+      <div class="session-title">あふれそうなコップを、ひとりで抱えないで</div>
+      <p class="session-lead">何が注がれていて、どこに蛇口があるのか。ひとりだと見えにくいこともあります。セッションでは、あなたの話をじっくり聴きながら、心に余白をとりもどすお手伝いをしています。</p>
+      <a class="btn session-btn" id="line-btn" target="_blank" rel="noopener">LINEで友だち追加する</a>
+      <p class="session-contact">セッションのご案内は <b>@KoKoRoBeing</b> まで</p>
+    </div>
+
+    <div class="card">
+      <p class="share-title">このワークをシェアする</p>
+      <div class="share-grid">
+        <button class="share-btn share-x" onclick="shareTo('x')">X</button>
+        <button class="share-btn share-line" onclick="shareTo('line')">LINE</button>
+        <button class="share-btn share-threads" onclick="shareTo('threads')">Threads</button>
+        <button class="share-btn share-copy" onclick="copyShare()">コピー</button>
+      </div>
+      <p class="share-toast" id="share-toast"></p>
+    </div>
+
+    <div class="card"><p class="share-title">ほかの潜在意識ゲーム</p><div class="more-games"></div></div>
+
+    <p class="note">※このワークは、自分の気持ちをふり返るためのセルフワークです。占いや心理検査・診断ではありません。水位の％は、あなたがえらんだものから出した目安です。つらさが続くときや、眠れない・食べられない日が続くときは、医療機関やカウンセラーなど専門家にも相談してください。</p>
+
+    <button class="btn" onclick="startBreath()">もう一度やる</button>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="showJournal()">水位の記録</button>
+      <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+    </div>
+  </div>
+</div>
+
+<!-- JOURNAL -->
+<div class="screen" id="screen-journal">
+  <div class="card fade-in">
+    <p class="list-title">水位の記録</p>
+    <p class="list-sub">この端末の中だけに保存されています。棒をタップすると、そのときのコップを開けます。</p>
+    <div id="chart-wrap"></div>
+    <div id="journal"></div>
+  </div>
+  <button class="btn" onclick="startBreath()">コップを見てみる</button>
+  <div class="btn-row">
+    <button class="btn btn-ghost" onclick="clearJournal()">記録を消す</button>
+    <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+  </div>
+</div>
+
+<script>
+const LINE_URL = 'https://lin.ee/v6xlqGl';
+const SHARE_URL = 'https://sakurajpau.github.io/thought-dump-game/cup.html';
+const STORE = 'kokoro-cup-v1';
+
+/* コップ：cap は「何ぱいで満杯か」（小=1・中=2・大=3） */
+const SIZES = {
+  choko: { name: '小さなおちょこ', short: 'おちょこ', desc: 'つかれていて、ほとんど余裕がない', cap: 5,  w: 96,  h: 56,  taper: 18, handle: false },
+  yunomi:{ name: '湯のみ',         short: '湯のみ',   desc: 'すこし余裕がすくなめ',           cap: 8,  w: 84,  h: 100, taper: 10, handle: false },
+  mug:   { name: 'マグカップ',     short: 'マグカップ', desc: 'ふつうくらいの余裕',           cap: 12, w: 100, h: 124, taper: 2,  handle: true },
+  jug:   { name: '大きなジョッキ', short: 'ジョッキ', desc: 'ゆったり、余裕がある',           cap: 16, w: 116, h: 160, taper: 4,  handle: true }
+};
+
+const SOURCES = [
+  { id: 'work',   name: '仕事',     color: '#6C9BD2',
+    q: 'その仕事の中で、いちばん重たいのは「量」？「人」？それとも「責任」？',
+    hint: '「今日でなくていいこと」をひとつ決めると、コップに余白がうまれます。' },
+  { id: 'people', name: '人間関係', color: '#E39A8C',
+    q: 'その人のことを考えているとき、あなたはどんな「〜しなきゃ」を抱えている？',
+    hint: '返信をすこし待つ、会う時間を短くする。小さな距離が、コップを広げてくれます。' },
+  { id: 'house',  name: '家事',     color: '#E3BE5E',
+    q: '「わたしがやらなきゃ」を、ひとつだけ手ばなすとしたら、どれ？',
+    hint: '家事は「60点でいい日」をつくると、注がれる量がぐっとへります。' },
+  { id: 'money',  name: 'お金',     color: '#86BA88',
+    q: 'お金の心配の奥にある、ほんとうの不安は何だろう？',
+    hint: '気になる数字を一度だけ紙に書き出すと、ぼんやりした不安が少し小さくなります。' },
+  { id: 'body',   name: '体調',     color: '#B49AD6',
+    q: 'からだはいま、何をいちばん求めている？',
+    hint: 'からだの不調は、心のコップも小さくします。休むことを「予定」に入れてみて。' },
+  { id: 'sleep',  name: '睡眠不足', color: '#7C86B8',
+    q: '眠る時間をけずってまで、守っているものは何？',
+    hint: '睡眠は、コップを大きくするいちばんの近道。15分はやく横になるだけでもちがいます。' },
+  { id: 'sns',    name: 'SNS',      color: '#EAA0C0',
+    q: '画面を閉じたあと、心にのこっている気持ちは何？',
+    hint: '見る時間を決める、通知を切る。入ってくる量をしぼるのも、立派なガス抜きです。' },
+  { id: 'weather',name: '天気',     color: '#8FC3D4',
+    q: '天気にゆさぶられる日、自分にどんな「やさしい予定」をあげられる？',
+    hint: '天気は変えられないから、雨の日は予定を少なめに。自分の波を知っておくと楽になります。' },
+  { id: 'busy',   name: '予定がつまっている', color: '#E6A874',
+    q: 'この予定の中に、「ほんとうはしなくてもいい」ものはある？',
+    hint: 'カレンダーに「なにもしない時間」を先に書きこむと、心の余白が守れます。' },
+  { id: 'family', name: '家族',     color: '#C98F7A',
+    q: '家族のために、あなたががまんしていることは？　そのことを、だれか知っている？',
+    hint: '「手伝って」をひとこと言えると、ひとりで抱える量がへります。' },
+  { id: 'future', name: 'これからの不安', color: '#9DAE97',
+    q: 'その不安が消えたら、あなたはいま、何をしたい？',
+    hint: '不安は「いまできること」と「いまはできないこと」に分けると、軽くなります。' }
+];
+const CUSTOM_COLORS = ['#B7A493', '#93A8B8', '#C2A2B0', '#A8B98C'];
+const AMT_LABEL = ['', '小', '中', '大'];
+
+const TAPS = [
+  { id: 'sleep',  name: '寝る',       d: 3, step: '今夜は、いつもより15分はやく布団に入る',
+    icon: '<path d="M16 4a8 8 0 1 0 4 14A9 9 0 0 1 16 4z"/>' },
+  { id: 'talk',   name: '話す',       d: 2, step: '信頼できる人に「ちょっと聞いて」と、5分だけ話す',
+    icon: '<path d="M4 6h16v10H10l-4 4v-4H4z"/>' },
+  { id: 'write',  name: '書く',       d: 2, step: '頭の中のことを、紙にぜんぶ書き出す（読み返さなくていい）',
+    icon: '<path d="M5 19l2-6L16 4l4 4-9 9z"/><path d="M14 6l4 4"/>' },
+  { id: 'cry',    name: '泣く',       d: 2, step: '泣ける映画や音楽にふれて、涙をそのまま流してあげる',
+    icon: '<path d="M12 4c3 4 5 7 5 9a5 5 0 0 1-10 0c0-2 2-5 5-9z"/>' },
+  { id: 'walk',   name: '歩く',       d: 1, step: '10分だけ、外をゆっくり歩く',
+    icon: '<path d="M9 20l2-6-2-3 3-4 3 3 3 1M11 14l3 2 1 4"/><circle cx="13" cy="4" r="1.6"/>' },
+  { id: 'bath',   name: 'お風呂',     d: 2, step: 'ぬるめのお湯に、ゆっくりつかる',
+    icon: '<path d="M3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M6 12V6a2 2 0 0 1 4 0"/>' },
+  { id: 'like',   name: '好きなもの', d: 1, step: '好きなものを、自分のためだけに味わう',
+    icon: '<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>' },
+  { id: 'breath', name: '深呼吸',     d: 1, step: '息を長く吐く深呼吸を、5回',
+    icon: '<path d="M3 9h11a3 3 0 1 0-3-3M3 14h15a3 3 0 1 1-3 3"/>' },
+  { id: 'no',     name: 'ことわる',   d: 2, step: 'ひとつだけ「今回はやめておきます」と伝える',
+    icon: '<circle cx="12" cy="12" r="8"/><path d="M6.5 6.5l11 11"/>' },
+  { id: 'sky',    name: '空を見る',   d: 1, step: '空や木を、1分だけながめる',
+    icon: '<path d="M7 17h10a4 4 0 0 0 0-8 5 5 0 0 0-9.6 1.5A3.3 3.3 0 0 0 7 17z"/>' }
+];
+
+const SIZE_HINTS = {
+  choko:  'おちょこの日は、注がれる量をへらすのがいちばんの近道。予定をひとつ、そっと減らしてもいい日です。',
+  yunomi: '湯のみの日は、「がんばりすぎない」がテーマ。まずは今夜、しっかり休んでコップを育てましょう。',
+  mug:    'マグカップの日は、ちょうどいい余裕。この余裕をくれたもの（睡眠・人・時間）を覚えておくと、次に役立ちます。',
+  jug:    'ジョッキの日は、余裕がある日。その余裕は、だれかのためだけでなく、自分のためにも使っていいのです。'
+};
+const GENERAL_HINTS = [
+  'よく眠ること、食べること。からだが整うと、コップそのものが大きくなります。',
+  '「〜しなきゃ」を「〜できたらいいな」に言いかえると、注がれる重さが少しかわります。',
+  '水がたまりきる前に、こまめに蛇口をひらく習慣を。毎日1つのガス抜きが、あふれるのをふせぎます。'
+];
+
+let state = { size: '', amounts: {}, customs: [], taps: [], promise: '', entry: null, entryIndex: -1 };
+
+function load() {
+  try { return JSON.parse(localStorage.getItem(STORE)) || { entries: [] }; }
+  catch (e) { return { entries: [] }; }
+}
+function save(data) {
+  try { localStorage.setItem(STORE, JSON.stringify(data)); } catch (e) {}
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+function fmtDate(t) {
+  const d = new Date(t);
+  return `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`;
+}
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* 水位の計算 */
+function allSources() { return SOURCES.concat(state.customs); }
+function currentLayers() {
+  return allSources().filter(s => state.amounts[s.id]).map(s => ({ id: s.id, name: s.name, color: s.color, amt: state.amounts[s.id] }));
+}
+function drainTotal(taps) { return taps.reduce((a, id) => a + (TAPS.find(t => t.id === id) || { d: 0 }).d, 0); }
+function sum(layers) { return layers.reduce((a, l) => a + l.amt, 0); }
+function drainedLayers(layers, drain) {
+  const total = sum(layers);
+  if (!total) return layers;
+  const k = Math.max(0, total - drain) / total;
+  return layers.map(l => Object.assign({}, l, { amt: l.amt * k }));
+}
+function pct(units, size) { return Math.round(units / SIZES[size].cap * 100); }
+function levelState(p) {
+  if (p >= 90) return { key: 'over', label: 'あふれそう' };
+  if (p >= 60) return { key: 'full', label: 'いっぱい' };
+  return { key: 'ok', label: '余裕あり' };
+}
+
+/* コップの描画（DOMは使いまわして、水位だけをなめらかに動かす） */
+function cupGeom(size) {
+  const s = SIZES[size];
+  const cx = s.handle ? 120 : 130, bottom = 196, top = bottom - s.h;
+  const tw = s.w / 2, bw = s.w / 2 - s.taper;
+  return { s, cx, bottom, top, tw, bw };
+}
+function cupPath(g, inset) {
+  const { cx, bottom, top, tw, bw } = g, i = inset || 0;
+  const r = Math.min(10, g.s.h / 6);
+  return `M${cx - tw + i} ${top} L${cx - bw + i} ${bottom - r - i} Q${cx - bw + i} ${bottom - i} ${cx - bw + r + i} ${bottom - i} L${cx + bw - r - i} ${bottom - i} Q${cx + bw - i} ${bottom - i} ${cx + bw - i} ${bottom - r - i} L${cx + tw - i} ${top} Z`;
+}
+function wavePath(amp) {
+  let d = 'M-60 0';
+  for (let x = -60, k = 0; x < 330; x += 24, k++) d += ` Q${x + 12} ${k % 2 ? amp : -amp} ${x + 24} 0`;
+  return d + ' L330 260 L-60 260 Z';
+}
+function drawCup(svg, size, layers, opts) {
+  opts = opts || {};
+  const g = cupGeom(size);
+  const key = size + '|' + layers.map(l => l.id).join(',');
+  const uid = svg.id;
+  if (svg.dataset.key !== key) {
+    svg.dataset.key = key;
+    const handle = g.s.handle
+      ? `<path d="M${g.cx + g.tw - 3} ${g.top + g.s.h * 0.22} q${g.s.w * 0.36} 0 ${g.s.w * 0.36} ${g.s.h * 0.3} q0 ${g.s.h * 0.3} ${-g.s.w * 0.36 + 6} ${g.s.h * 0.3}" fill="none" stroke="var(--deep)" stroke-width="${g.s.w > 110 ? 7 : 6}" stroke-linecap="round" opacity="0.85"/>`
+      : '';
+    const ls = layers.slice().reverse().map((l, ri) => {
+      const alt = ri % 2 ? ' alt' : '';
+      return `<g class="lvl" data-id="${esc(l.id)}" style="transform:translateY(${g.bottom + 4}px)"><g class="wave${alt}"><path d="${wavePath(3)}" fill="${l.color}" opacity="0.88"/></g></g>`;
+    }).join('');
+    const dripsL = [0, 0.55, 1.1].map(dl => `<circle class="drip" cx="${g.cx - g.tw - 3}" cy="${g.top + 4}" r="3.2" fill="${layers.length ? layers[layers.length - 1].color : 'var(--accent)'}" style="animation-delay:${dl}s;--fall:${g.bottom - g.top - 4}px"/>`).join('');
+    const dripsR = [0.3, 0.85, 1.4].map(dl => `<circle class="drip" cx="${g.cx + g.tw + 3}" cy="${g.top + 4}" r="3.2" fill="${layers.length ? layers[layers.length - 1].color : 'var(--accent)'}" style="animation-delay:${dl}s;--fall:${g.bottom - g.top - 4}px"/>`).join('');
+    svg.innerHTML = `
+      <defs><clipPath id="clip-${uid}"><path d="${cupPath(g, 4)}"/></clipPath></defs>
+      <ellipse cx="${g.cx}" cy="${g.bottom + 8}" rx="${g.bw + 26}" ry="6" fill="var(--deep)" opacity="0.08"/>
+      <ellipse class="puddle" cx="${g.cx}" cy="${g.bottom + 8}" rx="${g.tw + 30}" ry="7" fill="${layers.length ? layers[layers.length - 1].color : 'var(--accent)'}" opacity="0"/>
+      ${handle}
+      <path d="${cupPath(g, 0)}" fill="#FFFFFF" opacity="0.9"/>
+      <g clip-path="url(#clip-${uid})">${ls}</g>
+      <path d="${cupPath(g, 0)}" fill="none" stroke="var(--deep)" stroke-width="2.4" stroke-linejoin="round"/>
+      <line x1="${g.cx - g.tw - 4}" y1="${g.top}" x2="${g.cx + g.tw + 4}" y2="${g.top}" stroke="var(--deep)" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M${g.cx - g.tw + 12} ${g.top + 12} L${g.cx - g.bw + 10} ${g.bottom - 16}" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+      <g class="drips" style="display:none">${dripsL}${dripsR}</g>`;
+  }
+  // 小さなコップでも上がぽっかり空かないよう、同じ縮尺のまま高さだけを切りつめる
+  const vy = Math.max(0, g.top - 34);
+  svg.setAttribute('viewBox', `0 ${vy} 260 ${220 - vy}`);
+  svg.style.height = Math.round((220 - vy) / 220 * (svg.classList.contains('res-cup') ? 210 : 190)) + 'px';
+  // 水位
+  const H = g.bottom - g.top - 4;
+  let cum = 0;
+  const tops = {};
+  layers.forEach(l => { cum += l.amt; tops[l.id] = Math.min(cum / g.s.cap, 1.02); });
+  svg.querySelectorAll('.lvl').forEach(el => {
+    const f = tops[el.dataset.id] || 0;
+    const y = (g.bottom - 4) - f * H;
+    el.style.transform = `translateY(${f > 0 ? y : g.bottom + 6}px)`;
+  });
+  const p = sum(layers) / g.s.cap;
+  const drips = svg.querySelector('.drips');
+  if (drips) drips.style.display = p >= 0.95 ? '' : 'none';
+  const puddle = svg.querySelector('.puddle');
+  if (puddle) puddle.style.opacity = p > 1 ? Math.min(0.6, (p - 1) * 2 + 0.2) : 0;
+}
+
+/* INTRO */
+function renderIntro() {
+  const last = load().entries[0];
+  document.getElementById('last').innerHTML = last
+    ? `前回：${fmtDate(last.t)}　水位 ${last.before}% → ${last.after}%　<a href="#" onclick="openEntry(0);return false;">ひらく</a>`
+    : '';
+}
+function goHome() { clearBreath(); renderIntro(); showScreen('screen-intro'); }
+
+/* BREATH */
+let breathTimers = [];
+function clearBreath() { breathTimers.forEach(clearTimeout); breathTimers = []; }
+function startBreath() {
+  clearBreath();
+  state = { size: '', amounts: {}, customs: [], taps: [], promise: '', entry: null, entryIndex: -1 };
+  showScreen('screen-breath');
+  const circle = document.getElementById('breath-circle');
+  const count = document.getElementById('breath-count');
+  const text = document.getElementById('breath-text');
+  circle.classList.remove('in');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const IN = reduced ? 1500 : 4000, OUT = reduced ? 1500 : 5000;
+  let t = 300;
+  for (let i = 0; i < 3; i++) {
+    breathTimers.push(setTimeout(() => {
+      count.textContent = `${i + 1} / 3`;
+      circle.textContent = '吸って';
+      circle.style.transitionDuration = IN + 'ms';
+      circle.classList.add('in');
+      text.innerHTML = i === 0 ? '鼻からゆっくり吸って、<br>口から細く長く吐きます。' : i === 1 ? '胸のあたりに、<br>そっと手をあててみます。' : 'いまの心の「水位」を、<br>からだで感じてみます。';
+    }, t));
+    t += IN;
+    breathTimers.push(setTimeout(() => {
+      circle.textContent = '吐いて';
+      circle.style.transitionDuration = OUT + 'ms';
+      circle.classList.remove('in');
+    }, t));
+    t += OUT;
+  }
+  breathTimers.push(setTimeout(goSize, t + 200));
+}
+function skipBreath() { clearBreath(); goSize(); }
+
+/* STEP 1: SIZE */
+function sizeIcon(size) {
+  const g = cupGeom(size);
+  const vb = `${g.cx - 90} ${196 - 170} 180 184`;
+  return `<svg viewBox="${vb}" aria-hidden="true">
+    ${g.s.handle ? `<path d="M${g.cx + g.tw - 3} ${g.top + g.s.h * 0.22} q${g.s.w * 0.36} 0 ${g.s.w * 0.36} ${g.s.h * 0.3} q0 ${g.s.h * 0.3} ${-g.s.w * 0.36 + 6} ${g.s.h * 0.3}" fill="none" stroke="var(--deep)" stroke-width="7" stroke-linecap="round"/>` : ''}
+    <path d="${cupPath(g, 0)}" fill="var(--accent-bg)" stroke="var(--deep)" stroke-width="4" stroke-linejoin="round"/></svg>`;
+}
+function goSize() {
+  clearBreath();
+  document.getElementById('size-grid').innerHTML = Object.entries(SIZES).map(([k, s]) =>
+    `<button type="button" class="size-btn${state.size === k ? ' on' : ''}" data-k="${k}" onclick="pickSize('${k}')">${sizeIcon(k)}<b>${s.name}</b><small>${s.desc}</small></button>`).join('');
+  document.getElementById('size-next').disabled = !state.size;
+  showScreen('screen-size');
+}
+function pickSize(k) {
+  state.size = k;
+  document.querySelectorAll('.size-btn').forEach(b => b.classList.toggle('on', b.dataset.k === k));
+  document.getElementById('size-next').disabled = false;
+}
+
+/* STEP 2: POUR */
+function goPour() {
+  if (!state.size) return;
+  renderSources();
+  updatePour();
+  showScreen('screen-pour');
+}
+function renderSources() {
+  document.getElementById('src-list').innerHTML = allSources().map(s => {
+    const a = state.amounts[s.id] || 0;
+    return `<div class="src-row${a ? ' on' : ''}" style="--src:${s.color}" data-id="${esc(s.id)}">
+      <i></i><span class="src-name">${esc(s.name)}</span>
+      <span class="amt">${[1, 2, 3].map(n => `<button type="button" class="${a === n ? 'on' : ''}" aria-label="${esc(s.name)} ${AMT_LABEL[n]}" onclick="setAmt('${esc(s.id)}', ${n})">${AMT_LABEL[n]}</button>`).join('')}</span>
+    </div>`;
+  }).join('');
+}
+function setAmt(id, n) {
+  state.amounts[id] = state.amounts[id] === n ? 0 : n;
+  renderSources();
+  updatePour();
+}
+function addSource() {
+  const input = document.getElementById('src-input');
+  const name = input.value.trim();
+  if (!name) return;
+  const id = 'c' + Date.now();
+  state.customs.push({ id, name, color: CUSTOM_COLORS[state.customs.length % CUSTOM_COLORS.length], custom: true });
+  state.amounts[id] = 2;
+  input.value = '';
+  renderSources();
+  updatePour();
+}
+function setMeter(prefix, p) {
+  const st = levelState(p);
+  document.getElementById(prefix + '-pct').textContent = p;
+  const el = document.getElementById(prefix + '-st');
+  el.textContent = p > 100 ? 'あふれている' : st.label;
+  el.className = 'st' + (st.key === 'ok' ? '' : ' ' + st.key);
+}
+function updatePour() {
+  const layers = currentLayers();
+  drawCup(document.getElementById('cup-pour'), state.size, layers);
+  setMeter('pour', pct(sum(layers), state.size));
+  document.getElementById('pour-next').disabled = !layers.length;
+}
+
+/* STEP 3: TAP */
+function goTap() {
+  if (!currentLayers().length) return;
+  renderTaps();
+  showScreen('screen-tap');
+  const svg = document.getElementById('cup-tap');
+  svg.dataset.key = '';
+  // まずは注いだままの水位を見せてから、蛇口のぶんを反映する
+  drawCup(svg, state.size, currentLayers());
+  requestAnimationFrame(() => setTimeout(updateTap, 60));
+}
+function renderTaps() {
+  document.getElementById('tap-grid').innerHTML = TAPS.map(t =>
+    `<button type="button" class="tap-btn${state.taps.includes(t.id) ? ' on' : ''}" data-id="${t.id}" onclick="toggleTap('${t.id}')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${t.icon}</svg>
+      <span>${t.name}<small>水を${['', 'すこし', 'けっこう', 'たっぷり'][t.d]}ぬく</small></span></button>`).join('');
+}
+function toggleTap(id) {
+  const i = state.taps.indexOf(id);
+  const t = TAPS.find(x => x.id === id);
+  if (i >= 0) {
+    state.taps.splice(i, 1);
+    if (state.promise === id) state.promise = state.taps[0] || '';
+    document.getElementById('tap-toast').textContent = '';
+  } else {
+    state.taps.push(id);
+    if (!state.promise) state.promise = id;
+    document.getElementById('tap-toast').textContent = `「${t.name}」の蛇口をひらきました。水位が下がっていきます。`;
+  }
+  renderTaps();
+  updateTap();
+}
+function updateTap() {
+  const layers = currentLayers();
+  const dl = drainedLayers(layers, drainTotal(state.taps));
+  drawCup(document.getElementById('cup-tap'), state.size, dl);
+  setMeter('tap', pct(sum(dl), state.size));
+  const pb = document.getElementById('promise-block');
+  pb.hidden = !state.taps.length;
+  document.getElementById('promise-chips').innerHTML = state.taps.map(id =>
+    `<button type="button" class="${state.promise === id ? 'on' : ''}" onclick="pickPromise('${id}')">${TAPS.find(t => t.id === id).name}</button>`).join('');
+  document.getElementById('tap-next').disabled = !state.taps.length;
+}
+function pickPromise(id) { state.promise = id; updateTap(); }
+function backToPour() { goPour(); }
+
+/* RESULT */
+function finish() {
+  const layers = currentLayers();
+  const drain = drainTotal(state.taps);
+  const total = sum(layers);
+  const entry = {
+    t: Date.now(),
+    size: state.size,
+    layers: layers.map(l => ({ id: l.id, name: l.name, color: l.color, amt: l.amt })),
+    taps: state.taps.slice(),
+    promise: state.promise || state.taps[0],
+    when: document.getElementById('promise-when').value.trim(),
+    before: pct(total, state.size),
+    after: pct(Math.max(0, total - drain), state.size),
+    note: ''
+  };
+  const data = load();
+  data.entries.unshift(entry);
+  data.entries = data.entries.slice(0, 200);
+  save(data);
+  document.getElementById('promise-when').value = '';
+  renderResult(entry, 0);
+}
+function openEntry(i) {
+  const e = load().entries[i];
+  if (!e) return;
+  renderResult(e, i);
+}
+function biggest(layers) {
+  return layers.reduce((b, l) => (!b || l.amt > b.amt ? l : b), null);
+}
+function renderResult(e, idx) {
+  state.entry = e; state.entryIndex = idx;
+  const total = sum(e.layers);
+  const drain = drainTotal(e.taps);
+  const after = drainedLayers(e.layers, drain);
+  const svg = document.getElementById('cup-result');
+  svg.dataset.key = '';
+  drawCup(svg, e.size, e.layers);
+  setTimeout(() => drawCup(svg, e.size, after), 700);
+
+  const stB = levelState(e.before), stA = levelState(e.after);
+  document.getElementById('r-pct').innerHTML = `注がれていた水 <b>${e.before}</b>%<span class="arrow">→</span>蛇口のあと <b>${e.after}</b>%`;
+  const rs = document.getElementById('r-state');
+  rs.textContent = `いまは「${stA.label}」`;
+  rs.className = 'res-state' + (stA.key === 'ok' ? '' : ' ' + stA.key);
+  document.getElementById('r-size').textContent = `${fmtDate(e.t)}　コップ：${SIZES[e.size].name}`;
+
+  let msg;
+  if (e.before > 100) msg = 'コップから、水があふれていました。それだけのものを、今日まで受けとめてきたのですね。あふれるのは、あなたが弱いからではなく、注がれる量が多すぎるから。まずは、ひとつ蛇口をひらくことからはじめましょう。';
+  else if (stB.key === 'over') msg = 'コップのふちまで、水がきていました。こういうときは、ほんの小さなひとことでもあふれてしまいます。イライラや涙が出やすいのは、自然なことです。';
+  else if (stB.key === 'full') msg = 'コップは、けっこういっぱいでした。まだ大丈夫と思えても、少しずつ水をぬいておくと、急にあふれるのをふせげます。';
+  else msg = 'コップには、まだ余裕がありました。いまの余裕をつくってくれているものは何か、ちょっと思い出してみてください。それが、あなたの大切な蛇口です。';
+  if (e.after < e.before) msg += stA.key === 'ok' && stB.key !== 'ok'
+    ? '　ガス抜きの蛇口で、水位は「余裕あり」まで下がりそうです。'
+    : '　えらんだ蛇口で、水位は少し下がりました。';
+  document.getElementById('r-message').textContent = msg;
+
+  const max = Math.max(...e.layers.map(l => l.amt), 1);
+  document.getElementById('r-layers').innerHTML = e.layers.slice().sort((a, b) => b.amt - a.amt).map(l =>
+    `<div class="layer-item"><i style="background:${l.color}"></i><span>${esc(l.name)}</span>
+     <small style="color:var(--dim);font-size:11px">${AMT_LABEL[l.amt] || ''}</small>
+     <span class="layer-bar"><b style="width:${l.amt / 3 * 100}%;background:${l.color}"></b></span></div>`).join('');
+
+  const big = biggest(e.layers);
+  const tied = e.layers.filter(l => l.amt === big.amt).length > 1;
+  const src = SOURCES.find(s => s.id === big.id);
+  document.getElementById('r-qtitle').textContent = tied
+    ? `多い層のひとつ「${big.name}」に、そっと聞いてみる`
+    : `いちばん多い層「${big.name}」に、そっと聞いてみる`;
+  document.getElementById('r-question').textContent = src ? src.q : `「${big.name}」が注がれるとき、心の中でどんなことばがひびいている？　ほんとうは、どうなってほしい？`;
+  const note = document.getElementById('r-note');
+  note.value = e.note || '';
+  document.getElementById('saved').textContent = '';
+
+  const tp = TAPS.find(t => t.id === e.promise);
+  document.getElementById('r-promise').innerHTML = tp
+    ? `<b style="font-weight:500">${esc(tp.name)}</b>　${e.when ? `（${esc(e.when)}）` : ''}<br>${esc(tp.step)}。<br><span style="font-size:12px;color:var(--ink-soft)">できなかったら、それでも大丈夫。「ひらこうと思えた」ことが、もう一歩です。</span>`
+    : '今日は、深呼吸をひとつ。それだけでも、小さな蛇口です。';
+
+  const hints = [SIZE_HINTS[e.size]];
+  if (src) hints.push(src.hint);
+  hints.push(GENERAL_HINTS[(e.t / 1000 | 0) % GENERAL_HINTS.length]);
+  document.getElementById('r-hints').innerHTML = hints.map(h => `<li>${esc(h)}</li>`).join('');
+
+  showScreen('screen-result');
+  const rest = document.getElementById('reveal-rest');
+  rest.classList.remove('show');
+  document.getElementById('share-toast').textContent = '';
+  setTimeout(() => rest.classList.add('show'), 300);
+}
+let noteTimer = null;
+document.addEventListener('input', ev => {
+  if (ev.target.id !== 'r-note' || state.entryIndex < 0) return;
+  clearTimeout(noteTimer);
+  noteTimer = setTimeout(() => {
+    const data = load();
+    const e = data.entries[state.entryIndex];
+    if (!e || e.t !== state.entry.t) return;
+    e.note = ev.target.value;
+    state.entry.note = e.note;
+    save(data);
+    document.getElementById('saved').textContent = 'メモを保存しました';
+  }, 500);
+});
+
+/* JOURNAL */
+function showJournal() {
+  clearBreath();
+  const entries = load().entries;
+  const recent = entries.slice(0, 14).reverse();
+  const hpx = v => Math.min(v, 128); // 100% = 100px（グラフの高さ130pxの中）
+  document.getElementById('chart-wrap').innerHTML = entries.length
+    ? `<div class="chart">${recent.map((e, k) => {
+        const idx = entries.indexOf(e);
+        return `<button class="bar" aria-label="${fmtDate(e.t)} 水位${e.before}%から${e.after}%" onclick="openEntry(${idx})">
+          <span class="b-before" style="height:${hpx(e.before)}px"></span>
+          <span class="b-after" style="height:${hpx(e.after)}px"></span></button>`;
+      }).join('')}</div>
+      <div class="chart-dates"><span>${fmtDate(recent[0].t)}</span><span>${fmtDate(recent[recent.length - 1].t)}</span></div>
+      <div class="chart-legend"><span><i class="l"></i>注がれた水</span><span><i></i>蛇口のあと</span></div>`
+    : '';
+  document.getElementById('journal').innerHTML = entries.length
+    ? entries.map((e, i) => {
+        const big = biggest(e.layers);
+        const tp = TAPS.find(t => t.id === e.promise);
+        return `<div class="entry">
+          <div class="entry-head"><span class="entry-date">${fmtDate(e.t)}</span>
+          <a href="#" class="entry-name" onclick="openEntry(${i});return false;">水位 ${e.before}% → ${e.after}%</a></div>
+          <div class="entry-sub">${esc(SIZES[e.size].short)}・いちばん多かった層：${esc(big ? big.name : '')}${tp ? `・蛇口：${esc(tp.name)}` : ''}</div>
+          ${e.note ? `<div class="entry-note">${esc(e.note)}</div>` : ''}
+        </div>`;
+      }).join('')
+    : '<p class="empty">まだ記録はありません。<br>いまのコップを、のぞいてみましょう。</p>';
+  showScreen('screen-journal');
+}
+function clearJournal() {
+  if (!load().entries.length) return;
+  if (!confirm('これまでの水位の記録とメモを、すべて消しますか？')) return;
+  save({ entries: [] });
+  renderIntro();
+  showJournal();
+}
+
+/* SHARE（本人が書いた内容は入れない） */
+function shareText() {
+  return 'いまの心のコップ、水位はどのくらい？　あふれる前に気づいて、ガス抜きの蛇口をひらく「KoKoRo こころのコップ」🥛\n#KoKoRoこころのコップ #KoKoRoBeing';
+}
+function shareTo(service) {
+  const text = encodeURIComponent(shareText());
+  const url = encodeURIComponent(SHARE_URL);
+  const links = {
+    x: `https://twitter.com/intent/tweet?text=${text}&url=${url}`,
+    line: `https://social-plugins.line.me/lineit/share?url=${url}&text=${text}`,
+    threads: `https://www.threads.net/intent/post?text=${text}%0A${url}`
+  };
+  window.open(links[service], '_blank', 'noopener');
+}
+function copyShare() {
+  const s = shareText() + '\n' + SHARE_URL;
+  const done = () => { document.getElementById('share-toast').textContent = 'コピーしました'; };
+  if (navigator.clipboard) navigator.clipboard.writeText(s).then(done, () => {});
+  else {
+    const t = document.createElement('textarea'); t.value = s; document.body.appendChild(t);
+    t.select(); document.execCommand('copy'); t.remove(); done();
+  }
+}
+
+(function init() {
+  const lb = document.getElementById('line-btn');
+  if (LINE_URL) lb.href = LINE_URL; else lb.style.display = 'none';
+  renderIntro();
+})();
+</script>
+<script src="games.js"></script>
+</body>
+</html>

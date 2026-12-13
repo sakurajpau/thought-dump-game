@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KoKoRo こころの曼荼羅ぬりえ</title>
+<meta name="description" content="まるい模様を、心のおもむくままに色でうめていく、しずかなぬりえ。よく使った色と、ぬっているときの気持ちから、いまの自分をそっとふり返ります。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KoKoRo こころの曼荼羅ぬりえ｜まるい模様をぬって、心をととのえる">
+<meta property="og:description" content="まるい模様を、心のおもむくままに色でうめていく、しずかなぬりえ。よく使った色と、ぬっているときの気持ちから、いまの自分をそっとふり返ります。">
+<meta property="og:url" content="https://sakurajpau.github.io/thought-dump-game/mandala.html">
+<meta property="og:image" content="https://sakurajpau.github.io/thought-dump-game/ogp-kokoro.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sakurajpau.github.io/thought-dump-game/mandala.html">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --bg: #F4EDF3;
+    --surface: #FFFFFF;
+    --ink: #2B2530;
+    --ink-soft: #685E69;
+    --dim: #968C97;
+    --line: #E6DAE4;
+    --accent: #8E5E8A;
+    --accent-bg: #F3E8F1;
+    --deep: #5A3A57;
+    --soft: #FAF5F9;
+    --radius: 16px;
+  }
+
+  body {
+    font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+    background: linear-gradient(180deg, #F0E3EE 0%, #F6F3F5 100%) fixed;
+    background-color: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 16px 60px;
+    line-height: 1.7;
+  }
+
+  button { font-family: inherit; color: inherit; cursor: pointer; }
+
+  header { text-align: center; margin-bottom: 28px; }
+  .eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; letter-spacing: 0.15em; color: var(--ink-soft);
+    text-transform: uppercase; margin-bottom: 10px;
+  }
+  h1 { font-size: 28px; font-weight: 300; letter-spacing: -0.01em; line-height: 1.3; }
+  h1 span { font-weight: 500; display: inline-block; }
+  .subtitle { margin-top: 8px; font-size: 13px; color: var(--ink-soft); font-weight: 300; }
+
+  .screen { display: none; width: 100%; max-width: 480px; }
+  .screen.active { display: block; }
+
+  .card {
+    background: var(--surface); border-radius: var(--radius);
+    padding: 28px 24px; margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+
+  .rule-list { display: flex; flex-direction: column; gap: 12px; margin: 4px 0 26px; }
+  .rule-item { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.7; }
+  .rule-num {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--accent-bg); color: var(--accent);
+    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+  }
+
+  .btn {
+    display: block; width: 100%; padding: 15px;
+    background: var(--accent); color: white; border: none; border-radius: 12px;
+    font-size: 15px; font-weight: 500; letter-spacing: 0.05em; text-align: center; text-decoration: none;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .btn:active { transform: scale(0.98); opacity: 0.9; }
+  .btn:disabled { opacity: 0.4; cursor: default; }
+  .btn-ghost {
+    background: transparent; color: var(--ink-soft);
+    font-size: 13px; padding: 11px; margin-top: 8px; border: 1px solid #DDCCDA;
+  }
+  .btn-row { display: flex; gap: 8px; }
+  .btn-row .btn { margin-top: 8px; }
+
+  .last { margin-top: 14px; font-size: 12px; color: var(--ink-soft); text-align: center; }
+  .last a { color: var(--accent); }
+
+  .step-no { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; color: var(--accent); text-transform: uppercase; margin-bottom: 4px; }
+  .label { font-size: 16px; font-weight: 500; margin-bottom: 4px; }
+  .hint { font-size: 12px; color: var(--ink-soft); margin-bottom: 14px; }
+
+  /* PATTERN PICK */
+  .pat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px; }
+  .pat {
+    border: 1px solid var(--line); background: white; border-radius: 12px; padding: 8px 4px 6px;
+    display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 13px; color: var(--ink-soft);
+    min-width: 0;
+  }
+  .pat svg { width: 100%; height: auto; display: block; }
+  .pat.on { background: var(--accent-bg); border-color: var(--accent); color: var(--ink); }
+
+  /* BREATH GUIDE */
+  .breath-bar {
+    display: flex; align-items: center; gap: 12px;
+    background: rgba(255,255,255,0.85); border-radius: 999px; padding: 6px 8px 6px 10px;
+    margin-bottom: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  .breath-dot-wrap { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .breath-dot {
+    width: 30px; height: 30px; border-radius: 50%; background: var(--accent); opacity: 0.35;
+    transform: scale(0.45); animation: breathe 10s ease-in-out infinite;
+  }
+  @keyframes breathe { 0% { transform: scale(0.45); } 40% { transform: scale(1); } 100% { transform: scale(0.45); } }
+  .breath-word { flex: 1; font-size: 13px; color: var(--ink-soft); min-width: 0; }
+  .breath-close { width: 36px; height: 36px; border: none; background: transparent; color: var(--dim); font-size: 18px; border-radius: 50%; flex-shrink: 0; }
+  .breath-show { font-size: 12px; color: var(--accent); background: none; border: none; text-decoration: underline; padding: 6px 2px; margin-bottom: 6px; }
+
+  /* COLORING */
+  .paint-card { padding: 14px 12px 18px; }
+  .paint-svg { width: 100%; height: auto; display: block; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+  .paint-svg path { cursor: pointer; transition: fill 0.25s ease; }
+  .progress { font-size: 12px; color: var(--ink-soft); text-align: center; margin: 6px 0 10px; }
+  .palette { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin-bottom: 10px; }
+  .sw {
+    aspect-ratio: 1 / 1; min-width: 0; border-radius: 50%; border: 2px solid white;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.12); padding: 0;
+  }
+  .sw.on { box-shadow: 0 0 0 2.5px var(--ink); }
+  .tools { display: flex; gap: 8px; align-items: stretch; margin-bottom: 4px; }
+  .intuit {
+    flex: 1.4; display: flex; align-items: center; justify-content: center; gap: 8px;
+    border: 1px solid var(--line); background: white; border-radius: 12px; padding: 10px 6px; font-size: 13px; min-height: 46px;
+  }
+  .intuit i { width: 22px; height: 22px; border-radius: 50%; display: block; border: 2px solid white; box-shadow: 0 0 0 1px rgba(0,0,0,0.15); flex-shrink: 0;
+    background: conic-gradient(#F2B8C6, #F2C94C, #B5D67A, #9BD0E5, #B9A3D6, #F2B8C6); }
+  .intuit.on { border-color: var(--ink); background: var(--soft); }
+  .tool {
+    flex: 1; border: 1px solid var(--line); background: white; border-radius: 12px; font-size: 12px; color: var(--ink-soft); padding: 10px 4px; min-height: 46px;
+  }
+  .tool:disabled { opacity: 0.4; cursor: default; }
+  .now-color { font-size: 12px; color: var(--ink-soft); text-align: center; margin: 8px 0 12px; }
+  .now-color b { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -1px; margin-right: 4px; box-shadow: 0 0 0 1px rgba(0,0,0,0.15); }
+
+  /* REFLECT */
+  .top3 { display: flex; flex-direction: column; gap: 10px; margin-bottom: 22px; }
+  .tc { display: flex; gap: 12px; align-items: flex-start; background: var(--soft); border-radius: 12px; padding: 12px; }
+  .tc i { width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0; box-shadow: 0 0 0 1px rgba(0,0,0,0.1); display: block; }
+  .tc-body { min-width: 0; flex: 1; }
+  .tc-name { font-weight: 500; font-size: 15px; }
+  .tc-name small { font-size: 11px; color: var(--dim); font-family: 'DM Sans', sans-serif; margin-left: 6px; font-weight: 400; }
+  .tc-key { font-size: 12px; color: var(--accent); }
+  .tc-hint { font-size: 13px; line-height: 1.85; margin-top: 4px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .chip {
+    font-size: 13px; padding: 9px 14px; border-radius: 999px;
+    border: 1px solid var(--line); background: white; color: var(--ink-soft);
+  }
+  .chip.on { background: var(--accent-bg); border-color: var(--accent); color: var(--ink); }
+
+  /* RESULT */
+  .art-card { padding: 16px; text-align: center; animation: rise 0.9s cubic-bezier(.2,.7,.2,1) both; }
+  .art-img { width: 100%; height: auto; display: block; border-radius: 12px; background: var(--soft); min-height: 200px; }
+  .save-hint { font-size: 12px; color: var(--ink-soft); text-align: center; margin: 8px 0 0; }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+  .msg-card { border-top: 3px solid var(--accent); }
+  .sec-label {
+    font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .sec-title { font-size: 13px; color: var(--ink-soft); margin-bottom: 10px; }
+  .message { font-family: 'Noto Serif JP', serif; font-size: 16px; line-height: 2; }
+  .sub-line { font-size: 13px; line-height: 1.9; color: var(--ink-soft); margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+
+  .reveal-rest { opacity: 0; transform: translateY(10px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal-rest.show { opacity: 1; transform: none; }
+
+  /* SESSION / SHARE */
+  .session-card {
+    background: var(--deep); color: white; border-radius: var(--radius);
+    padding: 26px 24px; margin-bottom: 16px;
+  }
+  .session-eyebrow { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; opacity: 0.7; margin-bottom: 6px; }
+  .session-title { font-size: 18px; font-weight: 500; margin-bottom: 10px; }
+  .session-lead { font-size: 13px; line-height: 1.9; opacity: 0.9; margin-bottom: 16px; }
+  .session-btn { background: #06C755; color: white; }
+  .session-contact { font-size: 12px; text-align: center; opacity: 0.85; margin-top: 10px; }
+
+  .share-title { font-size: 13px; color: var(--ink-soft); text-align: center; margin-bottom: 12px; }
+  .share-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .share-btn { border: none; border-radius: 10px; padding: 10px 4px; font-size: 12px; color: white; }
+  .share-x { background: #1C1C1C; }
+  .share-line { background: #06C755; }
+  .share-threads { background: #555; }
+  .share-copy { background: #F1EBF0; color: var(--ink); }
+  .share-toast { text-align: center; font-size: 12px; color: var(--accent); margin-top: 8px; min-height: 18px; }
+
+  /* JOURNAL */
+  .list-title { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .list-sub { font-size: 12px; color: var(--ink-soft); margin-bottom: 16px; }
+  .stats { display: flex; gap: 8px; margin-bottom: 18px; }
+  .stat { flex: 1; background: var(--soft); border-radius: 10px; padding: 10px 4px; text-align: center; min-width: 0; }
+  .stat b { display: block; font-family: 'DM Sans', sans-serif; font-size: 20px; font-weight: 500; }
+  .stat span { font-size: 11px; color: var(--ink-soft); }
+  .thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .thumb { border: none; background: var(--soft); border-radius: 12px; padding: 8px 6px 6px; min-width: 0; text-align: center; }
+  .thumb svg { width: 100%; height: auto; display: block; }
+  .thumb-date { font-family: 'DM Sans', sans-serif; font-size: 11px; color: var(--dim); margin-top: 4px; display: block; }
+  .thumb-mood { font-size: 11px; color: var(--ink-soft); display: block; }
+  .empty { font-size: 13px; color: var(--ink-soft); text-align: center; padding: 16px 0; }
+
+  /* MORE GAMES */
+  .more-games { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .more-games a {
+    display: block; text-decoration: none; color: var(--ink); font-size: 13px;
+    background: var(--soft); border-radius: 10px; padding: 10px 12px; line-height: 1.5;
+  }
+  .more-games a small { display: block; font-size: 11px; color: var(--ink-soft); }
+  .more-mini { margin-top: 14px; font-size: 12px; text-align: center; color: var(--ink-soft); line-height: 2; }
+  .more-mini a { color: var(--accent); margin: 0 4px; }
+
+  .note { font-size: 11px; color: var(--ink-soft); line-height: 1.8; margin: 4px 4px 18px; }
+
+  .fade-in { animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  .cover-art { display: block; width: 100%; height: auto; margin: 0 0 18px; border-radius: 14px; }
+  .cover-art .bg { fill: var(--accent-bg); }
+  .cover-art .a { fill: var(--accent); }
+  .cover-art .d { fill: var(--deep); }
+  .cover-art .w { fill: #FFFFFF; }
+  .cover-art .sun { fill: #F6E3B4; }
+  .cover-art .soft { fill: var(--accent); opacity: 0.16; }
+  .cover-art .mid { fill: var(--accent); opacity: 0.34; }
+  .cover-art .s { fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .cover-art .sd { fill: none; stroke: var(--deep); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .breath-dot { transform: scale(0.75); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Mandala coloring</div>
+  <h1>KoKoRo <span>こころの曼荼羅ぬりえ</span></h1>
+  <p class="subtitle">まるい模様を、心のおもむくままに。<br>色でうめていく、しずかな時間</p>
+</header>
+
+<!-- INTRO -->
+<div class="screen active" id="screen-intro">
+  <div class="card fade-in">
+    <svg class="cover-art" viewBox="0 0 320 170" role="img" aria-label="色がぬられた、まるい花の模様のイラスト">
+      <rect class="bg" width="320" height="170"/>
+      <path class="soft" d="M0 122 Q80 98 160 114 T320 108 V170 H0 Z"/>
+      <path class="mid" d="M0 144 Q90 126 170 140 T320 134 V170 H0 Z"/>
+      <circle class="sun" cx="270" cy="38" r="14"/>
+      <g transform="translate(160 82)">
+        <circle class="w" r="62"/>
+        <g id="cover-petals"></g>
+        <circle r="62" class="sd"/>
+      </g>
+      <g transform="translate(250 118) rotate(-35)">
+        <rect x="-4" y="-30" width="8" height="40" rx="2" class="d"/>
+        <path d="M-4 10 L0 20 L4 10 Z" fill="#F6E3B4"/>
+        <path d="M-1.3 16.8 L0 20 L1.3 16.8 Z" class="d"/>
+      </g>
+      <circle cx="58" cy="40" r="5" class="a" opacity="0.5"/>
+      <circle cx="78" cy="58" r="3" class="a" opacity="0.35"/>
+    </svg>
+    <div class="rule-list">
+      <div class="rule-item"><div class="rule-num">1</div><div>花・星・波の3つから、いま気になる模様をひとつえらびます。</div></div>
+      <div class="rule-item"><div class="rule-num">2</div><div>色をえらんで、模様の中をタップしてぬっていきます。上手にぬる必要はありません。手がのびる色を、そのままどうぞ。</div></div>
+      <div class="rule-item"><div class="rule-num">3</div><div>上にゆっくりふくらむ円にあわせて、呼吸もいっしょに。途中でやめても大丈夫です。</div></div>
+      <div class="rule-item"><div class="rule-num">4</div><div>「できた」を押すと、よく使った色のヒントと、ぬっているときの気持ちからメッセージが届きます。</div></div>
+    </div>
+    <button class="btn" onclick="startPick()">模様をえらぶ</button>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="showJournal()">これまでの曼荼羅</button>
+    </div>
+    <p class="last" id="last"></p>
+    <p class="more-mini"></p>
+  </div>
+</div>
+
+<!-- PICK -->
+<div class="screen" id="screen-pick">
+  <div class="card fade-in">
+    <div class="step-no">Step 1</div>
+    <p class="label">どの模様をぬりますか？</p>
+    <p class="hint">なんとなく目がとまったものを、ひとつ。</p>
+    <div class="pat-grid" id="pat-grid"></div>
+    <button class="btn" id="pick-next" onclick="startPaint()" disabled>この模様をぬる</button>
+    <button class="btn btn-ghost" onclick="goHome()">やめる</button>
+  </div>
+</div>
+
+<!-- PAINT -->
+<div class="screen" id="screen-paint">
+  <div class="breath-bar" id="breath-bar" role="status" aria-live="off">
+    <div class="breath-dot-wrap"><div class="breath-dot"></div></div>
+    <div class="breath-word" id="breath-word">吸って……</div>
+    <button class="breath-close" onclick="toggleBreath(false)" aria-label="呼吸のガイドを消す">×</button>
+  </div>
+  <button class="breath-show" id="breath-show" onclick="toggleBreath(true)" hidden>呼吸のガイドを出す</button>
+  <div class="card paint-card fade-in">
+    <svg class="paint-svg" id="paint-svg" viewBox="-100 -100 200 200" role="img" aria-label="ぬりえの模様"></svg>
+    <p class="progress" id="progress"></p>
+    <div class="palette" id="palette"></div>
+    <div class="tools">
+      <button class="intuit" id="intuit" onclick="pickIntuit()"><i id="intuit-dot"></i>直感で</button>
+      <button class="tool" id="undo-btn" onclick="undo()" disabled>ひとつ戻す</button>
+      <button class="tool" onclick="resetPaint()">ぬりなおし</button>
+    </div>
+    <p class="now-color" id="now-color"></p>
+    <button class="btn" id="done-btn" onclick="goReflect()" disabled>できた</button>
+    <button class="btn btn-ghost" onclick="quitPaint()">やめる</button>
+  </div>
+</div>
+
+<!-- REFLECT -->
+<div class="screen" id="screen-reflect">
+  <div class="card fade-in">
+    <div class="step-no">Step 2</div>
+    <p class="label">よく使った色</p>
+    <p class="hint">たくさんぬった順に、3つまで。色のことばは「ヒント」です。しっくりこなければ、流してくださいね。</p>
+    <div class="top3" id="top3"></div>
+    <p class="label">ぬっているとき、どんな気持ちだった？</p>
+    <p class="hint">いちばん近いものをひとつ。わからなければ、えらばなくても大丈夫です。</p>
+    <div class="chips" id="mood-chips"></div>
+    <button class="btn" onclick="finish()">曼荼羅をしあげる</button>
+    <button class="btn btn-ghost" onclick="showScreen('screen-paint')">もう少しぬる</button>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div class="screen" id="screen-result">
+  <div class="card art-card">
+    <img class="art-img" id="art-img" alt="あなたがぬった曼荼羅">
+    <button class="btn" style="margin-top:14px" onclick="downloadPng()">画像を保存する（PNG）</button>
+    <p class="save-hint">スマホでうまく保存できないときは、上の画像を<b style="font-weight:500">長押し</b>して「画像を保存」「写真に追加」をえらんでください。</p>
+  </div>
+
+  <div class="reveal-rest" id="reveal-rest">
+    <div class="card msg-card">
+      <div class="sec-label">Message</div>
+      <div class="sec-title" id="msg-title"></div>
+      <p class="message" id="r-message"></p>
+      <p class="sub-line" id="r-sub"></p>
+    </div>
+
+    <div class="card">
+      <div class="sec-label">Color hints</div>
+      <div class="sec-title">よく使った色のことば</div>
+      <div class="top3" id="r-colors" style="margin-bottom:0"></div>
+    </div>
+
+    <div class="session-card">
+      <div class="session-eyebrow">KoKoRoBeing</div>
+      <div class="session-title">心の色を、一緒にながめませんか</div>
+      <p class="session-lead">人に合わせてばかりいると、自分がどんな色を好きなのかさえ、わからなくなることがあります。セッションでは、あなたの中にある色や気持ちをゆっくりほどきながら、自分のペースをとりもどしていきます。</p>
+      <a class="btn session-btn" id="line-btn" target="_blank" rel="noopener">LINEで友だち追加する</a>
+      <p class="session-contact">セッションのご案内は <b>@KoKoRoBeing</b> まで</p>
+    </div>
+
+    <div class="card">
+      <p class="share-title">こころの曼荼羅ぬりえをシェアする</p>
+      <div class="share-grid">
+        <button class="share-btn share-x" onclick="shareTo('x')">X</button>
+        <button class="share-btn share-line" onclick="shareTo('line')">LINE</button>
+        <button class="share-btn share-threads" onclick="shareTo('threads')">Threads</button>
+        <button class="share-btn share-copy" onclick="copyShare()">コピー</button>
+      </div>
+      <p class="share-toast" id="share-toast"></p>
+    </div>
+
+    <div class="card"><p class="share-title">ほかの潜在意識ゲーム</p><div class="more-games"></div></div>
+
+    <p class="note">※こころの曼荼羅ぬりえは、自分の気持ちをふり返るためのセルフワークです。占いや心理検査・診断ではありません。「曼荼羅」はここでは「まるい模様」という意味で使っていて、特定の宗教とは関係ありません。色のことばは「ヒント」のひとつで、意味を決めるのはあなた自身です。つらさが続くときは、無理をせず専門家にも相談してください。</p>
+
+    <button class="btn" onclick="startPick()">もう一枚ぬる</button>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="showJournal()">これまでの曼荼羅</button>
+      <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+    </div>
+  </div>
+</div>
+
+<!-- JOURNAL -->
+<div class="screen" id="screen-journal">
+  <div class="card fade-in">
+    <p class="list-title">これまでの曼荼羅</p>
+    <p class="list-sub">この端末の中だけに保存されています。タップすると開きなおせます。</p>
+    <div class="stats" id="stats"></div>
+    <div id="journal"></div>
+  </div>
+  <button class="btn" onclick="startPick()">模様をえらぶ</button>
+  <div class="btn-row">
+    <button class="btn btn-ghost" onclick="clearJournal()">記録を消す</button>
+    <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+  </div>
+</div>
+
+<script>
+const LINE_URL = 'https://lin.ee/v6xlqGl';
+const SHARE_URL = 'https://sakurajpau.github.io/thought-dump-game/mandala.html';
+const STORE = 'kokoro-mandala-v1';
+const STROKE = '#6B556A';
+const BLANK = '#FFFFFF';
+
+/* ---------- 模様をつくる（すべて path の d 文字列） ---------- */
+const TAU = Math.PI * 2;
+const TOP = -Math.PI / 2;
+const f2 = n => Math.round(n * 100) / 100;
+function P(a, r) { return [f2(r * Math.cos(a)), f2(r * Math.sin(a))]; }
+function pt(p) { return p[0] + ' ' + p[1]; }
+function circ(r, cx, cy) {
+  cx = cx || 0; cy = cy || 0;
+  return `M${f2(cx - r)} ${f2(cy)}a${r} ${r} 0 1 0 ${f2(2 * r)} 0a${r} ${r} 0 1 0 ${f2(-2 * r)} 0Z`;
+}
+function sector(r1, r2, a1, a2) {
+  return `M${pt(P(a1, r2))}A${r2} ${r2} 0 0 1 ${pt(P(a2, r2))}L${pt(P(a2, r1))}A${r1} ${r1} 0 0 0 ${pt(P(a1, r1))}Z`;
+}
+function poly(pts) { return 'M' + pts.map(pt).join('L') + 'Z'; }
+function petal(r0, r1, a, w) {
+  const d = r1 - r0;
+  return `M${pt(P(a, r0))}C${pt(P(a - w, r0 + d * 0.5))} ${pt(P(a - w * 0.4, r0 + d * 1.02))} ${pt(P(a, r1))}` +
+    `C${pt(P(a + w * 0.4, r0 + d * 1.02))} ${pt(P(a + w, r0 + d * 0.5))} ${pt(P(a, r0))}Z`;
+}
+function band(fIn, fOut, a1, a2, tw) {
+  const N = 20, out = [], inn = [];
+  for (let i = 0; i <= N; i++) {
+    const a = a1 + (a2 - a1) * i / N;
+    const ro = fOut(a), ri = fIn(a);
+    out.push(P(a + tw * ro, ro));
+    inn.push(P(a + tw * ri, ri));
+  }
+  return poly(out.concat(inn.reverse()));
+}
+
+function makeFlower() {
+  const R = [circ(96)];
+  for (let k = 0; k < 16; k++) R.push(petal(50, 94, TOP + k * TAU / 16, 0.17));
+  for (let k = 0; k < 16; k++) R.push(sector(42, 52, TOP + (k - 0.5) * TAU / 16, TOP + (k + 0.5) * TAU / 16));
+  R.push(circ(42));
+  for (let k = 0; k < 8; k++) R.push(petal(14, 30, TOP + (k + 0.5) * TAU / 8, 0.22));
+  for (let k = 0; k < 8; k++) R.push(petal(11, 40, TOP + k * TAU / 8, 0.3));
+  R.push(circ(12));
+  R.push(circ(5));
+  return R;
+}
+function makeStar() {
+  const R = [circ(96)];
+  const s = TAU / 12;
+  for (let k = 0; k < 12; k++) { const a = TOP + k * s; R.push(poly([P(a - s / 2, 57), P(a, 94), P(a + s / 2, 57)])); }
+  for (let k = 0; k < 12; k++) { const p = P(TOP + (k + 0.5) * s, 82); R.push(circ(6.5, p[0], p[1])); }
+  for (let k = 0; k < 12; k++) R.push(sector(46, 58, TOP + (k - 0.5) * s, TOP + (k + 0.5) * s));
+  R.push(circ(46));
+  const e = TAU / 8;
+  for (let k = 0; k < 8; k++) { const a = TOP + k * e; R.push(poly([P(a, 10), P(a - e / 2, 21), P(a, 44), P(a + e / 2, 21)])); }
+  for (let k = 0; k < 8; k++) { const a = TOP + (k + 0.5) * e; R.push(poly([P(a, 26), P(a - 0.13, 33), P(a, 41), P(a + 0.13, 33)])); }
+  R.push(circ(10));
+  return R;
+}
+function makeWave() {
+  const R = [circ(96)];
+  const tw = 0.011;
+  const c94 = () => 92, c8 = () => 8;
+  const w1 = a => 72 + 5 * Math.sin(12 * (a - TOP));
+  const w2 = a => 50 + 5 * Math.sin(12 * (a - TOP) + Math.PI);
+  const w3 = a => 29 + 4 * Math.sin(8 * (a - TOP));
+  const rings = [[w1, c94, 12], [w2, w1, 12], [w3, w2, 8], [c8, w3, 6]];
+  rings.forEach(([fi, fo, n]) => {
+    for (let k = 0; k < n; k++) R.push(band(fi, fo, TOP + k * TAU / n, TOP + (k + 1) * TAU / n, tw));
+  });
+  R.push(circ(8));
+  return R;
+}
+const PATTERNS = [
+  { k: 'flower', name: '花', regions: makeFlower() },
+  { k: 'star', name: '星', regions: makeStar() },
+  { k: 'wave', name: '波', regions: makeWave() }
+];
+
+/* ---------- 色 ---------- */
+const PALETTE = [
+  { hex: '#F2B8C6', name: 'さくら', key: 'やわらかさ・いたわり',
+    hint: 'さくら色は、ふんわり包まれたい心の色。人にむけているやさしさを、今日は少しだけ自分のほうへ向けてもいいのかもしれません。' },
+  { hex: '#D9574F', name: 'あか', key: '熱・本音・動きだす力',
+    hint: 'あかは、からだの奥にある熱の色。言わずにのみこんできた本音や、「動きたい」という力が、出口をさがしているのかもしれません。' },
+  { hex: '#EE9A4D', name: 'だいだい', key: 'ぬくもり・人とのつながり',
+    hint: 'だいだいは、たき火のようなぬくもりの色。気をつかわずに笑いあえる時間を、心がほしがっているのかもしれません。' },
+  { hex: '#F2C94C', name: 'やまぶき', key: '明るさ・わくわく',
+    hint: 'やまぶき色は、日だまりのような明るさの色。小さな「たのしい」を、もっと毎日にふやしたいサインかもしれません。' },
+  { hex: '#F5E79A', name: 'レモン', key: '軽やかさ・新しい風',
+    hint: 'レモン色は、窓をあけたときの軽さの色。重たいものを少しおろして、身軽になりたい気持ちがあるのかもしれません。' },
+  { hex: '#B5D67A', name: 'わかば', key: '芽ぶき・のびしろ',
+    hint: 'わかば色は、これからのびていくものの色。まだ小さいけれど、育てたい何かが、心の中で芽を出しているのかもしれません。' },
+  { hex: '#5FA36A', name: 'みどり', key: '回復・バランス',
+    hint: 'みどりは、木かげで深呼吸するような回復の色。がんばりと休みのバランスを、からだがととのえたがっているのかもしれません。' },
+  { hex: '#2F6B55', name: 'ふかみどり', key: '根っこ・静かな強さ',
+    hint: 'ふかみどりは、深い森の根っこの色。人にゆらされても、自分の足もとを確かめたい気持ちがあるのかもしれません。' },
+  { hex: '#9BD0E5', name: 'みずいろ', key: '風とおし・ひろがり',
+    hint: 'みずいろは、ひらけた空の色。ぎゅっとつまった予定や関係のあいだに、もう少し風を通したいのかもしれません。' },
+  { hex: '#4A86C5', name: 'あお', key: 'しずけさ・ととのえる',
+    hint: 'あおは、しずかな水面の色。ざわざわした気持ちを、いったん落ちつけて、ゆっくり考えたい時期なのかもしれません。' },
+  { hex: '#2C3E73', name: 'あい', key: '深さ・ひとりの時間',
+    hint: 'あい色は、夜の海のような深さの色。だれにも合わせなくていい、ひとりの時間を心が求めているのかもしれません。' },
+  { hex: '#B9A3D6', name: 'ふじ', key: '感じる力・こまやかさ',
+    hint: 'ふじ色は、こまやかに感じとる心の色。人の気持ちによく気づくぶん、自分の気持ちもそっと聴いてあげてほしい、という合図かも。' },
+  { hex: '#8E5E8A', name: 'すみれ', key: '直感・内側への旅',
+    hint: 'すみれ色は、自分の内側をのぞきこむ色。頭ではなく、ふと浮かぶ「なんとなく」を大切にしたい時期なのかもしれません。' },
+  { hex: '#9A7351', name: 'つちいろ', key: '大地・よりどころ',
+    hint: 'つちいろは、ふみしめる大地の色。ぐらつかない居場所や、毎日の小さな習慣に、ほっとしたいのかもしれません。' },
+  { hex: '#A9A6A8', name: 'はいいろ', key: '余白・ひと休み',
+    hint: 'はいいろは、どちらにも決めなくていい余白の色。いまは答えを出さずに、ぼんやりしていたいのかもしれません。それも大切な時間です。' },
+  { hex: '#3A3537', name: 'すみ', key: '輪郭・境界線',
+    hint: 'すみ色は、ものの輪郭をはっきりさせる色。「ここからはわたし」という線を、しっかり引きたい気持ちがあるのかもしれません。' }
+];
+
+const MOODS = [
+  { k: 'calm', name: '落ちついた',
+    msg: '色をぬるうちに、心のざわめきが少しずつしずまっていったのかもしれません。手を動かすことは、頭を休ませるいちばん身近な方法のひとつ。いまの落ちつきを、からだでそっと覚えておいてください。' },
+  { k: 'absorbed', name: '夢中になった',
+    msg: '時間を忘れて手が動いていたなら、それはあなたが「いま、ここ」にいた証です。人の顔色も、あとの予定も、しばらく遠くにありました。そんな時間を、毎日のどこかに少しずつ。' },
+  { k: 'moya', name: 'もやもや',
+    msg: 'ぬっていても、もやもやが消えなかった。それは、心がまだ何かを抱えているという正直な声です。消そうとしなくて大丈夫。「もやもやがあるね」と気づけたこと、それ自体がひとつの手当てです。' },
+  { k: 'clear', name: 'すっきり',
+    msg: '模様がうまっていくにつれて、心の中も少し片づいたのかもしれません。すみずみまで色が入っていく感じは、自分の気持ちに居場所をあげていくことにも似ています。' },
+  { k: 'relief', name: 'ほっとした',
+    msg: 'だれのためでもない、自分だけの時間。その中で、ふっと肩の力がぬけたのかもしれません。ほっとできる時間は、ぜいたくではなく、あなたに必要なものです。' },
+  { k: 'zawa', name: 'ざわざわ',
+    msg: '色をえらびながら、気持ちがざわざわしたのなら、心の奥で何かが動きはじめているのかもしれません。むりに静めなくていいので、呼吸だけはゆっくりと。そのざわざわが何を伝えたいのか、あとで聞いてあげてください。' },
+  { k: 'fun', name: 'たのしかった',
+    msg: '「たのしい」は、心がいちばん正直になれる気持ちです。上手かどうかではなく、たのしかった。その感覚を、あなたの毎日にもう少しふやしていけますように。' },
+  { k: 'blank', name: 'ぼんやり',
+    msg: 'なにも考えず、ただ手を動かしていた。それはとても上手な休み方です。ぼんやりできる時間は、いつも気をはっている心にとって、静かな充電の時間になります。' }
+];
+const MOOD_BY = Object.fromEntries(MOODS.map(m => [m.k, m]));
+
+/* ---------- 共通 ---------- */
+let state = { p: -1, fills: [], undo: [], color: PALETTE[0].hex, intuit: false, mood: '', entryIndex: -1, png: '' };
+
+function load() {
+  try { const d = JSON.parse(localStorage.getItem(STORE)); return d && Array.isArray(d.entries) ? d : { entries: [] }; }
+  catch (e) { return { entries: [] }; }
+}
+function save(data) {
+  try { localStorage.setItem(STORE, JSON.stringify(data)); return true; } catch (e) { return false; }
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+function fmtDate(t) { const d = new Date(t); return `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`; }
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (id !== 'screen-paint') stopBreath(); else if (breathOn) startBreath();
+}
+function patOf(i) { return PATTERNS[i] || PATTERNS[0]; }
+function isHex(s) { return typeof s === 'string' && /^#[0-9A-Fa-f]{6}$/.test(s); }
+
+function svgOf(p, fills, cls, extra) {
+  const pat = patOf(p);
+  const paths = pat.regions.map((d, i) =>
+    `<path d="${d}" data-i="${i}" fill="${isHex(fills && fills[i]) ? fills[i] : BLANK}"/>`).join('');
+  return `<svg${cls ? ` class="${cls}"` : ''} viewBox="-100 -100 200 200" aria-hidden="true"${extra || ''}><g stroke="${STROKE}" stroke-width="0.7" stroke-linejoin="round">${paths}</g></svg>`;
+}
+
+/* ---------- 色の計算 ---------- */
+function hexRgb(h) { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+function nearest(hex) {
+  const c = hexRgb(hex);
+  let best = 0, bd = Infinity;
+  PALETTE.forEach((p, i) => {
+    const q = hexRgb(p.hex);
+    const d = (c[0] - q[0]) ** 2 * 0.3 + (c[1] - q[1]) ** 2 * 0.59 + (c[2] - q[2]) ** 2 * 0.11;
+    if (d < bd) { bd = d; best = i; }
+  });
+  return best;
+}
+function topColors(fills) {
+  const cnt = {};
+  fills.forEach(f => { if (isHex(f)) { const i = nearest(f); cnt[i] = (cnt[i] || 0) + 1; } });
+  return Object.keys(cnt).map(Number).sort((a, b) => cnt[b] - cnt[a] || a - b).slice(0, 3).map(i => ({ i, n: cnt[i] }));
+}
+function hslHex(h, s, l) {
+  s /= 100; l /= 100;
+  const k = n => (n + h / 30) % 12, a = s * Math.min(l, 1 - l);
+  const f = n => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+  return '#' + [f(0), f(8), f(4)].map(x => Math.round(x * 255).toString(16).padStart(2, '0')).join('').toUpperCase();
+}
+function randInt(n) {
+  if (window.crypto && crypto.getRandomValues) { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; }
+  return Math.floor(Math.random() * n);
+}
+
+/* ---------- INTRO ---------- */
+function renderCover() {
+  const g = document.getElementById('cover-petals');
+  const cols = ['#F2B8C6', '#B9A3D6', '#9BD0E5', '#F5E79A'];
+  let h = '';
+  for (let k = 0; k < 12; k++) h += `<path d="${petal(30, 60, TOP + k * TAU / 12, 0.22)}" fill="${cols[k % 4]}" stroke="#5A3A57" stroke-width="1.4"/>`;
+  h += `<circle r="30" fill="#8E5E8A" opacity="0.35" stroke="#5A3A57" stroke-width="1.4"/>`;
+  for (let k = 0; k < 8; k++) h += `<path d="${petal(8, 28, TOP + k * TAU / 8, 0.32)}" fill="${k % 2 ? '#FFFFFF' : '#F6E3B4'}" stroke="#5A3A57" stroke-width="1.4"/>`;
+  h += `<circle r="8" fill="#8E5E8A" stroke="#5A3A57" stroke-width="1.4"/>`;
+  g.innerHTML = h;
+}
+function renderIntro() {
+  const last = load().entries[0];
+  document.getElementById('last').innerHTML = last
+    ? `${fmtDate(last.t)} の曼荼羅（${esc(patOf(last.p).name)}）　<a href="#" onclick="openResult(0);return false;">もう一度見る</a>` : '';
+}
+function goHome() { renderIntro(); showScreen('screen-intro'); }
+
+/* ---------- PICK ---------- */
+function startPick() {
+  state.p = -1;
+  document.getElementById('pat-grid').innerHTML = PATTERNS.map((p, i) =>
+    `<button type="button" class="pat" aria-pressed="false" onclick="pickPat(${i}, this)">${svgOf(i, [])}${p.name}</button>`).join('');
+  document.getElementById('pick-next').disabled = true;
+  showScreen('screen-pick');
+}
+function pickPat(i, btn) {
+  state.p = i;
+  document.querySelectorAll('#pat-grid .pat').forEach(b => { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); });
+  btn.classList.add('on'); btn.setAttribute('aria-pressed', 'true');
+  document.getElementById('pick-next').disabled = false;
+}
+
+/* ---------- PAINT ---------- */
+function startPaint() {
+  if (state.p < 0) return;
+  const pat = patOf(state.p);
+  state.fills = pat.regions.map(() => '');
+  state.undo = [];
+  state.mood = '';
+  state.entryIndex = -1;
+  document.getElementById('paint-svg').innerHTML = svgOf(state.p, state.fills).replace(/^<svg[^>]*>|<\/svg>$/g, '');
+  renderPalette();
+  updatePaintUi();
+  showScreen('screen-paint');
+}
+function renderPalette() {
+  document.getElementById('palette').innerHTML = PALETTE.map((c, i) =>
+    `<button type="button" class="sw${!state.intuit && state.color === c.hex ? ' on' : ''}" style="background:${c.hex}" aria-label="${c.name}" onclick="pickColor(${i})"></button>`).join('');
+  document.getElementById('intuit').classList.toggle('on', state.intuit);
+  document.getElementById('intuit-dot').style.background = state.intuit ? state.color : '';
+  const name = state.intuit ? '直感の色' : (PALETTE.find(c => c.hex === state.color) || {}).name || '';
+  document.getElementById('now-color').innerHTML = `いまの色：<b style="background:${state.color}"></b>${esc(name)}`;
+}
+function pickColor(i) { state.color = PALETTE[i].hex; state.intuit = false; renderPalette(); }
+function pickIntuit() {
+  const h = randInt(360), s = 38 + randInt(36), l = 52 + randInt(28);
+  state.color = hslHex(h, s, l); state.intuit = true; renderPalette();
+}
+function paintAt(i) {
+  if (i < 0 || i >= state.fills.length) return;
+  const prev = state.fills[i];
+  if (prev === state.color) return;
+  state.undo.push({ i, prev });
+  if (state.undo.length > 300) state.undo.shift();
+  state.fills[i] = state.color;
+  setRegion(i, state.color);
+  updatePaintUi();
+}
+function setRegion(i, c) {
+  const el = document.querySelector(`#paint-svg path[data-i="${i}"]`);
+  if (el) el.setAttribute('fill', isHex(c) ? c : BLANK);
+}
+function undo() {
+  const u = state.undo.pop();
+  if (!u) return;
+  if (u.all) { state.fills = u.all.slice(); state.fills.forEach((c, i) => setRegion(i, c)); }
+  else { state.fills[u.i] = u.prev; setRegion(u.i, u.prev); }
+  updatePaintUi();
+}
+function resetPaint() {
+  if (!state.fills.some(isHex)) return;
+  if (!confirm('ぬった色をすべて消して、まっさらにもどしますか？（「ひとつ戻す」で元にもどせます）')) return;
+  state.undo.push({ all: state.fills.slice() });
+  state.fills = state.fills.map(() => '');
+  state.fills.forEach((c, i) => setRegion(i, c));
+  updatePaintUi();
+}
+function updatePaintUi() {
+  const n = state.fills.filter(isHex).length, total = state.fills.length;
+  document.getElementById('progress').textContent = n
+    ? `${total}のうち ${n} か所ぬりました${n === total ? '　ぜんぶぬれました' : '。途中で「できた」にしても大丈夫です'}`
+    : '色をえらんで、模様のなかをタップしてください';
+  document.getElementById('undo-btn').disabled = state.undo.length === 0;
+  document.getElementById('done-btn').disabled = n === 0;
+}
+function quitPaint() {
+  if (state.fills.some(isHex) && !confirm('ぬりかけの曼荼羅は保存されません。やめますか？')) return;
+  goHome();
+}
+document.getElementById('paint-svg').addEventListener('click', e => {
+  const t = e.target.closest ? e.target.closest('path[data-i]') : null;
+  if (t) paintAt(Number(t.getAttribute('data-i')));
+});
+
+/* ---------- 呼吸のガイド ---------- */
+let breathOn = true, breathTimer = null, breathPhase = 0;
+function startBreath() {
+  stopBreath();
+  if (!breathOn) return;
+  const word = document.getElementById('breath-word');
+  const dot = document.querySelector('.breath-dot');
+  dot.style.animation = 'none'; void dot.offsetWidth; dot.style.animation = '';
+  breathPhase = 0;
+  const tick = () => {
+    word.textContent = breathPhase === 0 ? '吸って……（4びょう）' : '吐いて……（6びょう）';
+    const wait = breathPhase === 0 ? 4000 : 6000;
+    breathPhase = 1 - breathPhase;
+    breathTimer = setTimeout(tick, wait);
+  };
+  tick();
+}
+function stopBreath() { if (breathTimer) clearTimeout(breathTimer); breathTimer = null; }
+function toggleBreath(on) {
+  breathOn = on;
+  document.getElementById('breath-bar').hidden = !on;
+  document.getElementById('breath-show').hidden = on;
+  if (on) startBreath(); else stopBreath();
+}
+
+/* ---------- REFLECT ---------- */
+function colorRows(top) {
+  return top.map(({ i, n }) => {
+    const c = PALETTE[i];
+    return `<div class="tc"><i style="background:${c.hex}"></i><div class="tc-body">` +
+      `<div class="tc-name">${esc(c.name)}<small>${n} か所</small></div>` +
+      `<div class="tc-key">${esc(c.key)}</div><p class="tc-hint">${esc(c.hint)}</p></div></div>`;
+  }).join('');
+}
+function goReflect() {
+  if (!state.fills.some(isHex)) return;
+  document.getElementById('top3').innerHTML = colorRows(topColors(state.fills));
+  document.getElementById('mood-chips').innerHTML = MOODS.map(m =>
+    `<button type="button" class="chip${state.mood === m.k ? ' on' : ''}" aria-pressed="${state.mood === m.k}" onclick="pickMood('${m.k}', this)">${m.name}</button>`).join('');
+  showScreen('screen-reflect');
+}
+function pickMood(k, btn) {
+  state.mood = state.mood === k ? '' : k;
+  document.querySelectorAll('#mood-chips .chip').forEach(b => { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); });
+  if (state.mood) { btn.classList.add('on'); btn.setAttribute('aria-pressed', 'true'); }
+}
+function finish() {
+  const data = load();
+  const entry = { t: Date.now(), p: state.p, f: state.fills.slice(), mood: state.mood };
+  data.entries.unshift(entry);
+  data.entries = data.entries.slice(0, 80);
+  save(data);
+  openResult(0, true);
+}
+
+/* ---------- RESULT ---------- */
+let fontPromise = null;
+function fontsReady() {
+  if (!fontPromise) {
+    const p = (document.fonts && document.fonts.load)
+      ? Promise.all([
+          document.fonts.load('500 30px "Noto Serif JP"', 'こころの曼荼羅'),
+          document.fonts.load('400 20px "DM Sans"', 'KoKoRo 2026.12')
+        ]).catch(() => {})
+      : Promise.resolve();
+    fontPromise = Promise.race([p, new Promise(r => setTimeout(r, 1500))]);
+  }
+  return fontPromise;
+}
+function drawMandala(ctx, p, fills, cx, cy, size) {
+  const pat = patOf(p);
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(size / 200, size / 200);
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = STROKE;
+  ctx.lineWidth = 0.7;
+  pat.regions.forEach((d, i) => {
+    const path = new Path2D(d);
+    ctx.fillStyle = isHex(fills[i]) ? fills[i] : BLANK;
+    ctx.fill(path);
+    ctx.stroke(path);
+  });
+  ctx.restore();
+}
+function drawCard(e) {
+  const W = 720, H = 860;
+  const cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  const ctx = cv.getContext('2d');
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#F5EBF3'); g.addColorStop(1, '#FBF8FA');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(142,94,138,0.35)'; ctx.lineWidth = 2;
+  ctx.strokeRect(22, 22, W - 44, H - 44);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.beginPath(); ctx.arc(W / 2, 400, 318, 0, TAU); ctx.fill();
+  drawMandala(ctx, e.p, e.f, W / 2, 400, 600);
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#5A3A57';
+  ctx.font = '500 30px "Noto Serif JP", serif';
+  ctx.fillText('こころの曼荼羅', W / 2, 772);
+  ctx.fillStyle = '#8E5E8A';
+  ctx.font = '400 18px "DM Sans", sans-serif';
+  const m = MOOD_BY[e.mood];
+  ctx.fillText(`KoKoRo  ${fmtDate(e.t)}`, W / 2, 810);
+  if (m) {
+    ctx.font = '400 18px "Noto Sans JP", sans-serif';
+    ctx.fillStyle = '#685E69';
+    ctx.fillText(`― ${m.name} ―`, W / 2, 74);
+  }
+  return cv;
+}
+function openResult(index, animate) {
+  const e = load().entries[index];
+  if (!e) return;
+  state.entryIndex = index;
+  state.png = '';
+  const img = document.getElementById('art-img');
+  img.removeAttribute('src');
+  fontsReady().then(() => {
+    try { state.png = drawCard(e).toDataURL('image/png'); img.src = state.png; } catch (err) {}
+  });
+  const m = MOOD_BY[e.mood];
+  const top = topColors(e.f || []);
+  const n = (e.f || []).filter(isHex).length, total = patOf(e.p).regions.length;
+  document.getElementById('msg-title').textContent = m ? `ぬっているときの気持ち：${m.name}` : `${patOf(e.p).name}の曼荼羅`;
+  document.getElementById('r-message').textContent = m ? m.msg
+    : 'えらんだ色、ぬった順番、とちゅうでやめたところ。ぜんぶが、いまのあなたの心のかたちです。きれいに仕上げることより、色をえらぶ自分の手をそっと信じてみる。それがこのぬりえの、いちばん大切なところです。';
+  const top1 = top[0] ? PALETTE[top[0].i] : null;
+  document.getElementById('r-sub').textContent =
+    (n < total ? `${total}か所のうち${n}か所をぬりました。ぬらずに残した白も、心の余白です。` : `${total}か所、ぜんぶぬりきりました。さいごまで手をとめなかった自分に、おつかれさま。`) +
+    (top1 ? `いちばん手がのびたのは「${top1.name}」。今日はその色のものを、ひとつ身につけたり、目にふれるところに置いてみてもいいかもしれません。` : '');
+  document.getElementById('r-colors').innerHTML = colorRows(top);
+  document.getElementById('share-toast').textContent = '';
+  const rest = document.getElementById('reveal-rest');
+  rest.classList.remove('show');
+  showScreen('screen-result');
+  setTimeout(() => rest.classList.add('show'), animate ? 500 : 60);
+}
+function downloadPng() {
+  const e = load().entries[state.entryIndex];
+  if (!state.png || !e) return;
+  const d = new Date(e.t);
+  const a = document.createElement('a');
+  a.href = state.png;
+  a.download = `kokoro-mandala-${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}.png`;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+/* ---------- JOURNAL ---------- */
+function showJournal() {
+  const data = load();
+  const days = new Set(data.entries.map(e => fmtDate(e.t))).size;
+  const regions = data.entries.reduce((s, e) => s + (e.f || []).filter(isHex).length, 0);
+  document.getElementById('stats').innerHTML =
+    `<div class="stat"><b>${data.entries.length}</b><span>ぬった曼荼羅</span></div>` +
+    `<div class="stat"><b>${days}</b><span>ぬった日</span></div>` +
+    `<div class="stat"><b>${regions}</b><span>ぬったところ</span></div>`;
+  document.getElementById('journal').innerHTML = data.entries.length
+    ? `<div class="thumbs">${data.entries.map((e, i) => {
+        const m = MOOD_BY[e.mood];
+        return `<button type="button" class="thumb" onclick="openResult(${i})" aria-label="${fmtDate(e.t)}の曼荼羅を開く">${svgOf(e.p, e.f || [])}` +
+          `<span class="thumb-date">${fmtDate(e.t)}</span><span class="thumb-mood">${m ? esc(m.name) : esc(patOf(e.p).name)}</span></button>`;
+      }).join('')}</div>`
+    : '<p class="empty">まだ曼荼羅はありません。<br>気が向いたときに、一枚ぬってみてください。</p>';
+  showScreen('screen-journal');
+}
+function clearJournal() {
+  if (!load().entries.length) return;
+  if (!confirm('これまでの曼荼羅の記録を、すべて消しますか？')) return;
+  save({ entries: [] });
+  showJournal();
+}
+
+/* ---------- SHARE（本人がぬったものや気持ちは入れない） ---------- */
+function shareText() {
+  return 'まるい模様を、心のおもむくままに色でうめていく。しずかなぬりえ時間「KoKoRo こころの曼荼羅ぬりえ」🎨\n#KoKoRo曼荼羅ぬりえ #KoKoRoBeing';
+}
+function shareTo(service) {
+  const text = encodeURIComponent(shareText());
+  const url = encodeURIComponent(SHARE_URL);
+  const links = {
+    x: `https://twitter.com/intent/tweet?text=${text}&url=${url}`,
+    line: `https://social-plugins.line.me/lineit/share?url=${url}&text=${text}`,
+    threads: `https://www.threads.net/intent/post?text=${text}%0A${url}`
+  };
+  window.open(links[service], '_blank', 'noopener');
+}
+function copyShare() {
+  const s = shareText() + '\n' + SHARE_URL;
+  const done = () => { document.getElementById('share-toast').textContent = 'コピーしました'; };
+  if (navigator.clipboard) navigator.clipboard.writeText(s).then(done, () => {});
+  else {
+    const t = document.createElement('textarea'); t.value = s; document.body.appendChild(t);
+    t.select(); document.execCommand('copy'); t.remove(); done();
+  }
+}
+
+(function init() {
+  const lb = document.getElementById('line-btn');
+  if (LINE_URL) lb.href = LINE_URL; else lb.style.display = 'none';
+  renderCover();
+  renderIntro();
+})();
+</script>
+<script src="games.js"></script>
+</body>
+</html>
