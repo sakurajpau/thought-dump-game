@@ -142,11 +142,6 @@
     background: linear-gradient(180deg, #D3E4F0 0%, #EAF2F8 62%, #F6F2EA 100%);
     box-shadow: inset 0 0 0 1px rgba(94,143,176,0.12);
   }
-  .sky::after {
-    content: ''; position: absolute; left: -10%; right: -10%; bottom: -40px; height: 90px;
-    background: radial-gradient(ellipse at 50% 0%, rgba(94,143,176,0.22), rgba(94,143,176,0) 70%);
-    pointer-events: none;
-  }
   .sky-empty {
     position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
     text-align: center; font-size: 13px; color: var(--ink-soft); padding: 0 30px; line-height: 1.9;
@@ -694,7 +689,7 @@ function updateWriteUI() {
   document.getElementById('counter').textContent = `${n} / ${MAX}`;
   document.getElementById('blow-btn').disabled = n >= MAX;
   document.getElementById('thought').disabled = n >= MAX;
-  document.getElementById('thought').placeholder = n >= MAX ? 'しゃぼん玉は8つまで。ながめにいきましょう' : (n ? 'ほかには、どんな考えが浮かんでる？' : '例：返信がないのは、きらわれたから？');
+  document.getElementById('thought').placeholder = n >= MAX ? '8つになりました' : (n ? 'ほかには、どんな考えが浮かんでる？' : '例：返信がないのは、きらわれたから？');
   document.getElementById('to-label').disabled = n === 0;
   document.getElementById('to-label').className = n ? 'btn' : 'btn btn-ghost';
   document.getElementById('to-label').style.marginTop = '8px';
@@ -957,8 +952,8 @@ function renderJournal() {
   const rel = all.filter(x => x.fate === 'release').length;
   document.getElementById('stats').innerHTML =
     `<div class="stat"><b>${data.entries.length}</b><span>ふいた回数</span></div>` +
-    `<div class="stat"><b>${rel}</b><span>見送った考え</span></div>` +
-    `<div class="stat"><b>${all.length - rel}</b><span>とっておいた考え</span></div>`;
+    `<div class="stat"><b>${rel}</b><span>見送った</span></div>` +
+    `<div class="stat"><b>${all.length - rel}</b><span>とっておいた</span></div>`;
   const c = countLabels(all);
   const ranked = LABELS.filter(l => c[l.k]).sort((a, b) => c[b.k] - c[a.k]);
   document.getElementById('ratio').innerHTML = all.length
