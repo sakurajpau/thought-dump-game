@@ -50,7 +50,17 @@
     { href: 'wish100.html',      name: '願いごと100',             sub: '5分で書けるだけ',       from: '2028-06' },
     { href: 'hats.html',         name: 'わたしの帽子',            sub: 'いくつもの役割',        from: '2028-06' },
     { href: 'day.html',          name: '理想の一日',              sub: 'いまの一日とくらべる',  from: '2028-07' },
-    { href: 'memory.html',       name: '思い出の引き出し',        sub: '3つの思い出から',       from: '2028-07' }
+    { href: 'memory.html',       name: '思い出の引き出し',        sub: '3つの思い出から',       from: '2028-07' },
+    { href: 'bubbles.html',      name: '思考のしゃぼん玉',        sub: '浮かんだ考えを見送る',  from: '2028-08' },
+    { href: 'values.html',       name: '大切なものカード',        sub: '価値観をしぼりこむ',    from: '2028-08' },
+    { href: 'cup.html',          name: 'こころのコップ',          sub: 'あふれる前に気づく',    from: '2028-09' },
+    { href: 'story.html',        name: 'わたしの物語',            sub: 'むかしむかし、から書く', from: '2028-09' },
+    { href: 'scale.html',        name: 'こころの天秤',            sub: '迷いを両手にのせる',    from: '2028-10' },
+    { href: 'sayno.html',        name: '断る練習',                sub: 'やさしく「NO」を言う',  from: '2028-10' },
+    { href: 'mandala.html',      name: 'こころの曼荼羅ぬりえ',    sub: '色をぬって落ちつく',    from: '2028-11' },
+    { href: 'vision.html',       name: '未来の宝地図',            sub: 'ことばと絵でつくる',    from: '2028-11' },
+    { href: 'maze.html',         name: 'こころの迷路',            sub: '分かれ道をえらぶ',      from: '2028-12' },
+    { href: 'award.html',        name: 'わたしへの表彰状',        sub: '1年のがんばりをたたえる', from: '2028-12' }
   ];
 
   var START = '2026-12-07';   // 1本目が始まる日（日本時間）。直感ふたつの道 から
