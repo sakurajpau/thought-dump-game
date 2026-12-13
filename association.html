@@ -220,6 +220,19 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
+  .cover-art { display: block; width: 100%; height: auto; margin: 0 0 18px; border-radius: 14px; }
+  .cover-art .bg { fill: var(--accent-bg); }
+  .cover-art .a { fill: var(--accent); }
+  .cover-art .d { fill: var(--deep); }
+  .cover-art .w { fill: #FFFFFF; }
+  .cover-art .sun { fill: #F6E3B4; }
+  .cover-art .soft { fill: var(--accent); opacity: 0.16; }
+  .cover-art .mid { fill: var(--accent); opacity: 0.34; }
+  .cover-art .s { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .cover-art .sw { fill: none; stroke: #FFFFFF; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .cover-art .sd { fill: none; stroke: var(--deep); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .cover-art .t { fill: var(--deep); font-size: 15px; font-weight: 500; }
+  .cover-art + svg { display: none; } /* 前からあった小さなアイコンは、イラストと重なるので隠す */
 </style>
 </head>
 <body>
@@ -233,6 +246,13 @@
 <!-- INTRO -->
 <div class="screen active" id="screen-intro">
   <div class="card fade-in">
+    <svg class="cover-art" viewBox="0 0 320 170" role="img" aria-label="ことばがつながっていくイラスト"><rect class="bg" width="320" height="170"/><path class="soft" d="M0 118 Q80 92 160 110 T320 104 V170 H0 Z"/><path class="mid" d="M0 140 Q90 120 170 136 T320 130 V170 H0 Z"/>
+  <path class="s" d="M92 70 L160 50 M160 50 L232 78 M160 50 L150 112 M150 112 L230 118 M92 70 L72 118" style="opacity:.55"/>
+  <circle class="w" cx="160" cy="50" r="26"/><circle class="a" cx="160" cy="50" r="9"/>
+  <circle class="w" cx="92" cy="70" r="18"/><circle class="w" cx="232" cy="78" r="20"/>
+  <circle class="w" cx="150" cy="112" r="16"/><circle class="w" cx="230" cy="122" r="13"/><circle class="w" cx="72" cy="118" r="13"/>
+  <circle class="mid" cx="92" cy="70" r="6"/><circle class="mid" cx="232" cy="78" r="7"/><circle class="mid" cx="150" cy="112" r="5"/>
+    </svg>
     <div class="rule-list">
       <div class="rule-item"><div class="rule-num">1</div><div>2回ゆっくり呼吸をして、頭のおしゃべりを少し静かにします。</div></div>
       <div class="rule-item"><div class="rule-num">2</div><div>ことばがひとつずつ、12こ出てきます。</div></div>

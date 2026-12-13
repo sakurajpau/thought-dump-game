@@ -230,6 +230,19 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
+  .cover-art { display: block; width: 100%; height: auto; margin: 0 0 18px; border-radius: 14px; }
+  .cover-art .bg { fill: var(--accent-bg); }
+  .cover-art .a { fill: var(--accent); }
+  .cover-art .d { fill: var(--deep); }
+  .cover-art .w { fill: #FFFFFF; }
+  .cover-art .sun { fill: #F6E3B4; }
+  .cover-art .soft { fill: var(--accent); opacity: 0.16; }
+  .cover-art .mid { fill: var(--accent); opacity: 0.34; }
+  .cover-art .s { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .cover-art .sw { fill: none; stroke: #FFFFFF; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .cover-art .sd { fill: none; stroke: var(--deep); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .cover-art .t { fill: var(--deep); font-size: 15px; font-weight: 500; }
+  .cover-art + svg { display: none; } /* 前からあった小さなアイコンは、イラストと重なるので隠す */
 </style>
 </head>
 <body>
@@ -244,6 +257,11 @@
 <!-- INTRO -->
 <div class="screen active" id="screen-intro">
   <div class="card fade-in">
+    <svg class="cover-art" viewBox="0 0 320 170" role="img" aria-label="森の中の小道のイラスト"><rect class="bg" width="320" height="170"/>  <circle class="sun" cx="236" cy="42" r="18"/><path class="soft" d="M0 118 Q80 92 160 110 T320 104 V170 H0 Z"/><path class="mid" d="M0 140 Q90 120 170 136 T320 130 V170 H0 Z"/>
+  <path class="w" d="M140 170 Q150 140 176 126 Q196 116 190 104 L198 104 Q208 120 192 134 Q176 148 178 170 Z"/>
+  <g class="a"><path d="M52 122 l22 -58 22 58 Z"/><path d="M252 124 l20 -52 20 52 Z"/><path d="M100 118 l15 -40 15 40 Z"/></g>
+  <g class="d"><path d="M22 132 l17 -44 17 44 Z"/><path d="M214 116 l13 -34 13 34 Z"/><rect x="72" y="120" width="5" height="12"/><rect x="270" y="122" width="5" height="12"/></g>
+    </svg>
     <div class="rule-list">
       <div class="rule-item"><div class="rule-num">1</div><div>3回ゆっくり呼吸をして、頭のおしゃべりを少し静かにします。</div></div>
       <div class="rule-item"><div class="rule-num">2</div><div>物語にそって、心の中の森を歩きます。場面は全部で7つ。</div></div>

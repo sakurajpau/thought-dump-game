@@ -251,6 +251,19 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
+  .cover-art { display: block; width: 100%; height: auto; margin: 0 0 18px; border-radius: 14px; }
+  .cover-art .bg { fill: var(--accent-bg); }
+  .cover-art .a { fill: var(--accent); }
+  .cover-art .d { fill: var(--deep); }
+  .cover-art .w { fill: #FFFFFF; }
+  .cover-art .sun { fill: #F6E3B4; }
+  .cover-art .soft { fill: var(--accent); opacity: 0.16; }
+  .cover-art .mid { fill: var(--accent); opacity: 0.34; }
+  .cover-art .s { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .cover-art .sw { fill: none; stroke: #FFFFFF; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .cover-art .sd { fill: none; stroke: var(--deep); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .cover-art .t { fill: var(--deep); font-size: 15px; font-weight: 500; }
+  .cover-art + svg { display: none; } /* 前からあった小さなアイコンは、イラストと重なるので隠す */
 </style>
 </head>
 <body>
@@ -264,6 +277,12 @@
 <!-- INTRO -->
 <div class="screen active" id="screen-intro">
   <div class="card fade-in">
+    <svg class="cover-art" viewBox="0 0 320 170" role="img" aria-label="未来からとどく手紙のイラスト"><rect class="bg" width="320" height="170"/>  <circle class="sun" cx="160" cy="118" r="44"/><path class="soft" d="M0 118 Q80 92 160 110 T320 104 V170 H0 Z"/><path class="mid" d="M0 140 Q90 120 170 136 T320 130 V170 H0 Z"/>
+  <path d="M160 58 v-14 M106 78 l-10 -10 M214 78 l10 -10 M86 116 h-14 M234 116 h14" stroke="#F6E3B4" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <g transform="rotate(-10 214 56)"><rect class="w" x="180" y="34" width="68" height="46" rx="5"/><path class="s" d="M180 38 L214 62 L248 38"/></g>
+  <path class="s" d="M150 92 q14 -8 22 -22" style="stroke-dasharray:3 7"/>
+  <g class="a"><circle cx="64" cy="42" r="3"/><circle cx="92" cy="28" r="2.5"/><circle cx="270" cy="96" r="2.5"/></g>
+    </svg>
     <svg class="envelope" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="13" width="36" height="24" rx="2.5"/><path d="M6.5 14.5L24 27l17.5-12.5"/><path d="M33 6l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/></svg>
     <button class="due-notice" id="due-notice" onclick="showJournal()"></button>
     <div class="rule-list">
