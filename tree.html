@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KoKoRo こころの木</title>
+<meta name="description" content="絵を描かなくても大丈夫。根、幹、枝、葉、実、まわりの景色をえらんでいくと、あなただけの木が組み上がります。木にたくして、いまの自分をそっとながめるセルフワークです。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KoKoRo こころの木｜えらんで組み立てる、わたしの木">
+<meta property="og:description" content="絵を描かなくても大丈夫。根、幹、枝、葉、実、まわりの景色をえらんでいくと、あなただけの木が組み上がります。木にたくして、いまの自分をそっとながめるセルフワークです。">
+<meta property="og:url" content="https://sakurajpau.github.io/thought-dump-game/tree.html">
+<meta property="og:image" content="https://sakurajpau.github.io/thought-dump-game/ogp-kokoro.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sakurajpau.github.io/thought-dump-game/tree.html">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --bg: #EEF2E7;
+    --surface: #FFFEFA;
+    --ink: #262A22;
+    --ink-soft: #626858;
+    --dim: #8D9283;
+    --line: #DFE3D4;
+    --accent: #5A7A44;
+    --accent-bg: #E5EDDA;
+    --deep: #3B5230;
+    --soft: #F4F6EE;
+    --radius: 16px;
+  }
+
+  body {
+    font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+    background: linear-gradient(180deg, #EAF1E3 0%, #F1F2E8 55%, #F3EEE2 100%) fixed;
+    background-color: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 16px 60px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  button { font-family: inherit; color: inherit; cursor: pointer; }
+
+  header { text-align: center; margin-bottom: 28px; }
+  .eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; letter-spacing: 0.15em; color: var(--accent);
+    text-transform: uppercase; margin-bottom: 10px;
+  }
+  h1 { font-size: 28px; font-weight: 300; letter-spacing: -0.01em; line-height: 1.3; }
+  h1 span { font-weight: 500; white-space: nowrap; }
+  .subtitle { margin-top: 8px; font-size: 13px; color: var(--ink-soft); font-weight: 300; }
+
+  .screen { display: none; width: 100%; max-width: 480px; }
+  .screen.active { display: block; }
+
+  .card {
+    background: var(--surface); border-radius: var(--radius);
+    padding: 28px 24px; margin-bottom: 16px;
+    box-shadow: 0 1px 4px rgba(59,82,48,0.08);
+  }
+
+  .rule-list { display: flex; flex-direction: column; gap: 12px; margin: 4px 0 26px; }
+  .rule-item { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.7; }
+  .rule-num {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--accent-bg); color: var(--accent);
+    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+  }
+
+  .btn {
+    display: block; width: 100%; padding: 15px;
+    background: var(--accent); color: white; border: none; border-radius: 12px;
+    font-size: 15px; font-weight: 500; letter-spacing: 0.05em; text-align: center; text-decoration: none;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .btn:active { transform: scale(0.98); opacity: 0.9; }
+  .btn:disabled { opacity: 0.4; cursor: default; }
+  .btn-ghost {
+    background: transparent; color: var(--ink-soft);
+    font-size: 13px; padding: 12px; margin-top: 8px; border: 1px solid #D3D8C6;
+  }
+  .btn-row { display: flex; gap: 8px; }
+  .btn-row .btn { margin-top: 8px; }
+
+  .last { margin-top: 14px; font-size: 12px; color: var(--ink-soft); text-align: center; }
+
+  /* TREE */
+  .tree-frame { border-radius: 14px; overflow: hidden; background: #F3F6EC; }
+  .tree-svg { display: block; width: 100%; height: auto; }
+  .tree-svg .part { animation: grow 0.7s cubic-bezier(.2,.7,.2,1) both; transform-origin: 120px 204px; }
+  @keyframes grow { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: none; } }
+  .intro-tree { width: 190px; margin: 0 auto 20px; }
+
+  /* BREATH */
+  .breath-wrap { text-align: center; padding: 36px 24px 30px; }
+  .breath-circle {
+    width: 150px; height: 150px; margin: 6px auto 26px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 45%, #F8FBF2 0%, var(--accent-bg) 70%);
+    border: 2px solid var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent); font-size: 15px;
+    transform: scale(0.7);
+    transition: transform 4s ease-in-out;
+  }
+  .breath-circle.in { transform: scale(1.05); }
+  .breath-count { font-family: 'DM Sans', sans-serif; font-size: 12px; letter-spacing: 0.15em; color: var(--dim); margin-bottom: 8px; }
+  .breath-text { font-size: 14px; color: var(--ink-soft); min-height: 48px; }
+
+  /* BUILD */
+  .build-tree { width: 220px; margin: 0 auto; }
+  .steps { display: flex; gap: 5px; justify-content: center; margin: 16px 0 14px; }
+  .steps i { width: 30px; height: 4px; border-radius: 2px; background: #DCE2D0; }
+  .steps i.on { background: var(--accent); }
+  .step-no { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; color: var(--accent); text-transform: uppercase; margin-bottom: 2px; }
+  .step-title { font-family: 'Noto Serif JP', serif; font-size: 19px; line-height: 1.6; margin-bottom: 4px; }
+  .step-mean { font-size: 12px; color: var(--ink-soft); margin-bottom: 12px; }
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  .opts button {
+    font-size: 14px; padding: 10px 8px; min-height: 52px; border-radius: 12px; line-height: 1.5;
+    border: 1px solid var(--line); background: white; color: var(--ink);
+  }
+  .opts button.on { background: var(--accent-bg); border-color: var(--accent); font-weight: 500; }
+  .hint-box { background: var(--soft); border-radius: 12px; padding: 14px; font-size: 13px; line-height: 1.9; margin-bottom: 4px; }
+  .hint-box:empty { display: none; }
+  .hint-box .h-l { font-size: 11px; color: var(--accent); font-weight: 500; letter-spacing: 0.05em; display: block; }
+  .hint-box .h-l + p { margin-bottom: 8px; }
+  .hint-box p:last-child { margin-bottom: 0; }
+  .hint-box .ask { font-family: 'Noto Serif JP', serif; font-size: 14px; color: var(--deep); }
+  .next-btn { margin-top: 14px; }
+
+  /* RESULT */
+  .result-top { text-align: center; animation: rise 0.9s cubic-bezier(.2,.7,.2,1) both; }
+  .r-date { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.18em; color: var(--dim); margin-bottom: 4px; }
+  .r-title { font-family: 'Noto Serif JP', serif; font-size: 20px; letter-spacing: 0.04em; margin-bottom: 12px; }
+  .result-tree { width: 100%; max-width: 300px; margin: 0 auto 12px; }
+  .r-words { font-family: 'Noto Serif JP', serif; font-size: 15px; line-height: 1.9; color: var(--deep); white-space: pre-wrap; word-break: break-word; }
+  .r-words:empty { display: none; }
+  .r-words::before { content: '「'; } .r-words::after { content: '」'; }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+  .sec-label {
+    font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .sec-title { font-size: 13px; color: var(--ink-soft); margin-bottom: 10px; }
+  .rp { border-top: 1px solid var(--line); padding: 14px 0; }
+  .rp:first-child { border-top: none; padding-top: 2px; }
+  .rp-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+  .rp-part { font-size: 12px; color: white; background: var(--accent); border-radius: 999px; padding: 1px 10px; }
+  .rp-name { font-size: 15px; font-weight: 500; }
+  .rp-mean { font-size: 12px; color: var(--dim); margin-bottom: 4px; }
+  .rp-hint { font-size: 14px; line-height: 1.85; }
+  .rp-ask { font-family: 'Noto Serif JP', serif; font-size: 14px; color: var(--deep); margin-top: 6px; padding-left: 12px; border-left: 2px solid var(--accent); }
+  .msg-card { border-top: 3px solid var(--accent); }
+  .message { font-family: 'Noto Serif JP', serif; font-size: 16px; line-height: 2; }
+  .words-hint { font-size: 12px; color: var(--ink-soft); margin-bottom: 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+  .chips button {
+    font-size: 13px; padding: 8px 12px; border-radius: 999px; min-height: 36px;
+    border: 1px solid var(--line); background: white; color: var(--ink-soft);
+  }
+  textarea {
+    width: 100%; border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 14px; font-size: 16px; font-family: inherit; background: #FFFEFB;
+    resize: vertical; outline: none; line-height: 1.7; color: var(--ink);
+  }
+  textarea:focus { border-color: var(--accent); background: white; }
+  .saved { text-align: center; font-size: 12px; color: var(--accent); margin-top: 8px; min-height: 18px; }
+
+  .reveal-rest { opacity: 0; transform: translateY(10px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal-rest.show { opacity: 1; transform: none; }
+
+  /* SESSION / SHARE */
+  .session-card {
+    background: #3B5230; color: white; border-radius: var(--radius);
+    padding: 26px 24px; margin-bottom: 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+  }
+  .session-eyebrow { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.15em; opacity: 0.7; margin-bottom: 6px; }
+  .session-title { font-size: 18px; font-weight: 500; margin-bottom: 10px; }
+  .session-lead { font-size: 13px; line-height: 1.9; opacity: 0.9; margin-bottom: 16px; }
+  .session-btn { background: #06C755; color: white; }
+  .session-contact { font-size: 12px; text-align: center; opacity: 0.85; margin-top: 10px; }
+
+  .share-title { font-size: 13px; color: var(--ink-soft); text-align: center; margin-bottom: 12px; }
+  .share-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .share-btn { border: none; border-radius: 10px; padding: 12px 4px; font-size: 12px; color: white; }
+  .share-x { background: #1C1C1C; }
+  .share-line { background: #06C755; }
+  .share-threads { background: #555; }
+  .share-copy { background: #ECEFE4; color: var(--ink); }
+  .share-toast { text-align: center; font-size: 12px; color: var(--accent); margin-top: 8px; min-height: 18px; }
+
+  /* JOURNAL */
+  .list-title { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .list-sub { font-size: 12px; color: var(--ink-soft); margin-bottom: 16px; }
+  .forest { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .forest a { display: block; text-decoration: none; color: var(--ink); min-width: 0; }
+  .forest .tree-frame { border-radius: 10px; }
+  .f-date { font-family: 'DM Sans', sans-serif; font-size: 11px; color: var(--accent); margin-top: 4px; text-align: center; }
+  .f-words { font-size: 11px; color: var(--ink-soft); line-height: 1.5; text-align: center; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; word-break: break-word; }
+  .empty { font-size: 13px; color: var(--ink-soft); text-align: center; padding: 20px 0; }
+
+  /* MORE GAMES */
+  .more-games { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .more-games a {
+    display: block; text-decoration: none; color: var(--ink); font-size: 13px;
+    background: var(--soft); border-radius: 10px; padding: 10px 12px; line-height: 1.5;
+  }
+  .more-games a small { display: block; font-size: 11px; color: var(--ink-soft); }
+  .more-mini { margin-top: 14px; font-size: 12px; text-align: center; color: var(--ink-soft); line-height: 2; }
+  .more-mini a { color: var(--accent); margin: 0 4px; }
+
+  .note { font-size: 11px; color: var(--ink-soft); line-height: 1.8; margin: 4px 4px 18px; }
+
+  .fade-in { animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Inner tree</div>
+  <h1>KoKoRo <span>こころの木</span></h1>
+  <p class="subtitle">絵を描かなくても大丈夫。<br>えらんでいくだけで、あなたの木が育ちます</p>
+</header>
+
+<!-- INTRO -->
+<div class="screen active" id="screen-intro">
+  <div class="card fade-in">
+    <div class="tree-frame intro-tree" id="intro-tree"></div>
+    <div class="rule-list">
+      <div class="rule-item"><div class="rule-num">1</div><div>3回ゆっくり呼吸をして、「もし自分が一本の木だったら？」と思いうかべます。</div></div>
+      <div class="rule-item"><div class="rule-num">2</div><div>根、幹、枝、葉、実や花、まわりの景色。6つのパーツを、<b style="font-weight:500">理由を考えずに</b>「これかな」と感じたものから選びます。</div></div>
+      <div class="rule-item"><div class="rule-num">3</div><div>選ぶたびに木が組み上がり、読み解きのヒントと問いかけが出てきます。</div></div>
+      <div class="rule-item"><div class="rule-num">4</div><div>さいごに、できあがった木に「かけたいことば」を書いて、記録にのこせます。</div></div>
+    </div>
+    <button class="btn" onclick="startFlow()">木を育てはじめる</button>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="showJournal()">木の記録</button>
+    </div>
+    <p class="last" id="last"></p>
+    <p class="more-mini"></p>
+  </div>
+</div>
+
+<!-- BREATH -->
+<div class="screen" id="screen-breath">
+  <div class="card breath-wrap fade-in">
+    <div class="breath-count" id="breath-count">1 / 3</div>
+    <div class="breath-circle" id="breath-circle">吸って</div>
+    <p class="breath-text" id="breath-text">鼻からゆっくり吸って、<br>口から細く長く吐きます。</p>
+    <button class="btn btn-ghost" onclick="skipBreath()">呼吸をとばす</button>
+  </div>
+</div>
+
+<!-- BUILD -->
+<div class="screen" id="screen-build">
+  <div class="card fade-in">
+    <div class="tree-frame build-tree" id="build-tree"></div>
+    <div class="steps" id="steps"></div>
+    <div class="step-no" id="step-no"></div>
+    <p class="step-title" id="step-title"></p>
+    <p class="step-mean" id="step-mean"></p>
+    <div class="opts" id="opts"></div>
+    <div class="hint-box" id="hint-box" aria-live="polite"></div>
+    <button class="btn next-btn" id="next-btn" onclick="nextStep()" disabled>次へ</button>
+    <div class="btn-row">
+      <button class="btn btn-ghost" id="back-btn" onclick="prevStep()">ひとつ前へ</button>
+      <button class="btn btn-ghost" onclick="goHome()">やめる</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div class="screen" id="screen-result">
+  <div class="card result-top" id="result-top">
+    <div class="r-date" id="r-date"></div>
+    <div class="r-title" id="r-title">わたしの、こころの木</div>
+    <div class="tree-frame result-tree" id="result-tree"></div>
+    <p class="r-words" id="r-words"></p>
+  </div>
+
+  <div class="reveal-rest" id="reveal-rest">
+    <div class="card">
+      <div class="sec-label">Reading hints</div>
+      <div class="sec-title">パーツごとの、読み解きのヒント</div>
+      <div id="r-parts"></div>
+    </div>
+
+    <div class="card msg-card">
+      <div class="sec-label">Message</div>
+      <div class="sec-title">あなたの木へ</div>
+      <p class="message" id="r-message"></p>
+    </div>
+
+    <div class="card">
+      <div class="sec-label">Words for the tree</div>
+      <div class="sec-title">この木にかけたいことば</div>
+      <p class="words-hint">できあがった木をながめて、声をかけるとしたら？ 「よくここまで育ったね」「雨の日もあったね」…思いうかんだことばを、そのまま書いてみましょう。</p>
+      <div class="chips" id="word-chips"></div>
+      <textarea id="words" rows="3" maxlength="200" placeholder="例：風の日も、ちゃんと立っていたね"></textarea>
+      <button class="btn" style="margin-top:10px" onclick="saveWords()">ことばをのこす</button>
+      <p class="saved" id="saved"></p>
+    </div>
+
+    <div class="session-card">
+      <div class="session-eyebrow">KoKoRoBeing</div>
+      <div class="session-title">あなたの木の「根っこ」を、いっしょに見つめませんか</div>
+      <p class="session-lead">人に振り回されて疲れていると、自分がなにに支えられ、どこへ伸びていきたいのか、見えにくくなってしまいます。セッションでは、あなたの声をじっくり聴きながら、あなたらしい根の張りかたを一緒にさがしていきます。</p>
+      <a class="btn session-btn" id="line-btn" target="_blank" rel="noopener">LINEで友だち追加する</a>
+      <p class="session-contact">セッションのご案内は <b>@KoKoRoBeing</b> まで</p>
+    </div>
+
+    <div class="card">
+      <p class="share-title">こころの木をシェアする</p>
+      <div class="share-grid">
+        <button class="share-btn share-x" onclick="shareTo('x')">X</button>
+        <button class="share-btn share-line" onclick="shareTo('line')">LINE</button>
+        <button class="share-btn share-threads" onclick="shareTo('threads')">Threads</button>
+        <button class="share-btn share-copy" onclick="copyShare()">コピー</button>
+      </div>
+      <p class="share-toast" id="share-toast"></p>
+    </div>
+
+    <div class="card"><p class="share-title">ほかの潜在意識ゲーム</p><div class="more-games"></div></div>
+
+    <p class="note">※これは、木のイメージをかりて自分の気持ちをふり返るセルフワークです。木を描く心理ワークをヒントにしたオリジナルの遊びで、占いや心理検査・診断ではありません。ヒントは「そうかもしれない」くらいに受けとって、しっくりこないものは置いておいて大丈夫です。つらい気持ちが続くときは、無理をせず専門家にも相談してください。</p>
+
+    <button class="btn" onclick="startFlow()">もう一本、育てる</button>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="showJournal()">木の記録</button>
+      <button class="btn btn-ghost" onclick="goHome()">はじめに戻る</button>
+    </div>
+  </div>
+</div>
+
+<!-- JOURNAL -->
+<div class="screen" id="screen-journal">
+  <div class="card fade-in">
+    <p class="list-title">木の記録</p>
+    <p class="list-sub">この端末の中だけに保存されています。木をタップすると、そのときの読み解きを開けます。</p>
+    <div id="journal"></div>
+  </div>
+  <button class="btn" onclick="goHome()">はじめに戻る</button>
+  <div class="btn-row">
+    <button class="btn btn-ghost" onclick="clearJournal()">記録を消す</button>
+  </div>
+</div>
+
+<script>
+const LINE_URL = 'https://lin.ee/v6xlqGl';
+const SHARE_URL = 'https://sakurajpau.github.io/thought-dump-game/tree.html';
+const STORE = 'kokoro-tree-v1';
+
+const PARTS = [
+  { key: 'root', en: 'Roots', name: '根', title: 'あなたの木の根は、どんなふうに張っていますか？',
+    mean: '根は、見えないところであなたを支えているもの。安心の土台や、帰っていける場所をあらわしているのかもしれません。',
+    opts: [
+      { id: 'deep', n: '深く広く張っている', hint: 'しっかり根を張った木は、少しの風ではゆらぎません。あなたには、支えてくれる人や場所、大切にしてきた思いが、ちゃんとあるのかもしれません。', ask: 'あなたを、いちばん下で支えてくれているものは、なんですか？' },
+      { id: 'shallow', n: '浅く横に広がっている', hint: '浅く広い根は、まわりとのつながりで立っている木。たくさんの人や場所から、少しずつ支えをもらっているのかもしれません。強い風の日は、少しゆらぎやすいことも。', ask: 'ゆらいだときに、そっと戻れる場所はどこにありますか？' },
+      { id: 'hidden', n: '土の中で見えない', hint: '根が見えないのは、ふつうのことです。支えはちゃんとあるのに、まだ自分では気づいていないだけかもしれません。', ask: '「これがなくなったら困る」と思うものは、なんでしょう？ それが、あなたの根かもしれません。' },
+      { id: 'tap', n: '太い一本がまっすぐ', hint: 'まっすぐな一本の根は、ひとつの大きな支えや、ゆずれない思いをあらわしているのかもしれません。とても強いぶん、その一本だけに頼りすぎていないかも、ときどき見てあげて。', ask: 'あなたの「太い一本の根」は、だれ、または、なんですか？' }
+    ] },
+  { key: 'trunk', en: 'Trunk', name: '幹', title: 'あなたの木の幹は、どんな幹ですか？',
+    mean: '幹は、いまのあなた自身と、そのエネルギー。',
+    opts: [
+      { id: 'thick', n: '太くどっしり', hint: 'いまのあなたには、どっしりとしたエネルギーがあるのかもしれません。まわりから頼られることも、多いのでは。', ask: 'その力を、自分のためにも使えていますか？' },
+      { id: 'thin', n: '細くしなやか', hint: '細い幹は、いまエネルギーが少しひかえめなのかもしれません。でも、しなやかな木は、強い風にも折れずにしなります。', ask: 'あなたのエネルギーを、少しだけ足してくれるものは？' },
+      { id: 'straight', n: 'まっすぐ', hint: 'まっすぐな幹は、「こうありたい」という思いの強さをあらわしているのかもしれません。', ask: 'まっすぐでいるために、がまんしていることはありませんか？' },
+      { id: 'curvy', n: 'くねくね曲がっている', hint: '曲がりながら伸びる幹は、いろいろなことをよけたり、合わせたりしながら育ってきたしるしかもしれません。それも、生きのびるための知恵です。', ask: 'これまで、なにをよけながら伸びてきましたか？' },
+      { id: 'hollow', n: 'うろがある', hint: 'うろは、木が傷ついたあとにできる、くぼみ。あなたが大切に抱えてきた、さみしさや傷つきがあるのかもしれません。うろは、小さな生きものの住みかにもなります。', ask: 'そのうろに、そっと声をかけるとしたら、なんと言いますか？' },
+      { id: 'scar', n: '傷がある', hint: '幹の傷は、のりこえてきたできごとの記録かもしれません。傷があっても、木はそのまま育ちつづけています。', ask: 'その傷を負ったころの自分に、いまのあなたなら、なんと言いますか？' }
+    ] },
+  { key: 'branch', en: 'Branches', name: '枝', title: '枝は、どんなふうに伸びていますか？',
+    mean: '枝は、人やまわりの世界とのかかわりかた、伸びていきたい方向。',
+    opts: [
+      { id: 'wide', n: '大きく広がる', hint: '大きく広がる枝は、人や世界に向かって手をのばしているすがたかもしれません。たくさんのものを受けとめようとしているのかも。', ask: '広げた枝のうち、少し重たくなっているのは、どの枝ですか？' },
+      { id: 'up', n: '上へ伸びる', hint: '上へ上へと伸びる枝は、成長したい、もっと先へ行きたいという気持ちのあらわれかもしれません。', ask: 'あなたが、いま伸びていきたい方向は？' },
+      { id: 'few', n: '少なめ', hint: '少なめの枝は、かかわる相手や、やることをしぼっているすがたかもしれません。それは、自分を守るための大切な選びかたでもあります。', ask: 'いま、ほんとうに大切にしたい枝は、どれですか？' },
+      { id: 'broken', n: '折れた枝がある', hint: '折れた枝は、手放したもの、終わった関係、あきらめた夢をあらわしているのかもしれません。折れたところから、新しい枝が出ることもあります。', ask: 'その折れた枝に、「ありがとう」か「さようなら」を言うとしたら？' }
+    ] },
+  { key: 'leaves', en: 'Leaves', name: '葉', title: '葉っぱは、いまどんなようすですか？',
+    mean: '葉は、いまの心のうるおいや、外に見せている表情。',
+    opts: [
+      { id: 'lush', n: 'しげっている', hint: 'しげった葉は、心がうるおっているしるしかもしれません。いっぽうで、しげりすぎて、中が見えにくくなっていることも。', ask: 'その葉の奥に、そっとかくしているものはありますか？' },
+      { id: 'sparse', n: 'まばら', hint: 'まばらな葉は、少しつかれていたり、エネルギーを内側にためていたりする季節なのかもしれません。', ask: 'いまのあなたの心に、足りていない「水」はなんでしょう？' },
+      { id: 'autumn', n: '紅葉している', hint: '紅葉は、ひとつの季節が実りをむかえ、変わろうとしているしるしかもしれません。色づくのは、終わりではなく移りかわりです。', ask: 'いま、あなたの中で移りかわろうとしているものは？' },
+      { id: 'fallen', n: '落ち葉', hint: '落ち葉は、手放しの季節。いらなくなったものを落として、次の芽のために力をためているのかもしれません。', ask: 'いま、手放してもいいと思えるものはありますか？' },
+      { id: 'sprout', n: '新芽が出ている', hint: '新芽は、はじまりのしるし。まだやわらかくて小さいけれど、これから育っていく力がつまっています。', ask: 'あなたの中で、芽を出しはじめているものは？' }
+    ] },
+  { key: 'fruit', en: 'Fruits & flowers', name: '実や花', title: '実や花は、ついていますか？',
+    mean: '実は、これまでの実り。花は、いま咲いているよろこび。',
+    opts: [
+      { id: 'many', n: 'たくさんの実', hint: 'たくさんの実は、これまでがんばってきたことの実りかもしれません。あなたが思うより、ずっと多くのものを育ててきたのでは。', ask: 'その実のなかで、いちばん誇らしいものはどれですか？' },
+      { id: 'one', n: 'ひとつだけの実', hint: 'ひとつだけの実は、大切に育ててきた、たったひとつのものかもしれません。数よりも、その重みに目を向けてみて。', ask: 'その「ひとつの実」は、なんでしょう？' },
+      { id: 'flower', n: '花が咲いている', hint: '花は、いままさに咲いているもの。実になる前の、よろこびやときめきかもしれません。', ask: 'いま、あなたの中で咲いている花は？' },
+      { id: 'none', n: 'まだない', hint: '実がまだないのは、育っている途中だから。根や幹に力をためる季節も、木にはちゃんと必要です。', ask: 'いつか、どんな実をつけたいですか？' }
+    ] },
+  { key: 'around', en: 'Surroundings', name: 'まわり', title: 'あなたの木のまわりは、どんな景色ですか？',
+    mean: 'まわりの景色は、いまあなたがいる環境の感じかた。',
+    opts: [
+      { id: 'sun', n: '陽ざし', hint: '陽ざしをあびる木。いま、あたたかく見守ってくれるものが、そばにあるのかもしれません。', ask: 'あなたにとっての「陽ざし」は、だれ、またはなんですか？' },
+      { id: 'rain', n: '雨', hint: '雨にうたれる木。いまは、つらいことが続いているのかもしれません。でも雨は、根にとってのめぐみでもあります。', ask: 'この雨がやんだら、なにをしたいですか？' },
+      { id: 'wind', n: '風', hint: '風に吹かれる木。まわりの声や変化に、ゆさぶられているのかもしれません。人に振り回されてつかれているときに、選びやすい景色です。', ask: 'あなたをゆらしている「風」は、どこから吹いていますか？' },
+      { id: 'bird', n: '鳥がいる', hint: '鳥がやってくる木。あなたのもとに、ほっとしにくる人がいるのかもしれません。', ask: 'あなたの枝で休んでいるのは、だれでしょう？ あなた自身は、どこで休めていますか？' },
+      { id: 'alone', n: 'ひとりで立っている', hint: 'ひろい野原に、ひとりで立つ木。自分の足で立ってきた強さと、少しのさみしさがあるのかもしれません。', ask: 'ひとりで立つあなたを、遠くから見守っているものはありますか？' },
+      { id: 'forest', n: '森の中', hint: '森の中の木。たくさんの仲間にかこまれているのかもしれません。ときに、まわりと比べてしまうことも。', ask: '森の中で、あなたの木だけがもっているものは？' }
+    ] }
+];
+const WORD_CHIPS = ['よくここまで育ったね', 'そのままで大丈夫', '雨の日もあったね', 'ゆっくりでいいよ', 'ありがとう'];
+const MESSAGES = [
+  '同じ木は、世界に一本もありません。曲がった幹も、折れた枝も、まだつかない実も、ぜんぶがあなたの木の物語です。ヒントの中で、心が少しでも動いたところがあれば、そこにいまのあなたの声があるのかもしれません。',
+  '木は、くらべずに、急がずに、ただその場所で育ちます。人に振り回されてつかれたときは、この木を思い出して、まず根っこに戻ってきてくださいね。',
+  'えらんだパーツに、正解もまちがいもありません。今日のあなたの木は、今日のあなたの心のかたち。季節がかわれば、木もまた、すがたを変えていきます。'
+];
+
+let state = { step: 0, c: {} };
+let currentId = null;
+
+function load() {
+  try {
+    const d = JSON.parse(localStorage.getItem(STORE));
+    return d && Array.isArray(d.entries) ? d : { entries: [] };
+  } catch (e) { return { entries: [] }; }
+}
+function save(data) {
+  try { localStorage.setItem(STORE, JSON.stringify(data)); } catch (e) {}
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+function fmtDate(t) { const d = new Date(t); return `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`; }
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function reduced() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+function optOf(key, id) { const p = PARTS.find(x => x.key === key); return p && p.opts.find(o => o.id === id); }
+
+/* TREE (SVG) */
+function rnd(i, s) { const x = Math.sin(i * 12.9898 + s * 78.233) * 43758.5453; return x - Math.floor(x); }
+const CX = 120, GY = 204, TOP = 120;
+const BRANCHES = {
+  wide:   { d: ['M120 130 Q90 118 58 100', 'M120 128 Q150 116 184 98', 'M120 122 Q104 98 82 74', 'M120 122 Q138 98 160 72', 'M120 120 Q122 90 120 62'], tips: [[58,100],[184,98],[82,74],[160,72],[120,62]] },
+  up:     { d: ['M120 124 Q110 96 100 52', 'M120 124 Q132 94 142 50', 'M120 120 Q120 80 121 40', 'M117 116 Q102 100 92 80'], tips: [[100,52],[142,50],[121,40],[92,80]] },
+  few:    { d: ['M120 126 Q100 112 86 92', 'M120 122 Q140 104 152 84', 'M120 120 Q121 100 120 82'], tips: [[86,92],[152,84],[120,82]] },
+  broken: { d: ['M120 130 Q92 120 66 104', 'M120 122 Q104 98 84 76', 'M120 120 Q122 92 120 66', 'M120 122 Q138 100 158 78'], tips: [[66,104],[84,76],[120,66],[158,78]] }
+};
+const TRUNKS = {
+  thick: [36, 24, 3], thin: [13, 7, 3], straight: [20, 13, 0], curvy: [20, 13, 16], hollow: [26, 17, 3], scar: [26, 17, 3]
+};
+function leaf(x, y, rx, ry, a, fill) {
+  return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${rx}" ry="${ry}" transform="rotate(${a.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="${fill}"/>`;
+}
+function canopyPts(tips) {
+  const pts = tips.slice();
+  tips.forEach(t => pts.push([(t[0] + CX) / 2, (t[1] + 116) / 2]));
+  return pts;
+}
+function skyColors(a) {
+  return a === 'sun' ? ['#FFF1D6', '#FBF6E6'] : a === 'rain' ? ['#D9E0E8', '#E8ECEE'] : a === 'wind' ? ['#E4EFF4', '#F2F6F1'] : ['#E8F1F3', '#F5F7EE'];
+}
+function treeSVG(c, uid, anim) {
+  c = c || {};
+  const A = (k) => anim === k ? ' class="part"' : '';
+  const sky = skyColors(c.around);
+  let s = `<svg class="tree-svg" viewBox="0 0 240 270" role="img" aria-label="こころの木">
+    <defs><linearGradient id="${uid}-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${sky[0]}"/><stop offset="100%" stop-color="${sky[1]}"/></linearGradient></defs>
+    <rect width="240" height="${GY}" fill="url(#${uid}-sky)"/>`;
+  const a = c.around;
+  // 背景（まわり）
+  let back = '';
+  if (a === 'sun') {
+    back += `<g stroke="#F2B544" stroke-width="2.4" stroke-linecap="round">` +
+      [0, 45, 90, 135, 180, 225, 270, 315].map(d => { const r = Math.PI * d / 180; return `<line x1="${(200 + Math.cos(r) * 20).toFixed(1)}" y1="${(38 + Math.sin(r) * 20).toFixed(1)}" x2="${(200 + Math.cos(r) * 27).toFixed(1)}" y2="${(38 + Math.sin(r) * 27).toFixed(1)}"/>`; }).join('') +
+      `</g><circle cx="200" cy="38" r="15" fill="#F7C65A"/><circle cx="200" cy="38" r="10" fill="#FBDB86"/>`;
+  }
+  if (a === 'rain') {
+    back += `<g fill="#B5BFCB"><circle cx="46" cy="34" r="13"/><circle cx="64" cy="28" r="16"/><circle cx="84" cy="35" r="12"/><rect x="34" y="34" width="62" height="13" rx="6"/></g>
+      <g fill="#C5CDD7"><circle cx="168" cy="26" r="11"/><circle cx="184" cy="22" r="14"/><circle cx="200" cy="28" r="10"/><rect x="158" y="26" width="52" height="12" rx="6"/></g>`;
+  }
+  if (a === 'forest') {
+    const bt = [[18, 150, 30], [46, 160, 22], [200, 156, 26], [226, 146, 30], [176, 170, 18]];
+    back += bt.map(([x, top, w], i) => i % 2
+      ? `<rect x="${x - 2}" y="${GY - 22}" width="4" height="22" fill="#B9A98F"/><circle cx="${x}" cy="${top + 10}" r="${w * 0.7}" fill="#B6CDA2"/>`
+      : `<rect x="${x - 2}" y="${GY - 18}" width="4" height="18" fill="#B9A98F"/><path d="M${x} ${top - 20} L${x + w / 2 + 4} ${GY - 14} L${x - w / 2 - 4} ${GY - 14} Z" fill="#A9C495"/>`).join('');
+  }
+  if (a === 'alone') {
+    back += `<path d="M0 ${GY - 6} Q60 ${GY - 20} 120 ${GY - 8} T240 ${GY - 10} V${GY} H0 Z" fill="#CFDDBE"/>`;
+  }
+  if (back) s += `<g${A('around')}>${back}</g>`;
+  // 地面と土
+  s += `<rect y="${GY}" width="240" height="${270 - GY}" fill="#E9DCC6"/>
+    <g fill="#DCCBB0">${[0,1,2,3,4,5,6,7,8,9].map(i => `<circle cx="${(10 + rnd(i, 9) * 220).toFixed(0)}" cy="${(GY + 14 + rnd(i, 8) * 50).toFixed(0)}" r="${(1.5 + rnd(i, 7) * 2).toFixed(1)}"/>`).join('')}</g>
+    <path d="M0 ${GY - 4} Q120 ${GY - 12} 240 ${GY - 4} V${GY + 4} H0 Z" fill="#9FBF82"/>`;
+  // 根
+  if (c.root) {
+    let r = '';
+    const st = (d, w) => `<path d="${d}" stroke="#8A6142" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
+    if (c.root === 'deep') {
+      r = st('M114 204 Q100 230 76 262', 5) + st('M118 204 Q112 236 100 266', 4.5) + st('M122 204 Q130 236 142 266', 4.5) + st('M126 204 Q144 228 168 260', 5)
+        + st('M112 206 Q80 216 40 236', 3.5) + st('M128 206 Q160 214 200 234', 3.5) + st('M92 244 Q80 252 70 254', 2) + st('M150 240 Q162 252 178 252', 2) + st('M60 228 Q52 238 46 250', 1.8) + st('M184 226 Q194 236 198 248', 1.8);
+    } else if (c.root === 'shallow') {
+      r = st('M112 205 Q88 210 56 214', 4) + st('M114 206 Q96 216 78 222', 3) + st('M128 205 Q152 210 186 213', 4) + st('M126 206 Q146 216 164 222', 3) + st('M70 213 Q62 218 54 220', 1.8) + st('M172 213 Q182 218 190 219', 1.8);
+    } else if (c.root === 'tap') {
+      r = `<path d="M110 204 Q114 232 118 262 Q120 266 122 262 Q126 232 130 204 Z" fill="#8A6142"/>` + st('M118 236 Q108 242 100 244', 2) + st('M122 248 Q132 252 140 252', 1.8);
+    } else if (c.root === 'hidden') {
+      r = `<path d="M108 210 Q120 216 132 210" stroke="#CDB894" stroke-width="2" fill="none" stroke-dasharray="2 4" stroke-linecap="round"/>`;
+    }
+    s += `<g${A('root')}>${r}</g>`;
+  }
+  // 幹
+  if (c.trunk) {
+    const [wb, wt, b] = TRUNKS[c.trunk] || TRUNKS.straight;
+    const L0 = CX - wb / 2, Lt = CX - wt / 2, Rt = CX + wt / 2, R0 = CX + wb / 2;
+    let t = `<path d="M${L0 - 4} ${GY + 2} Q${L0} ${GY - 4} ${L0} ${GY - 8} C${L0 + b} 176 ${Lt - b} 148 ${Lt} ${TOP} L${Rt} ${TOP} C${Rt - b} 148 ${R0 + b} 176 ${R0} ${GY - 8} Q${R0} ${GY - 4} ${R0 + 4} ${GY + 2} Z" fill="#8B6243" stroke="#6E4A30" stroke-width="1.2"/>`;
+    t += `<path d="M${CX - 2 + b * 0.3} 190 Q${CX + 1 - b * 0.3} 160 ${CX - 1} 132" stroke="#A47A58" stroke-width="1.4" fill="none" opacity="0.7"/>`;
+    if (c.trunk === 'hollow') t += `<ellipse cx="${CX + 1}" cy="166" rx="5.5" ry="9" fill="#3E2A1C"/><ellipse cx="${CX + 1}" cy="166" rx="7.5" ry="11" fill="none" stroke="#6E4A30" stroke-width="1.6"/>`;
+    if (c.trunk === 'scar') t += `<path d="M${CX - 6} 150 L${CX + 5} 160 M${CX - 4} 158 L${CX + 6} 166" stroke="#5A3A24" stroke-width="2" stroke-linecap="round"/><path d="M${CX - 7} 149 L${CX + 6} 161" stroke="#C9A884" stroke-width="0.8"/>`;
+    s += `<g${A('trunk')}>${t}</g>`;
+  } else {
+    s += `<g fill="none" stroke="#5A7A44" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="4 4"><path d="M110 ${GY - 2} L113 ${TOP + 4} L127 ${TOP + 4} L130 ${GY - 2}"/><circle cx="120" cy="86" r="44"/></g>`;
+  }
+  // 枝
+  const br = BRANCHES[c.branch];
+  const w = c.trunk === 'thick' ? 6 : c.trunk === 'thin' ? 3 : 4.5;
+  if (br) {
+    let g = br.d.map(d => `<path d="${d}" stroke="#7A5539" stroke-width="${w}" fill="none" stroke-linecap="round"/>`).join('');
+    g += br.tips.map(([x, y], i) => `<path d="M${x} ${y} l${-6 + i % 2 * 2} -7 M${x} ${y} l7 -5" stroke="#7A5539" stroke-width="1.6" fill="none" stroke-linecap="round"/>`).join('');
+    if (c.branch === 'broken') {
+      g += `<path d="M120 134 Q138 128 154 122" stroke="#7A5539" stroke-width="${w}" fill="none" stroke-linecap="round"/><path d="M151 118 l4 2 -1 3 5 0 -3 3 4 2 -6 1 z" fill="#C9A884"/>`;
+      g += `<path d="M168 196 l20 -4" stroke="#7A5539" stroke-width="3" stroke-linecap="round"/>`;
+    }
+    s += `<g${A('branch')}>${g}</g>`;
+  }
+  // 葉
+  const tips = br ? br.tips : [];
+  const pts = canopyPts(tips);
+  const top = tips.length ? Math.min(...tips.map(t => t[1])) : 70;
+  if (c.leaves && br) {
+    let l = '';
+    if (c.leaves === 'lush' || c.leaves === 'autumn') {
+      const isA = c.leaves === 'autumn';
+      const base = isA ? ['#C9662E', '#D98A2E', '#B4472F', '#DFAE3C'] : ['#55854A', '#5F9150', '#4E7D44'];
+      const hi = isA ? ['#E9A84A', '#F0C35C', '#D9773C'] : ['#86B566', '#93BF6F'];
+      const R = isA ? 19 : 23;
+      const all = pts.concat([[CX, (top + 116) / 2 + 4]]);
+      l += all.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="${R + rnd(i, 5) * 5}" fill="${base[i % base.length]}"/>`).join('');
+      l += all.map((p, i) => `<circle cx="${p[0] - 5}" cy="${p[1] - 6}" r="${(R + rnd(i, 5) * 5) * 0.55}" fill="${hi[i % hi.length]}" opacity="0.85"/>`).join('');
+    } else if (c.leaves === 'sparse') {
+      pts.forEach((p, i) => { for (let k = 0; k < (i < tips.length ? 4 : 2); k++) l += leaf(p[0] + (rnd(i * 7 + k, 1) - 0.5) * 22, p[1] + (rnd(i * 7 + k, 2) - 0.5) * 18, 5, 3, rnd(i * 7 + k, 3) * 180, k % 2 ? '#7FAE5F' : '#5F9150'); });
+    } else if (c.leaves === 'sprout') {
+      tips.forEach((p, i) => { for (let k = 0; k < 3; k++) l += leaf(p[0] + (k - 1) * 5, p[1] - 6 - (k % 2) * 3, 4, 2.2, -40 + k * 40, '#A8D47E'); });
+      pts.slice(tips.length).forEach((p, i) => { l += leaf(p[0], p[1] - 3, 3.5, 2, 30 + i * 20, '#B9DD92'); });
+    } else if (c.leaves === 'fallen') {
+      tips.forEach((p, i) => { for (let k = 0; k < 2; k++) l += leaf(p[0] + (rnd(i * 5 + k, 1) - 0.5) * 16, p[1] + (rnd(i * 5 + k, 2) - 0.5) * 12, 4.5, 2.8, rnd(i * 5 + k, 3) * 180, k ? '#C98A3A' : '#B8642E'); });
+      for (let k = 0; k < 9; k++) l += leaf(40 + rnd(k, 11) * 160, GY - 6 + rnd(k, 12) * 8, 4.5, 2.4, rnd(k, 13) * 180, ['#C98A3A', '#B8642E', '#D9A441'][k % 3]);
+      for (let k = 0; k < 3; k++) l += leaf(60 + k * 55, 120 + k * 22, 4, 2.4, 30 + k * 50, '#C98A3A');
+    }
+    s += `<g${A('leaves')}>${l}</g>`;
+  }
+  // 実や花
+  if (c.fruit && br && c.fruit !== 'none') {
+    let f = '';
+    if (c.fruit === 'many') {
+      pts.forEach((p, i) => { [0, 1].forEach(k => { const x = p[0] + (rnd(i * 3 + k, 21) - 0.5) * 26, y = p[1] + (rnd(i * 3 + k, 22) - 0.3) * 18;
+        f += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="#D2453A"/><circle cx="${(x - 1.3).toFixed(1)}" cy="${(y - 1.3).toFixed(1)}" r="1.2" fill="#F7B3A6"/>`; }); });
+    } else if (c.fruit === 'one') {
+      const p = pts[pts.length - 1] || [CX, 100];
+      f = `<path d="M${p[0] + 6} ${p[1] - 2} q1 -6 4 -8" stroke="#6E4A30" stroke-width="1.5" fill="none"/><circle cx="${p[0] + 6}" cy="${p[1] + 6}" r="8" fill="#E2892E" stroke="#B4621A" stroke-width="1"/><circle cx="${p[0] + 3.5}" cy="${p[1] + 3}" r="2.4" fill="#F8D29A"/>`;
+    } else if (c.fruit === 'flower') {
+      pts.forEach((p, i) => { const x = p[0] + (rnd(i, 31) - 0.5) * 22, y = p[1] + (rnd(i, 32) - 0.5) * 16;
+        f += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">` + [0, 72, 144, 216, 288].map(d => { const r = Math.PI * d / 180; return `<circle cx="${(Math.cos(r) * 3).toFixed(1)}" cy="${(Math.sin(r) * 3).toFixed(1)}" r="2.6" fill="#F3A9BE"/>`; }).join('') + `<circle r="1.8" fill="#F6D36B"/></g>`; });
+    }
+    s += `<g${A('fruit')}>${f}</g>`;
+  }
+  // 前景（まわり）
+  let fore = '';
+  if (a === 'rain') {
+    for (let k = 0; k < 26; k++) { const x = 10 + rnd(k, 41) * 220, y = 50 + rnd(k, 42) * 140; fore += `<line x1="${x.toFixed(0)}" y1="${y.toFixed(0)}" x2="${(x - 4).toFixed(0)}" y2="${(y + 10).toFixed(0)}"/>`; }
+    fore = `<g stroke="#7E95AD" stroke-width="1.4" stroke-linecap="round" opacity="0.75">${fore}</g>`;
+  }
+  if (a === 'wind') {
+    fore = `<g fill="none" stroke="#8FB0C2" stroke-width="2" stroke-linecap="round" opacity="0.85">
+      <path d="M8 46 q26 -10 52 0 t40 -2"/><path d="M150 30 q22 -8 44 0 q14 6 10 14 q-4 6 -10 2"/><path d="M14 150 q24 -8 46 0"/><path d="M176 132 q20 -8 46 -2"/></g>` +
+      leaf(200, 70, 4.5, 2.6, 30, '#7FAE5F') + leaf(30, 110, 4.5, 2.6, -20, '#93BF6F') + leaf(214, 168, 4, 2.4, 60, '#7FAE5F');
+  }
+  if (a === 'bird') {
+    fore = `<g fill="none" stroke="#4E4A44" stroke-width="1.8" stroke-linecap="round"><path d="M26 44 q6 -6 11 0 q5 -6 11 0"/><path d="M54 30 q4 -4 8 0 q4 -4 8 0"/></g>`;
+    const t = tips[0] || [CX - 30, 120];
+    fore += `<g transform="translate(${t[0] + 6} ${t[1] - 6})"><ellipse cx="0" cy="0" rx="6" ry="4.5" fill="#6C8FB0"/><circle cx="5" cy="-4" r="3.2" fill="#6C8FB0"/><path d="M8 -4 l3 1 -3 1" fill="#E3A84A"/><circle cx="5.6" cy="-4.6" r="0.8" fill="#222"/><path d="M-6 0 l-4 -2 1 4z" fill="#56789A"/></g>`;
+  }
+  if (fore) s += `<g${A('around')}>${fore}</g>`;
+  return s + '</svg>';
+}
+function renderTree(elId, c, anim) {
+  document.getElementById(elId).innerHTML = treeSVG(c, elId, reduced() ? null : anim);
+}
+
+/* INTRO */
+const SAMPLE = { root: 'deep', trunk: 'straight', branch: 'wide', leaves: 'lush', fruit: 'many', around: 'sun' };
+function renderIntro() {
+  const data = load();
+  const last = data.entries[0];
+  renderTree('intro-tree', last ? last.c : SAMPLE);
+  document.getElementById('last').textContent = data.entries.length
+    ? `これまでに育てた木：${data.entries.length}本（いちばん上は、前回の木）`
+    : '';
+}
+function goHome() { clearBreath(); renderIntro(); showScreen('screen-intro'); }
+
+/* BREATH */
+let breathTimers = [];
+function clearBreath() { breathTimers.forEach(clearTimeout); breathTimers = []; }
+function startFlow() {
+  state = { step: 0, c: {} };
+  startBreath();
+}
+function startBreath() {
+  clearBreath();
+  showScreen('screen-breath');
+  const circle = document.getElementById('breath-circle');
+  const count = document.getElementById('breath-count');
+  const text = document.getElementById('breath-text');
+  circle.classList.remove('in');
+  const IN = reduced() ? 1500 : 4000, OUT = reduced() ? 1500 : 5000;
+  const lines = [
+    '鼻からゆっくり吸って、<br>口から細く長く吐きます。',
+    '足の裏から、土の中へ<br>根がのびていくように。',
+    'もし自分が一本の木だったら？<br>浮かんだすがたを、そのままに。'
+  ];
+  let t = 300;
+  for (let i = 0; i < 3; i++) {
+    breathTimers.push(setTimeout(() => {
+      count.textContent = `${i + 1} / 3`;
+      circle.textContent = '吸って';
+      circle.style.transitionDuration = IN + 'ms';
+      circle.classList.add('in');
+      text.innerHTML = lines[i];
+    }, t));
+    t += IN;
+    breathTimers.push(setTimeout(() => {
+      circle.textContent = '吐いて';
+      circle.style.transitionDuration = OUT + 'ms';
+      circle.classList.remove('in');
+    }, t));
+    t += OUT;
+  }
+  breathTimers.push(setTimeout(goBuild, t + 200));
+}
+function skipBreath() { clearBreath(); goBuild(); }
+
+/* BUILD */
+function goBuild() {
+  clearBreath();
+  renderStep(null);
+  showScreen('screen-build');
+}
+function renderStep(anim) {
+  const p = PARTS[state.step];
+  renderTree('build-tree', state.c, anim);
+  document.getElementById('steps').innerHTML = PARTS.map((x, n) => `<i class="${n <= state.step ? 'on' : ''}"></i>`).join('');
+  document.getElementById('step-no').textContent = `${state.step + 1} / ${PARTS.length}　${p.en}`;
+  document.getElementById('step-title').textContent = `${p.name}：${p.title}`;
+  document.getElementById('step-mean').textContent = p.mean;
+  const cur = state.c[p.key];
+  document.getElementById('opts').innerHTML = p.opts.map(o =>
+    `<button type="button" class="${cur === o.id ? 'on' : ''}" aria-pressed="${cur === o.id}" onclick="pickOpt('${o.id}')">${esc(o.n)}</button>`).join('');
+  const o = cur && optOf(p.key, cur);
+  document.getElementById('hint-box').innerHTML = o
+    ? `<span class="h-l">読み解きのヒント</span><p>${esc(o.hint)}</p><span class="h-l">問いかけ</span><p class="ask">${esc(o.ask)}</p>`
+    : '';
+  const nb = document.getElementById('next-btn');
+  nb.disabled = !cur;
+  nb.textContent = state.step === PARTS.length - 1 ? '木を完成させる' : '次へ';
+  document.getElementById('back-btn').disabled = state.step === 0;
+}
+function pickOpt(id) {
+  const p = PARTS[state.step];
+  // 前のパーツを変えたら、あとのパーツはそのまま残す
+  state.c[p.key] = id;
+  renderStep(p.key);
+}
+function nextStep() {
+  const p = PARTS[state.step];
+  if (!state.c[p.key]) return;
+  if (state.step >= PARTS.length - 1) return finishTree();
+  state.step++;
+  renderStep(null);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function prevStep() {
+  if (state.step === 0) return;
+  state.step--;
+  renderStep(null);
+}
+function finishTree() {
+  const data = load();
+  const c = {};
+  PARTS.forEach(p => c[p.key] = state.c[p.key]);
+  const entry = { id: Date.now(), t: Date.now(), c, words: '' };
+  data.entries.unshift(entry);
+  save(data);
+  openEntry(entry.id, true);
+}
+
+/* RESULT */
+function openEntry(id, fresh) {
+  const data = load();
+  const e = data.entries.find(x => x.id === id);
+  if (!e) return goHome();
+  currentId = e.id;
+  document.getElementById('r-date').textContent = fmtDate(e.t);
+  document.getElementById('r-title').textContent = fresh ? 'わたしの、こころの木' : `${fmtDate(e.t)} の木`;
+  renderTree('result-tree', e.c);
+  document.getElementById('r-words').textContent = e.words || '';
+  document.getElementById('r-parts').innerHTML = PARTS.map(p => {
+    const o = optOf(p.key, e.c[p.key]);
+    if (!o) return '';
+    return `<div class="rp"><div class="rp-head"><span class="rp-part">${p.name}</span><span class="rp-name">${esc(o.n)}</span></div>
+      <p class="rp-mean">${esc(p.mean)}</p><p class="rp-hint">${esc(o.hint)}</p><p class="rp-ask">${esc(o.ask)}</p></div>`;
+  }).join('');
+  document.getElementById('r-message').textContent = MESSAGES[e.id % MESSAGES.length];
+  document.getElementById('word-chips').innerHTML = WORD_CHIPS.map((w, i) => `<button type="button" onclick="addChip(${i})">${esc(w)}</button>`).join('');
+  document.getElementById('words').value = e.words || '';
+  document.getElementById('saved').textContent = '';
+  document.getElementById('share-toast').textContent = '';
+
+  const top = document.getElementById('result-top');
+  top.style.animation = 'none'; void top.offsetWidth; top.style.animation = '';
+  const rest = document.getElementById('reveal-rest');
+  rest.classList.remove('show');
+  showScreen('screen-result');
+  setTimeout(() => rest.classList.add('show'), fresh && !reduced() ? 700 : 80);
+}
+function addChip(i) {
+  const ta = document.getElementById('words');
+  const w = WORD_CHIPS[i];
+  ta.value = ta.value.trim() ? ta.value.replace(/\s+$/, '') + '\n' + w : w;
+  ta.focus({ preventScroll: true });
+}
+function saveWords() {
+  const data = load();
+  const e = data.entries.find(x => x.id === currentId);
+  if (!e) return;
+  e.words = document.getElementById('words').value.trim().slice(0, 200);
+  save(data);
+  document.getElementById('r-words').textContent = e.words;
+  document.getElementById('saved').textContent = e.words ? 'この木に、ことばをのこしました' : 'ことばを空にしました';
+}
+
+/* JOURNAL */
+function showJournal() {
+  const data = load();
+  const el = document.getElementById('journal');
+  el.innerHTML = data.entries.length
+    ? `<div class="forest">${data.entries.map(e => `<a href="#" onclick="openEntry(${e.id});return false;" aria-label="${fmtDate(e.t)} の木">
+        <div class="tree-frame">${treeSVG(e.c, 'j' + e.id)}</div>
+        <div class="f-date">${fmtDate(e.t)}</div>
+        ${e.words ? `<div class="f-words">${esc(e.words)}</div>` : ''}
+      </a>`).join('')}</div>`
+    : '<p class="empty">まだ木は育っていません。<br>最初の一本を、育ててみましょう。</p>';
+  showScreen('screen-journal');
+}
+function clearJournal() {
+  if (!load().entries.length) return;
+  if (!confirm('これまでに育てた木の記録を、すべて消しますか？')) return;
+  save({ entries: [] });
+  showJournal();
+}
+
+/* SHARE（本人が書いた内容は入れない） */
+function shareText() {
+  return '絵を描かなくても、えらぶだけで育つ「KoKoRo こころの木」🌳 いまの自分を、一本の木にたくしてながめてみました。\n#KoKoRoこころの木 #KoKoRoBeing';
+}
+function shareTo(service) {
+  const text = encodeURIComponent(shareText());
+  const url = encodeURIComponent(SHARE_URL);
+  const links = {
+    x: `https://twitter.com/intent/tweet?text=${text}&url=${url}`,
+    line: `https://social-plugins.line.me/lineit/share?url=${url}&text=${text}`,
+    threads: `https://www.threads.net/intent/post?text=${text}%0A${url}`
+  };
+  window.open(links[service], '_blank', 'noopener');
+}
+function copyShare() {
+  const s = shareText() + '\n' + SHARE_URL;
+  const done = () => { document.getElementById('share-toast').textContent = 'コピーしました'; };
+  if (navigator.clipboard) navigator.clipboard.writeText(s).then(done, () => {});
+  else {
+    const t = document.createElement('textarea'); t.value = s; document.body.appendChild(t);
+    t.select(); document.execCommand('copy'); t.remove(); done();
+  }
+}
+
+(function init() {
+  const lb = document.getElementById('line-btn');
+  if (LINE_URL) lb.href = LINE_URL; else lb.style.display = 'none';
+  renderIntro();
+})();
+</script>
+<script src="games.js"></script>
+</body>
+</html>
